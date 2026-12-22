@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Serif_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -14,8 +15,6 @@ const dmSerif = DM_Serif_Display({
   variable: "--font-dm",
   display: "swap",
 });
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 const SITE_NAME = "BotWeb";
 const TITLE = "BotWeb — Free Websites for Nonprofits & Clubs";
