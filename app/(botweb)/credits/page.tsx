@@ -40,8 +40,9 @@ export default function Credits() {
         <p>{fonts.join(", ")}. All are available from Google Fonts under the <a href="https://openfontlicense.org" rel="noopener">SIL Open Font License</a>.</p>
         <h2>Code</h2>
         <ul className="rows">{code.map(([n, l, h]) => <li key={n}><strong>{n}</strong><span>{l}</span><span><a href={h} rel="noopener">Source</a></span></li>)}</ul>
+        <p>The full notices for the fonts and code are in <a href="/third-party-notices.txt">one plain text file</a>.</p>
         <h2>The concept projects</h2>
-        <p>Afterlight, Form / Field, Wild Signal and Outpace are fictional. Any resemblance to a real organization is accidental. If you think something here belongs to you, <Link href="/#contact">tell us</Link> and we will fix it.</p>
+        <p>Afterlight, Form / Field, Wild Signal and Outpace are fictional. They are not connected to, or endorsed by, any real organization or product with the same or a similar name. If you think something here belongs to you, <Link href="/#contact">tell us</Link> and we will fix it.</p>
       </div>
     </div>
   );
