@@ -19,7 +19,7 @@ export function Lanes() {
       gsap.utils.toArray<HTMLElement>(".lane").forEach((lane, i) => {
         const st = { trigger: lane, start: "top bottom", end: "bottom top", scrub: 0.3 };
         gsap.fromTo(lane.querySelector(".lane-shoe"), { x: () => -innerWidth * [0.75, 0.42, 0.24][i] }, { x: () => innerWidth * [0.16, 0.08, 0.04][i], ease: "none", scrollTrigger: st });
-        gsap.fromTo(lane.querySelector(".lane-name"), { fontVariationSettings: '"wdth" 50' }, { fontVariationSettings: '"wdth" 125', ease: "none", scrollTrigger: { ...st, end: "center 40%" } });
+        gsap.fromTo(lane.querySelector(".lane-name"), { fontVariationSettings: '"wdth" 50' }, { fontVariationSettings: '"wdth" 90', ease: "none", scrollTrigger: { ...st, end: "center 40%" } });
       });
     });
     return () => mm.revert();

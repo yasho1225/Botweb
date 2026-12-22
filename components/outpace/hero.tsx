@@ -9,6 +9,25 @@ import { usePace } from "./pace";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
+const ROWS = ["OUT", "PACE"];
+
+/** Advance of each letter in em at the narrow and wide ends of Anybody Black. Linear in between. */
+const ADVANCE: Record<string, [number, number]> = { O: [0.3335, 1.095], U: [0.3375, 1.102], T: [0.2755, 1.034], P: [0.3375, 0.998], A: [0.345, 1.16], C: [0.3355, 1.049], E: [0.216, 0.927] };
+
+/** Spreads a word across its container without touching layout, so nothing shifts while it runs. */
+function positions(word: string, widths: number[]) {
+  const adv = widths.map((w, i) => { const [lo, hi] = ADVANCE[word[i]]; return lo + ((hi - lo) * (w - 50)) / 100; });
+  const sum = adv.reduce((a, b) => a + b, 0), last = word.length - 1;
+  let before = 0;
+  return adv.map((a, i) => { const x = `translateX(calc(${(1 + (98 * i) / last).toFixed(2)}cqw + ${(before - (sum * i) / last).toFixed(4)}em))`; before += a; return x; });
+}
+
+function Letters({ word, wide, tall }: { word: string; wide: number; tall: number }) {
+  const at = (w: number) => positions(word, Array(word.length).fill(w));
+  const a = at(wide), b = at(tall);
+  return word.split("").map((c, i) => <span key={i} style={{ "--a": a[i], "--b": b[i] } as React.CSSProperties}>{c}</span>);
+}
+
 /**
  * A stride travels through the wordmark. Each letter swells as it passes and its
  * neighbors give up exactly that much width, so the line always fills its lane.
@@ -19,21 +38,6 @@ export function Wordmark() {
   useEffect(() => {
     const el = root.current!;
     const rows = Array.from(el.querySelectorAll<HTMLElement>("[data-row]")).map((r) => Array.from(r.children) as HTMLElement[]);
-    // Glyph widths are linear in the wdth axis, so two measurements give every position without layout reads.
-    let met: { lo: number; hi: number }[][] = [], wide = 0;
-    const measure = () => {
-      rows.forEach((row) => row.forEach((s) => { s.style.cssText = ""; }));
-      rows.forEach((row) => row[0].parentElement!.removeAttribute("data-live"));
-      wide = el.offsetWidth || innerWidth;
-      const at = (w: number) => rows.map((row) => { row.forEach((s) => { s.style.fontVariationSettings = `"wdth" ${w}`; }); return row.map((s) => s.getBoundingClientRect().width); });
-      const lo = at(50), hi = at(150);
-      met = rows.map((row, r) => row.map((_, i) => ({ lo: lo[r][i], hi: hi[r][i] })));
-      rows.forEach((row) => row[0].parentElement!.setAttribute("data-live", ""));
-    };
-    measure();
-    void document.fonts.ready.then(measure);
-    const ro = new ResizeObserver(() => { if (Math.abs((rows[0][0].parentElement!.offsetWidth || wide) - wide) > 1) measure(); });
-    ro.observe(document.documentElement);
     let raf = 0, t = 0, then = performance.now(), y = window.scrollY, vel = 0, near = true;
     const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; });
     io.observe(el);
@@ -52,20 +56,18 @@ export function Wordmark() {
         const raw = row.map((_, i) => 1 + amp * Math.sin((t - r * 0.12 - i / row.length) * Math.PI * 2));
         const sum = raw.reduce((a, b) => a + b, 0) / row.length;
         const ws = raw.map((x) => Math.max(50, Math.min(150, (base * x) / sum)));
-        const adv = ws.map((w, i) => met[r][i].lo + ((met[r][i].hi - met[r][i].lo) * (w - 50)) / 100);
-        const pad = wide * 0.01, gap = (wide - pad * 2 - adv.reduce((a, b) => a + b, 0)) / (row.length - 1);
-        let x = pad;
-        row.forEach((s, i) => { s.style.fontVariationSettings = `"wdth" ${ws[i].toFixed(1)}`; s.style.transform = `translateX(${x.toFixed(1)}px)`; x += adv[i] + gap; });
+        const at = positions(ROWS[r], ws);
+        row.forEach((s, i) => { s.style.fontVariationSettings = `"wdth" ${ws[i].toFixed(1)}`; s.style.transform = at[i]; });
       });
       el.style.transform = `skewX(${(-vel * 9).toFixed(2)}deg)`;
     };
     raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };
+    return () => { cancelAnimationFrame(raf); io.disconnect(); };
   }, [live]);
   return (
     <h1 ref={root} className="mark" aria-label="Outpace">
-      <span data-row aria-hidden className="mark-a">{"OUT".split("").map((c, i) => <span key={i}>{c}</span>)}</span>
-      <span data-row aria-hidden className="mark-b">{"PACE".split("").map((c, i) => <span key={i}>{c}</span>)}</span>
+      <span data-row aria-hidden className="mark-a"><Letters word="OUT" wide={138} tall={88} /></span>
+      <span data-row aria-hidden className="mark-b"><Letters word="PACE" wide={104} tall={62} /></span>
     </h1>
   );
 }
