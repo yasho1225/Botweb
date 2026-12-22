@@ -15,7 +15,8 @@ export function Noise() {
     let raf = 0, last = "";
     const draw = () => {
       raf = 0;
-      const r = root.current!.getBoundingClientRect();
+      if (!root.current) return;
+      const r = root.current.getBoundingClientRect();
       const p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
       setStep(Math.min(lines.length - 1, Math.floor(p * lines.length * 0.999)));
       const d = Math.min(2, devicePixelRatio), w = c.clientWidth * d, h = c.clientHeight * d;

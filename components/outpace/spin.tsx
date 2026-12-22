@@ -19,8 +19,8 @@ export function Spin() {
       raf = requestAnimationFrame(loop);
       const dy = window.scrollY - y;
       y = window.scrollY;
-      if (held.current) return;
-      const r = root.current!.getBoundingClientRect();
+      if (held.current || !root.current) return;
+      const r = root.current.getBoundingClientRect();
       if (live.current.moving && r.top < innerHeight && r.bottom > 0) frame.current += dy * 0.012;
       frame.current += vel.current;
       vel.current *= 0.955;

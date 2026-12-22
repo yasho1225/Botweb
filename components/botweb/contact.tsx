@@ -19,7 +19,7 @@ function Slips() {
             className="slip"
             tabIndex={i === 0 ? 0 : -1}
             aria-hidden={i > 0 || undefined}
-            aria-label="Copy our email address"
+            aria-label={`${PRIMARY_CONTACT_EMAIL}, copy this address`}
             data-taken={taken.includes(i) || undefined}
             onClick={async () => {
               setTaken((t) => [...t, i]);

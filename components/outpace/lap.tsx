@@ -26,7 +26,7 @@ export function Lap() {
     if (!box) return;
     const p = path.current!, total = p.getTotalLength();
     let raf = 0, u = 0.02, then = performance.now();
-    const place = () => { const q = p.getPointAtLength(u * total); dot.current!.setAttribute("transform", `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`); };
+    const place = () => { if (!dot.current) return; const q = p.getPointAtLength(u * total); dot.current.setAttribute("transform", `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`); };
     place();
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);

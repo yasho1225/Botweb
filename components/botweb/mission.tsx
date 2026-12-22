@@ -22,7 +22,7 @@ export function Mission() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(".statement span", { opacity: 0.14 }, { opacity: 1, stagger: 0.5, ease: "none", scrollTrigger: { trigger: ".statement", start: "top 78%", end: "bottom 45%", scrub: true } });
+        gsap.fromTo(".statement [aria-hidden] span", { color: "#717377" }, { color: "#000", stagger: 0.5, ease: "none", scrollTrigger: { trigger: ".statement", start: "top 78%", end: "bottom 45%", scrub: true } });
         gsap.utils.toArray<HTMLElement>(".promise h3").forEach((h) => {
           gsap.fromTo(h, { xPercent: -14 }, { xPercent: 0, ease: "none", scrollTrigger: { trigger: h, start: "top bottom", end: "top 45%", scrub: true } });
         });
@@ -34,8 +34,9 @@ export function Mission() {
   return (
     <section id="mission" ref={root} className="mission" aria-labelledby="mission-title">
       <h2 id="mission-title" className="sr-only">What BotWeb does and why</h2>
-      <p className="statement" aria-label={statement}>
-        {statement.split(" ").map((w, i) => <span key={i} aria-hidden>{w} </span>)}
+      <p className="statement">
+        <span className="sr-only">{statement}</span>
+        <span aria-hidden>{statement.split(" ").map((w, i) => <span key={i}>{w} </span>)}</span>
       </p>
       <div className="promises">
         {promises.map((p) => (

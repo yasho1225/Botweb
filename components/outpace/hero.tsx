@@ -19,6 +19,21 @@ export function Wordmark() {
   useEffect(() => {
     const el = root.current!;
     const rows = Array.from(el.querySelectorAll<HTMLElement>("[data-row]")).map((r) => Array.from(r.children) as HTMLElement[]);
+    // Glyph widths are linear in the wdth axis, so two measurements give every position without layout reads.
+    let met: { lo: number; hi: number }[][] = [], wide = 0;
+    const measure = () => {
+      rows.forEach((row) => row.forEach((s) => { s.style.cssText = ""; }));
+      rows.forEach((row) => row[0].parentElement!.removeAttribute("data-live"));
+      wide = el.offsetWidth || innerWidth;
+      const at = (w: number) => rows.map((row) => { row.forEach((s) => { s.style.fontVariationSettings = `"wdth" ${w}`; }); return row.map((s) => s.getBoundingClientRect().width); });
+      const lo = at(50), hi = at(150);
+      met = rows.map((row, r) => row.map((_, i) => ({ lo: lo[r][i], hi: hi[r][i] })));
+      rows.forEach((row) => row[0].parentElement!.setAttribute("data-live", ""));
+    };
+    measure();
+    void document.fonts.ready.then(measure);
+    const ro = new ResizeObserver(() => { if (Math.abs((rows[0][0].parentElement!.offsetWidth || wide) - wide) > 1) measure(); });
+    ro.observe(document.documentElement);
     let raf = 0, t = 0, then = performance.now(), y = window.scrollY, vel = 0, near = true;
     const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; });
     io.observe(el);
@@ -36,12 +51,16 @@ export function Wordmark() {
         const base = parseFloat(getComputedStyle(row[0].parentElement!).getPropertyValue("--w"));
         const raw = row.map((_, i) => 1 + amp * Math.sin((t - r * 0.12 - i / row.length) * Math.PI * 2));
         const sum = raw.reduce((a, b) => a + b, 0) / row.length;
-        row.forEach((s, i) => { s.style.fontVariationSettings = `"wdth" ${Math.max(50, Math.min(150, (base * raw[i]) / sum)).toFixed(1)}`; });
+        const ws = raw.map((x) => Math.max(50, Math.min(150, (base * x) / sum)));
+        const adv = ws.map((w, i) => met[r][i].lo + ((met[r][i].hi - met[r][i].lo) * (w - 50)) / 100);
+        const pad = wide * 0.01, gap = (wide - pad * 2 - adv.reduce((a, b) => a + b, 0)) / (row.length - 1);
+        let x = pad;
+        row.forEach((s, i) => { s.style.fontVariationSettings = `"wdth" ${ws[i].toFixed(1)}`; s.style.transform = `translateX(${x.toFixed(1)}px)`; x += adv[i] + gap; });
       });
       el.style.transform = `skewX(${(-vel * 9).toFixed(2)}deg)`;
     };
     raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); };
+    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); };
   }, [live]);
   return (
     <h1 ref={root} className="mark" aria-label="Outpace">

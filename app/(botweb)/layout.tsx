@@ -9,7 +9,7 @@ import { siteUrl } from "@/lib/site";
 import "./botweb.css";
 
 const display = Dela_Gothic_One({ subsets: ["latin"], weight: "400", variable: "--font-dela", display: "swap" });
-const text = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--font-atkinson", display: "swap" });
+const text = Atkinson_Hyperlegible_Next({ subsets: ["latin"], adjustFontFallback: false, fallback: ["Verdana", "sans-serif"], variable: "--font-atkinson", display: "swap" });
 
 const TITLE = "BotWeb: free websites for nonprofits and clubs";
 const DESCRIPTION =

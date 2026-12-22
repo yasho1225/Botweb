@@ -87,7 +87,7 @@ export const projects: Project[] = [
     cover: { src: "/wild-signal/whale.webp", alt: "A humpback whale calf hangs just below the surface in deep blue water." },
     concept: [
       "Conservation sites often lead with loss. We started with listening: every animal here has its own place on the dial, and human noise is crowding all of them.",
-      "The colors are borrowed from a red-eyed treefrog, an animal that startles predators by suddenly showing its brightest parts. The photographs are real and in the public domain. The calls are synthesised in your browser.",
+      "The colors are borrowed from a red-eyed treefrog, an animal that startles predators by suddenly showing its brightest parts. The photographs are real and in the public domain. The calls are synthesized in your browser.",
     ],
     palette: [
       { name: "Deep water", hex: "#0b1f8f" },
