@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
+
+export const metadata: Metadata = { title: "Privacy", description: "What BotWeb collects when you write to us, and what we don’t.", alternates: { canonical: "/privacy" } };
+
+export default function Privacy() {
+  return (
+    <div className="plain paper-gold">
+      <h1 className="big">What we know about you.</h1>
+      <div className="prose">
+        <p className="lede">Only what you type into the contact form. This site has no analytics, no advertising and no tracking cookies.</p>
+        <h2>When you ask for a site</h2>
+        <p>The form asks for your organization’s name and type, your own name, your email address and a message. We use them to reply to you and to plan the work. We don’t sell them or use them for marketing.</p>
+        <p>The form is delivered by <a href="https://formspree.io/legal/privacy-policy" rel="noopener">Formspree</a>, which receives what you submit, along with technical details such as your IP address, and passes the message to our inbox. Its own privacy policy covers how it stores that.</p>
+        <p>Please don’t send anything sensitive, such as health or payment details. If you are under 13, ask a parent, teacher or club adviser to write to us instead.</p>
+        <h2>Seeing or deleting it</h2>
+        <p>Email <a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>{PRIMARY_CONTACT_EMAIL}</a> and ask. We will show you what we have, correct it or delete it.</p>
+        <h2>What stays in your browser</h2>
+        <p>The Outpace concept shop remembers its pretend bag using your browser’s local storage, so it is still there if you come back. It never leaves your device, and emptying the bag clears it. The choices on Wild Signal’s “Get quieter” page are forgotten when you leave.</p>
+        <h2>Hosting</h2>
+        <p>Like any website, the company that hosts this one handles basic request data, such as IP addresses, to deliver pages and keep them secure. Fonts and images are served from this site, so no other company learns that you visited.</p>
+        <h2>Changes</h2>
+        <p>If this changes, we will update this page. Last updated December 22, 2026.</p>
+      </div>
+    </div>
+  );
+}

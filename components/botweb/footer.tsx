@@ -1,0 +1,28 @@
+import Link from "next/link";
+import { PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
+import { projects } from "@/lib/projects";
+
+export function Footer() {
+  return (
+    <footer className="foot">
+      <div className="foot-cols">
+        <p>Free websites and AI chatbots for local nonprofits, school clubs and community organizations. Know one that needs a site? Send them here.</p>
+        <nav aria-label="Concept projects">
+          <h2>Concept projects</h2>
+          <ul>{projects.map((p) => <li key={p.slug}><Link href={`/work/${p.slug}`}>{p.name}</Link></li>)}</ul>
+        </nav>
+        <nav aria-label="BotWeb">
+          <h2>BotWeb</h2>
+          <ul>
+            <li><a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>Email us</a></li>
+            <li><a href="https://www.instagram.com/botweb.development/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://www.linkedin.com/company/botweb/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><Link href="/privacy">Privacy</Link></li>
+            <li><Link href="/credits">Credits and licenses</Link></li>
+          </ul>
+        </nav>
+      </div>
+      <p className="foot-mark" aria-hidden>botweb</p>
+    </footer>
+  );
+}

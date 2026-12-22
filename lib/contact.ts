@@ -1,10 +1,5 @@
-/** Inbox for mailto links and Formspree notifications. */
-export const BOT_TEAM_EMAILS = ["yashoin1225@gmail.com"] as const;
-
-/** Comma-separated for `mailto:?to=` (reaches everyone in one draft). */
-export const MAILTO_RECIPIENTS = BOT_TEAM_EMAILS.join(",");
-
-export const PRIMARY_CONTACT_EMAIL = BOT_TEAM_EMAILS[0];
+/** The public address shown across the site and in structured data. Where the form delivers is set in Formspree. */
+export const PRIMARY_CONTACT_EMAIL = "developmentbotweb@gmail.com";
 
 export const ORG_TYPE_OPTIONS = [
   "Registered Nonprofit (501c3)",
@@ -13,5 +8,3 @@ export const ORG_TYPE_OPTIONS = [
   "Community Organization",
   "Other",
 ] as const;
-
-export type OrgType = (typeof ORG_TYPE_OPTIONS)[number];

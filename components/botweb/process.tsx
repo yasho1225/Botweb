@@ -1,0 +1,80 @@
+"use client";
+
+import { MotionConfig, motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+
+const steps = [
+  { title: "Reach out", text: "Tell us about your organization and what you need. There is no application and no commitment. We reply within two business days." },
+  { title: "Plan", text: "On a short intro call we agree on goals, scope and what success looks like. You get a timeline that fits." },
+  { title: "Build", text: "We design and develop with your feedback along the way, so nothing at launch is a surprise." },
+  { title: "Launch", text: "Your site goes live, usually one to two weeks after first contact. We hand everything over and stay for a support period." },
+];
+
+const spring = { type: "spring", duration: 0.7, bounce: 0.16 } as const;
+
+/** One made-up organization's flyer, which rearranges itself into its website. The same pieces move; nothing is swapped. */
+function Flyer({ stage }: { stage: number }) {
+  return (
+    <div className="flyer-stage" data-stage={stage} role="img" aria-label={["A photocopied flyer for an example food pantry.", "The same flyer reduced to an outlined page plan.", "The page plan filled with color and pictures.", "The finished website in a browser, with a chatbot."][stage]}>
+      <motion.div layout transition={spring} className="flyer" style={{ borderRadius: stage === 3 ? 10 : 0 }}>
+        {stage === 3 && <motion.div className="fl-bar" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}><i /><i /><i /><span>elmstreetpantry.example</span></motion.div>}
+        <motion.p layout transition={spring} className="fl-title"><motion.span layout="position">Elm Street Pantry</motion.span></motion.p>
+        <motion.div layout transition={spring} className="fl-pic">
+          <svg viewBox="0 0 120 90" aria-hidden>
+            <g className="fl-ink">
+              <rect x="14" y="30" width="26" height="46" /><rect x="14" y="40" width="26" height="22" className="fl-label" />
+              <path d="M58 76c-9-10-13-24-7-34 3-5 11-5 14 0 6 10 2 24-7 34z" className="fl-carrot" /><path d="M57 38c-2-9-8-13-13-14m14 14c0-10 2-15 6-19m-5 19c3-8 8-11 13-11" className="fl-leaf" />
+              <path d="M78 50h30l-4 26H82z" className="fl-bowl" /><path d="M82 50c0-12 22-12 22 0" className="fl-bread" />
+            </g>
+          </svg>
+        </motion.div>
+        <motion.p layout transition={spring} className="fl-text"><motion.span layout="position">Free groceries every Saturday, 9 to noon. No questions asked.</motion.span></motion.p>
+        <motion.span layout transition={spring} className="fl-btn"><motion.span layout="position">{stage === 0 ? "Come hungry" : "Plan a visit"}</motion.span></motion.span>
+        <motion.div layout transition={spring} className="fl-tabs">
+          {["Visit", "Give", "Help", "Ask"].map((t) => <motion.i layout transition={spring} key={t}><motion.span layout="position">{t}</motion.span></motion.i>)}
+        </motion.div>
+        {stage === 3 && (
+          <motion.div className="fl-chat" initial={{ opacity: 0, transform: "scale(0.94) translateY(8px)" }} animate={{ opacity: 1, transform: "scale(1) translateY(0px)" }} transition={{ delay: 0.45, duration: 0.3, ease: [0.23, 1, 0.32, 1] }}>
+            <b>Do I need ID?</b><span>No. Just come by on Saturday between 9 and noon.</span>
+          </motion.div>
+        )}
+      </motion.div>
+    </div>
+  );
+}
+
+export function Process() {
+  const [stage, setStage] = useState(0);
+  const list = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => { if (e.isIntersecting) setStage(Number((e.target as HTMLElement).dataset.i)); }),
+      { rootMargin: "-48% 0px -48% 0px" },
+    );
+    list.current?.querySelectorAll("li").forEach((li) => io.observe(li));
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <section id="process" className="process" aria-labelledby="process-title">
+        <h2 id="process-title" className="big">From a flyer to a website in four steps.</h2>
+        <div className="process-body">
+          <ol ref={list}>
+            {steps.map((s, i) => (
+              <li key={s.title} data-i={i} data-on={stage === i || undefined}>
+                <h3><span>{i + 1}</span>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="process-visual">
+            <Flyer stage={stage} />
+            <p className="note">Elm Street Pantry is an example we made up.</p>
+          </div>
+        </div>
+      </section>
+    </MotionConfig>
+  );
+}
