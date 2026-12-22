@@ -174,7 +174,7 @@ export function Work() {
   return (
     <section id="work" ref={root} className={`work ${showcaseFonts}`} aria-labelledby="work-title">
       <div className="work-intro">
-        <h2 id="work-title" className="big">See what we can build.</h2>
+        <h2 id="work-title" className="big">Four websites for organizations that don’t exist.</h2>
         <p className="lede">A night museum, an architecture studio, a wildlife group and a running brand. We made all four up to show what we can do, and each one is a finished site you can walk around in. Yours would be just as much its own thing.</p>
       </div>
       <Afterlight />

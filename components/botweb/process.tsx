@@ -59,7 +59,7 @@ export function Process() {
   return (
     <MotionConfig reducedMotion="user">
       <section id="process" className="process" aria-labelledby="process-title">
-        <h2 id="process-title" className="big">How we build your website.</h2>
+        <h2 id="process-title" className="big">From a flyer to a website in four steps.</h2>
         <div className="process-body">
           <ol ref={list}>
             {steps.map((s, i) => (

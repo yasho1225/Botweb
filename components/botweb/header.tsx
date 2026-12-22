@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 
 const links = [
   { label: "Why we do it", href: "/#mission" },
-  { label: "How it works", href: "/#process" },
   { label: "What we make", href: "/#work" },
+  { label: "How it works", href: "/#process" },
   { label: "Questions", href: "/#questions" },
   { label: "Start a project", href: "/#contact" },
 ];

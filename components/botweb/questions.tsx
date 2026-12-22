@@ -10,7 +10,7 @@ const faqs = [
 export function Questions() {
   return (
     <section id="questions" className="questions" aria-labelledby="questions-title">
-      <h2 id="questions-title" className="big">Good questions.</h2>
+      <h2 id="questions-title" className="big">Fair questions.</h2>
       <div className="faq">
         {faqs.map((f, i) => (
           <details key={f.q} name="faq" open={i === 0}>

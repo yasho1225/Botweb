@@ -4,12 +4,12 @@
 
 Student clubs and small nonprofits already have a design tradition: the flyer on the noticeboard with tear-off tabs. BotWeb is that, taken seriously.
 
-- **Color:** sky `#74c0ff` leads (opening screen, contact), gold `#ffc629` tells the story of a project and marks the way to act, with bond white `#f3f4f6` and true black. No gradients, blur or glow.
+- **Color:** flat copier paper. Pink `#ff8cc3` leads, with gold `#ffc629`, blue `#7fc8ff`, green `#5fe08c`, bond `#f3f4f6` and true black. One paper per section. No gradients, blur or glow.
 - **Type:** Dela Gothic One for headlines, Atkinson Hyperlegible Next for everything else.
 - **Shape:** paper has square corners.
-- **Opening:** say what BotWeb does in one plain line, next to a finished example website on a laptop and a phone. Tear-off tabs carry the navigation, the email copy strip and the "Back to BotWeb" tab.
+- **Opening:** "Good causes. Loud websites." over a photocopied collage, with a lens that shows it in color. The line below says plainly what BotWeb does. Tear-off tabs carry the navigation, the email copy strip and the "Back to BotWeb" tab.
 - **Voice:** plain, warm and confident. Groups we work with are partners with a story, never charity cases. Say what BotWeb does first. Mention cost once, as a fact. Never lead with "free" and never plead. Never invent clients, results or numbers.
-- **Order:** what we do, why it matters to a nonprofit, how we build a site, what we can build, questions, then "Tell us your story". Clear beats clever: a visitor should know what BotWeb is within a few seconds. Do not advertise AI chatbots.
+- **Order:** what we do, why it matters to a nonprofit, what we can build, how we build a site, questions, then "Tell us your story". Do not advertise AI chatbots.
 
 ## The four concepts
 
