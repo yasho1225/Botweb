@@ -34,6 +34,7 @@ export default function Credits() {
         <h2>Photographs</h2>
         <p>All of Wild Signal’s animals were photographed by people who gave their pictures away. They were shared on <a href="https://www.inaturalist.org" rel="noopener">iNaturalist</a> under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>, which asks for no credit. They deserve it anyway. We cropped and color-corrected them.</p>
         <ul className="rows">{photos.map(([what, who, ids]) => <li key={what}><strong>{what}</strong><span>{who}</span><span>{ids.map((id, i) => <a key={id} href={`https://www.inaturalist.org/photos/${id}`} rel="noopener">{ids.length > 1 ? `Photo ${i + 1}` : "Photo"}</a>)}</span></li>)}</ul>
+        <p>The photo of volunteers in the example food pantry website on our home page comes from <a href="https://unsplash.com/license" rel="noopener">Unsplash</a>, under its free license. The people in it are not connected to BotWeb.</p>
         <h2>Images we made</h2>
         <p>Every room in Afterlight, every building in Form / Field and every shoe in Outpace was modeled and rendered for this site in Blender. They don’t show real places or products. The animal calls in Wild Signal are synthesized in your browser, not recordings.</p>
         <h2>Typefaces</h2>

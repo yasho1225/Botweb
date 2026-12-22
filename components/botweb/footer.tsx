@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer className="foot">
       <div className="foot-cols">
-        <p>Student volunteers building websites and AI chatbots for nonprofits, school clubs and community groups. Know a group with a story worth telling? Send them our way.</p>
+        <p>Student volunteers building websites for nonprofits, school clubs and community groups. Know a group with a story worth telling? Send them our way.</p>
         <nav aria-label="Concept projects">
           <h2>Concept projects</h2>
           <ul>{projects.map((p) => <li key={p.slug}><Link href={`/work/${p.slug}`}>{p.name}</Link></li>)}</ul>

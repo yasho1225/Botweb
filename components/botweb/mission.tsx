@@ -8,11 +8,11 @@ import { useRef } from "react";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const statement =
-  "Every neighborhood has people who hold it together. They stock the pantry, coach the team and keep the club going. They are often the hardest to find online. We are students who can build, so we volunteer to change that.";
+  "You run the food pantry, the shelter, the school club. The people who need you are searching online. We’re students who can build, so we volunteer to make the website that leads them to you.";
 
 const promises = [
-  { word: "Found.", text: "A clear website that tells people who you are, what you do and how to join in, on any phone and for every kind of reader." },
-  { word: "Answered.", text: "We can add an AI chatbot that answers common questions and points visitors to the right page, day or night." },
+  { word: "Found.", text: "A clear website that says who you are, what you do and how to join in." },
+  { word: "Easy.", text: "Simple to read and use, on a phone or a laptop, for every kind of reader." },
   { word: "Yours.", text: "At launch we hand over the files, accounts and documents, and train your team to run the site. We don’t charge for our work, and we cover hosting and domain costs to get you launched." },
 ];
 

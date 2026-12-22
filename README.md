@@ -1,6 +1,6 @@
 # BotWeb website
 
-Student-run initiative: free websites and AI chatbots for nonprofits and school clubs.
+Student-run initiative: websites for nonprofits and school clubs.
 
 The site holds five websites in one Next.js app: BotWeb itself and four concept projects, each with its own look, fonts and code.
 

@@ -7,9 +7,9 @@ Student clubs and small nonprofits already have a design tradition: the flyer on
 - **Color:** sky `#74c0ff` leads (opening screen, contact), gold `#ffc629` tells the story of a project and marks the way to act, with bond white `#f3f4f6` and true black. No gradients, blur or glow.
 - **Type:** Dela Gothic One for headlines, Atkinson Hyperlegible Next for everything else.
 - **Shape:** paper has square corners.
-- **Signature:** a lens that turns a paper flyer into the website it could become. Tear-off tabs carry the navigation, the email copy strip and the "Back to BotWeb" tab.
+- **Opening:** say what BotWeb does in one plain line, next to a finished example website on a laptop and a phone. Tear-off tabs carry the navigation, the email copy strip and the "Back to BotWeb" tab.
 - **Voice:** plain, warm and confident. Groups we work with are partners with a story, never charity cases. Say what BotWeb does first. Mention cost once, as a fact. Never lead with "free" and never plead. Never invent clients, results or numbers.
-- **Order:** the home page reads as one story: who we are, why it matters, what a good story looks like, how a flyer becomes a website, then "Tell us your story".
+- **Order:** what we do, why it matters to a nonprofit, how we build a site, what we can build, questions, then "Tell us your story". Clear beats clever: a visitor should know what BotWeb is within a few seconds. Do not advertise AI chatbots.
 
 ## The four concepts
 

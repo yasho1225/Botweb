@@ -15,7 +15,7 @@ const spring = { type: "spring", duration: 0.7, bounce: 0.16 } as const;
 /** One made-up organization's flyer, which rearranges itself into its website. The same pieces move; nothing is swapped. */
 function Flyer({ stage }: { stage: number }) {
   return (
-    <div className="flyer-stage" data-stage={stage} role="img" aria-label={["A photocopied flyer for an example food pantry.", "The same flyer reduced to an outlined page plan.", "The page plan filled with color and pictures.", "The finished website in a browser, with a chatbot."][stage]}>
+    <div className="flyer-stage" data-stage={stage} role="img" aria-label={["A photocopied flyer for an example food pantry.", "The same flyer reduced to an outlined page plan.", "The page plan filled with color and pictures.", "The finished website in a browser, with the opening hours up front."][stage]}>
       <motion.div layout transition={spring} className="flyer" style={{ borderRadius: stage === 3 ? 10 : 0 }}>
         {stage === 3 && <motion.div className="fl-bar" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}><i /><i /><i /><span>elmstreetpantry.example</span></motion.div>}
         <motion.p layout transition={spring} className="fl-title"><motion.span layout="position">Elm Street Pantry</motion.span></motion.p>
@@ -34,8 +34,8 @@ function Flyer({ stage }: { stage: number }) {
           {["Visit", "Give", "Help", "Ask"].map((t) => <motion.i layout transition={spring} key={t}><motion.span layout="position">{t}</motion.span></motion.i>)}
         </motion.div>
         {stage === 3 && (
-          <motion.div className="fl-chat" initial={{ opacity: 0, transform: "scale(0.94) translateY(8px)" }} animate={{ opacity: 1, transform: "scale(1) translateY(0px)" }} transition={{ delay: 0.45, duration: 0.3, ease: [0.23, 1, 0.32, 1] }}>
-            <b>Do I need ID?</b><span>No. Just come by on Saturday between 9 and noon.</span>
+          <motion.div className="fl-hours" initial={{ opacity: 0, transform: "scale(0.94) translateY(8px)" }} animate={{ opacity: 1, transform: "scale(1) translateY(0px)" }} transition={{ delay: 0.45, duration: 0.3, ease: [0.23, 1, 0.32, 1] }}>
+            <b>Open this Saturday</b><span>9 to noon, 12 Elm Street. Everyone is welcome.</span>
           </motion.div>
         )}
       </motion.div>
@@ -59,7 +59,7 @@ export function Process() {
   return (
     <MotionConfig reducedMotion="user">
       <section id="process" className="process" aria-labelledby="process-title">
-        <h2 id="process-title" className="big">How a flyer becomes a website.</h2>
+        <h2 id="process-title" className="big">How we build your website.</h2>
         <div className="process-body">
           <ol ref={list}>
             {steps.map((s, i) => (
