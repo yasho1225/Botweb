@@ -18,6 +18,7 @@ export function Footer() {
             <li><a href="https://www.instagram.com/botweb.development/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
             <li><a href="https://www.linkedin.com/company/botweb/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li><Link href="/privacy">Privacy</Link></li>
+            <li><Link href="/terms">Terms</Link></li>
             <li><Link href="/credits">Credits and licenses</Link></li>
           </ul>
         </nav>

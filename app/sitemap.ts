@@ -18,5 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...shoes.map((s) => page(`/outpace/shoes/${s.slug}`, 0.3)),
     page("/credits", 0.2),
     page("/privacy", 0.2),
+    page("/terms", 0.2),
   ];
 }
