@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ORG_TYPE_OPTIONS, PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
 import { sendRequest } from "@/lib/contact-form";
@@ -45,6 +45,8 @@ export function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState<string | null>(null);
   const done = useRef<HTMLHeadingElement>(null);
+  // Runs after the confirmation is on the page, however slow the device is.
+  useEffect(() => { if (status === "sent") done.current?.focus(); }, [status]);
 
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
@@ -68,7 +70,6 @@ export function Contact() {
               const problem = await sendRequest(e.currentTarget);
               setError(problem);
               setStatus(problem ? "idle" : "sent");
-              if (!problem) requestAnimationFrame(() => done.current?.focus());
             }}
           >
             <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="gotcha" aria-hidden />
