@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Serif_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -77,7 +78,7 @@ const organizationJsonLd = {
   name: SITE_NAME,
   url: siteUrl,
   description: DESCRIPTION,
-  email: "developmentbotweb@gmail.com",
+  email: PRIMARY_CONTACT_EMAIL,
   knowsAbout: ["Web design", "AI chatbots", "Nonprofit technology"],
 };
 
@@ -85,7 +86,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`dark ${jakarta.variable} ${dmSerif.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`dark ${jakarta.variable} ${dmSerif.variable}`}>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         {children}
         <script
