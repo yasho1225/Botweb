@@ -4,10 +4,10 @@ import { MotionConfig, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 const steps = [
-  { title: "Reach out", text: "Tell us about your organization and what you need. There is no application and no commitment. We reply within two business days." },
-  { title: "Plan", text: "On a short intro call we agree on goals, scope and what success looks like. You get a timeline that fits." },
-  { title: "Build", text: "We design and develop with your feedback along the way, so nothing at launch is a surprise." },
-  { title: "Launch", text: "Your site goes live, usually one to two weeks after first contact. We hand everything over and stay for a support period." },
+  { title: "You tell the story", text: "What you do, who it’s for and what you wish people knew. There’s no application and no commitment. We reply within two business days." },
+  { title: "We plan it together", text: "On a short intro call we agree on goals, scope and what success looks like. You get a timeline that fits." },
+  { title: "It takes shape", text: "We design and build with your feedback along the way, so nothing at launch is a surprise." },
+  { title: "It’s out in the world", text: "Your site goes live, usually one to two weeks after first contact. We hand everything over and stay for a support period." },
 ];
 
 const spring = { type: "spring", duration: 0.7, bounce: 0.16 } as const;
@@ -59,7 +59,7 @@ export function Process() {
   return (
     <MotionConfig reducedMotion="user">
       <section id="process" className="process" aria-labelledby="process-title">
-        <h2 id="process-title" className="big">From a flyer to a website in four steps.</h2>
+        <h2 id="process-title" className="big">How a flyer becomes a website.</h2>
         <div className="process-body">
           <ol ref={list}>
             {steps.map((s, i) => (

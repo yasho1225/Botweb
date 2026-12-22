@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { Buy } from "@/components/outpace/buy";
 import { shoes } from "@/components/outpace/data";
-import { Ticker } from "@/components/outpace/ticker";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -37,8 +36,7 @@ export default async function Page({ params }: Props) {
         <Image src={`/outpace/${s.sole ? `${s.img}-sole` : `${s.img}-hero`}.webp`} alt={s.sole ? `The tread of the ${s.name}.` : `The ${s.name} tilted forward, showing its flat sole.`} width={1400} height={s.sole ? 900 : 1027} sizes="(max-width: 800px) 110vw, 64vw" />
         <div><h2>Underneath</h2><p>{s.under}</p></div>
       </section>
-      <Ticker text={`Next up, ${next.name}. ${next.line} `} flip />
-      <Link href={`/outpace/shoes/${next.slug}`} className="shoe-next" style={{ background: next.bg }}><span>{next.name}</span><Image src={`/outpace/${next.img}-side.webp`} alt="" width={1400} height={803} sizes="50vw" /></Link>
+      <Link href={`/outpace/shoes/${next.slug}`} className="shoe-next" style={{ background: next.bg }}><span>Next<strong>{next.name}</strong></span><Image src={`/outpace/${next.img}-side.webp`} alt="" width={1400} height={803} sizes="50vw" /></Link>
     </article>
   );
 }

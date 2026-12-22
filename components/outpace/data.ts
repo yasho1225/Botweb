@@ -7,19 +7,19 @@ export type Shoe = {
 
 export const shoes: Shoe[] = [
   {
-    slug: "too-soon", name: "Too Soon", job: "Race day", line: "For everyone who has ever gone out too fast.", img: "racer", bg: "#b9a5ff", ink: "#0c0618", accent: "#ff4310", from: 170, to: 300,
+    slug: "too-soon", name: "Too Soon", job: "Race day", line: "For everyone who has ever gone out too fast.", img: "racer", bg: "#cfc6ff", ink: "#0c0618", accent: "#ff4310", from: 170, to: 300,
     story: "A stiff plate sandwiched in two soft foams. It rolls you forward whether or not you had a plan, which is either the best or the worst thing about it.",
     facts: [{ label: "Feels like", value: "Falling, on purpose" }, { label: "Best at", value: "The first mile" }, { label: "Worst at", value: "Standing around" }],
     under: "Low, close-set rubber tiles. Lots of contact, very little weight.", sole: true,
   },
   {
-    slug: "scree", name: "Scree", job: "Trail", line: "Grip first, questions later.", img: "trail", bg: "#dcf224", ink: "#0c0618", accent: "#ff4310", from: 330, to: 560,
+    slug: "scree", name: "Scree", job: "Trail", line: "Grip first, questions later.", img: "trail", bg: "#dfe8d2", ink: "#0c0618", accent: "#ff4310", from: 330, to: 560,
     story: "Deep blocks underneath and a flexible plate that keeps sharp stones off your feet. It likes mud, roots and any path that looks like a bad idea.",
     facts: [{ label: "Feels like", value: "A small tractor" }, { label: "Best at", value: "Down" }, { label: "Worst at", value: "Hotel lobbies" }],
     under: "Tall lugs with room between them, so mud can fall out again.", sole: true,
   },
   {
-    slug: "easy-day", name: "Easy Day", job: "Everyday", line: "Slow is a pace too.", img: "daily", bg: "#ff4310", ink: "#0c0618", accent: "#ffffff", from: 300, to: 420,
+    slug: "easy-day", name: "Easy Day", job: "Everyday", line: "Slow is a pace too.", img: "daily", bg: "#ffd8c7", ink: "#0c0618", accent: "#ffffff", from: 300, to: 420,
     story: "No plate, just a deep bed of foam and a roomy knit. This is the shoe for the runs nobody posts about, which is most of them.",
     facts: [{ label: "Feels like", value: "A good excuse" }, { label: "Best at", value: "Talking while running" }, { label: "Worst at", value: "Being in a hurry" }],
     under: "Broad and flat, for curbs, crossings and the long way home.", sole: false,

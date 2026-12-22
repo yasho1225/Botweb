@@ -27,12 +27,12 @@ const code = [
 
 export default function Credits() {
   return (
-    <div className="plain paper-green">
+    <div className="plain paper-blue">
       <h1 className="big">Borrowed, with thanks.</h1>
       <div className="prose">
         <p className="lede">Everything here is either made by us, in the public domain, or used under an open license.</p>
         <h2>Photographs</h2>
-        <p>All of Wild Signal’s animals were photographed by people who gave their pictures away. They were shared on <a href="https://www.inaturalist.org" rel="noopener">iNaturalist</a> under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>, which asks for no credit. They deserve it anyway. We cropped and color-corrected them. The owl on our home page is one of them.</p>
+        <p>All of Wild Signal’s animals were photographed by people who gave their pictures away. They were shared on <a href="https://www.inaturalist.org" rel="noopener">iNaturalist</a> under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>, which asks for no credit. They deserve it anyway. We cropped and color-corrected them.</p>
         <ul className="rows">{photos.map(([what, who, ids]) => <li key={what}><strong>{what}</strong><span>{who}</span><span>{ids.map((id, i) => <a key={id} href={`https://www.inaturalist.org/photos/${id}`} rel="noopener">{ids.length > 1 ? `Photo ${i + 1}` : "Photo"}</a>)}</span></li>)}</ul>
         <h2>Images we made</h2>
         <p>Every room in Afterlight, every building in Form / Field and every shoe in Outpace was modeled and rendered for this site in Blender. They don’t show real places or products. The animal calls in Wild Signal are synthesized in your browser, not recordings.</p>

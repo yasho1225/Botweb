@@ -8,12 +8,12 @@ import { useRef } from "react";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const statement =
-  "The groups holding a neighborhood together are often the hardest to find online. BotWeb exists to fix that. We are students, we volunteer, and missions that matter deserve a clear home on the web.";
+  "Every neighborhood has people who hold it together. They stock the pantry, coach the team and keep the club going. They are often the hardest to find online. We are students who can build, so we volunteer to change that.";
 
 const promises = [
-  { word: "Free.", text: "No setup, hosting or domain fees, and no invoice later. We design and code your site like a real product, and we cover the cost." },
+  { word: "Found.", text: "A clear website that tells people who you are, what you do and how to join in, on any phone and for every kind of reader." },
   { word: "Answered.", text: "Every site comes with a custom AI chatbot that answers visitors’ questions and points them to the right page, day or night, with no extra staff." },
-  { word: "Yours.", text: "At launch we hand over every asset, account and document, and train your team to run it. You own the site completely." },
+  { word: "Yours.", text: "At launch we hand over every asset, account and document, and train your team to run it. We cover hosting and domain costs, so your budget stays with your mission." },
 ];
 
 export function Mission() {

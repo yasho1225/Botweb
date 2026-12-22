@@ -4,25 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { changeQty, emptyBag, useBag } from "./bag";
-import { clock, KM_PER_MILE, shoes } from "./data";
-import { FAST, SLOW, usePace } from "./pace";
+import { shoes } from "./data";
 
-export function PaceSlider({ id, big = false }: { id: string; big?: boolean }) {
-  const { pace, setPace, unit } = usePace();
-  const shown = clock(unit === "mi" ? pace * KM_PER_MILE : pace);
-  return (
-    <span className={big ? "pace pace-big" : "pace"} style={{ "--p": (SLOW - pace) / (SLOW - FAST) } as React.CSSProperties}>
-      <label htmlFor={id} className="sr">Your pace, slow to fast</label>
-      {/* Reversed so that dragging right always means faster. */}
-      <input id={id} type="range" min={-SLOW} max={-FAST} step={5} value={-pace} aria-valuetext={`${shown} per ${unit === "mi" ? "mile" : "kilometer"}`} onChange={(e) => setPace(-Number(e.target.value))} />
-      {!big && <output htmlFor={id}>{shown}<small>/{unit}</small></output>}
-    </span>
-  );
-}
-
-/** The navigation is a cockpit: pace on the left, places on the right, always in reach of a thumb. */
+/** Plain navigation and the bag. */
 export function Bar() {
-  const { moving, setMoving } = usePace();
   const bag = useBag();
   const count = bag.reduce((n, i) => n + i.qty, 0);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -37,17 +22,12 @@ export function Bar() {
   return (
     <>
       <header className="bar">
-        <Link href="/outpace" className="bar-logo">OUTPACE</Link>
-        <button type="button" className="bar-go" aria-pressed={!moving} onClick={() => setMoving(!moving)}>
-          <svg viewBox="0 0 20 20" aria-hidden>{moving ? <path d="M3 2h5v16H3zM12 2h5v16h-5z" /> : <path d="M4 1l14 9-14 9z" />}</svg>
-          <span>{moving ? "Stand still" : "Run"}</span>
-        </button>
-        <PaceSlider id="pace-bar" />
-        <nav aria-label="Main"><Link href="/outpace#shoes">Shoes</Link><button type="button" onClick={() => { setDone(false); dialog.current?.showModal(); }}>Bag<b key={count} data-n={count}>{count}<span className="sr"> items</span></b></button></nav>
+        <Link href="/outpace" className="bar-logo">Outpace</Link>
+        <nav aria-label="Main"><Link href="/outpace#shoes">Shoes</Link><Link href="/outpace#pace">Your pace</Link><button type="button" onClick={() => { setDone(false); dialog.current?.showModal(); }}>Bag<b key={count} data-n={count}>{count}<span className="sr"> items</span></b></button></nav>
       </header>
       <dialog ref={dialog} className="bag" aria-labelledby="bag-t" data-lenis-prevent onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
         <div className="bag-in">
-          <div className="bag-top"><h2 id="bag-t">{done ? "Finish line." : "Bag"}</h2><button type="button" onClick={() => dialog.current?.close()}>Close</button></div>
+          <div className="bag-top"><h2 id="bag-t">{done ? "That’s the finish." : "Bag"}</h2><button type="button" onClick={() => dialog.current?.close()}>Close</button></div>
           {done ? (
             <div className="bag-done"><p>This is as far as the course goes. Outpace is a concept, so nothing was ordered, charged or sent. Good run, though.</p><a className="kick" target="_top" href="/work/outpace">How BotWeb made this</a></div>
           ) : bag.length === 0 ? (
@@ -67,7 +47,7 @@ export function Bar() {
                   );
                 })}
               </ul>
-              <button type="button" className="kick" onClick={() => { emptyBag(); setDone(true); }}>Cross the line</button>
+              <button type="button" className="kick" onClick={() => { emptyBag(); setDone(true); }}>Check out</button>
               <p className="bag-note">Concept shop. Nothing is for sale. Your bag is kept in this browser only.</p>
             </>
           )}

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Turntable } from "@/components/shared/turntable";
-import { usePace } from "./pace";
+import { useReduced } from "@/components/shared/use-media";
 
 /** Drag to spin, let go and it coasts. Left alone, it turns as you scroll past. */
 export function Spin() {
@@ -11,7 +11,7 @@ export function Spin() {
   const held = useRef<{ x: number } | null>(null);
   const root = useRef<HTMLElement>(null);
   const [touched, setTouched] = useState(false);
-  const { live } = usePace();
+  const reduced = useReduced();
 
   useEffect(() => {
     let raf = 0, y = window.scrollY;
@@ -21,19 +21,19 @@ export function Spin() {
       y = window.scrollY;
       if (held.current || !root.current) return;
       const r = root.current.getBoundingClientRect();
-      if (live.current.moving && r.top < innerHeight && r.bottom > 0) frame.current += dy * 0.012;
+      if (!reduced && r.top < innerHeight && r.bottom > 0) frame.current += dy * 0.012;
       frame.current += vel.current;
       vel.current *= 0.955;
       if (Math.abs(vel.current) < 0.01) vel.current = 0;
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [live]);
+  }, [reduced]);
 
   const nudge = (d: number) => { setTouched(true); vel.current = d * 0.2; };
   return (
     <section ref={root} className="spin" aria-labelledby="spin-t">
-      <h2 id="spin-t">Spin <br />it.</h2>
+      <h2 id="spin-t">Pick it up.</h2>
       <div
         className="spin-stage" data-touched={touched || undefined}
         onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); held.current = { x: e.clientX }; vel.current = 0; setTouched(true); }}
@@ -44,7 +44,7 @@ export function Spin() {
         <span className="spin-hint" aria-hidden>Drag</span>
       </div>
       <div className="spin-side">
-        <p>Go on, give it a proper shove. It has bearings, or it would if it existed.</p>
+        <p>Drag the shoe to turn it. Let go and it keeps rolling for a moment.</p>
         <div><button type="button" onClick={() => nudge(-1)}>Turn left</button><button type="button" onClick={() => nudge(1)}>Turn right</button></div>
       </div>
     </section>

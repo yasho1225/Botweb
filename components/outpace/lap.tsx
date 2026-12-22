@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { PaceSlider } from "./bar";
 import { clock, KM_PER_MILE, shoeFor } from "./data";
-import { usePace, type Unit } from "./pace";
+import { PaceSlider, usePace, type Unit } from "./pace";
 
 const races = [{ n: "5K", km: 5 }, { n: "10K", km: 10 }, { n: "Half", km: 21.0975 }, { n: "Marathon", km: 42.195 }];
 
 /** The section is a running track and you are the dot, lapping 400 meters in real time at the pace you set. */
 export function Lap() {
-  const { pace, unit, setUnit, live } = usePace();
+  const { pace, setPace, unit, setUnit, moving, setMoving } = usePace();
+  const live = useRef({ pace, moving });
+  useEffect(() => { live.current = { pace, moving }; }, [pace, moving]);
   const root = useRef<HTMLDivElement>(null);
   const path = useRef<SVGRectElement>(null);
   const dot = useRef<SVGGElement>(null);
@@ -38,11 +39,11 @@ export function Lap() {
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [box, live]);
+  }, [box]);
 
-  const lane = box ? Math.max(13, Math.min(34, box.w * 0.021)) : 0;
+  const lane = box ? Math.max(9, Math.min(20, box.w * 0.013)) : 0;
   return (
-    <section className="lap" aria-labelledby="lap-t">
+    <section id="pace" className="lap" aria-labelledby="lap-t">
       <div className="lap-track" ref={root}>
         {box && (
           <svg viewBox={`0 0 ${box.w} ${box.h}`} aria-hidden>
@@ -56,10 +57,11 @@ export function Lap() {
         <div className="lap-in">
           <h2 id="lap-t">What’s your pace?</h2>
           <p className="lap-num" aria-hidden>{clock(unit === "mi" ? pace * KM_PER_MILE : pace)}</p>
-          <PaceSlider id="pace-lap" big />
+          <PaceSlider id="pace-lap" pace={pace} unit={unit} onChange={setPace} />
           <fieldset className="lap-unit"><legend className="sr">Units</legend>{(["mi", "km"] as Unit[]).map((u) => <label key={u}><input type="radio" name="unit" checked={unit === u} onChange={() => setUnit(u)} /><span>per {u === "mi" ? "mile" : "km"}</span></label>)}</fieldset>
           <dl className="lap-splits">{races.map((r) => <div key={r.n}><dt>{r.n}</dt><dd>{clock(pace * r.km)}</dd></div>)}</dl>
-          <p className="lap-say">One lap takes you {clock(pace * 0.4)}. That dot is you, in real time. You’d like the <Link href={`/outpace/shoes/${shoe.slug}`}>{shoe.name}</Link>.</p>
+          <p className="lap-say">One lap of the track takes you {clock(pace * 0.4)}. The dot is you, in real time. At this pace we’d put you in <Link href={`/outpace/shoes/${shoe.slug}`}>{shoe.name}</Link>.</p>
+          <button type="button" className="lap-stop" onClick={() => setMoving(!moving)}>{moving ? "Pause the dot" : "Run the lap"}</button>
         </div>
       </div>
     </section>

@@ -119,18 +119,14 @@ function WildSignal() {
 function Outpace() {
   const frame = useRef(31);
   const target = useRef(31);
-  const word = useRef<HTMLHeadingElement>(null);
   const reduced = useReduced();
 
   useEffect(() => {
     if (reduced) return;
-    let raf = 0, w = 100;
+    let raf = 0;
     const loop = () => {
       raf = requestAnimationFrame(loop);
-      const d = target.current - frame.current;
-      frame.current += d * 0.09;
-      w += (100 + Math.min(50, Math.abs(d) * 9) - w) * 0.12;
-      word.current?.style.setProperty("--w", w.toFixed(1));
+      frame.current += (target.current - frame.current) * 0.09;
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
@@ -141,7 +137,7 @@ function Outpace() {
       slug="outpace"
       onPointerMove={(e) => { target.current = 22 + (e.clientX / window.innerWidth) * 20; }}
     >
-      <h3 id="ws-outpace" ref={word}>Outpace</h3>
+      <h3 id="ws-outpace">Outpace</h3>
       <Turntable frame={frame} className="op-shoe" label="An orange running shoe that turns as you move across it." />
       <Actions slug="outpace" />
     </Sheet>
@@ -178,8 +174,8 @@ export function Work() {
   return (
     <section id="work" ref={root} className={`work ${showcaseFonts}`} aria-labelledby="work-title">
       <div className="work-intro">
-        <h2 id="work-title" className="big">Four websites for organizations that don’t exist.</h2>
-        <p className="lede">We invented a night museum, an architecture studio, a wildlife group and a running brand so you can judge us on finished, working sites. These are concept projects. Nobody hired us to make them. Open any one and look around.</p>
+        <h2 id="work-title" className="big">Every good website tells a story. Here are four.</h2>
+        <p className="lede">A night museum, an architecture studio, a wildlife group and a running brand. We made all four up to show what we can do, and each one is a finished site you can walk around in. Yours would be just as much its own thing.</p>
       </div>
       <Afterlight />
       <FormField />

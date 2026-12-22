@@ -9,7 +9,7 @@ export default function Privacy() {
       <h1 className="big">What we know about you.</h1>
       <div className="prose">
         <p className="lede">Only what you type into the contact form. This site has no analytics, no advertising and no tracking cookies.</p>
-        <h2>When you ask for a site</h2>
+        <h2>When you write to us</h2>
         <p>The form asks for your organization’s name and type, your own name, your email address and a message. We use them to reply to you and to plan the work. We don’t sell them or use them for marketing.</p>
         <p>The form is delivered by <a href="https://formspree.io/legal/privacy-policy" rel="noopener">Formspree</a>, which receives what you submit, along with technical details such as your IP address, and passes the message to our inbox. Its own privacy policy covers how it stores that.</p>
         <p>Please don’t send anything sensitive, such as health or payment details. If you are under 13, ask a parent, teacher or club adviser to write to us instead.</p>

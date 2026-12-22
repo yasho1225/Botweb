@@ -26,7 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Nav />
         <main id="main" tabIndex={-1}>{children}</main>
         <footer className="ground-floor">
-          <p>Form / Field is a fictional studio, and none of these buildings exist. The site is a concept project by <a target="_top" href="/work/form-field">BotWeb</a>, a student group that builds free websites for nonprofits. Every building was modeled and rendered for it.</p>
+          <p>Form / Field is a fictional studio, and none of these buildings exist. The site is a concept project by <a target="_top" href="/work/form-field">BotWeb</a>, a student group that builds websites for nonprofits and clubs. Every building was modeled and rendered for it.</p>
         </footer>
         <ReturnTab slug="form-field" />
       </body>

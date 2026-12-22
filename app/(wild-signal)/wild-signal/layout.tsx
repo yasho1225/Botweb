@@ -35,7 +35,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <footer className="shore">
           <p className="shore-big">Wild Signal is made up.<br />The noise isn’t.</p>
           <div>
-            <p>This is a concept project by <a target="_top" href="/work/wild-signal">BotWeb</a>, a student group that builds free websites for nonprofits. No such organization exists. Photographs are public domain (CC0) from the iNaturalist community, and the calls are synthesized sketches, not recordings.</p>
+            <p>This is a concept project by <a target="_top" href="/work/wild-signal">BotWeb</a>, a student group that builds websites for nonprofits and clubs. No such organization exists. Photographs are public domain (CC0) from the iNaturalist community, and the calls are synthesized sketches, not recordings.</p>
             <p>Real people do this work. Two places to start are Cornell’s <a href="https://www.birds.cornell.edu/ccb/elephant-listening-project/sound" rel="noopener">Elephant Listening Project</a> and <a href="https://www.fisheries.noaa.gov/feature-story/whales-world-sound" rel="noopener">NOAA Fisheries on whales and sound</a>. Neither is connected to this site.</p>
           </div>
         </footer>

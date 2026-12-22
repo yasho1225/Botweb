@@ -1,29 +1,30 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useState } from "react";
 import { useReduced } from "@/components/shared/use-media";
+import { clock, KM_PER_MILE } from "./data";
 
 export type Unit = "mi" | "km";
-type Pace = { pace: number; setPace: (n: number) => void; unit: Unit; setUnit: (u: Unit) => void; moving: boolean; setMoving: (b: boolean) => void; live: React.RefObject<{ pace: number; moving: boolean }> };
+const FAST = 170, SLOW = 560;
 
-export const FAST = 170, SLOW = 560;
-const Ctx = createContext<Pace | null>(null);
-
-/** The one number the whole site runs on, in seconds per kilometer. `live` is for animation loops. */
-export function PaceProvider({ children }: { children: React.ReactNode }) {
+/** Pace in seconds per kilometer, the unit it is shown in, and whether the lap is running. */
+export function usePace() {
   const reduced = useReduced();
   const [pace, setPace] = useState(330);
   const [unit, setUnit] = useState<Unit>("mi");
   const [wanted, setMoving] = useState<boolean | null>(null);
-  const moving = wanted ?? !reduced;
-  const live = useRef({ pace: 330, moving: true });
-  useEffect(() => { live.current = { pace, moving }; }, [pace, moving]);
-  const value = useMemo(() => ({ pace, setPace, unit, setUnit, moving, setMoving, live }), [pace, unit, moving]);
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  return { pace, setPace, unit, setUnit, moving: wanted ?? !reduced, setMoving };
 }
 
-export function usePace() {
-  const c = useContext(Ctx);
-  if (!c) throw new Error("usePace needs PaceProvider");
-  return c;
+export function PaceSlider({ id, pace, unit, onChange }: { id: string; pace: number; unit: Unit; onChange: (n: number) => void }) {
+  const shown = clock(unit === "mi" ? pace * KM_PER_MILE : pace);
+  return (
+    <span className="pace">
+      <label htmlFor={id} className="sr">Your pace, slow to fast</label>
+      <span aria-hidden>Slower</span>
+      {/* Reversed so that dragging right always means faster. */}
+      <input id={id} type="range" min={-SLOW} max={-FAST} step={5} value={-pace} aria-valuetext={`${shown} per ${unit === "mi" ? "mile" : "kilometer"}`} onChange={(e) => onChange(-Number(e.target.value))} />
+      <span aria-hidden>Faster</span>
+    </span>
+  );
 }

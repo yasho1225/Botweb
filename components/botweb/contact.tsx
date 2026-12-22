@@ -10,7 +10,7 @@ function Slips() {
   const [note, setNote] = useState("");
   return (
     <div className="slips-wrap">
-      <p id="slips-label">Rather use email? Tear one off to copy the address.</p>
+      <p id="slips-label">Rather use email? Pull a tab to copy the address.</p>
       <div className="slips" role="group" aria-labelledby="slips-label">
         {Array.from({ length: 9 }, (_, i) => (
           <button
@@ -49,15 +49,15 @@ export function Contact() {
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <div className="contact-head">
-        <h2 id="contact-title" className="big">Ask for your free site.</h2>
-        <p className="lede">Tell us who you are and what would help. A volunteer replies within two business days, then we set up a short call.</p>
+        <h2 id="contact-title" className="big">Tell us your story.</h2>
+        <p className="lede">Start with what you do and who you do it for. A volunteer replies within two business days, then we set up a short call to plan it together.</p>
       </div>
       <div className="slipform">
         {status === "sent" ? (
           <div className="sent">
-            <h3 ref={done} tabIndex={-1}>Request sent.</h3>
+            <h3 ref={done} tabIndex={-1}>Got it. Thank you.</h3>
             <p>We’ll reply within two business days. Keep an eye on your inbox, and your spam folder just in case.</p>
-            <button type="button" className="btn" onClick={() => setStatus("idle")}>Send another request</button>
+            <button type="button" className="btn" onClick={() => setStatus("idle")}>Send another message</button>
           </div>
         ) : (
           <form
@@ -81,10 +81,10 @@ export function Contact() {
                 {ORG_TYPE_OPTIONS.map((o) => <option key={o}>{o}</option>)}
               </select>
             </label>
-            <label className="wide">What does your organization do, and what do you need?<textarea name="message" required rows={4} /></label>
+            <label className="wide">What do you do, and what should people know about it?<textarea name="message" required rows={4} /></label>
             <div className="wide form-end">
-              <button type="submit" className="btn" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send request"}</button>
-              <p className="fine">Free, with no commitment. We only use this to reply to you. <Link href="/privacy">Privacy</Link></p>
+              <button type="submit" className="btn" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send it to us"}</button>
+              <p className="fine">No commitment. We only use this to reply to you. <Link href="/privacy">Privacy</Link></p>
             </div>
             <p className="wide form-error" role="alert">{error}</p>
           </form>

@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const links = [
-  { label: "Our work", href: "/#work" },
-  { label: "What we do", href: "/#mission" },
+  { label: "Why we do it", href: "/#mission" },
+  { label: "What we make", href: "/#work" },
   { label: "How it works", href: "/#process" },
   { label: "Questions", href: "/#questions" },
-  { label: "Ask for a site", href: "/#contact" },
+  { label: "Start a project", href: "/#contact" },
 ];
 
 export function Header() {
@@ -27,7 +27,7 @@ export function Header() {
       <header className="top">
         <Link href="/" className="wordmark" aria-label="BotWeb home">botweb</Link>
         <div className="top-actions">
-          <Link href="/#contact" className="btn btn-small">Ask for a site</Link>
+          <Link href="/#contact" className="btn btn-small">Start a project</Link>
           <button type="button" className="menu-btn" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>Menu</button>
         </div>
       </header>
