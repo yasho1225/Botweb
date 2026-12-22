@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Serif_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -78,7 +79,7 @@ const organizationJsonLd = {
   name: SITE_NAME,
   url: siteUrl,
   description: DESCRIPTION,
-  email: "developmentbotweb@gmail.com",
+  email: PRIMARY_CONTACT_EMAIL,
   knowsAbout: ["Web design", "AI chatbots", "Nonprofit technology"],
 };
 
