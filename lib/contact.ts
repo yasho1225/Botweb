@@ -1,5 +1,5 @@
-/** Inbox for mailto links and Formspree notifications. */
-export const BOT_TEAM_EMAILS = ["yashoin1225@gmail.com"] as const;
+/** Public contact email: page links and structured data. Form delivery is set in the Formspree dashboard. */
+export const BOT_TEAM_EMAILS = ["developmentbotweb@gmail.com"] as const;
 
 /** Comma-separated for `mailto:?to=` (reaches everyone in one draft). */
 export const MAILTO_RECIPIENTS = BOT_TEAM_EMAILS.join(",");
