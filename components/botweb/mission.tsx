@@ -12,8 +12,8 @@ const statement =
 
 const promises = [
   { word: "Found.", text: "A clear website that tells people who you are, what you do and how to join in, on any phone and for every kind of reader." },
-  { word: "Answered.", text: "Every site comes with a custom AI chatbot that answers visitors’ questions and points them to the right page, day or night, with no extra staff." },
-  { word: "Yours.", text: "At launch we hand over every asset, account and document, and train your team to run it. We cover hosting and domain costs, so your budget stays with your mission." },
+  { word: "Answered.", text: "We can add an AI chatbot that answers common questions and points visitors to the right page, day or night." },
+  { word: "Yours.", text: "At launch we hand over the files, accounts and documents, and train your team to run the site. We don’t charge for our work, and we cover hosting and domain costs to get you launched." },
 ];
 
 export function Mission() {

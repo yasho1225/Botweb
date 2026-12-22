@@ -9,7 +9,7 @@ export default function Terms() {
     <div className="plain paper-gold">
       <h1 className="big">The ground rules.</h1>
       <div className="prose">
-        <p className="lede">These terms cover this website. If we build one for you, we will agree on that project separately, in writing.</p>
+        <p className="lede">These terms cover this website. If we build one for you, we will agree on the details of that project with you separately.</p>
         <h2>Who we are</h2>
         <p>BotWeb is a group of student volunteers. What we write here is general information, not professional advice.</p>
         <h2>Starting a project</h2>

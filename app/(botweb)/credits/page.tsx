@@ -30,7 +30,7 @@ export default function Credits() {
     <div className="plain paper-blue">
       <h1 className="big">Borrowed, with thanks.</h1>
       <div className="prose">
-        <p className="lede">Everything here is either made by us, in the public domain, or used under an open license.</p>
+        <p className="lede">Everything here is either made by us, in the public domain, or used under a license that allows it.</p>
         <h2>Photographs</h2>
         <p>All of Wild Signal’s animals were photographed by people who gave their pictures away. They were shared on <a href="https://www.inaturalist.org" rel="noopener">iNaturalist</a> under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>, which asks for no credit. They deserve it anyway. We cropped and color-corrected them.</p>
         <ul className="rows">{photos.map(([what, who, ids]) => <li key={what}><strong>{what}</strong><span>{who}</span><span>{ids.map((id, i) => <a key={id} href={`https://www.inaturalist.org/photos/${id}`} rel="noopener">{ids.length > 1 ? `Photo ${i + 1}` : "Photo"}</a>)}</span></li>)}</ul>

@@ -13,7 +13,7 @@ export function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">We build websites for people doing good.</h1>
       <div className="hero-copy">
-        <p>BotWeb is a team of student volunteers. We help nonprofits, school clubs and community groups tell their story online, with a website and an AI chatbot made for them. There’s no cost to your group.</p>
+        <p>BotWeb is a team of student volunteers. We help nonprofits, school clubs and community groups tell their story online, with a website and, where it helps, an AI chatbot. We don’t charge for our work.</p>
         <div className="hero-act">
           <a href="#contact" className="btn">Start a project</a>
           <a href="#work" className="hero-link">See what we make</a>

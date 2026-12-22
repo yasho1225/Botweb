@@ -50,13 +50,13 @@ export function Contact() {
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <div className="contact-head">
         <h2 id="contact-title" className="big">Tell us your story.</h2>
-        <p className="lede">Start with what you do and who you do it for. A volunteer replies within two business days, then we set up a short call to plan it together.</p>
+        <p className="lede">Start with what you do and who you do it for. A volunteer aims to reply within two business days, then we set up a short call to plan it together.</p>
       </div>
       <div className="slipform">
         {status === "sent" ? (
           <div className="sent">
             <h3 ref={done} tabIndex={-1}>Got it. Thank you.</h3>
-            <p>We’ll reply within two business days. Keep an eye on your inbox, and your spam folder just in case.</p>
+            <p>We aim to reply within two business days. Keep an eye on your inbox, and your spam folder just in case.</p>
             <button type="button" className="btn" onClick={() => setStatus("idle")}>Send another message</button>
           </div>
         ) : (

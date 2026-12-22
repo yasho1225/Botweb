@@ -13,7 +13,7 @@ const text = Atkinson_Hyperlegible_Next({ subsets: ["latin"], adjustFontFallback
 
 const TITLE = "BotWeb: websites for people doing good";
 const DESCRIPTION =
-  "Student volunteers who design and build websites and AI chatbots for nonprofits, school clubs and community groups, at no cost to them.";
+  "Student volunteers who design and build websites and AI chatbots for nonprofits, school clubs and community groups. We don’t charge for our work.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

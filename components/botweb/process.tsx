@@ -4,7 +4,7 @@ import { MotionConfig, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 const steps = [
-  { title: "You tell the story", text: "What you do, who it’s for and what you wish people knew. There’s no application and no commitment. We reply within two business days." },
+  { title: "You tell the story", text: "What you do, who it’s for and what you wish people knew. There’s no application and no commitment. We aim to reply within two business days." },
   { title: "We plan it together", text: "On a short intro call we agree on goals, scope and what success looks like. You get a timeline that fits." },
   { title: "It takes shape", text: "We design and build with your feedback along the way, so nothing at launch is a surprise." },
   { title: "It’s out in the world", text: "Your site goes live. We aim for one to two weeks after first contact. We hand everything over and stay for a support period." },

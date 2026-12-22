@@ -30,10 +30,10 @@ a { color: inherit; text-underline-offset: 0.2em; } button { font: inherit; colo
 .mf-big { grid-column: 1 / 12; font-size: clamp(3.4rem, 12vw, 14.5rem); line-height: 0.8; text-indent: 1.4em; text-wrap: balance; } .mf-small { grid-column: 8 / 12; color: var(--dust); }
 
 .rooms { position: relative; } .rooms-wall { position: sticky; top: 0; height: 100svh; }
-.rooms canvas { width: 100%; height: 100%; display: block; background: #0a0a0a; } .rooms-wall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / 0.62), transparent 62%); }
+.rooms canvas { width: 100%; height: 100%; display: block; background: #0a0a0a; } .rooms-wall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / 0.66), rgb(0 0 0 / 0.52) 80%, rgb(0 0 0 / 0.15)); }
 .rooms-label { position: absolute; z-index: 2; right: max(var(--g), 3.6rem); top: 50%; transform: translateY(-50%); display: grid; text-align: right; font-size: 1rem; background: #000; padding: 0.8rem 1rem; }
 .rooms ol { list-style: none; position: relative; z-index: 3; margin-top: -72svh; padding: 0 var(--g) 34svh; width: fit-content; }
-.rooms li { padding: 9svh 0; } .rooms li a { display: block; font-size: clamp(3.6rem, 12.5vw, 15rem); line-height: 0.78; text-decoration: none; color: transparent; -webkit-text-stroke: 1px rgb(241 241 239 / 0.75); transition: color 420ms, transform 700ms var(--out); max-width: 7em; }
+.rooms li { padding: 9svh 0; } .rooms li a { display: block; font-size: clamp(3.6rem, 12.5vw, 15rem); line-height: 0.78; text-decoration: none; color: transparent; -webkit-text-stroke: 1px var(--lamp); transition: color 420ms, transform 700ms var(--out); max-width: 7em; }
 .rooms li[data-on] a { color: var(--lamp); transform: translateX(0.12em); }
 
 .building { padding: clamp(8rem, 22vh, 15rem) var(--g) 8rem; } .building h2 { font-size: clamp(3rem, 8.6vw, 10rem); line-height: 0.82; margin-bottom: 4rem; max-width: 7em; margin-left: auto; }
@@ -44,7 +44,9 @@ a { color: inherit; text-underline-offset: 0.2em; } button { font: inherit; colo
 .big-link { display: inline-block; font-size: clamp(3rem, 9vw, 9rem); line-height: 1; margin-top: 3rem; text-decoration-thickness: 2px; }
 
 .ex-head { position: relative; height: 100svh; overflow: clip; } .ex-img { position: absolute; inset: 0; } .ex-img img { object-fit: cover; }
-.ex-head h1 { position: absolute; left: calc(var(--g) - 0.05em); right: var(--g); bottom: 0.42em; font-size: clamp(5rem, 19vw, 23rem); line-height: 0.7; mix-blend-mode: difference; color: #fff; }
+.ex-head h1 { position: absolute; left: calc(var(--g) - 0.05em); right: var(--g); bottom: 0.42em; font-size: clamp(5rem, 19vw, 23rem); line-height: 0.7; color: #fff; }
+/* Keeps titles at 3:1 or better over the brightest parts of an image. */
+.ex-head::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 12%, rgb(0 0 0 / 0.56) 40%, rgb(0 0 0 / 0.68)); } .ex-head h1 { z-index: 1; }
 .ex-wall { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3rem 1rem; padding: clamp(6rem, 18vh, 12rem) var(--g); } .ex-wall dl { grid-column: 1 / 4; display: grid; gap: 1rem; align-content: start; } .ex-wall dt { color: var(--dust); } .ex-lead { grid-column: 5 / 13; font-size: clamp(2.2rem, 5.4vw, 6.4rem); line-height: 0.96; text-wrap: balance; }
 .ap { height: 230svh; } .ap-frame { position: sticky; top: 0; height: 100svh; overflow: hidden; } .ap-frame img { object-fit: cover; }
 .ex-text { padding: clamp(6rem, 18vh, 12rem) var(--g); margin-left: calc(100% * 7 / 12); display: grid; gap: 1.5rem; max-width: 40rem; } .ex-note { color: var(--dust); border-left: 1px solid; padding-left: 1rem; }
@@ -64,7 +66,7 @@ a { color: inherit; text-underline-offset: 0.2em; } button { font: inherit; colo
 
 @media (max-width: 800px) {
   .mf-big { grid-column: 1 / -1; text-indent: 0; } .mf-small { grid-column: 3 / -1; } .dark h1 { font-size: 31vw; } .dark h1 .lit, .dark h1 span { padding-bottom: 0.75em; } .dark h1 .gh { bottom: 0.75em; padding: 0; } .dark-foot { bottom: 4.6rem; width: 100%; }
-  .rooms-label { top: auto; bottom: 4.8rem; transform: none; } .rooms li { padding: 13svh 0; } .rooms ol { max-width: 100%; }
+  .rooms-wall::after { background: rgb(0 0 0 / 0.54); } .rooms-label { top: auto; bottom: 4.8rem; transform: none; } .rooms li { padding: 13svh 0; } .rooms ol { max-width: 100%; }
   .ex-wall dl { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; } .ex-lead { grid-column: 1 / -1; } .ex-text { margin-left: 18%; } .night { grid-template-columns: 1fr; } .night .plan { grid-column: 1; grid-row: auto; } .visit-notes { grid-template-columns: 1fr; }
   .colophon-name { grid-column: 1 / -1; margin-bottom: 3rem; } .colophon p:last-child { grid-column: 1 / -1; } .plan text { font-size: 80px; }
 }
