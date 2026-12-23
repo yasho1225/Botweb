@@ -11,7 +11,6 @@ export const words = {
     lede: "Come in and choose what your household likes. You don’t need ID or paperwork.",
     nextOpen: "Next open", soon: "This Saturday", hoursLabel: "Hours", hours: "9 to noon", where: "Where",
     plan: "Plan a visit",
-    photoHero: "Two people’s hands meet over a bunch of leeks, above crates of carrots and celery root.",
     visitTitle: "Plan a visit",
     visitLede: "You can always just turn up. If a plan helps, make one here and keep it.",
     day: "Which Saturday?", time: "When will you get here?", people: "How many people at home?", fewer: "One fewer person", more: "One more person",
@@ -20,7 +19,6 @@ export const words = {
     card: "Your visit", ask: "At the door, ask us for", at: "at", forN: (n: number) => (n === 1 ? "for one person" : `for ${n} people`), bags: (n: number) => (n === 1 ? "That’s about one bag of food." : `That’s about ${n} bags of food.`),
     bring: "Bring a couple of bags if you have them. The side door on Oak Lane has a ramp.",
     calendar: "Add it to your calendar", event: "Elm Street Pantry (example)", place: "12 Elm Street (made up)", stays: "Nothing is sent. The date is saved only if you download it.",
-    photoCrate: "Hands lift a red onion from a green crate of vegetables and paper bags.",
     giveTitle: "What the shelves need", giveLede: "These four are running low. Pick what you can bring, and we’ll put it on your list.",
     canBring: "I can bring this", onList: "On my list",
     drop: (when: string) => `Drop it off ${when}, 4 to 7.`, friday: "on Friday", on: (date: string) => `on ${date}`, door: "Ring the bell at the side door on Oak Lane.",
@@ -28,10 +26,10 @@ export const words = {
     plenty: "We have enough beans, carrots, bread and apples for now. Thank you.",
     helpTitle: "Two hours is plenty.", helpLede: "Pick a shift. We’ll show you the rest when you arrive.",
     jobs: [["Friday, 4 to 6", "Sort and stack", "Quiet work, good for a first time. Under-16s can come with an adult."], ["Saturday, 8:30 to 10:30", "Say hello", "Greet people at the door and help them find things. Spanish is a plus."], ["Saturday, 10:30 to 12:30", "Carry and tidy", "Take bags to cars and to the bus stop, then close up with us."]],
-    pick: "Add this shift", photoTable: "People set up an outdoor table of tomatoes, beets and carrots on a checkered cloth.",
+    pick: "Add this shift",
     findTitle: "Find us at", find: [["Come in", "We’re on the corner of Oak Lane. The step-free door is around the side."], ["Get here", "Park free on Oak Lane, or get off the bus at Elm and Oak."], ["Ask us anything", "Call (555) 555-0142 on weekdays, 10 to 2. We speak English and Spanish."]],
     foot: "Elm Street Pantry is made up. BotWeb, a group of student volunteers, built it to show what a small nonprofit’s website can do.",
-    back: "Back to BotWeb", start: "Start a project", credits: "Photo credits",
+    back: "Back to BotWeb", start: "Start a project", credits: "Credits",
     items: { beans: "Beans", rice: "Rice", carrots: "Carrots", milk: "Milk", bread: "Bread", jam: "Peanut butter", cereal: "Cereal", apples: "Apples" },
   },
   es: {
@@ -43,7 +41,6 @@ export const words = {
     lede: "Pase y elija lo que le guste a su familia. No necesita identificación ni papeleo.",
     nextOpen: "Próxima apertura", soon: "Este sábado", hoursLabel: "Horario", hours: "de 9 a 12", where: "Dónde",
     plan: "Planear una visita",
-    photoHero: "Las manos de dos personas se encuentran sobre un manojo de puerros, encima de cajas de zanahorias y apio nabo.",
     visitTitle: "Planear una visita",
     visitLede: "Siempre puede venir sin avisar. Si le ayuda tener un plan, hágalo aquí y guárdelo.",
     day: "¿Qué sábado?", time: "¿A qué hora llegará?", people: "¿Cuántas personas hay en casa?", fewer: "Una persona menos", more: "Una persona más",
@@ -52,7 +49,6 @@ export const words = {
     card: "Su visita", ask: "En la puerta, pídanos", at: "a las", forN: (n: number) => (n === 1 ? "para una persona" : `para ${n} personas`), bags: (n: number) => (n === 1 ? "Es más o menos una bolsa de comida." : `Son unas ${n} bolsas de comida.`),
     bring: "Traiga un par de bolsas si tiene. La puerta lateral, en Oak Lane, tiene rampa.",
     calendar: "Añadir a su calendario", event: "Elm Street Pantry (ejemplo)", place: "12 Elm Street (dirección inventada)", stays: "No se envía nada. La fecha solo se guarda si la descarga.",
-    photoCrate: "Unas manos sacan una cebolla morada de una caja verde con verduras y bolsas de papel.",
     giveTitle: "Lo que falta en los estantes", giveLede: "De estas cuatro cosas queda poco. Elija lo que pueda traer y lo ponemos en su lista.",
     canBring: "Puedo traer esto", onList: "En mi lista",
     drop: (when: string) => `Tráigalo ${when}, de 4 a 7.`, friday: "el viernes", on: (date: string) => `el ${date}`, door: "Toque el timbre de la puerta lateral, en Oak Lane.",
@@ -60,16 +56,14 @@ export const words = {
     plenty: "Por ahora tenemos suficientes frijoles, zanahorias, pan y manzanas. Gracias.",
     helpTitle: "Con dos horas basta.", helpLede: "Elija un turno. Le enseñamos el resto cuando llegue.",
     jobs: [["Viernes, de 4 a 6", "Ordenar y apilar", "Trabajo tranquilo, bueno para la primera vez. Los menores de 16 pueden venir con un adulto."], ["Sábado, de 8:30 a 10:30", "Dar la bienvenida", "Reciba a la gente en la puerta y ayúdele a encontrar las cosas. Hablar español ayuda."], ["Sábado, de 10:30 a 12:30", "Cargar y recoger", "Lleve bolsas a los autos y a la parada del autobús, y cierre con nosotros."]],
-    pick: "Añadir este turno", photoTable: "Varias personas preparan una mesa al aire libre con tomates, remolachas y zanahorias sobre un mantel de cuadros.",
+    pick: "Añadir este turno",
     findTitle: "Estamos en", find: [["Entrar", "Estamos en la esquina con Oak Lane. La puerta sin escalones está al lado."], ["Llegar", "Puede estacionar gratis en Oak Lane o bajar del autobús en Elm y Oak."], ["Preguntar", "Llame al (555) 555-0142 entre semana, de 10 a 2. Hablamos inglés y español."]],
     foot: "Elm Street Pantry es inventada. BotWeb, un grupo de estudiantes voluntarios, la hizo para mostrar lo que puede hacer el sitio web de una organización pequeña.",
-    back: "Volver a BotWeb", start: "Empezar un proyecto", credits: "Créditos de las fotos",
+    back: "Volver a BotWeb", start: "Empezar un proyecto", credits: "Créditos",
     items: { beans: "Frijoles", rice: "Arroz", carrots: "Zanahorias", milk: "Leche", bread: "Pan", jam: "Crema de cacahuate", cereal: "Cereal", apples: "Manzanas" },
   },
 } as const;
 
 export type ItemId = keyof (typeof words)["en"]["items"];
-/** What is running low this week, with its photograph. */
-export const low: { id: ItemId; src: string }[] = [
-  { id: "rice", src: "/pantry/rice.webp" }, { id: "jam", src: "/pantry/peanut-butter.webp" }, { id: "milk", src: "/pantry/milk.webp" }, { id: "cereal", src: "/pantry/cereal.webp" },
-];
+/** What is running low this week. Each one is drawn as a pattern in `field.ts`, in this order. */
+export const low: ItemId[] = ["rice", "jam", "milk", "cereal"];
