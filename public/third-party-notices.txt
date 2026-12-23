@@ -14,8 +14,7 @@ Copyright 2023 The Caprasimo Project Authors (https://github.com/docrepair-fonts
 Copyright 2021 The Albert Sans Project Authors (https://github.com/usted/Albert-Sans)
 Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody)
 Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
-Copyright 2023 The Young Serif Project Authors (https://github.com/noirblancrouge/YoungSerif)
-Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+Copyright 2023 The Gabarito Project Authors (https://github.com/naipefoundry/gabarito)
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007

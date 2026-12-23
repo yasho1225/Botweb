@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Young_Serif } from "next/font/google";
+import { Gabarito } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 import "./pantry.css";
 
-const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
-const young = Young_Serif({ subsets: ["latin"], weight: "400", variable: "--font-young", display: "swap" });
+const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito", display: "swap" });
 const title = "Elm Street Pantry (example by BotWeb)";
 const description = "An example website for a made-up food pantry, designed and built by BotWeb.";
 
@@ -17,8 +16,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/examples/elm-street-pantry" },
   openGraph: { title, description, siteName: "BotWeb", images: ["/og.png"] },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#082517" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#12351f" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={`${figtree.variable} ${young.variable}`} suppressHydrationWarning><body>{children}</body></html>;
+  return <html lang="en" className={gabarito.variable} suppressHydrationWarning><body>{children}</body></html>;
 }
