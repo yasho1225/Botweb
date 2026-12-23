@@ -48,9 +48,9 @@ export function Dial() {
         {species.map((x, i) => (
           <div key={x.slug} className="dial-photo" data-on={i === active || undefined} aria-hidden={i !== active}>
             {i === active ? (
-              <ViewTransition name={`sp-${x.slug}`} share="surface" default="none"><div className="dial-img"><Image src={x.image} alt={x.alt} fill sizes="70vw" style={{ objectPosition: x.pos }} /></div></ViewTransition>
+              <ViewTransition name={`sp-${x.slug}`} share="surface" default="none"><div className="dial-img"><Image src={x.image} alt={x.alt} fill sizes="(max-aspect-ratio: 4/5) 150vw, 70vw" style={{ objectPosition: x.pos }} /></div></ViewTransition>
             ) : (
-              <div className="dial-img"><Image src={x.image} alt="" fill sizes="70vw" style={{ objectPosition: x.pos }} /></div>
+              <div className="dial-img"><Image src={x.image} alt="" fill sizes="(max-aspect-ratio: 4/5) 150vw, 70vw" style={{ objectPosition: x.pos }} /></div>
             )}
           </div>
         ))}

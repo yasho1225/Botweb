@@ -45,6 +45,7 @@ export function Rooms() {
               {x.title}
               <span className="sr-only">, {x.artist}. {x.room}, open {clock(x.opens)} to {clock(x.closes)}</span>
             </Link>
+            <p className="rooms-inline" aria-hidden>{x.room}. {x.artist}, {x.medium.toLowerCase()}. {clock(x.opens)} to {clock(x.closes)}</p>
           </li>
         ))}
       </ol>

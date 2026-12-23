@@ -29,7 +29,7 @@ function Flyer({ stage }: { stage: number }) {
           </svg>
         </motion.div>
         <motion.p layout transition={spring} className="fl-text"><motion.span layout="position">Free groceries every Saturday, 9 to noon. No questions asked.</motion.span></motion.p>
-        <motion.span layout transition={spring} className="fl-btn"><motion.span layout="position">{stage === 0 ? "Come hungry" : "Plan a visit"}</motion.span></motion.span>
+        <motion.span layout transition={spring} className="fl-btn"><motion.span layout="position">{stage === 0 ? "Everyone welcome" : "Plan a visit"}</motion.span></motion.span>
         <motion.div layout transition={spring} className="fl-tabs">
           {["Visit", "Give", "Help", "Ask"].map((t) => <motion.i layout transition={spring} key={t}><motion.span layout="position">{t}</motion.span></motion.i>)}
         </motion.div>
@@ -72,7 +72,7 @@ export function Process() {
           </ol>
           <div className="process-visual">
             <Flyer stage={stage} />
-            <p className="note">Elm Street Pantry is an example we made up.</p>
+            <p className="note">We made up Elm Street Pantry. <a href="/examples/elm-street-pantry">Open its finished website</a></p>
           </div>
         </div>
       </section>

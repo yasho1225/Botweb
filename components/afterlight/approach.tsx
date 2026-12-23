@@ -22,7 +22,7 @@ export function Approach({ src, alt }: { src: string; alt: string }) {
   }, { scope: root });
   return (
     <div className="ap" ref={root}>
-      <div className="ap-frame"><Image src={src} alt={alt} fill sizes="100vw" /></div>
+      <div className="ap-frame"><Image src={src} alt={alt} fill sizes="(max-aspect-ratio: 4/5) 250vw, 100vw" /></div>
     </div>
   );
 }

@@ -9,11 +9,14 @@ const tabs = [
   { label: "How it works", href: "#process" },
   { label: "What we make", href: "#work" },
   { label: "Questions", href: "#questions" },
-  { label: "Start a project", href: "#contact" },
 ];
+
+/** Radius of the lens ring at full size, as a share of the collage width. */
+const LENS = 0.26;
 
 function Collage() {
   const root = useRef<HTMLDivElement>(null);
+  const lens = useRef<HTMLSpanElement>(null);
   const reduced = useReduced();
 
   // A lens slides over the photocopy and shows the color underneath. It crosses the page
@@ -43,20 +46,25 @@ function Collage() {
       x += (tx - x) * 0.09; y += (ty - y) * 0.09; r += (tr - r) * 0.06;
       el.style.setProperty("--x", `${x * 100}%`);
       el.style.setProperty("--y", `${y * 100}%`);
-      el.style.setProperty("--r", `${r * el.offsetWidth}px`);
+      el.style.setProperty("--r", `${r * w}px`);
+      // Only the transform moves, so the ring never causes a layout.
+      if (lens.current) lens.current.style.transform = `translate(${(x - LENS) * w}px, ${(y * h) - LENS * w}px) scale(${r / LENS})`;
     };
+    let w = el.offsetWidth, h = el.offsetHeight;
+    const ro = new ResizeObserver(() => { w = el.offsetWidth; h = el.offsetHeight; });
+    ro.observe(el);
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
     io.observe(el);
     window.addEventListener("pointermove", move, { passive: true });
     raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener("pointermove", move); };
+    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); window.removeEventListener("pointermove", move); };
   }, [reduced]);
 
   return (
     <div className="collage" ref={root} data-still={reduced || undefined}>
-      <Image src="/botweb/owl-print.webp" width={1656} height={1298} priority sizes="(max-width: 800px) 100vw, 58vw" alt="A photocopied collage of an owl calling through a megaphone, with a moon and a timber lookout tower behind it." />
-      <Image className="collage-color" src="/botweb/owl-color.webp" width={1656} height={1298} sizes="(max-width: 800px) 100vw, 58vw" alt="" aria-hidden />
-      <span className="lens" aria-hidden />
+      <Image src="/botweb/owl-print.webp" width={1656} height={1298} priority sizes="(max-width: 800px) 80vw, 40vw" alt="A photocopied collage of an owl calling through a megaphone, with a moon and a timber lookout tower behind it." />
+      <Image className="collage-color" src="/botweb/owl-color.webp" width={1656} height={1298} sizes="(max-width: 800px) 80vw, 40vw" alt="" aria-hidden />
+      <span className="lens" ref={lens} aria-hidden />
     </div>
   );
 }

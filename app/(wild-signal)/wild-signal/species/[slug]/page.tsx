@@ -13,7 +13,7 @@ export const generateStaticParams = () => species.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const s = species.find((x) => x.slug === slug);
-  return s ? { title: s.name, description: s.short, alternates: { canonical: `/wild-signal/species/${slug}` } } : {};
+  return s ? { title: s.name, description: s.short, alternates: { canonical: `/wild-signal/species/${slug}` }, openGraph: { title: s.name, description: s.short, images: [s.image] } } : {};
 }
 
 export default async function Page({ params }: Props) {
@@ -26,7 +26,7 @@ export default async function Page({ params }: Props) {
     <article className="sp">
       <header>
         <ViewTransition name={`sp-${s.slug}`} share="surface" default="none">
-          <div className="sp-hero"><Image src={s.image} alt={s.alt} fill priority sizes="100vw" style={{ objectPosition: s.pos }} /></div>
+          <div className="sp-hero"><Image src={s.image} alt={s.alt} fill priority sizes="(max-aspect-ratio: 4/5) 250vw, 100vw" style={{ objectPosition: s.pos }} /></div>
         </ViewTransition>
         <h1>{s.name}</h1>
         <p className="sp-latin"><i>{s.latin}</i></p>

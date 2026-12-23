@@ -12,6 +12,10 @@ export function Bar() {
   const count = bag.reduce((n, i) => n + i.qty, 0);
   const dialog = useRef<HTMLDialogElement>(null);
   const [done, setDone] = useState(false);
+  const title = useRef<HTMLHeadingElement>(null);
+  const empty = bag.length === 0;
+  // The button that was pressed is gone after checkout or removing the last pair, so focus goes to the heading.
+  useEffect(() => { if (dialog.current?.open && (done || empty) && !dialog.current.contains(document.activeElement)) title.current?.focus(); }, [done, empty]);
 
   useEffect(() => {
     const open = () => { setDone(false); if (!dialog.current?.open) dialog.current?.showModal(); };
@@ -23,11 +27,12 @@ export function Bar() {
     <>
       <header className="bar">
         <Link href="/outpace" className="bar-logo">Outpace</Link>
-        <nav aria-label="Main"><Link href="/outpace#shoes">Shoes</Link><Link href="/outpace#pace">Your pace</Link><button type="button" onClick={() => { setDone(false); dialog.current?.showModal(); }}>Bag<b key={count} data-n={count}>{count}<span className="sr"> items</span></b></button></nav>
+        <a target="_top" href="/work/outpace" className="bar-by">Concept by BotWeb</a>
+        <nav aria-label="Main"><Link href="/outpace#shoes">Shoes</Link><Link href="/outpace#pace"><span className="bar-wide">Your pace</span><span className="bar-thin">Pace</span></Link><button type="button" onClick={() => { setDone(false); dialog.current?.showModal(); }}>Bag<b key={count} data-n={count}>{count}<span className="sr"> items</span></b></button></nav>
       </header>
       <dialog ref={dialog} className="bag" aria-labelledby="bag-t" data-lenis-prevent onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
         <div className="bag-in">
-          <div className="bag-top"><h2 id="bag-t">{done ? "That’s the finish." : "Bag"}</h2><button type="button" onClick={() => dialog.current?.close()}>Close</button></div>
+          <div className="bag-top"><h2 id="bag-t" ref={title} tabIndex={-1}>{done ? "That’s the finish." : "Bag"}</h2><button type="button" onClick={() => dialog.current?.close()}>Close</button></div>
           {done ? (
             <div className="bag-done"><p>This is as far as the course goes. Outpace is a concept, so nothing was ordered, charged or sent. Good run, though.</p><a className="kick" target="_top" href="/work/outpace">How BotWeb made this</a></div>
           ) : bag.length === 0 ? (

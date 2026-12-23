@@ -6,6 +6,8 @@ export type Project = {
   href: string;
   kind: string;
   line: string;
+  /** What the same craft would do for a real nonprofit or club. */
+  proves: string;
   /** Sheet color shared by the preview, the case study and the site's own entrance. */
   color: string;
   ink: string;
@@ -24,6 +26,7 @@ export const projects: Project[] = [
     href: "/afterlight",
     kind: "Night museum",
     line: "A museum that only opens after dark, on a website you explore by lamplight.",
+    proves: "For a real group, the same planning tool could show when to visit and what’s open.",
     color: "#000000",
     ink: "#f1f1ef",
     cover: { src: "/afterlight/threads.webp", alt: "A visitor in a long coat stands before a glowing sphere drawn in thousands of hanging threads." },
@@ -54,6 +57,7 @@ export const projects: Project[] = [
     href: "/form-field",
     kind: "Architecture studio",
     line: "Buildings made from the ground they stand on, read sideways like a site drawing.",
+    proves: "For a real group, this is a way to show donors the places they helped build.",
     color: "#c6b392",
     ink: "#2a2016",
     cover: { src: "/form-field/marsh.webp", alt: "A curving timber boardwalk crosses a salt marsh toward a slatted lookout tower at dusk." },
@@ -82,6 +86,7 @@ export const projects: Project[] = [
     href: "/wild-signal",
     kind: "Wildlife group",
     line: "Conservation told through sound. Turn the dial and meet the animals we are drowning out.",
+    proves: "For a real group, this is how a cause gets heard, felt and acted on.",
     color: "#0b1f8f",
     ink: "#eef3ff",
     cover: { src: "/wild-signal/whale.webp", alt: "A humpback whale calf hangs just below the surface in deep blue water." },
@@ -113,6 +118,7 @@ export const projects: Project[] = [
     href: "/outpace",
     kind: "Running brand",
     line: "Three running shoes you can turn, take apart and match to your own pace.",
+    proves: "For a real group, the same shop could sell team shirts or raffle tickets.",
     color: "#cfc6ff",
     ink: "#0c0618",
     cover: { src: "/outpace/racer-hero.webp", alt: "An orange running shoe with a white and lilac sculpted sole, tilted as if mid-stride." },

@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { ArtImage } from "@/components/shared/art-image";
 import { useReduced } from "@/components/shared/use-media";
 
 export function DarkRoom() {
@@ -39,7 +39,7 @@ export function DarkRoom() {
 
   return (
     <section ref={root} className="dark" data-on={on || undefined} aria-labelledby="al-title">
-      <Image src="/afterlight/threads.webp" fill priority sizes="100vw" alt="A visitor in a long coat stands before a glowing sphere drawn in thousands of hanging threads." className="dark-img" />
+      <ArtImage src="/afterlight/threads.webp" tall="/afterlight/threads-tall.webp" priority alt="A visitor in a long coat stands before a glowing sphere drawn in thousands of hanging threads." className="dark-img" />
       <h1 id="al-title"><span aria-hidden className="gh">Afterlight</span><span className="lit">Afterlight</span></h1>
       <div className="dark-foot">
         <p>The museum opens at sunset.<br />Bring your own eyes.</p>

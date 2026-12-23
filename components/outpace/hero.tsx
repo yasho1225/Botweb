@@ -23,7 +23,7 @@ export function OutHero() {
     <section ref={root} className="oh">
       <h1>Outpace</h1>
       <div className="oh-shoe"><div className="oh-in"><Image src="/outpace/racer-hero.webp" alt="An orange running shoe with a sculpted white and lilac sole, tilted as if mid-stride." width={1400} height={1027} priority sizes="(max-width: 900px) 110vw, 62vw" /></div></div>
-      <div className="oh-say"><p>Go before you’re ready.</p><a href="#shoes" className="kick">See the shoes</a></div>
+      <div className="oh-say"><a target="_top" href="/work/outpace" className="oh-by">Concept by BotWeb</a><p>Go before you’re ready.</p><a href="#shoes" className="kick">See the shoes</a></div>
     </section>
   );
 }

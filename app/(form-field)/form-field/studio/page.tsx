@@ -15,7 +15,7 @@ export default function Page() {
   return (
     <div className="studio">
       <h1>We would rather build less, and mean it.</h1>
-      <div className="studio-img"><Image src="/form-field/orchard-b.webp" alt="Benches under timber vaults, lit from the side by low sun." fill priority sizes="100vw" /></div>
+      <div className="studio-img"><Image src="/form-field/orchard-b.webp" alt="Benches under timber vaults, lit from the side by low sun." fill priority sizes="(max-aspect-ratio: 4/5) 250vw, 100vw" /></div>
       <p className="pj-lead">Form / Field takes on one building at a time. A project lasts about a year, and follows the weather.</p>
       <ol className="seasons">{seasons.map((s) => <li key={s.name}><h2>{s.name}</h2><p>{s.text}</p></li>)}</ol>
       <section className="studio-end">

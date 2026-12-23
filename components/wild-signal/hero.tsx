@@ -3,8 +3,8 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Image from "next/image";
 import { useRef } from "react";
+import { ArtImage } from "@/components/shared/art-image";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -25,7 +25,8 @@ export function WildHero() {
   return (
     <section ref={root} className="wh">
       <div className="wh-pin">
-        <div className="wh-sea"><Image src="/wild-signal/whale.webp" alt="A humpback whale calf hangs just below the surface in deep blue water." fill priority sizes="100vw" /></div>
+        <div className="wh-sea"><ArtImage src="/wild-signal/whale.webp" tall="/wild-signal/whale-tall.webp" alt="A humpback whale calf hangs just below the surface in deep blue water." priority /></div>
+        <a target="_top" href="/work/wild-signal" className="wh-by">Concept by BotWeb</a>
         <h1 className="wh-title">The wild is still talking.</h1>
         <p className="wh-after">Wild Signal protects the quiet that animals need to find each other, feed, and raise their young.</p>
       </div>

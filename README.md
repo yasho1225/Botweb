@@ -2,7 +2,7 @@
 
 Student-run initiative: websites for nonprofits and school clubs.
 
-The site holds five websites in one Next.js app: BotWeb itself and four concept projects, each with its own look, fonts and code.
+The site holds six websites in one Next.js app: BotWeb itself, four concept projects and one small example nonprofit, each with its own look, fonts and code.
 
 | Address | What it is | Code |
 | --- | --- | --- |
@@ -12,6 +12,7 @@ The site holds five websites in one Next.js app: BotWeb itself and four concept 
 | `/form-field` | An architecture studio | `app/(form-field)`, `components/form-field` |
 | `/wild-signal` | A wildlife group | `app/(wild-signal)`, `components/wild-signal` |
 | `/outpace` | A running brand | `app/(outpace)`, `components/outpace` |
+| `/examples/elm-street-pantry` | A made-up food pantry, in English and Spanish. Kept out of search engines | `app/(pantry)`, `components/pantry` |
 
 Every site is a separate [root layout](https://nextjs.org/docs/app/api-reference/file-conventions/route-groups), so styles never leak between them. Links from one site to another are plain `<a>` tags on purpose. See [DESIGN.md](DESIGN.md) for the design direction.
 

@@ -14,7 +14,7 @@ const photos = [
   ["Cranes", "Reuven Martin", [12610739]],
 ] as const;
 
-const fonts = ["Dela Gothic One", "Atkinson Hyperlegible Next", "Grenze Gotisch", "Hanken Grotesk", "Ysabeau", "Caprasimo", "Albert Sans", "Anybody", "Archivo"];
+const fonts = ["Dela Gothic One", "Atkinson Hyperlegible Next", "Grenze Gotisch", "Hanken Grotesk", "Ysabeau", "Caprasimo", "Albert Sans", "Anybody", "Archivo", "Gabarito"];
 
 const code = [
   ["Next.js", "MIT", "https://github.com/vercel/next.js"],

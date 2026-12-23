@@ -26,6 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <SmoothScroll lerp={0.1} />
         <header className="ws-nav">
           <Link href="/wild-signal" className="ws-logo">Wild Signal</Link>
+          <a target="_top" href="/work/wild-signal" className="ws-by">Concept by BotWeb</a>
           <nav aria-label="Main">
             <Link href="/wild-signal#dial">The dial</Link>
             <Link href="/wild-signal/quiet" className="ws-act">Get quieter</Link>

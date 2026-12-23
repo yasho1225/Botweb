@@ -27,7 +27,7 @@ export const buildings: Building[] = [
     lead: "Seven vaults, set out at the same spacing as the trees they stand among.",
     text: ["The plan borrows the orchard’s own grid, so no healthy tree was drawn over. Each classroom opens to a row, and lessons move outside by walking forward.", "The vaults are thin boards bent and pinned in layers. They were designed to be put up by a small crew with ladders, not a crane."],
     materials: ["wood", "earth", "reed"],
-    section: ["M50 200V140M133 200V140M216 200V140M299 200V140M382 200V140M465 200V140M548 200V140", "M50 140A41.5 41.5 0 0 1 133 140A41.5 41.5 0 0 1 216 140A41.5 41.5 0 0 1 299 140A41.5 41.5 0 0 1 382 140A41.5 41.5 0 0 1 465 140A41.5 41.5 0 0 1 548 140", "M58 140A33.5 33.5 0 0 1 125 140M141 140A33.5 33.5 0 0 1 208 140M224 140A33.5 33.5 0 0 1 291 140M307 140A33.5 33.5 0 0 1 374 140M390 140A33.5 33.5 0 0 1 457 140M473 140A33.5 33.5 0 0 1 540 140"],
+    section: ["M27 200V140M105 200V140M183 200V140M261 200V140M339 200V140M417 200V140M495 200V140M573 200V140", "M27 140A39 39 0 0 1 105 140A39 39 0 0 1 183 140A39 39 0 0 1 261 140A39 39 0 0 1 339 140A39 39 0 0 1 417 140A39 39 0 0 1 495 140A39 39 0 0 1 573 140", "M35 140A31 31 0 0 1 97 140M113 140A31 31 0 0 1 175 140M191 140A31 31 0 0 1 253 140M269 140A31 31 0 0 1 331 140M347 140A31 31 0 0 1 409 140M425 140A31 31 0 0 1 487 140M503 140A31 31 0 0 1 565 140"],
   },
   {
     slug: "saltmarsh", name: "Saltmarsh Walk", place: "Tidal estuary", use: "A path and a lookout", image: "/form-field/marsh.webp", alt: "A curving boardwalk crosses a salt marsh to a slatted timber tower at dusk.",

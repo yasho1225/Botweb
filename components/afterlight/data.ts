@@ -41,7 +41,7 @@ export const exhibitions: Exhibition[] = [
     detailAlt: "Craters along the edge between the lit half and the dark half.",
     opens: 21, closes: 27,
     lead: "Something has come to rest in the basement, and the water has decided to leave it alone.",
-    text: ["The work was too large for the doors, so the room was finished around it. Its surface is cast from the bed of a drained harbour, turned inside out and wrapped into a ball.", "A pier lets one person at a time stand close enough to hear it drip."],
+    text: ["The work was too large for the doors, so the room was finished around it. Its surface is cast from the bed of a drained harbor, turned inside out and wrapped into a ball.", "A pier lets one person at a time stand close enough to hear it drip."],
     note: "One visitor on the pier at a time.",
   },
   {

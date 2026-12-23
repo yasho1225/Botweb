@@ -24,6 +24,8 @@ Each must look like a different studio made it. They share no typeface, navigati
 
 All four are labeled as fictional on every page.
 
+Elm Street Pantry (`/examples/elm-street-pantry`) is the everyday counterpart: one page, cut-paper groceries, Gabarito, big targets, two languages. It says at the top that no pantry exists and points to 211.
+
 ## Motion rules
 
 - Motion explains something or responds to someone. If it does neither, remove it.

@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const e = exhibitions.find((x) => x.slug === slug);
   if (!e) return {};
-  return { title: e.title, description: e.lead, alternates: { canonical: `/afterlight/exhibitions/${slug}` } };
+  return { title: e.title, description: e.lead, alternates: { canonical: `/afterlight/exhibitions/${slug}` }, openGraph: { title: e.title, description: e.lead, images: [e.image] } };
 }
 
 export default async function Page({ params }: Props) {
@@ -27,7 +27,7 @@ export default async function Page({ params }: Props) {
     <article className="ex">
       <header className="ex-head">
         <ViewTransition name={`room-${e.slug}`} share="burn" default="none">
-          <div className="ex-img"><Image src={e.image} alt={e.alt} fill priority sizes="100vw" /></div>
+          <div className="ex-img"><Image src={e.image} alt={e.alt} fill priority sizes="(max-aspect-ratio: 4/5) 250vw, 100vw" /></div>
         </ViewTransition>
         <h1>{e.title}</h1>
       </header>
@@ -48,7 +48,7 @@ export default async function Page({ params }: Props) {
       <Link href={`/afterlight/exhibitions/${next.slug}`} className="ex-next">
         <span>Through the next door</span>
         <strong>{next.title}</strong>
-        <Image src={next.image} alt="" fill sizes="100vw" />
+        <Image src={next.image} alt="" fill sizes="(max-aspect-ratio: 4/5) 250vw, 100vw" />
       </Link>
     </article>
   );

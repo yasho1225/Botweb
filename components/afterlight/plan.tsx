@@ -5,11 +5,11 @@ import { useState } from "react";
 import { exhibitions } from "./data";
 
 const shapes: Record<string, { d: string; x: number; y: number }> = {
-  "absent-sun": { d: "M40 40H330V270H40Z", x: 185, y: 160 },
-  "slow-orbit": { d: "M344 40H600V400H470V270H344Z", x: 485, y: 150 },
-  "the-sheet": { d: "M614 40H960V240H614Z", x: 787, y: 145 },
-  "low-tide": { d: "M614 254H960V560H484V414H614Z", x: 740, y: 420 },
-  "all-the-way-down": { d: "M40 284H456V414H470V560H40Z", x: 180, y: 430 },
+  "absent-sun": { d: "M40 40H330V270H40Z", x: 290, y: 248 },
+  "slow-orbit": { d: "M344 40H600V400H470V270H344Z", x: 535, y: 330 },
+  "the-sheet": { d: "M614 40H960V240H614Z", x: 787, y: 222 },
+  "low-tide": { d: "M614 254H960V560H484V414H614Z", x: 740, y: 534 },
+  "all-the-way-down": { d: "M40 284H456V414H470V560H40Z", x: 180, y: 480 },
 };
 
 /** `hour` dims rooms that are closed; without it the plan simply follows the pointer. */
@@ -35,7 +35,7 @@ export function Plan({ hour }: { hour?: number }) {
               {x.slug === "low-tide" && <g className="plan-line"><circle cx="740" cy="400" r="74" /><path d="M614 505H705" strokeWidth="9" /></g>}
               {x.slug === "the-sheet" && <path className="plan-line" d="M690 130q14 26 28 0t28 0 28 0 28 0 28 0 28 0 28 0" />}
               <path d={s.d} className="plan-ring" />
-              <text x={s.x} y={x.slug === "all-the-way-down" ? 480 : x.slug === "low-tide" ? 530 : 230}>{x.room.replace("Room ", "")}</text>
+              <text x={s.x} y={s.y}>{x.room.replace("Room ", "")}</text>
             </Link>
           );
         })}

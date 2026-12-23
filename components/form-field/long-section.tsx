@@ -49,17 +49,18 @@ export function LongSection() {
     <section ref={root} className="ls" aria-label="Projects">
       <div className="ls-track">
         <div className="ls-intro">
+          <p className="ls-by"><a target="_top" href="/work/form-field">Concept by BotWeb</a></p>
           <h1>Buildings made from the ground they stand on.</h1>
           <p className="ls-hint">Swipe to walk the section <span aria-hidden>→</span></p>
           <p>We are a small studio of architects, soil scientists and one retired thatcher. Walk along the section to see four places.</p>
         </div>
         {buildings.map((b, i) => (
-          <article key={b.slug} className={`ls-plot p${i}`}>
+          <article key={b.slug} id={i === 0 ? "projects" : undefined} className={`ls-plot p${i}`}>
             <Link href={`/form-field/projects/${b.slug}`}>
               <div className="ls-view">
                 <SectionDrawing paths={b.section} />
                 <ViewTransition name={`bld-${b.slug}`} share="settle" default="none">
-                  <div className="ls-photo"><Image src={b.image} alt={b.alt} fill sizes="(max-width: 900px) 86vw, 62vw" priority={i === 0} /></div>
+                  <div className="ls-photo"><Image src={b.image} alt={b.alt} fill sizes="(max-width: 900px) 140vw, 62vw" priority={i === 0} /></div>
                 </ViewTransition>
               </div>
               <h2>{b.name}</h2>

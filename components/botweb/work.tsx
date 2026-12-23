@@ -19,6 +19,7 @@ function Actions({ slug }: { slug: ProjectSlug }) {
   return (
     <div className="ws-actions">
       <p>{p.line}</p>
+      <p className="ws-for">{p.proves}</p>
       <div>
         <EnterLink href={p.href} color={p.color} from=".ws" className="ws-open">Open {p.name}</EnterLink>
         <Link href={`/work/${slug}`} className="ws-how">How we designed it</Link>
@@ -48,8 +49,8 @@ function Afterlight() {
         ref.current?.style.setProperty("--y", `${e.clientY - b.top}px`);
       }}
     >
-      <Image src="/afterlight/threads.webp" fill sizes="100vw" alt="" className="al-dim" />
-      <Image src="/afterlight/threads.webp" fill sizes="100vw" alt={getProject("afterlight")!.cover.alt} className="al-lit" />
+      <Image src="/afterlight/threads.webp" fill sizes="(max-aspect-ratio: 4/5) 250vw, 100vw" alt="" className="al-dim" />
+      <Image src="/afterlight/threads.webp" fill sizes="(max-aspect-ratio: 4/5) 250vw, 100vw" alt={getProject("afterlight")!.cover.alt} className="al-lit" />
       <h3 id="ws-afterlight">Afterlight</h3>
       <Actions slug="afterlight" />
     </Sheet>
@@ -61,10 +62,10 @@ function FormField() {
     <Sheet slug="form-field">
       <h3 id="ws-form-field">Form / Field</h3>
       <div className="ff-strip">
-        <Image src="/form-field/long.webp" width={1760} height={1120} sizes="46vw" alt="A long rammed-earth house in tall grass." className="a" />
-        <Image src="/form-field/cistern-c.webp" width={1760} height={1120} sizes="30vw" alt="A circular library seen from above, with a round pool at its center." className="b" />
-        <Image src="/form-field/marsh.webp" width={1760} height={1120} sizes="52vw" alt={getProject("form-field")!.cover.alt} className="c" />
-        <Image src="/form-field/orchard.webp" width={1760} height={1120} sizes="40vw" alt="A school of repeated timber vaults behind fruit trees." className="d" />
+        <Image src="/form-field/long.webp" width={1760} height={1120} sizes="(max-width: 800px) 140vw, 46vw" alt="A long rammed-earth house in tall grass." className="a" />
+        <Image src="/form-field/cistern-c.webp" width={1760} height={1120} sizes="(max-width: 800px) 95vw, 30vw" alt="A circular library seen from above, with a round pool at its center." className="b" />
+        <Image src="/form-field/marsh.webp" width={1760} height={1120} sizes="(max-width: 800px) 150vw, 52vw" alt={getProject("form-field")!.cover.alt} className="c" />
+        <Image src="/form-field/orchard.webp" width={1760} height={1120} sizes="(max-width: 800px) 120vw, 40vw" alt="A school of repeated timber vaults behind fruit trees." className="d" />
       </div>
       <span className="ff-ground" aria-hidden />
       <Actions slug="form-field" />
@@ -108,7 +109,7 @@ function WildSignal() {
 
   return (
     <Sheet slug="wild-signal" onPointerMove={(e) => { energy.current = Math.min(1, energy.current + (Math.abs(e.movementX) + Math.abs(e.movementY)) / 260); }}>
-      <div className="wsg-photo"><Image src="/wild-signal/whale.webp" fill sizes="80vw" alt={getProject("wild-signal")!.cover.alt} /></div>
+      <div className="wsg-photo"><Image src="/wild-signal/whale.webp" fill sizes="(max-width: 800px) 210vw, 82vw" alt={getProject("wild-signal")!.cover.alt} /></div>
       <h3 id="ws-wild-signal">Wild<br />Signal</h3>
       <canvas ref={canvas} className="wsg-wave" aria-hidden />
       <Actions slug="wild-signal" />
@@ -192,7 +193,7 @@ export function Work() {
     <section id="work" ref={root} className={`work ${showcaseFonts}`} aria-labelledby="work-title">
       <div className="work-intro">
         <h2 id="work-title" className="big">Four websites for organizations that don’t exist.</h2>
-        <p className="lede">A night museum, an architecture studio, a wildlife group and a running brand. We made all four up to show what we can do, and each one is a finished site you can walk around in. Yours would be just as much its own thing.</p>
+        <p className="lede">A night museum, an architecture studio, a wildlife group and a running brand. We made all four up to show what we can do, and each one is a finished site you can walk around in. Yours would be just as much its own thing. For something closer to everyday, open <a href="/examples/elm-street-pantry">our example food pantry</a>.</p>
       </div>
       <Afterlight />
       <FormField />

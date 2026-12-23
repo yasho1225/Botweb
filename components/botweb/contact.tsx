@@ -10,7 +10,7 @@ function Slips() {
   const [note, setNote] = useState("");
   return (
     <div className="slips-wrap">
-      <p id="slips-label">Rather use email? Pull a tab to copy the address.</p>
+      <p className="slip-say"><span id="slips-label">Rather use email? Pull a tab to copy the address.</span> <span role="status">{note}</span></p>
       <div className="slips" role="group" aria-labelledby="slips-label">
         {Array.from({ length: 9 }, (_, i) => (
           <button
@@ -28,7 +28,7 @@ function Slips() {
                 await navigator.clipboard.writeText(PRIMARY_CONTACT_EMAIL);
                 setNote("Copied. Paste it into a new email.");
               } catch {
-                setNote("Copying is blocked in this browser. Use the link below.");
+                setNote("Copying is blocked in this browser. Use the email link below.");
               }
             }}
           >
@@ -36,12 +36,33 @@ function Slips() {
           </button>
         ))}
       </div>
-      <p className="slip-note"><a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>{PRIMARY_CONTACT_EMAIL}</a> <span role="status">{note}</span></p>
+      <p className="slip-note"><a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>{PRIMARY_CONTACT_EMAIL}</a></p>
     </div>
   );
 }
 
+const required = {
+  org: "Add your organization’s name.",
+  contact: "Add your name.",
+  email: "Add your email address.",
+  message: "Tell us a little about what you do.",
+} as const;
+type Field = keyof typeof required;
+
+function check(form: HTMLFormElement) {
+  const errors: Partial<Record<Field, string>> = {};
+  for (const name of Object.keys(required) as Field[]) {
+    const el = form.elements.namedItem(name) as HTMLInputElement;
+    if (!el.value.trim()) errors[name] = required[name];
+    else if (!el.validity.valid) errors[name] = "Check this address. It should look like name@example.org.";
+  }
+  return errors;
+}
+
 export function Contact() {
+  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  const field = (name: Field) => ({ name, required: true, "aria-invalid": errors[name] ? true : undefined, "aria-describedby": errors[name] ? `${name}-error` : undefined, onChange: () => { if (errors[name]) setErrors((e) => ({ ...e, [name]: undefined })); } });
+  const problem = (name: Field) => errors[name] && <span className="field-error" id={`${name}-error`}>{errors[name]}</span>;
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState<string | null>(null);
   const done = useRef<HTMLHeadingElement>(null);
@@ -69,27 +90,33 @@ export function Contact() {
           </div>
         ) : (
           <form
+            noValidate
             onSubmit={async (e) => {
               e.preventDefault();
               if (status === "sending") return;
               setError(null);
+              const found = check(e.currentTarget);
+              setErrors(found);
+              const first = Object.keys(found)[0];
+              if (first) { (e.currentTarget.elements.namedItem(first) as HTMLElement).focus(); return; }
               setStatus("sending");
-              const problem = await sendRequest(e.currentTarget);
-              setError(problem);
-              setStatus(problem ? "idle" : "sent");
+              const failed = await sendRequest(e.currentTarget);
+              setError(failed);
+              setStatus(failed ? "idle" : "sent");
             }}
           >
             <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="gotcha" aria-hidden />
-            <label className="wide">Organization name<input name="org" required autoComplete="organization" /></label>
-            <label>Your name<input name="contact" required autoComplete="name" /></label>
-            <label>Email address<input name="email" type="email" required autoComplete="email" inputMode="email" /></label>
-            <label className="wide">Kind of organization
-              <select name="orgType" required defaultValue="">
-                <option value="" disabled>Choose one</option>
+            <p className="wide need">We need every answer except the one marked optional.</p>
+            <div className="wide"><label>Organization name<input {...field("org")} autoComplete="organization" /></label>{problem("org")}</div>
+            <div><label>Your name<input {...field("contact")} autoComplete="name" /></label>{problem("contact")}</div>
+            <div><label>Email address<input {...field("email")} type="email" autoComplete="email" inputMode="email" /></label>{problem("email")}</div>
+            <label className="wide"><span>Kind of group <small>(optional)</small></span>
+              <select name="orgType" defaultValue="">
+                <option value="">Choose one</option>
                 {ORG_TYPE_OPTIONS.map((o) => <option key={o}>{o}</option>)}
               </select>
             </label>
-            <label className="wide">What do you do, and what should people know about it?<textarea name="message" required rows={4} /></label>
+            <div className="wide"><label>What do you do, and what should people know about it?<textarea {...field("message")} rows={4} /></label>{problem("message")}</div>
             <div className="wide form-end">
               <button type="submit" className="btn" aria-disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send it to us"}</button>
               <p className="fine">No commitment. We only use this to reply to you. <Link href="/privacy">Privacy</Link></p>

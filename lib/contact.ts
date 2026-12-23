@@ -2,9 +2,8 @@
 export const PRIMARY_CONTACT_EMAIL = "developmentbotweb@gmail.com";
 
 export const ORG_TYPE_OPTIONS = [
-  "Registered Nonprofit (501c3)",
-  "School Club / Student Org",
-  "Charity",
-  "Community Organization",
-  "Other",
+  "Nonprofit or charity",
+  "School club or student group",
+  "Community group",
+  "Something else",
 ] as const;

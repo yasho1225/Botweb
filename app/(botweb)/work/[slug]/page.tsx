@@ -40,7 +40,7 @@ export default async function CaseStudy({ params }: Props) {
         <div className="case-say">
           <p>{p.line}</p>
           <EnterLink href={p.href} color={p.color} from=".case-top" className="case-open">Open {p.name}</EnterLink>
-          <p className="case-label">Concept project. The {p.kind.toLowerCase()} is fictional and nobody hired us.</p>
+          <p className="case-label">Concept project. The {p.kind.toLowerCase()} is fictional. We made it up to show our work.</p>
         </div>
       </header>
 
@@ -65,6 +65,12 @@ export default async function CaseStudy({ params }: Props) {
       <section className="case-moves" aria-labelledby="moves">
         <h2 id="moves">Look out for</h2>
         <dl>{p.moves.map((m) => <div key={m.title}><dt>{m.title}</dt><dd>{m.text}</dd></div>)}</dl>
+      </section>
+
+      <section className="case-ask" aria-labelledby="ask">
+        <h2 id="ask">Want one for your group?</h2>
+        <p className="lede">{p.proves} Tell us what your group does and we’ll plan it with you.</p>
+        <Link href="/#contact" className="btn">Start a project</Link>
       </section>
 
       <Link href={`/work/${next.slug}`} className="case-next" style={{ color: next.ink }}>

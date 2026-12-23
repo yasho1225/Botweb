@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useScrollingDown } from "@/components/shared/use-media";
 
-/** Navigation lives in the four corners of the window, like labels on a gallery wall. */
+/** Navigation lives in the four corners of the window, like labels on a gallery wall. They step out of the way while someone reads on. */
 export function Corners() {
   const path = usePathname();
+  const away = useScrollingDown();
   const here = (p: string) => (path === p ? "page" : undefined);
   return (
-    <header className="corners">
+    <header className="corners" data-away={away || undefined}>
       <Link href="/afterlight" className="c-tl" aria-current={here("/afterlight")}>Afterlight</Link>
       <nav aria-label="Main">
         <Link href="/afterlight#rooms" className="c-tr">Rooms</Link>
