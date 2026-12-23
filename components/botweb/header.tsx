@@ -5,10 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { useScrollingDown } from "@/components/shared/use-media";
 
 const links = [
-  { label: "Why we do it", href: "/#mission" },
+  { label: "Our work", href: "/#work" },
+  { label: "What we do", href: "/#mission" },
   { label: "How it works", href: "/#process" },
   { label: "Questions", href: "/#questions" },
-  { label: "What we make", href: "/#work" },
   { label: "Start a project", href: "/#contact" },
 ];
 
