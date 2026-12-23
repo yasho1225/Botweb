@@ -219,8 +219,8 @@ export function Work() {
   return (
     <section id="work" ref={root} className={near ? `work ${showcaseFonts}` : "work"} aria-labelledby="work-title">
       <div className="work-intro">
-        <h2 id="work-title" className="big">Five websites for organizations that don’t exist.</h2>
-        <p className="lede">A food pantry, a night museum, an architecture studio, a wildlife group and a running brand. We made them all up to show what we can do, and each one is a finished site you can walk around in. Yours would be just as much its own thing.</p>
+        <h2 id="work-title" className="big">Example websites.</h2>
+        <div className="lede"><p>A food pantry, a night museum, an architecture studio, a wildlife group and a running brand. Open any of them and look around.</p><p className="work-note">These are only examples, made for organizations we invented. We don’t publish client websites.</p></div>
       </div>
       <Pantry />
       <Afterlight />

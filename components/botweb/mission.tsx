@@ -8,7 +8,7 @@ import { useRef } from "react";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const statement =
-  "You run the food pantry, the shelter, the school club. The people who need you are searching online. We’re students who can build, so we volunteer to make the website that leads them to you.";
+  "Someone nearby is searching for exactly what your group does. A meal, a mentor, a safe place to stay. We build the website they find.";
 
 const promises = [
   { word: "Found.", text: "A clear website that says who you are, what you do and how to join in." },

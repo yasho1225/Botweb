@@ -4,10 +4,10 @@
 
 Student clubs and small nonprofits already have a design tradition: the flyer on the noticeboard with tear-off tabs. BotWeb is that, taken seriously.
 
-- **Color:** flat copier paper. Blue `#74c0ff` leads, with gold `#ffc629`, pink `#ff8cc3`, green `#5fe08c`, bond `#f3f4f6` and true black. One paper per section. No gradients, blur or glow.
+- **Color:** four papers only. Blue `#74c0ff` leads, gold `#ffc629` answers it, with bond `#f3f4f6` and true black. In order: blue, bond, gold, black, gold, blue, black. The concept sites keep their own colors. No gradients, blur or glow.
 - **Type:** Dela Gothic One for headlines, Atkinson Hyperlegible Next for everything else.
 - **Shape:** paper has square corners.
-- **Opening:** "Good causes. Loud websites." beside a photocopied owl with a megaphone. A lens shows it in color, crosses once and then rests. The line below says plainly what BotWeb does. Tear-off tabs carry the navigation, the email copy strip and the "Back to BotWeb" tab.
+- **Opening:** the slogan is the picture. "Good causes. Loud websites." fills the page, the two round letters in "Good" are eyes that follow the visitor, and the one in "Loud" is a mouth that opens for the button. Nothing else competes with it. Tear-off tabs carry the email copy strip and the "Back to BotWeb" tab.
 - **Voice:** plain, warm and confident. Groups we work with are partners with a story, never charity cases. Say what BotWeb does first. Mention cost once, as a fact. Never lead with "free" and never plead. Never invent clients, results or numbers.
 - **Order:** what we do, why it matters to a nonprofit, what we can build, how we build a site, questions, then "Tell us your story". Do not advertise AI chatbots.
 

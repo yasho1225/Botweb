@@ -65,8 +65,10 @@ export function Process() {
           <ol ref={list}>
             {steps.map((s, i) => (
               <li key={s.title} data-i={i} data-on={stage === i || undefined}>
-                <h3><span>{i + 1}</span>{s.title}</h3>
-                <p>{s.text}</p>
+                <div className={i === steps.length - 1 ? "process-last" : undefined}>
+                  <h3><span>{i + 1}</span>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
               </li>
             ))}
           </ol>
