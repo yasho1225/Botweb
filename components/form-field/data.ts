@@ -1,47 +1,77 @@
-export type Building = {
-  slug: string; name: string; place: string; use: string; image: string; alt: string; views: { src: string; alt: string; note: string }[]; lead: string; text: string[]; materials: string[];
-  /** Section drawing in a 600 by 260 box whose ground line sits at y=200. */
-  section: string[];
+export type Photo = { src: string; alt: string; note: string; by: string; url: string };
+export type Ground = {
+  slug: string; name: string;
+  /** One line for the layer on the home page, one for the top of its own page. */
+  short: string; lead: string;
+  ground: Photo; house: Photo; close: Photo;
+  notes: { title: string; text: string }[];
 };
 
-export const buildings: Building[] = [
+const u = "https://unsplash.com/photos/";
+
+/** Four things you can dig or cut, and what people make of them. The sitemap reads this list too. */
+export const buildings: Ground[] = [
   {
-    slug: "long-grass", name: "House in Long Grass", place: "Dry grassland", use: "A home for two sisters", image: "/form-field/long.webp", alt: "A long, low rammed-earth house half hidden in golden grass.",
-    views: [{ src: "/form-field/long-b.webp", alt: "Banded earth walls catching low sun beside a dark window.", note: "The bands are the days of building. Each one is a single batch of soil, tamped by hand." }],
-    lead: "The house is dug from the field it sits in, and is only as tall as the grass allows.",
-    text: ["Three thick-walled rooms are pulled apart to leave a sheltered gap between them. That gap is the living room: glass to the south, timber to the north, and open at both ends in summer.", "Walls half a meter deep hold the cool of the night until mid-afternoon. When the house is finished with, it can go back to being a field."],
-    materials: ["earth", "wood", "lime"],
-    section: ["M60 200V112H215V200", "M215 118H345", "M225 200V124M335 200V124", "M345 200V92H470V200", "M470 200V128H560V200", "M84 200V128H191V200", "M369 200V108H446V200", "M255 200V160H300V200"],
+    slug: "clay", name: "Clay",
+    short: "Dug from the yard, wetted, stacked by hand and dried in the sun.",
+    lead: "An earth wall is the yard, dug up, wetted and stood on end.",
+    ground: { src: "/form-field/clay-ground.webp", alt: "Dry clay ground split into a net of cracks.", note: "Cracked earth, Spain", by: "Oleg Mitiukhin", url: `${u}brown-and-black-concrete-floor-VkHqO8-VybU` },
+    house: { src: "/form-field/clay-house.webp", alt: "A long mud-walled house in hard sunlight, with a deep ochre doorway and small windows.", note: "A mud-walled house, Morocco", by: "Miguel Martín Ruiz", url: `${u}mud-wall-with-decorated-doorway-jNg8Z5BDgXQ` },
+    close: { src: "/form-field/clay-wall.webp", alt: "Sun-dried mud bricks, worn soft and pitted by weather.", note: "Sun-dried brick, Uzbekistan", by: "Bernd Dittrich", url: `${u}weathered-mud-brick-wall-texture-ExXobSHZ51I` },
+    notes: [
+      { title: "Good at", text: "Holding heat. A thick wall soaks up the day and gives it back at night." },
+      { title: "Bad at", text: "Standing in water. It wants stone under its feet and a wide roof." },
+      { title: "Afterward", text: "Plain earth can be soaked and used again, or left to be a field." },
+    ],
   },
   {
-    slug: "cistern", name: "Cistern Library", place: "Old waterworks", use: "A public reading room", image: "/form-field/cistern.webp", alt: "A round pool with a small tree, ringed by earth columns and curving bookshelves.",
-    views: [{ src: "/form-field/cistern-c.webp", alt: "The library from directly above, a set of rings around dark water.", note: "Rain from the ring roof falls to the pool, which cools the air before it reaches the shelves." }, { src: "/form-field/cistern-b.webp", alt: "Bookshelves curve away in the shade of the roof.", note: "There are no corners, so there is no quiet corner. The whole room had to be one." }],
-    lead: "A disused water tank becomes a library, and keeps the water.",
-    text: ["Books line the outer wall, readers sit in the ring of shade, and the middle is left to the sky. One small tree grows from an island in the pool and tells everyone what month it is.", "The old tank wall stays as found. The new wall inside it is made from the soil that was dug out to reach the drain."],
-    materials: ["earth", "lime", "wood"],
-    section: ["M70 200V84H92V200", "M508 200V84H530V200", "M92 124H196M404 124H508", "M196 200V124M404 200V124", "M214 200Q300 236 386 200", "M118 200V134M140 200V134M162 200V134M438 200V134M460 200V134M482 200V134", "M300 214V150M300 172L276 142M300 164L326 134M300 150L290 122"],
+    slug: "reed", name: "Reed",
+    short: "Cut in winter, tied in bundles and laid so the rain runs off.",
+    lead: "A marsh, cut and dried, can keep a family dry for decades.",
+    ground: { src: "/form-field/reed-ground.webp", alt: "Feathery reeds bending together in warm haze.", note: "Lakeside reeds, China", by: "shangchu Constantine", url: `${u}brown-grass-field-during-daytime-V7NDDT7Xe-Y` },
+    house: { src: "/form-field/reed-thatchers.webp", alt: "Two thatchers high on a half-finished roof, laying golden bundles of reed.", note: "Thatchers at work, Germany", by: "Robert Katzki", url: `${u}man-in-black-jacket-and-pants-standing-on-brown-concrete-building-during-daytime-Fi_U3jfjpec` },
+    close: { src: "/form-field/reed-window.webp", alt: "Thick thatch curving like a hood over a small arched window.", note: "Thatch around a window", by: "Haberdoedas", url: `${u}a-thatched-roof-with-a-window-and-a-sky-background-y7pcFBEvd2c` },
+    notes: [
+      { title: "Good at", text: "Shedding rain. Drops pass from stem to stem and only the outside gets wet." },
+      { title: "Bad at", text: "Lying flat. The roof has to be steep, or the water stays." },
+      { title: "Afterward", text: "The old top coat comes off as compost and new reed goes on." },
+    ],
   },
   {
-    slug: "orchard-school", name: "Orchard School", place: "Working orchard", use: "Seven open classrooms", image: "/form-field/orchard.webp", alt: "A row of timber vaults on earth piers behind fruit trees and a mown path.",
-    views: [{ src: "/form-field/orchard-b.webp", alt: "Under the vaults, benches line up beside a banded earth wall.", note: "One vault is one class. Doors between them are heavy enough to matter and light enough for a six-year-old." }],
-    lead: "Seven vaults, set out at the same spacing as the trees they stand among.",
-    text: ["The plan borrows the orchard’s own grid, so no healthy tree was drawn over. Each classroom opens to a row, and lessons move outside by walking forward.", "The vaults are thin boards bent and pinned in layers. They were designed to be put up by a small crew with ladders, not a crane."],
-    materials: ["wood", "earth", "reed"],
-    section: ["M27 200V140M105 200V140M183 200V140M261 200V140M339 200V140M417 200V140M495 200V140M573 200V140", "M27 140A39 39 0 0 1 105 140A39 39 0 0 1 183 140A39 39 0 0 1 261 140A39 39 0 0 1 339 140A39 39 0 0 1 417 140A39 39 0 0 1 495 140A39 39 0 0 1 573 140", "M35 140A31 31 0 0 1 97 140M113 140A31 31 0 0 1 175 140M191 140A31 31 0 0 1 253 140M269 140A31 31 0 0 1 331 140M347 140A31 31 0 0 1 409 140M425 140A31 31 0 0 1 487 140M503 140A31 31 0 0 1 565 140"],
+    slug: "grass", name: "Grass",
+    short: "Lifted in blocks with the roots still in, and left to keep growing.",
+    lead: "Cut it with the roots on, and the roof knits itself together.",
+    ground: { src: "/form-field/grass-ground.webp", alt: "Long wet grass lying over in one direction, with dry seed heads.", note: "Long grass and dew", by: "Hanna Lazar", url: `${u}green-grass-with-brown-seed-heads-fJCQCcfvSWw` },
+    house: { src: "/form-field/turf-mound.webp", alt: "A timber-fronted house with grass growing up its sides and over its roof, under a stormy sunset.", note: "A replica turf house, Iceland", by: "Shadman Sakib", url: `${u}brown-wooden-house-on-green-grass-field-during-sunset-KZlhkc4o1tI` },
+    close: { src: "/form-field/grass-roof.webp", alt: "A shaggy red and green living roof hanging over gray boards and a blue window.", note: "A living roof in autumn", by: "Andres Lamartine", url: `${u}brown-and-blue-wooden-house-near-green-trees-during-daytime-dWvOu1TT1Oo` },
+    notes: [
+      { title: "Good at", text: "Keeping still air in. Soil and roots are a blanket that repairs itself." },
+      { title: "Bad at", text: "Being light. Wet turf is heavy, so the frame below must be strong." },
+      { title: "Afterward", text: "It settles into the hill, and new turf is cut from next to it." },
+    ],
   },
   {
-    slug: "saltmarsh", name: "Saltmarsh Walk", place: "Tidal estuary", use: "A path and a lookout", image: "/form-field/marsh.webp", alt: "A curving boardwalk crosses a salt marsh to a slatted timber tower at dusk.",
-    views: [{ src: "/form-field/marsh-b.webp", alt: "The lookout tower up close: three drums of vertical timber slats.", note: "Slats turn a little on each floor. From inside, the birds are visible and you are not." }],
-    lead: "A way to be in the marsh without the marsh noticing.",
-    text: ["The path floats on thin posts that can be pulled out by hand. It bends to miss the creeks, so it takes twice as long as a straight line, which is the point.", "At the end are three stacked drums of timber. Each floor frames a different distance: mud, reeds, horizon."],
-    materials: ["wood", "reed"],
-    section: ["M20 188H380", "M40 200V188M90 200V188M140 200V188M190 200V188M240 200V188M290 200V188M340 200V188", "M380 188H520M384 188V136H516V188M394 136V84H506V136M404 84V34H496V84M396 34H504", ...Array.from({ length: 12 }, (_, i) => `M${394 + i * 10.2} 188V136`), ...Array.from({ length: 10 }, (_, i) => `M${404 + i * 10.2} 136V84`), ...Array.from({ length: 8 }, (_, i) => `M${414 + i * 10.2} 84V34`), "M0 208Q150 214 300 208T600 208"],
+    slug: "wood", name: "Wood",
+    short: "Felled close by, notched at the corners and stacked.",
+    lead: "A log wall is a piece of forest, laid on its side.",
+    ground: { src: "/form-field/wood-ground.webp", alt: "Low sun and mist between tall pine trunks.", note: "Morning in a pine wood", by: "Joran Quinten", url: `${u}a-forest-filled-with-lots-of-tall-trees-pgNexgxy13I` },
+    house: { src: "/form-field/wood-house.webp", alt: "A small log cabin at the edge of a dark pine forest, with misty mountains behind.", note: "A log cabin, Rocky Mountains", by: "Zachary Kyra-Derksen", url: `${u}brown-wooden-cabin-near-trees-during-day-ajqDp29Pz7M` },
+    close: { src: "/form-field/wood-corner.webp", alt: "The corner of a log wall, where round gray ends lock over each other.", note: "A notched corner", by: "Belov Sergey", url: `${u}rustic-log-cabin-corner-construction-p2KBjpvpaQo` },
+    notes: [
+      { title: "Good at", text: "Locking together. A well-cut notch holds a corner with its own weight." },
+      { title: "Bad at", text: "Staying one size. Logs shrink as they dry, so doors need room above." },
+      { title: "Afterward", text: "Pull the wall apart, number the logs and build it somewhere else." },
+    ],
   },
 ];
 
-export const materials = [
-  { slug: "earth", name: "Rammed earth", text: "Soil from the site, damp and packed into forms. It needs a good roof, good boots and patience. It stores heat like stone and can be crushed and used again." },
-  { slug: "wood", name: "Thinned timber", text: "Small trees taken out so bigger ones can grow. We bend it, layer it and leave it to go gray." },
-  { slug: "lime", name: "Lime plaster", text: "Slower than cement and kinder to old walls. It lets a building breathe, and small cracks close by themselves." },
-  { slug: "reed", name: "Reed", text: "Cut in winter when the birds have left. Bundled tightly, it keeps out rain and holds in warmth." },
-];
+/** Addresses from the first version of this concept, kept working. */
+export const moved: Record<string, string> = { "long-grass": "grass", cistern: "clay", "orchard-school": "wood", saltmarsh: "reed" };
+
+export const opening = {
+  house: { src: "/form-field/turf-house.webp", alt: "A small timber hut with a grass roof, standing on green ground below a rocky Icelandic hill.", note: "A turf-roofed hut, Iceland", by: "Kristina Delp", url: `${u}brown-wooden-house-on-green-grass-field-near-mountain-under-white-clouds-during-daytime-292bCjhyG7Y` },
+  earth: { src: "/form-field/cut-earth.webp", alt: "", note: "A cut bank of earth and roots", by: "Parker Coffman", url: `${u}brown-tree-trunk-near-bare-trees-during-daytime-TtdJpPQBURc` },
+};
+export const room: Photo = { src: "/form-field/clay-room.webp", alt: "Inside a dark round earth room, daylight falls through one rough window onto the floor.", note: "Inside an earth hut, Chile", by: "Jonathan Gagnon", url: `${u}interior-of-a-rustic-mud-hut-with-a-window-RHlR-rel4VQ` };
+
+export const photographs: Photo[] = [opening.house, opening.earth, ...buildings.flatMap((b) => [b.ground, b.house, b.close]), room];
