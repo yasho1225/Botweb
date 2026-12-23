@@ -31,7 +31,11 @@ const nextConfig = {
       security.push({ key: "Content-Security-Policy", value: csp });
       security.push({ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" });
     }
-    return [{ source: "/:path*", headers: security }];
+    const pictures = [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }];
+    return [
+      { source: "/:path*", headers: security },
+      { source: "/:folder(afterlight|botweb|form-field|outpace|wild-signal|work)/:file(.*\\.webp)", headers: pictures },
+    ];
   },
 };
 

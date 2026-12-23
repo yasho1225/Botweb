@@ -15,7 +15,7 @@ export type Project = {
   concept: string[];
   palette: { name: string; hex: string }[];
   type: { family: string; role: string; cssVar: string; sample: string; weight?: number }[];
-  /** Each move has a picture at /work/<slug>-<number>.webp, taken from the site itself. */
+  /** Each move has a picture at /work/<slug>-<number>.webp, and one for phones at -<number>-phone.webp, taken from the site itself. */
   moves: { title: string; text: string; alt: string }[];
   pages: string[];
 };
@@ -136,7 +136,7 @@ export const projects: Project[] = [
       { family: "Albert Sans", role: "Reading", cssVar: "--font-albert", sample: "Elephants speak below the limit of our hearing.", weight: 450 },
     ],
     moves: [
-      { title: "A dial, not a carousel", text: "Six species sit at their own frequency. Drag, scroll or use arrow keys to tune between them, with sound if you want it.", alt: "An elephant beside a radio dial marked with animal names." },
+      { title: "A dial, not a carousel", text: "Six species sit at their own frequency. Drag it or use arrow keys to tune between them, with sound if you want it.", alt: "An elephant beside a radio dial marked with animal names." },
       { title: "Noise you can feel", text: "As you scroll, engine noise rises over a single call until you can no longer pick it out.", alt: "A whale call drawn as a wave, crowded by engine noise." },
       { title: "A pledge you keep", text: "Choose the quiet things you will do and take them away as a list. Nothing is stored or sent.", alt: "A list of quiet promises with two ticked, under a calmer wave." },
     ],

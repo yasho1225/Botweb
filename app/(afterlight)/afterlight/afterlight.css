@@ -65,8 +65,8 @@ a { color: inherit; text-underline-offset: 0.2em; } button { font: inherit; colo
 
 ::view-transition-group(.burn) { animation-duration: 700ms; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); } ::view-transition-old(.burn), ::view-transition-new(.burn) { height: 100%; object-fit: cover; } ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 400ms; }
 
-@media (min-width: 801px) { .dark-foot { width: max-content; flex-wrap: nowrap; } }
-@media (min-width: 801px) and (max-width: 1100px) { .dark h1 span { bottom: 0.46em; } .dark h1 .lit { padding-bottom: 0.46em; bottom: 0; } }
+@media (min-width: 961px) { .dark-foot { width: max-content; flex-wrap: nowrap; } }
+@media (min-width: 801px) and (max-width: 1100px) { .dark h1 span { bottom: 0.56em; } .dark h1 .lit { padding-bottom: 0.56em; bottom: 0; } }
 @media (max-width: 800px) {
   .mf-big { grid-column: 1 / -1; text-indent: 0; } .mf-small { grid-column: 3 / -1; } .dark h1 { font-size: 31vw; } .ex-head h1 { bottom: 5.6rem; } .dark h1 .lit, .dark h1 span { padding-bottom: 1.65em; } .dark h1 .gh { bottom: 1.65em; padding: 0; } .dark-foot { bottom: 4.6rem; width: 100%; }
   .rooms-wall::after { background: rgb(0 0 0 / 0.54); } .rooms-label { display: none; } .rooms-inline { display: block; margin-top: 1.4rem; padding: 0.3rem 0.6rem; background: #000; width: fit-content; max-width: 19rem; opacity: 0; transition: opacity 420ms; } .rooms li[data-on] .rooms-inline { opacity: 1; } .rooms li { padding: 13svh 0; } .night input { width: calc(100% - 2.2rem); } .rooms ol { max-width: 100%; }

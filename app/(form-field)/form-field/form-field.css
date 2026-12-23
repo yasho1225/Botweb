@@ -54,7 +54,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 
 .ls-hint, .ff-only-small, .ls-by { display: none; }
 @media (max-width: 900px), (pointer: coarse) {
-  .ls-hint { display: block; font-weight: 600; }
+  .ls-hint { display: block; font-weight: 600; margin-top: 0.8rem; }
   .ls { margin-top: 0; } .ls-track { height: auto; min-height: 0; padding-top: 2.5rem; padding-bottom: 9.5rem; } .ls-ground { bottom: 9.5rem; } .ls-view .sec { display: none; } .ls-intro { width: min(78vw, 40rem); padding-bottom: 1.5rem; margin-right: 0; }
 }
 @media (max-width: 900px) {

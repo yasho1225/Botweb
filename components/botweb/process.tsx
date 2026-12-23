@@ -1,6 +1,7 @@
 "use client";
 
-import { MotionConfig, motion } from "motion/react";
+import { LazyMotion, MotionConfig } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
 import { gabarito } from "@/app/fonts";
 
@@ -11,6 +12,7 @@ const steps = [
   { title: "It’s out in the world", text: "Your site goes live. We aim for one to two weeks once the plan is agreed. Then we hand everything over, and stay on to help for a period we set with you at the start." },
 ];
 
+const features = () => import("./motion-features").then((m) => m.default);
 const spring = { type: "spring", duration: 0.7, bounce: 0.16 } as const;
 
 /** One made-up organization's flyer, which rearranges itself into its website. The same pieces move; nothing is swapped. */
@@ -59,7 +61,7 @@ export function Process() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <LazyMotion features={features} strict><MotionConfig reducedMotion="user">
       <section id="process" className="process" aria-labelledby="process-title">
         <h2 id="process-title" className="big">From a flyer to a website in four steps.</h2>
         <div className="process-body">
@@ -78,6 +80,6 @@ export function Process() {
         </div>
         <p className="process-end"><a href="#contact" className="btn">Start a project</a> <span>Step one is a short form. There’s no commitment.</span></p>
       </section>
-    </MotionConfig>
+    </MotionConfig></LazyMotion>
   );
 }
