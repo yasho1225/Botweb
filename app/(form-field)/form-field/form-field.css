@@ -1,0 +1,70 @@
+/* Form / Field: one light typeface, pale sky above the ground line, red earth below it. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --clay: #dbe6ea; --lime: #dbe6ea; --earth: #8a4122; --lichen: #79805a; --iron: #7a3b22; --peat: #2a2016; --g: clamp(1.25rem, 4vw, 4.5rem); --slow: cubic-bezier(0.65, 0, 0.35, 1); --out: cubic-bezier(0.23, 1, 0.32, 1); }
+html { background: var(--clay); color: var(--peat); -webkit-text-size-adjust: 100%; }
+.lenis.lenis-smooth { scroll-behavior: auto; }
+body { font-family: var(--font-ysabeau), sans-serif; font-weight: 450; font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.45rem); line-height: 1.45; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+main:focus { outline: none; } h1, h2, .pj-lead, .belief p { font-weight: 300; letter-spacing: -0.022em; line-height: 1; text-wrap: balance; } p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; } button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; text-align: left; } ul, ol { list-style: none; }
+:focus-visible { outline: 2px solid var(--iron); outline-offset: 5px; } ::selection { background: var(--iron); color: var(--lime); }
+.skip { position: fixed; left: 1rem; top: -5rem; z-index: 99; background: var(--peat); color: var(--lime); padding: 0.8rem; } .skip:focus { top: 1rem; }
+.raise { animation: lift 900ms var(--out); } @keyframes lift { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+.ff-nav { position: relative; z-index: 20; display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; padding: 1.3rem var(--g) 0; height: 4.6rem; font-size: 1.12rem; }
+.ff-logo { text-decoration: none; font-size: 1.65rem; font-weight: 500; white-space: nowrap; } .ff-logo i { display: inline-block; font-style: normal; margin: 0 0.28em; transition: transform 500ms var(--out); } @media (hover: hover) and (pointer: fine) { .ff-logo:hover i { transform: rotate(-32deg); } }
+.ff-nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 1.7rem; } .ff-nav li a { display: inline-block; padding: 0.55rem 0; text-decoration-color: transparent; transition: text-decoration-color 200ms; } .ff-nav li a:hover, .ff-nav [aria-current] { text-decoration-color: currentColor; } .ff-logo[aria-current] { text-decoration: none; }
+
+.sec { fill: none; stroke: var(--peat); stroke-width: 1.4; overflow: visible; } /* Dashes are longer than the stroke because non-scaling strokes measure them on screen, not in the drawing. */
+.sec path { stroke-dasharray: 5; vector-effect: non-scaling-stroke; }
+
+/* long section */
+.ls { position: relative; margin-top: -4.6rem; } .ls-track { position: relative; display: flex; align-items: flex-end; height: 100svh; min-height: 38rem; padding: 0 var(--g) 21svh; width: max-content; }
+.ls:not([data-walk]) { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
+.ls-intro { width: 42vw; padding-bottom: 7svh; margin-right: 3vw; } .ls-intro h1 { font-weight: 350; font-size: clamp(3rem, min(6.2vw, 12.5svh), 8rem); line-height: 0.93; margin-bottom: 1.6rem; } .ls-intro p { max-width: 27em; }
+.ls-plot { position: relative; z-index: 1; margin-right: 8vw; scroll-snap-align: center; } .ls-plot a { text-decoration: none; display: block; } .ls-view { position: relative; }
+.ls-photo { position: absolute; inset: 0; overflow: hidden; } .ls-photo img { object-fit: cover; scale: 1.1; } .ls-view .sec { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; transform: translateY(23%); }
+.p0 .ls-view { width: 66vw; height: 64svh; } .p1 .ls-view { width: 33vw; height: 66svh; } .p2 .ls-view { width: 56vw; height: 44svh; } .p3 .ls-view { width: 66vw; height: 68svh; }
+.p1 { margin-right: 4vw; }
+.ls-plot h2 { position: absolute; top: calc(100% + 1.1rem); left: 0; font-size: clamp(1.7rem, 2.9vw, 3.1rem); white-space: nowrap; } .ls-plot h2 + p { position: absolute; top: calc(100% + 1.1rem); right: 0; max-width: 15em; text-align: right; line-height: 1.25; } .p1 h2 + p { top: calc(100% + 4.2rem); left: 0; right: auto; text-align: left; }
+/* The land itself, cut open: everything below the line is the wall material, dug up. */
+.ls-ground { position: absolute; left: 0; bottom: 0; width: 100%; height: 21svh; background: var(--earth) url(/form-field/tex-earth.webp) 0 0 / 60rem; background-blend-mode: multiply; } .ls[data-walk] .ls-plot :is(h2, h2 + p), .ls-plot :is(h2, h2 + p) { color: #fff6e8; } .ls-plot h2 { font-weight: 400; }
+.ls-end { width: min(80vw, 30rem); padding-bottom: 4svh; font-size: 1.6rem; line-height: 1.25; display: grid; gap: 1.2rem; justify-items: start; }
+
+.belief { background: var(--peat); color: var(--lime); padding: clamp(8rem, 26vh, 17rem) var(--g); } .belief p { font-size: clamp(2.5rem, 6.6vw, 7.8rem); max-width: 15em; margin-left: auto; }
+.walls { padding: clamp(6rem, 18vh, 11rem) 0 0; background: var(--lime); } .walls h2 { font-size: clamp(2.6rem, 6vw, 6.6rem); padding: 0 var(--g) 2.5rem; }
+.mats { display: flex; height: min(86svh, 54rem); } .mat { position: relative; flex: 1; min-width: 0; overflow: hidden; transition: flex-grow 900ms var(--slow); } .mat[aria-expanded="true"] { flex-grow: 4.6; } .mat img { object-fit: cover; transition: scale 1200ms var(--out); transform-origin: var(--mx, 50%) var(--my, 50%); }
+@media (hover: hover) and (pointer: fine) { .mat[aria-expanded="true"]:hover img { scale: 1.9; } }
+.mat-text { position: absolute; left: 0; bottom: 0; background: var(--lime); padding: 1.1rem 1.3rem; width: min(27rem, 100%); display: grid; gap: 0.5rem; } .mat-text strong { font-weight: 400; font-size: 1.7rem; line-height: 1.05; } .mat-text > span { display: none; font-size: 1.15rem; } .mat[aria-expanded="true"] .mat-text > span { display: block; animation: appear 500ms 380ms both; } @keyframes appear { from { opacity: 0; } } .mat:focus-visible { outline-offset: -6px; }
+
+/* project */
+.pj header { padding: 5rem 0 0; } .pj h1 { font-size: clamp(3.4rem, 11.4vw, 14rem); line-height: 0.88; padding: 0 var(--g); margin-left: -0.04em; } .pj header > p { padding: 1.4rem var(--g) 2.4rem; } .pj-hero { position: relative; height: min(88svh, 62vw); margin-left: var(--g); overflow: hidden; } .pj-hero img, .pj-view img, .studio-img img { object-fit: cover; }
+.pj-1 .pj-hero { margin: 0 var(--g) 0 0; } .pj-2 .pj-hero { margin: 0; } .pj-3 .pj-hero { margin: 0; height: 100svh; }
+.pj-lead { font-size: clamp(2.1rem, 5vw, 5.6rem); line-height: 1.04; padding: clamp(6rem, 18vh, 11rem) var(--g); max-width: 15em; }
+.pj-section { padding: 0 var(--g); } .pj-section .sec { width: 100%; height: auto; border-bottom: 0; } .pj-section figcaption { border-top: 1.4px solid var(--peat); margin-top: -4.2%; padding-top: 0.8rem; background: var(--clay); position: relative; }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .draw path { stroke-dashoffset: 5; animation: draw linear both; animation-timeline: view(); animation-range: entry 30% cover 55%; } } } @keyframes draw { to { stroke-dashoffset: 0; } }
+.pj-body { padding: clamp(5rem, 14vh, 9rem) var(--g); margin-left: 41.6%; display: grid; gap: 1.4rem; max-width: 44rem; }
+.pj-view { display: grid; grid-template-columns: 3fr 1fr; gap: 2rem; align-items: end; margin-bottom: clamp(4rem, 12vh, 8rem); } .pj-view > div { position: relative; aspect-ratio: 1.5; overflow: hidden; } .pj-view figcaption { padding-right: var(--g); } .pj-view.alt { grid-template-columns: 1fr 2.2fr; } .pj-view.alt > div { order: 2; } .pj-view.alt figcaption { padding: 0 0 0 var(--g); }
+.pj-next { position: relative; display: block; text-decoration: none; padding: clamp(5rem, 14vh, 9rem) var(--g) 0; background: var(--lichen); color: #fffaf0; overflow: clip; } .pj-next { background: #4f5538; } .pj-next strong { display: block; font-weight: 300; letter-spacing: -0.022em; font-size: clamp(3rem, 9.6vw, 11.5rem); line-height: 0.95; } .pj-next .sec { width: 100%; height: auto; stroke: #fffaf0; margin-top: 2rem; margin-bottom: -4.5%; }
+
+.studio { padding-top: 5rem; } .studio h1 { font-size: clamp(3.2rem, 9.4vw, 11.5rem); line-height: 0.9; padding: 0 var(--g) 3.5rem; } .studio-img { position: relative; height: 82svh; margin-right: 16.6%; }
+.seasons { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5rem 1.5rem; padding: 0 var(--g) clamp(6rem, 18vh, 12rem); } .seasons li { grid-column: span 5; } .seasons li:nth-child(2) { grid-column: 7 / 12; margin-top: 9rem; } .seasons li:nth-child(3) { grid-column: 2 / 7; } .seasons li:nth-child(4) { grid-column: 8 / 13; margin-top: 9rem; } .seasons h2 { font-size: clamp(2.6rem, 6vw, 6.6rem); margin-bottom: 1rem; }
+.studio-end { background: var(--iron); color: var(--lime); padding: clamp(5rem, 16vh, 10rem) var(--g); display: grid; gap: 1.6rem; justify-items: start; } .studio-end p { font-size: clamp(1.7rem, 3.2vw, 3.4rem); font-weight: 350; line-height: 1.15; max-width: 22em; } .studio-end a:first-of-type { background: var(--lime); color: var(--peat); padding: 0.9rem 1.6rem; border-radius: 99px; text-decoration: none; }
+
+.ground-floor { background: var(--peat); color: var(--lime); padding: 4rem var(--g) 5rem; } .ground-floor p { max-width: 30em; }
+::view-transition-group(.settle) { animation-duration: 850ms; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); } ::view-transition-old(.settle), ::view-transition-new(.settle) { height: 100%; object-fit: cover; }
+
+.ls-hint, .ff-only-small, .ls-by { display: none; }
+@media (max-width: 900px), (pointer: coarse) {
+  .ls-hint { display: block; font-weight: 600; margin-top: 0.8rem; }
+  .ls { margin-top: 0; } .ls-track { height: auto; min-height: 0; padding-top: 2.5rem; padding-bottom: 9.5rem; } .ls-ground { height: 9.5rem; } .ls-view .sec { display: none; } .ls-intro { width: min(78vw, 40rem); padding-bottom: 1.8rem; margin-right: 0; }
+}
+@media (max-width: 900px) {
+  .ff-only-wide { display: none; } .ff-only-small { display: block; } .ff-nav ul { gap: 0 1.2rem; flex-wrap: nowrap; white-space: nowrap; } .ff-nav { font-size: 1.05rem; gap: 1rem; } .ff-logo { font-size: 1.4rem; }
+  .p0 .ls-view { width: 82vw; height: 56svh; } .p1 .ls-view { width: 68vw; height: 60svh; } .p2 .ls-view { width: 84vw; height: 42svh; } .p3 .ls-view { width: 86vw; height: 58svh; } .ls-plot h2 { font-size: 1.9rem; } .ls-plot h2 + p, .p1 h2 + p { top: calc(100% + 3.6rem); left: 0; right: auto; text-align: left; width: 100%; max-width: none; }
+  .mats { flex-direction: column; height: 135svh; } .pj header { padding-top: 2rem; } .pj-hero, .pj-3 .pj-hero { height: 62svh; } .pj-body { margin-left: 10%; } .pj-view, .pj-view.alt { grid-template-columns: 1fr; } .pj-view.alt > div { order: 0; } .pj-view figcaption, .pj-view.alt figcaption { padding: 0 var(--g); }
+  .studio { padding-top: 2rem; } .studio-img { height: 56svh; margin-right: 0; } .seasons li, .seasons li:nth-child(n) { grid-column: 1 / -1; margin: 0; } .seasons { grid-template-columns: 1fr; gap: 3rem; } .seasons li:nth-child(even) { padding-left: 18%; }
+}
+@media (max-width: 600px) { .ff-by { display: none; } .ls-by { display: block; padding: 0.2rem var(--g) 0; font-size: 1.05rem; } .ls-by a { display: inline-block; padding: 0.3rem 0; } .ff-nav { gap: 0.6rem; } .ff-nav ul { gap: 0 1.1rem; } }
+@media (max-width: 380px) { .ls-plot h2 { font-size: 1.7rem; } .pj h1, .studio h1 { font-size: 2.9rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; } }
+@media (prefers-reduced-motion: reduce) and (min-width: 901px) { .ls { margin-top: 0; overflow: visible !important; } .ls-track { display: grid; grid-template-columns: 1fr 1fr; gap: 9rem 4vw; width: auto; height: auto; min-height: 0; align-items: end; padding-block: 3rem 7rem; } .ls-intro { grid-column: 1 / -1; width: auto; margin: 0; padding: 0; } .ls-plot.ls-plot { margin: 0; } .ls-plot.ls-plot .ls-view { width: 100%; height: 56svh; } .ls-hint, .ls-ground, .ls-view .sec { display: none; } .ls-plot.ls-plot :is(h2, h2 + p) { color: inherit; } }

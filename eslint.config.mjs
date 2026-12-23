@@ -1,9 +1,8 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
+import next from "eslint-config-next/core-web-vitals";
+import ts from "eslint-config-next/typescript";
 
-export default defineConfig([
-  ...nextVitals,
-  ...nextTs,
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
-]);
+const config = [...next, ...ts, {
+    // Each showcase has its own root layout, so links between sites must load a new document. <Link> cannot do that.
+    rules: { "@next/next/no-html-link-for-pages": "off" },
+  }, { ignores: [".next/**", "next-env.d.ts"] }];
+export default config;
