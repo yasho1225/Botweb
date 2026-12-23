@@ -1,6 +1,6 @@
 /**
  * A field of grain. Dark grains lie combed across the whole window, and a few thousand cream ones pour into whatever the page
- * is saying: the headline, a time, four plates, a clock, an address. A pointer or finger moves through them like a hand.
+ * is saying: a time, four plates, a clock, an address. A pointer or finger moves through them like a hand.
  * Nothing here carries meaning on its own. Every word it spells is also real text in the page.
  */
 const VERT = `#version 300 es
@@ -116,7 +116,7 @@ export function grain(canvas: HTMLCanvasElement, root: HTMLElement, still: boole
   // Three pools of grain, one after the other in every array: the field, the cream, the yolk.
   let F = 0, C = 0, Y = 0, N = 0;
   let homeX: Float32Array, homeY: Float32Array, homeA: Float32Array, offX: Float32Array, offY: Float32Array, velX: Float32Array, velY: Float32Array, turn: Float32Array, hold: Float32Array, pull: Float32Array, own: Float32Array, data: Float32Array;
-  let w = 0, h = 0, ratio = 1, limit = 2, thin = 1, tile = 0, size = 10, want = 10, dim = 1;
+  let w = 0, h = 0, ratio = 1, limit = 2, thin = 1, tile = 0, size = 10, want = 10;
   let shapes: Shape[] = [], shown: Shape | null = null, say: Say = { people: 1, bringing: [], hours: [0, 0] };
   let frame = 0, last = 0, slow = 0, stopped = false, begun = false;
   const hand = { x: -999, y: -999, px: -999, py: -999, live: false }, bursts: [number, number][] = [];
@@ -162,7 +162,7 @@ export function grain(canvas: HTMLCanvasElement, root: HTMLElement, still: boole
       const box = el.getBoundingClientRect(), name = el.dataset.pour!;
       if (!box.width) continue;
       const cx = box.left + box.width / 2, cy = box.top + down + box.height / 2;
-      if (name === "words" || name === "time" || name === "sign") {
+      if (name === "time" || name === "sign") {
         const { spots, gap } = spell(words(el), C + (name === "time" ? 0 : Y));
         let yolk: Spot[] = [], cream = spots;
         if (name === "time") {
@@ -233,9 +233,8 @@ export function grain(canvas: HTMLCanvasElement, root: HTMLElement, still: boole
     gl.bindBuffer(gl.ARRAY_BUFFER, moving); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform2f(u.res, w, h); gl.uniform1f(u.size, size); gl.uniform1f(u.field, w < 700 ? 13 : 16.5);
-    // The field quiets down behind the parts of the page people read.
-    dim = 1 - Math.min(1, Math.max(0, down / (h * 0.7))) * 0.62;
-    gl.uniform1f(u.dim, dim); gl.uniform1f(u.shade, 0); gl.uniform1f(u.pad, 0.8); gl.uniform2f(u.shift, 0, 0);
+    // The field stays quiet behind the parts of the page people read.
+    gl.uniform1f(u.dim, 0.38); gl.uniform1f(u.shade, 0); gl.uniform1f(u.pad, 0.8); gl.uniform2f(u.shift, 0, 0);
     aim(0); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, F);
     aim(F); gl.uniform1f(u.shade, 0.55); gl.uniform1f(u.pad, size * 0.16); gl.uniform2f(u.shift, size * 0.1, size * 0.24); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, C + Y);
     gl.uniform1f(u.shade, 0); gl.uniform1f(u.pad, 0.8); gl.uniform2f(u.shift, 0, 0); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, C + Y);
@@ -280,7 +279,9 @@ export function grain(canvas: HTMLCanvasElement, root: HTMLElement, still: boole
     draw();
     if (busy || hand.live || bursts.length) wake();
   };
-  const wake = () => { if (!frame && !still && !stopped && begun && !document.hidden) { if (performance.now() - last > 100) last = performance.now() - 16; frame = requestAnimationFrame(tick); } };
+  /** While the lamp scene fills the window there is no grain to be seen, so none is moved. */
+  const hidden = () => root.querySelector(".top")!.getBoundingClientRect().bottom >= innerHeight;
+  const wake = () => { if (!frame && !hidden() && !still && !stopped && begun && !document.hidden) { if (performance.now() - last > 100) last = performance.now() - 16; frame = requestAnimationFrame(tick); } };
 
   const fit = () => {
     w = root.clientWidth; h = canvas.clientHeight;
@@ -301,7 +302,7 @@ export function grain(canvas: HTMLCanvasElement, root: HTMLElement, still: boole
     ["touchmove", (e: TouchEvent) => move(e.touches[0].clientX, e.touches[0].clientY)],
     ["pointerdown", (e: PointerEvent) => { if (!(e.target as Element).closest?.("a, button, label, input")) { bursts.push([e.clientX, e.clientY]); wake(); } }],
   ];
-  const scroll = () => { if (!begun) return; choose(); if (!frame) { draw(); wake(); } };
+  const scroll = () => { if (!begun || hidden()) return; choose(); if (!frame) { draw(); requestAnimationFrame(draw); wake(); } };
   const lost = (e: Event) => { e.preventDefault(); stopped = true; delete root.dataset.grain; };
   const watch = new ResizeObserver(resize);
   for (const [n, f] of listen) window.addEventListener(n, f as EventListener, { passive: true });
@@ -310,19 +311,6 @@ export function grain(canvas: HTMLCanvasElement, root: HTMLElement, still: boole
   document.fonts.ready.then(() => {
     if (stopped) return;
     begun = true; watch.observe(root); resize(); ready();
-    if (still || scrollY > h * 0.3) return;
-    // One hand goes through the words, so people see they can. It takes under two seconds and never repeats.
-    const box = shapes[0], start = performance.now() + 700, x0 = w * 0.96, x1 = -80;
-    let seen = false;
-    const guide = () => {
-      if (stopped || seen || scrollY > 40) return;
-      const t = (performance.now() - start) / 950;
-      if (t >= 1) return;
-      if (t > 0) { const e = t * t * (3 - 2 * t); move(x0 + (x1 - x0) * e, box.top + (box.bottom - box.top) * (0.3 + 0.42 * e + 0.12 * Math.sin(e * 5))); }
-      requestAnimationFrame(guide);
-    };
-    window.addEventListener("pointermove", () => { seen = true; }, { once: true, passive: true });
-    requestAnimationFrame(guide);
   });
 
   return {
