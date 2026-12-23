@@ -13,7 +13,7 @@ export const generateStaticParams = () => shoes.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const s = shoes.find((x) => x.slug === slug);
-  return s ? { title: s.name, description: `${s.line} A fictional shoe from a concept brand.`, alternates: { canonical: `/outpace/shoes/${slug}` }, openGraph: { title: s.name, description: s.line, images: [`/outpace/${s.img}-side.webp`] } } : {};
+  return s ? { title: s.name, description: `${s.line} A fictional shoe from a concept brand.`, alternates: { canonical: `/outpace/shoes/${slug}` }, openGraph: { title: s.name, description: s.line, images: [`/outpace/${s.photo}.webp`] } } : {};
 }
 
 export default async function Page({ params }: Props) {
@@ -22,21 +22,16 @@ export default async function Page({ params }: Props) {
   if (i < 0) notFound();
   const s = shoes[i], next = shoes[(i + 1) % shoes.length];
   return (
-    <article className="shoe" style={{ "--bg": s.bg, "--ac": s.accent, color: s.ink } as React.CSSProperties}>
+    <article>
       <section className="shoe-top">
-        <div className="shoe-name"><a target="_top" href="/work/outpace" className="oh-by">Concept by BotWeb</a><h1>{s.name}</h1></div>
-        <div className="shoe-img"><ViewTransition name={`shoe-${s.slug}`} share="sprint" default="none"><Image src={`/outpace/${s.img}-side.webp`} alt={`Side view of the ${s.name} running shoe.`} width={1400} height={803} priority sizes="(max-width: 800px) 100vw, 74vw" /></ViewTransition></div>
-        <div className="shoe-say"><p>{s.line}</p><Buy shoe={s} /></div>
+        <div className="shoe-img"><ViewTransition name={`shoe-${s.slug}`} share="sprint" default="none"><Image src={`/outpace/${s.photo}.webp`} alt={s.alt} width={s.w} height={s.h} priority style={{ objectPosition: s.pos }} sizes="100vw" /></ViewTransition></div>
+        <div className="shoe-say"><p>{s.job}<a target="_top" href="/work/outpace" className="by">Concept by BotWeb</a></p><h1>{s.name}</h1><p className="shoe-line">{s.line}</p><Buy shoe={s} /></div>
       </section>
-      <section className="shoe-body">
+      <section className="shoe-body" aria-label={`About ${s.name}`}>
         <p>{s.story}</p>
         <dl>{s.facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
       </section>
-      <section className="shoe-under">
-        <Image src={`/outpace/${s.sole ? `${s.img}-sole` : `${s.img}-hero`}.webp`} alt={s.sole ? `The tread of the ${s.name}.` : `The ${s.name} tilted forward, showing its flat sole.`} width={1400} height={s.sole ? 900 : 1027} sizes="(max-width: 800px) 110vw, 64vw" />
-        <div><h2>Underneath</h2><p>{s.under}</p></div>
-      </section>
-      <Link href={`/outpace/shoes/${next.slug}`} className="shoe-next" style={{ background: next.bg }}><span>Next<strong>{next.name}</strong></span><Image src={`/outpace/${next.img}-side.webp`} alt="" width={1400} height={803} sizes="50vw" /></Link>
+      <Link href={`/outpace/shoes/${next.slug}`} className="lane shoe-next"><Image src={`/outpace/${next.photo}.webp`} alt="" width={next.w} height={next.h} style={{ objectPosition: next.pos }} sizes="100vw" /><div className="lane-say"><p>Next: {next.job.toLowerCase()}</p><h2>{next.name}</h2></div></Link>
     </article>
   );
 }

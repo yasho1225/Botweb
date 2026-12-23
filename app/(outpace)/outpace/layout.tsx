@@ -8,15 +8,15 @@ import "./outpace.css";
 
 const anybody = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-anybody", display: "swap" });
 const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", display: "swap" });
-const description = "A fictional running brand with shoes you can turn, take apart and match to your pace. A concept website designed and built by BotWeb.";
+const description = "A fictional running brand. Set your pace, see your finish times and find the shoe that fits the run. A concept website designed and built by BotWeb.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Outpace, running shoes you can take apart (concept)", template: "%s | Outpace (concept)" },
+  title: { default: "Outpace, go before you’re ready (concept)", template: "%s | Outpace (concept)" },
   description,
-  openGraph: { title: "Outpace", description, siteName: "BotWeb concept projects", images: ["/outpace/racer-hero.webp"] },
+  openGraph: { title: "Outpace", description, siteName: "BotWeb concept projects", images: ["/outpace/dawn-road.webp"] },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#cfc6ff" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0b1015" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -29,8 +29,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <footer className="last">
           <p>Keep going.</p>
           <div>
-            <p>Outpace is a concept project by <a target="_top" href="/work/outpace">BotWeb</a>, a student group that builds websites for nonprofits and clubs. There is no such company, the shoes are 3D models we made, and nothing here is for sale.</p>
-            <p>Pace times assume you hold the same speed all the way. Nobody does.</p>
+            <p>Outpace is a concept project by <a target="_top" href="/work/outpace">BotWeb</a>, a student group that builds websites for nonprofits and clubs. There is no such company, no such shoes, and nothing here is for sale.</p>
+            <p>The photographs are real runs by people who have nothing to do with Outpace. They were taken by Lucas Favre, Felix Yu, Rhys Wang, Lucas Canino, Daniel Dan and Lucas van Oort, and shared on Unsplash.</p>
+            <p>Finish times assume you hold the same speed all the way. Nobody does.</p>
           </div>
         </footer>
         <ReturnTab slug="outpace" />

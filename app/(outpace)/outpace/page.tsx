@@ -1,8 +1,6 @@
-import { Apart } from "@/components/outpace/apart";
 import { OutHero } from "@/components/outpace/hero";
 import { Lanes } from "@/components/outpace/lanes";
-import { Lap } from "@/components/outpace/lap";
-import { Spin } from "@/components/outpace/spin";
+import { Pace } from "@/components/outpace/pace";
 
 export const metadata = { alternates: { canonical: "/outpace" } };
 
@@ -10,10 +8,8 @@ export default function Page() {
   return (
     <>
       <OutHero />
+      <Pace />
       <Lanes />
-      <Spin />
-      <Apart />
-      <Lap />
     </>
   );
 }

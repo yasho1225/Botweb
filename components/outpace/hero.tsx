@@ -8,22 +8,25 @@ import { useRef } from "react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-/** One word, one shoe. It lands once, then leans forward as you scroll away. */
+/** A real wet road at first light, with the line painted on it. Scrolling runs you over the paint, toward the runner. */
 export function OutHero() {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from(".oh-in", { xPercent: -16, rotate: -8, autoAlpha: 0, duration: 0.9, ease: "power3.out" });
-      gsap.to(".oh-shoe", { yPercent: 9, rotate: 7, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } });
+      const at = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
+      gsap.from(".oh-paint", { yPercent: -55, autoAlpha: 0, duration: 1.1, ease: "power3.out" });
+      gsap.to(".oh-line", { yPercent: 60, ease: "none", scrollTrigger: at });
+      gsap.to(".oh-say", { autoAlpha: 0, ease: "none", scrollTrigger: { ...at, end: "32% top" } });
+      gsap.to(".oh-photo", { scale: 1.16, ease: "none", scrollTrigger: at });
     });
     return () => mm.revert();
   }, { scope: root });
   return (
     <section ref={root} className="oh">
-      <h1>Outpace</h1>
-      <div className="oh-shoe"><div className="oh-in"><Image src="/outpace/racer-hero.webp" alt="An orange running shoe with a sculpted white and lilac sole, tilted as if mid-stride." width={1400} height={1027} priority sizes="(max-width: 900px) 110vw, 62vw" /></div></div>
-      <div className="oh-say"><a target="_top" href="/work/outpace" className="oh-by">Concept by BotWeb</a><p>Go before you’re ready.</p><a href="#shoes" className="kick">See the shoes</a></div>
+      <div className="oh-photo"><Image src="/outpace/dawn-road.webp" alt="Someone running alone down a wet road at first light, their back to a low orange sky." width={2600} height={1823} priority quality={82} sizes="(max-width: 900px) 170vh, 116vw" /></div>
+      <div className="oh-road"><div className="oh-tilt"><div className="oh-line"><h1 className="oh-paint">Go before <span>you’re ready.</span></h1></div></div></div>
+      <div className="oh-say"><p>Running shoes for three kinds of run.</p><a href="#pace" className="kick">Find your pace</a><a target="_top" href="/work/outpace" className="by">Concept by BotWeb</a></div>
     </section>
   );
 }

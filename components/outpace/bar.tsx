@@ -45,7 +45,7 @@ export function Bar() {
                   if (!s) return null;
                   return (
                     <li key={i.slug + i.size}>
-                      <span className="bag-img" style={{ background: s.bg }}><Image src={`/outpace/${s.img}-side.webp`} alt="" width={1400} height={803} sizes="160px" /></span>
+                      <Image className="bag-img" src={`/outpace/${s.photo}.webp`} alt="" width={s.w} height={s.h} sizes="160px" style={{ objectPosition: s.pos }} />
                       <span><strong>{s.name}</strong>US {i.size}</span>
                       <span className="bag-q"><button type="button" aria-label={`One less ${s.name}, size ${i.size}`} onClick={() => changeQty(i.slug, i.size, -1)}>−</button><span aria-live="polite">{i.qty}</span><button type="button" disabled={i.qty >= 9} aria-label={`One more ${s.name}, size ${i.size}`} onClick={() => changeQty(i.slug, i.size, 1)}>+</button></span>
                     </li>
