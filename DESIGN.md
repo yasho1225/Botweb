@@ -4,10 +4,10 @@
 
 Student clubs and small nonprofits already have a design tradition: the flyer on the noticeboard with tear-off tabs. BotWeb is that, taken seriously.
 
-- **Color:** four papers only. Blue `#74c0ff` and gold `#ffc629`, with bond `#f3f4f6` and true black. In order: the lake (blue night, gold morning), blue, gold, black, gold, blue, black. The concept sites keep their own colors. No gradients, blur or glow outside the lake.
+- **Color:** four papers only. Blue `#74c0ff` and gold `#ffc629`, with bond `#f3f4f6` and true black. In order: the lake (night, then sunrise), blue, gold, black, gold, blue, black. The concept sites keep their own colors. No gradients, blur or glow outside the lake.
 - **Type:** Dela Gothic One for headlines, Atkinson Hyperlegible Next for everything else.
 - **Shape:** paper has square corners.
-- **Opening:** the slogan is "We build websites. You build impact.", and the scene acts it out. A website touches a still lake at night, and the ring that leaves it carries the morning, and the neighbors, outward (`components/botweb/lake.ts`). Ripples follow the pointer, scrolling spreads the morning, and the water settles and stops drawing when nobody touches it. Effects from React Bits live in `components/react-bits`. Tear-off tabs carry the email copy strip and the "Back to BotWeb" tab.
+- **Opening:** the slogan is "We build websites. You build impact.", and the scene acts it out with real photographs. Five people sit by a dark lake, and a website lights up on a sheet between two pines. Scrolling changes the website, and its light changes the water and the coats. Then the sun comes up, the sheet goes, and the people are still there (`components/botweb/lake.ts`). Night is the same photograph as morning, graded down in the shader. Ripples follow the pointer, and the drawing stops when nobody touches it. Nothing in this scene is rendered or generated. Effects from React Bits live in `components/react-bits`. Tear-off tabs carry the email copy strip and the "Back to BotWeb" tab.
 - **Voice:** plain, warm and confident. Groups we work with are partners with a story, never charity cases. Say what BotWeb does first. Mention cost once, as a fact. Never lead with "free" and never plead. Never invent clients, results or numbers.
 - **Order:** the slogan, why it matters to a nonprofit, how we build a site in four steps, example websites, questions, then "Tell us your story". Do not advertise AI chatbots.
 

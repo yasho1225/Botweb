@@ -64,19 +64,20 @@
 @media (hover: hover) and (pointer: fine) { .menu li a:hover { transform: translateX(0.28em); } .menu ul:hover a:not(:hover) { opacity: 0.35; } }
 
 /* Lake ------------------------------------------------------------------- */
-/* A website touches a still lake at night, and the ring that leaves it carries the morning outward. --ink turns from white to black as the sky does. */
-.lake { --ink: #fff; position: relative; height: 270svh; background: #0b2a63; color: var(--ink); }
-.lake-pin { position: sticky; top: 0; height: 100svh; min-height: 21rem; overflow: clip; background: linear-gradient(#0c2c68, #2f6bb8 56%, #0a2456 57%, #061a42); }
+/* A real lake at night, a website on a sheet between the pines, and people watching it. --ink turns from white to black as the sky gets light. */
+.lake { --ink: #fff; position: relative; height: 330svh; background: #05080f; color: var(--ink); }
+.lake-pin { position: sticky; top: 0; height: 100svh; min-height: 21rem; overflow: clip; background: linear-gradient(#15294a, #1c3357 45%, #0a1222 62%, #03060c); }
 .lake canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms; } .lake canvas[data-ready] { opacity: 1; }
-.lake-copy { position: absolute; inset: 0; padding: clamp(5.6rem, 13svh, 8.5rem) var(--gutter) clamp(1.8rem, 5.5svh, 3.6rem); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; pointer-events: none; }
-.lake h1 { font-size: min(6.7vw, 12.5svh); line-height: 0.98; text-wrap: nowrap; } .lake h1 span { display: block; }
-.lake-card { pointer-events: auto; background: #fff; color: #000; padding: clamp(1.1rem, 2.6svh, 1.7rem) clamp(1.2rem, 1.9vw, 1.9rem) clamp(1.2rem, 2.8svh, 1.9rem); }
-.lake-card p { font-size: min(clamp(1.2rem, 1.55vw, 1.7rem), 4svh); line-height: 1.35; font-weight: 700; width: 17.6em; max-width: 100%; margin-bottom: clamp(0.9rem, 2.2svh, 1.3rem); }
-.lake .btn { background: var(--gold); color: #000; min-height: 3.5rem; padding-inline: 1.9rem; font-size: 1.12em; } @media (hover: hover) and (pointer: fine) { .lake .btn:hover { background: #000; color: #fff; } }
+.lake-pin::after { content: ""; position: absolute; inset: auto 0 0; height: 52svh; background: radial-gradient(ellipse 60% 100% at 8% 100%, rgb(2 5 11 / 0.94) 28%, rgb(2 5 11 / 0.72) 58%, transparent); pointer-events: none; }
+.lake-copy { position: absolute; z-index: 1; inset: 0; padding: clamp(5.4rem, 11.5svh, 7.6rem) var(--gutter) clamp(1.8rem, 5svh, 3.4rem); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+.lake h1 { font-size: min(6.1vw, 11svh); line-height: 0.98; text-wrap: nowrap; } .lake h1 span { display: block; }
+.lake-card { position: relative; pointer-events: auto; color: #fff; } .lake-card > * { position: relative; }
+.lake-card p { font-size: min(clamp(1.2rem, 1.6vw, 1.75rem), 4svh); line-height: 1.35; font-weight: 700; width: 17.6em; max-width: 100%; margin-bottom: clamp(0.9rem, 2.4svh, 1.4rem); }
+.lake .btn { background: var(--gold); color: #000; min-height: 3.5rem; padding-inline: 1.9rem; font-size: 1.12em; } @media (hover: hover) and (pointer: fine) { .lake .btn:hover { background: #fff; } }
 .magnet, .magnet > span { display: inline-block; } .magnet > span { transition: transform 260ms var(--out); }
-@media (max-aspect-ratio: 1/1) { .lake { height: 230svh; } .lake h1 { font-size: min(13.4vw, 7.4svh); text-wrap: balance; } .lake-copy { padding-top: clamp(5.2rem, 11.5svh, 8.5rem); padding-bottom: clamp(1rem, 2.4svh, 1.8rem); } .lake-card { width: 100%; } .lake-card p { width: auto; } }
-@media (max-aspect-ratio: 1/1) and (max-height: 740px) { .lake h1 { font-size: min(12.4vw, 6.6svh); } .lake-copy { padding-top: 5rem; padding-bottom: 0.8rem; } .lake-card { padding: 0.9rem 1rem 1rem; } .lake-card p { font-size: 1.08rem; margin-bottom: 0.7rem; } .lake .btn { min-height: 3rem; } }
-@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .lake h1 { font-size: min(6vw, 11svh); } .lake-copy { padding-top: 4.9rem; padding-bottom: 1rem; } .lake-card { padding: 0.8rem 1rem; } .lake-card p { font-size: 1rem; margin-bottom: 0.6rem; } .lake .btn { min-height: 2.75rem; font-size: 1rem; } }
+@media (max-aspect-ratio: 1/1) { .lake { height: 290svh; } .lake h1 { font-size: min(13.4vw, 7.2svh); text-wrap: balance; } .lake-copy { padding-top: clamp(5rem, 10.5svh, 8.5rem); padding-bottom: clamp(1.2rem, 3svh, 2.2rem); } .lake-card p { width: auto; max-width: 21em; } .lake-pin::after { content: none; } .lake-card::before { content: ""; position: absolute; inset: -4.5rem -100vw -20rem; background: linear-gradient(transparent, #02050b 5rem); } }
+@media (max-aspect-ratio: 1/1) and (max-height: 740px) { .lake h1 { font-size: min(12.4vw, 6.6svh); } .lake-copy { padding-top: 5rem; padding-bottom: 1rem; } .lake-card p { font-size: 1.08rem; margin-bottom: 0.8rem; } .lake .btn { min-height: 3rem; } }
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .lake h1 { font-size: min(5.3vw, 11svh); } .lake-copy { padding-top: 4.7rem; padding-bottom: 1rem; } .lake-card p { font-size: 1rem; width: 15em; margin-bottom: 0.6rem; } .lake .btn { min-height: 2.75rem; font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { .lake { height: auto; } .lake-pin { position: relative; } }
 
 /* Mission ---------------------------------------------------------------- */
