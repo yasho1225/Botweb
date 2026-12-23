@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { field, type Field } from "./field";
 
 /** What the page wants to see. Pages come and go; the field stays, so going from one to the next moves pins, not pages. */
-const world: { form: number; turn: number; api: Field | null; measure: () => void } = { form: 0, turn: 0, api: null, measure: () => {} };
+const world: { form: number; turn: number; api: Field | null; measure: () => void; see: () => void } = { form: 0, turn: 0, api: null, measure: () => {}, see: () => {} };
 
 export function look(form: number, turn = 0) {
   world.form = form; world.turn = turn;
@@ -42,9 +42,17 @@ export function World() {
     };
     start();
     const cover = () => {
-      const now = (document.querySelector("[data-cover]")?.getBoundingClientRect().top ?? innerHeight) <= 0;
-      if (now !== covered) { covered = now; world.api?.pause(now); document.documentElement.toggleAttribute("data-covered", now); }
+      const under = (document.querySelector("[data-cover]")?.getBoundingClientRect().top ?? innerHeight) <= 0;
+      // The opening has a canvas of its own. The pins wait until it is on its way out.
+      const lid = document.querySelector(".minute")?.getBoundingClientRect().bottom ?? 0, now = under || lid > innerHeight * 0.62;
+      if (now !== covered) { covered = now; world.api?.pause(now); }
+      document.documentElement.toggleAttribute("data-covered", under);
+      // The menu leaves with the opening and comes back in the field, which has to sink for it.
+      const root = document.documentElement, opening = lid > innerHeight * 0.06;
+      if (opening !== root.hasAttribute("data-opening")) { root.toggleAttribute("data-opening", opening); makeRoom(); }
     };
+    world.see = () => { covered = false; world.api?.pause(false); cover(); };
+    world.see();
     let wait = 0, x = -99, y = -99;
     const later = () => { clearTimeout(wait); wait = window.setTimeout(world.measure, 60); };
     const move = (e: PointerEvent) => {
@@ -64,7 +72,7 @@ export function World() {
     };
   }, []);
 
-  useEffect(() => { makeRoom(); document.documentElement.removeAttribute("data-covered"); world.api?.pause(false); }, [path]);
+  useEffect(() => { makeRoom(); world.see(); }, [path]);
 
   return <canvas ref={canvas} className="field" data-state={state} aria-hidden />;
 }

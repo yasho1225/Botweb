@@ -211,7 +211,11 @@ export function field(canvas: HTMLCanvasElement, start: number, still: boolean, 
     if (morph < 1 || breeze > 0.002 && forms[form].wind || restless > 0.0016 || moving()) wake();
   };
   const wake = () => { if (!frame && !still && !stopped && !paused) frame = requestAnimationFrame(tick); };
-  const stir = () => { if (still) { settle(1); draw(); return; } if (!frame) last = performance.now(); wake(); };
+  const stir = () => {
+    if (!still) { if (!frame) last = performance.now(); wake(); return; }
+    // With no motion, one picture covers everything that changed at once.
+    if (!frame) frame = requestAnimationFrame(() => { frame = 0; if (!stopped) { settle(1); draw(); } });
+  };
 
   /** Wide screens keep the building beside the words. Tall ones put it in the biggest gap between them. */
   const aim = () => {
@@ -228,7 +232,7 @@ export function field(canvas: HTMLCanvasElement, start: number, still: boolean, 
     w = box.width; h = box.height; ratio = Math.min(window.devicePixelRatio || 1, limit, Math.sqrt(3_200_000 / (w * h)));
     canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio);
     aim(); size = sizeGoal; cy = cyGoal;
-    survey(); if (still) settle(1); draw();
+    survey(); if (still) stir(); else draw();
   };
 
   const watch = new ResizeObserver(fit);
@@ -237,7 +241,7 @@ export function field(canvas: HTMLCanvasElement, start: number, still: boolean, 
   plan();
   for (let i = 0; i < N * N; i++) old[i] = still ? goal[i] : 0;
   breeze = forms[form].wind && !still ? 1 : 0;
-  watch.observe(canvas); fit(); settle(still ? 1 : 0.001); draw(); ready(); stir();
+  watch.observe(canvas); fit(); if (!still) { settle(0.001); draw(); } ready(); stir();
 
   return {
     show(n) {
@@ -248,7 +252,7 @@ export function field(canvas: HTMLCanvasElement, start: number, still: boolean, 
       stir();
     },
     turn(d) { if (d === extra) return; extra = d; angleGoal = forms[form].from + d; if (still) { angle = angleGoal; survey(); } stir(); },
-    press(b) { boxes = b; aim(); if (fresh || still) { size = sizeGoal; cy = cyGoal; } survey(); if (fresh) { fresh = false; hollow.set(hollowGoal); roof.set(roofGoal); settle(0.001); draw(); } stir(); },
+    press(b) { boxes = b; aim(); if (fresh || still) { size = sizeGoal; cy = cyGoal; } survey(); if (fresh) { fresh = false; hollow.set(hollowGoal); roof.set(roofGoal); if (!still) { settle(0.001); draw(); } } stir(); },
     touch(px, py, weight) {
       if (still || !w) return;
       const [c, s] = spin(), rx = (px - cx) / size, rz = (py - cy) / size / Math.sin(TILT);
@@ -256,7 +260,7 @@ export function field(canvas: HTMLCanvasElement, start: number, still: boolean, 
       if (forms[form].wind) breeze = Math.min(1.35, breeze + 0.05);
       stir();
     },
-    pause(on) { paused = on; if (!on) stir(); else { cancelAnimationFrame(frame); frame = 0; } },
+    pause(on) { paused = on; if (still) return; if (!on) stir(); else { cancelAnimationFrame(frame); frame = 0; } },
     stop() { stopped = true; cancelAnimationFrame(frame); watch.disconnect(); canvas.removeEventListener("webglcontextlost", lost); },
   };
 }
