@@ -20,11 +20,11 @@ a { color: inherit; text-underline-offset: 0.2em; } button { font: inherit; colo
 .dark { position: relative; height: 100svh; min-height: 34rem; overflow: clip; --x: 50vw; --y: 45vh; --f: 1; touch-action: pan-y; --lampmask: radial-gradient(circle calc(max(27vw, 13rem) * var(--f)) at var(--x) var(--y), #000 12%, rgb(0 0 0 / 0.55) 48%, rgb(0 0 0 / 0.08) 100%); }
 .dark-img { object-fit: cover; mask-image: var(--lampmask); -webkit-mask-image: var(--lampmask); }
 .dark h1 { position: absolute; inset: 0; font-size: clamp(6.5rem, 30.5vw, 40rem); line-height: 0.62; letter-spacing: -0.05em; white-space: nowrap; pointer-events: none; }
-.dark h1 span { position: absolute; left: 50%; bottom: 0.36em; transform: translateX(-50%); } .dark h1 .gh { color: transparent; -webkit-text-stroke: 1px rgb(241 241 239 / 0.3); }
+.dark h1 span { position: absolute; left: 50%; bottom: 0.36em; transform: translateX(-50%); } .dark h1 .gh { color: transparent; -webkit-text-stroke: 1px rgb(241 241 239 / 0.55); }
 .dark h1 .lit { left: 0; right: 0; top: 0; bottom: 0; transform: none; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 0.36em; mask-image: var(--lampmask); -webkit-mask-image: var(--lampmask); mix-blend-mode: difference; }
 .dark[data-on] :is(.dark-img, .lit) { mask-image: none; -webkit-mask-image: none; } .dark[data-on] .gh { display: none; }
-.dark-foot { position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); bottom: calc(var(--g) * 0.72); display: flex; gap: 0.4rem 2.5rem; align-items: end; flex-wrap: wrap; justify-content: center; text-align: center; }
-.dark-foot p { display: none; } .dark-foot button { min-height: 2.75rem; text-decoration: underline; text-underline-offset: 0.2em; background: #000; padding: 0.3rem 1rem; }
+.dark-foot { position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); bottom: calc(var(--g) * 0.72); display: flex; gap: 0; align-items: center; flex-wrap: wrap; justify-content: center; text-align: center; }
+.dark-foot p { background: #000; padding: 0.3rem 1rem; min-height: 2.75rem; display: grid; place-items: center; } .dark-foot button { min-height: 2.75rem; text-decoration: underline; text-underline-offset: 0.2em; background: #000; padding: 0.3rem 1rem; }
 
 .manifesto { padding: clamp(9rem, 30vh, 20rem) var(--g) clamp(8rem, 24vh, 16rem); display: grid; grid-template-columns: repeat(12, 1fr); gap: 4rem 1rem; }
 .mf-big { grid-column: 1 / 12; font-size: clamp(3.4rem, 12vw, 14.5rem); line-height: 0.8; text-indent: 1.4em; text-wrap: balance; } .mf-small { grid-column: 8 / 12; color: var(--dust); }
@@ -65,8 +65,10 @@ a { color: inherit; text-underline-offset: 0.2em; } button { font: inherit; colo
 
 ::view-transition-group(.burn) { animation-duration: 700ms; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); } ::view-transition-old(.burn), ::view-transition-new(.burn) { height: 100%; object-fit: cover; } ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 400ms; }
 
+@media (min-width: 801px) { .dark-foot { width: max-content; flex-wrap: nowrap; } }
+@media (min-width: 801px) and (max-width: 1100px) { .dark h1 span { bottom: 0.46em; } .dark h1 .lit { padding-bottom: 0.46em; bottom: 0; } }
 @media (max-width: 800px) {
-  .mf-big { grid-column: 1 / -1; text-indent: 0; } .mf-small { grid-column: 3 / -1; } .dark h1 { font-size: 31vw; } .ex-head h1 { bottom: 5.6rem; } .dark h1 .lit, .dark h1 span { padding-bottom: 1.2em; } .dark h1 .gh { bottom: 1.2em; padding: 0; } .dark-foot { bottom: 4.6rem; width: 100%; }
+  .mf-big { grid-column: 1 / -1; text-indent: 0; } .mf-small { grid-column: 3 / -1; } .dark h1 { font-size: 31vw; } .ex-head h1 { bottom: 5.6rem; } .dark h1 .lit, .dark h1 span { padding-bottom: 1.65em; } .dark h1 .gh { bottom: 1.65em; padding: 0; } .dark-foot { bottom: 4.6rem; width: 100%; }
   .rooms-wall::after { background: rgb(0 0 0 / 0.54); } .rooms-label { display: none; } .rooms-inline { display: block; margin-top: 1.4rem; padding: 0.3rem 0.6rem; background: #000; width: fit-content; max-width: 19rem; opacity: 0; transition: opacity 420ms; } .rooms li[data-on] .rooms-inline { opacity: 1; } .rooms li { padding: 13svh 0; } .night input { width: calc(100% - 2.2rem); } .rooms ol { max-width: 100%; }
   .ex-wall dl { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; } .ex-lead { grid-column: 1 / -1; } .ex-text { margin-left: 18%; } .night { grid-template-columns: 1fr; } .night .plan { grid-column: 1; grid-row: auto; } .visit-notes { grid-template-columns: 1fr; }
   .colophon-name { grid-column: 1 / -1; margin-bottom: 3rem; } .colophon p:last-child { grid-column: 1 / -1; } .plan text { font-size: 80px; }

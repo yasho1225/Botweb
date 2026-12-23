@@ -13,8 +13,8 @@ export default function Home() {
       <Hero />
       <Mission />
       <Process />
-      <Work />
       <Questions />
+      <Work />
       <Contact />
     </>
   );

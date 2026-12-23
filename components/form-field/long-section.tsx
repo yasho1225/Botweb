@@ -49,7 +49,6 @@ export function LongSection() {
     <section ref={root} className="ls" aria-label="Projects">
       <div className="ls-track">
         <div className="ls-intro">
-          <p className="ls-by"><a target="_top" href="/work/form-field">Concept by BotWeb</a></p>
           <h1>Buildings made from the ground they stand on.</h1>
           <p className="ls-hint">Swipe to walk the section <span aria-hidden>→</span></p>
           <p>We are a small studio of architects, soil scientists and one retired thatcher. Walk along the section to see four places.</p>

@@ -46,11 +46,12 @@ function Pantry() {
     <article className="ws ws-pantry" aria-labelledby="ws-pantry">
       <div className="ws-inner">
         <h3 id="ws-pantry">Elm Street Pantry</h3>
+        <Image src="/work/elm-street-pantry.webp" width={1440} height={900} sizes="(max-width: 800px) 95vw, 47vw" alt="The pantry’s website. The next opening day sits beside a large headline, above a shelf of groceries." className="ep-shot" />
         <div className="ep-shelf" aria-hidden>{shelf.map((id) => <Food key={id} id={id} />)}</div>
         <div className="ws-actions">
           <p>A one-page site for a food pantry, in English and Spanish. It says when you’re open, plans a visit and shows what the shelves need.</p>
           <p className="ws-for">For a real group, this could be the whole website.</p>
-          <div><EnterLink href="/examples/elm-street-pantry" color="#ffc629" from=".ws" className="ws-open">Open Elm Street Pantry</EnterLink></div>
+          <div><EnterLink href="/examples/elm-street-pantry" color="#ffc629" from=".ws" className="ws-open">Open the pantry</EnterLink><Link href="/work/elm-street-pantry" className="ws-how">How we designed it</Link></div>
         </div>
       </div>
     </article>
@@ -219,8 +220,8 @@ export function Work() {
   return (
     <section id="work" ref={root} className={near ? `work ${showcaseFonts}` : "work"} aria-labelledby="work-title">
       <div className="work-intro">
-        <h2 id="work-title" className="big">Five websites for organizations that don’t exist.</h2>
-        <p className="lede">A food pantry, a night museum, an architecture studio, a wildlife group and a running brand. We made them all up to show what we can do, and each one is a finished site you can walk around in. Yours would be just as much its own thing.</p>
+        <h2 id="work-title" className="big">Five finished websites to try.</h2>
+        <p className="lede">A food pantry, a night museum, an architecture studio, a wildlife group and a running brand. We made up the organizations to show what we can do, but the sites are real and you can walk around in them. Yours would be just as much its own thing.</p>
       </div>
       <Pantry />
       <Afterlight />

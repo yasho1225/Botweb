@@ -7,8 +7,8 @@ import { useScrollingDown } from "@/components/shared/use-media";
 const links = [
   { label: "Why we do it", href: "/#mission" },
   { label: "How it works", href: "/#process" },
-  { label: "What we make", href: "/#work" },
   { label: "Questions", href: "/#questions" },
+  { label: "What we make", href: "/#work" },
   { label: "Start a project", href: "/#contact" },
 ];
 

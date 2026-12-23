@@ -1,14 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useReduced } from "@/components/shared/use-media";
 
 const tabs = [
   { label: "Why we do it", href: "#mission" },
   { label: "How it works", href: "#process" },
-  { label: "What we make", href: "#work" },
   { label: "Questions", href: "#questions" },
+  { label: "What we make", href: "#work" },
 ];
 
 /** Radius of the lens ring at full size, as a share of the collage width. */
@@ -70,24 +70,9 @@ function Collage() {
 }
 
 function Strips() {
-  const [torn, setTorn] = useState<string | null>(null);
   return (
     <nav className="strips" aria-label="On this page">
-      {tabs.map((t, i) => (
-        <a
-          key={t.label}
-          href={t.href}
-          className="strip"
-          data-torn={torn === t.href || undefined}
-          style={{ "--tilt": `${(i % 2 ? 1 : -1) * (2 + (i % 3))}deg` } as React.CSSProperties}
-          onClick={() => {
-            setTorn(t.href);
-            window.setTimeout(() => setTorn(null), 1400);
-          }}
-        >
-          <span>{t.label}</span>
-        </a>
-      ))}
+      {tabs.map((t, i) => <a key={t.label} href={t.href} className="strip" style={{ "--tilt": `${(i % 2 ? 1 : -1) * (2 + (i % 3))}deg` } as React.CSSProperties}><span>{t.label}</span></a>)}
     </nav>
   );
 }

@@ -14,8 +14,14 @@ export function Rooms() {
   const reduced = useReduced();
 
   useEffect(() => {
-    burn.current = createBurn(canvas.current!, exhibitions.map((e) => e.image));
-    return () => { burn.current?.destroy(); burn.current = null; };
+    // The shader and its five pictures wait until the rooms are close.
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      burn.current = createBurn(canvas.current!, exhibitions.map((x) => x.image));
+    }, { rootMargin: "150% 0px" });
+    io.observe(canvas.current!);
+    return () => { io.disconnect(); burn.current?.destroy(); burn.current = null; };
   }, []);
   useEffect(() => { burn.current?.show(active, reduced); }, [active, reduced]);
 

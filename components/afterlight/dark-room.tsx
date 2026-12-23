@@ -42,7 +42,7 @@ export function DarkRoom() {
       <ArtImage src="/afterlight/threads.webp" tall="/afterlight/threads-tall.webp" priority alt="A visitor in a long coat stands before a glowing sphere drawn in thousands of hanging threads." className="dark-img" />
       <h1 id="al-title"><span aria-hidden className="gh">Afterlight</span><span className="lit">Afterlight</span></h1>
       <div className="dark-foot">
-        <p>The museum opens at sunset.<br />Bring your own eyes.</p>
+        <p>A museum that only opens after dark.</p>
         {!reduced && <button type="button" onClick={() => setLights((v) => !v)} aria-pressed={lights}>{lights ? "Turn the lights off" : "Turn the lights on"}</button>}
       </div>
     </section>

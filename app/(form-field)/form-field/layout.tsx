@@ -24,6 +24,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a className="skip" href="#main">Skip to content</a>
         <SmoothScroll lerp={0.09} />
         <Nav />
+        <nav className="ls-by" aria-label="BotWeb"><a target="_top" href="/work/form-field">Concept by BotWeb</a></nav>
         <main id="main" tabIndex={-1}>{children}</main>
         <footer className="ground-floor">
           <p>Form / Field is a fictional studio, and none of these buildings exist. The site is a concept project by <a target="_top" href="/work/form-field">BotWeb</a>, a student group that builds websites for nonprofits and clubs. Every building was modeled and rendered for it.</p>

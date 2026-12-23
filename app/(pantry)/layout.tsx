@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   // Made up, so it should never turn up when someone searches for food near them.
   robots: { index: false, follow: true },
   alternates: { canonical: "/examples/elm-street-pantry" },
-  openGraph: { title, description, siteName: "BotWeb", images: ["/og.png"] },
+  openGraph: { title, description, siteName: "BotWeb", images: ["/work/elm-street-pantry.webp"] },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#12351f" };
 

@@ -2,6 +2,7 @@
 
 import { MotionConfig, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { gabarito } from "@/app/fonts";
 
 const steps = [
   { title: "You tell the story", text: "What you do, who it’s for and what you wish people knew. There’s no application and no commitment. We aim to reply within two business days." },
@@ -15,7 +16,7 @@ const spring = { type: "spring", duration: 0.7, bounce: 0.16 } as const;
 /** One made-up organization's flyer, which rearranges itself into its website. The same pieces move; nothing is swapped. */
 function Flyer({ stage }: { stage: number }) {
   return (
-    <div className="flyer-stage" data-stage={stage} role="img" aria-label={["A photocopied flyer for an example food pantry.", "The same flyer reduced to an outlined page plan.", "The page plan filled with color and pictures.", "The finished website in a browser, with the opening hours up front."][stage]}>
+    <div className={`flyer-stage ${gabarito.variable}`} data-stage={stage} role="img" aria-label={["A photocopied flyer for an example food pantry.", "The same flyer reduced to an outlined page plan.", "The page plan filled with color and pictures.", "The finished website in a browser, with the opening hours up front."][stage]}>
       <motion.div layout transition={spring} className="flyer" style={{ borderRadius: stage === 3 ? 10 : 0 }}>
         {stage === 3 && <motion.div className="fl-bar" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}><i /><i /><i /><span>elmstreetpantry.example</span></motion.div>}
         <motion.p layout transition={spring} className="fl-title"><motion.span layout="position">Elm Street Pantry</motion.span></motion.p>
@@ -31,7 +32,7 @@ function Flyer({ stage }: { stage: number }) {
         <motion.p layout transition={spring} className="fl-text"><motion.span layout="position">Free groceries every Saturday, 9 to noon. No questions asked.</motion.span></motion.p>
         <motion.span layout transition={spring} className="fl-btn"><motion.span layout="position">{stage === 0 ? "Everyone welcome" : "Plan a visit"}</motion.span></motion.span>
         <motion.div layout transition={spring} className="fl-tabs">
-          {["Visit", "Give", "Help", "Ask"].map((t) => <motion.i layout transition={spring} key={t}><motion.span layout="position">{t}</motion.span></motion.i>)}
+          {["Visit", "Give", "Help out", "Español"].map((t) => <motion.i layout transition={spring} key={t}><motion.span layout="position">{t}</motion.span></motion.i>)}
         </motion.div>
         {stage === 3 && (
           <motion.div className="fl-hours" initial={{ opacity: 0, transform: "scale(0.94) translateY(8px)" }} animate={{ opacity: 1, transform: "scale(1) translateY(0px)" }} transition={{ delay: 0.45, duration: 0.3, ease: [0.23, 1, 0.32, 1] }}>

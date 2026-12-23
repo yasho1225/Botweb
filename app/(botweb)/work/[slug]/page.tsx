@@ -64,7 +64,7 @@ export default async function CaseStudy({ params }: Props) {
 
       <section className="case-moves" aria-labelledby="moves">
         <h2 id="moves">Look out for</h2>
-        <dl>{p.moves.map((m) => <div key={m.title}><dt>{m.title}</dt><dd>{m.text}</dd></div>)}</dl>
+        <dl>{p.moves.map((m, i) => <div key={m.title}><dt>{m.title}</dt><dd><Image src={`/work/${p.slug}-${i + 1}.webp`} alt={m.alt} width={1440} height={900} sizes="(max-width: 800px) 95vw, 58vw" />{m.text}</dd></div>)}</dl>
       </section>
 
       <section className="case-ask" aria-labelledby="ask">

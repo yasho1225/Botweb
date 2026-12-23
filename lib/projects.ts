@@ -1,4 +1,4 @@
-export type ProjectSlug = "afterlight" | "form-field" | "wild-signal" | "outpace";
+export type ProjectSlug = "elm-street-pantry" | "afterlight" | "form-field" | "wild-signal" | "outpace";
 
 export type Project = {
   slug: ProjectSlug;
@@ -15,11 +15,41 @@ export type Project = {
   concept: string[];
   palette: { name: string; hex: string }[];
   type: { family: string; role: string; cssVar: string; sample: string; weight?: number }[];
-  moves: { title: string; text: string }[];
+  /** Each move has a picture at /work/<slug>-<number>.webp, taken from the site itself. */
+  moves: { title: string; text: string; alt: string }[];
   pages: string[];
 };
 
 export const projects: Project[] = [
+  {
+    slug: "elm-street-pantry",
+    name: "Elm Street Pantry",
+    href: "/examples/elm-street-pantry",
+    kind: "Food pantry",
+    line: "One page that tells people when to come, what to bring and what the shelves need.",
+    proves: "For a real group, this could be the whole website.",
+    color: "#ffc629",
+    ink: "#12351f",
+    cover: { src: "/work/elm-street-pantry.webp", alt: "The pantry’s website. The next opening day sits beside a large headline, above a shelf of groceries." },
+    concept: [
+      "People looking for food are often on a phone, in a hurry, and not reading in their first language. So the next opening day comes first, the page works in English and Spanish, and nobody has to fill in a form.",
+      "Volunteers have to keep a site like this up to date. It is one page, the dates work themselves out, and the pictures are simple shapes that never need a photo shoot.",
+    ],
+    palette: [
+      { name: "Squash", hex: "#ffc629" },
+      { name: "Leaf", hex: "#12351f" },
+      { name: "Oat", hex: "#fff6df" },
+      { name: "Kale", hex: "#2f7d4f" },
+      { name: "Milk carton", hex: "#7fc8ff" },
+    ],
+    type: [{ family: "Gabarito", role: "Everything", cssVar: "--font-gabarito", sample: "Free groceries, every Saturday", weight: 800 }],
+    moves: [
+      { title: "A visit without a form", text: "Pick a Saturday, a time and how many people are at home. The card fills in as you go and saves to your calendar. Nothing is sent anywhere.", alt: "Large buttons for the day, time and household size, beside a blue card that sums up the visit." },
+      { title: "Shelves that show what’s missing", text: "Every item has a level, so donors can see at a glance that rice is low and carrots are fine.", alt: "Cut-paper groceries standing on a shelf, each with five dots showing how full it is." },
+      { title: "Two languages, one button", text: "The whole page switches between English and Spanish, including the dates and the calendar file.", alt: "The same page in Spanish, with the headline Comida gratis, todos los sábados." },
+    ],
+    pages: ["One page"],
+  },
   {
     slug: "afterlight",
     name: "Afterlight",
@@ -45,9 +75,9 @@ export const projects: Project[] = [
       { family: "Hanken Grotesk", role: "Wall text", cssVar: "--font-hanken", sample: "Doors open at sunset. Bring a coat.", weight: 400 },
     ],
     moves: [
-      { title: "A lamp for a cursor", text: "The first room stays dark until you move. On a phone the lamp drifts by itself and follows your finger, and one button turns every light on." },
-      { title: "Images that burn through", text: "A small shader dissolves one exhibition into the next, starting from its brightest points." },
-      { title: "A floor plan you can use", text: "Rooms light up on the building plan as you point to them, and each one is a way in." },
+      { title: "A lamp for a cursor", text: "The first room stays dark until you move. On a phone the lamp drifts by itself and follows your finger, and one button turns every light on.", alt: "The dark room with a pool of light around the visitor." },
+      { title: "Images that burn through", text: "A small shader dissolves one exhibition into the next, starting from its brightest points.", alt: "A list of exhibition titles over a glowing ring sculpture." },
+      { title: "A floor plan you can use", text: "Rooms light up on the building plan as you point to them, and each one is a way in.", alt: "The museum’s floor plan with one room lit." },
     ],
     pages: ["The dark room", "Five exhibitions", "Plan a night"],
   },
@@ -74,9 +104,9 @@ export const projects: Project[] = [
     ],
     type: [{ family: "Ysabeau", role: "Everything", cssVar: "--font-ysabeau", sample: "Rammed earth, reed and light", weight: 300 }],
     moves: [
-      { title: "A section you walk", text: "Vertical scrolling moves you along the land. On a phone it becomes a swipe, with the same ground line." },
-      { title: "Drawings that draw", text: "Each building's section is drawn in line as you reach it, then gives way to the finished place." },
-      { title: "Walls up close", text: "Four materials you can bring right to your eye, with plain notes on why each was chosen." },
+      { title: "A section you walk", text: "Vertical scrolling moves you along the land. On a phone it becomes a swipe, with the same ground line.", alt: "Photographs of buildings hanging from one long ground line." },
+      { title: "Drawings that draw", text: "Each building's section is drawn in line as you reach it, then gives way to the finished place.", alt: "A line drawing of seven arches on the ground line." },
+      { title: "Walls up close", text: "Four materials you can bring right to your eye, with plain notes on why each was chosen.", alt: "Four wall materials side by side, with banded earth opened up." },
     ],
     pages: ["The long section", "Four projects", "Studio"],
   },
@@ -106,9 +136,9 @@ export const projects: Project[] = [
       { family: "Albert Sans", role: "Reading", cssVar: "--font-albert", sample: "Elephants speak below the limit of our hearing.", weight: 450 },
     ],
     moves: [
-      { title: "A dial, not a carousel", text: "Six species sit at their own frequency. Drag, scroll or use arrow keys to tune between them, with sound if you want it." },
-      { title: "Noise you can feel", text: "As you scroll, engine noise rises over a single call until you can no longer pick it out." },
-      { title: "A pledge you keep", text: "Choose the quiet things you will do and take them away as a list. Nothing is stored or sent." },
+      { title: "A dial, not a carousel", text: "Six species sit at their own frequency. Drag, scroll or use arrow keys to tune between them, with sound if you want it.", alt: "An elephant beside a radio dial marked with animal names." },
+      { title: "Noise you can feel", text: "As you scroll, engine noise rises over a single call until you can no longer pick it out.", alt: "A whale call drawn as a wave, crowded by engine noise." },
+      { title: "A pledge you keep", text: "Choose the quiet things you will do and take them away as a list. Nothing is stored or sent.", alt: "A list of quiet promises with two ticked, under a calmer wave." },
     ],
     pages: ["The dial", "Six species", "Get quieter"],
   },
@@ -137,9 +167,9 @@ export const projects: Project[] = [
       { family: "Archivo", role: "Reading", cssVar: "--font-archivo", sample: "Drag it. Turn it. Take it apart.", weight: 500 },
     ],
     moves: [
-      { title: "A shoe in your hands", text: "Drag to turn it through 36 angles, or use the buttons." },
-      { title: "Taken apart", text: "Scroll to separate the shoe into its five layers, with a plain note on what each one does." },
-      { title: "Your pace", text: "Set how fast you run and get finish times for four distances, a lap in real time and the shoe that suits you." },
+      { title: "A shoe in your hands", text: "Drag to turn it through 36 angles, or use the buttons.", alt: "An orange running shoe mid-turn, with buttons to rotate it." },
+      { title: "Taken apart", text: "Scroll to separate the shoe into its five layers, with a plain note on what each one does.", alt: "The shoe pulled apart into floating layers." },
+      { title: "Your pace", text: "Set how fast you run and get finish times for four distances, a lap in real time and the shoe that suits you.", alt: "A lap time in large numerals inside a running track." },
     ],
     pages: ["The shoe", "Three models", "A working bag"],
   },
