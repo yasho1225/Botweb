@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Anybody, Archivo } from "next/font/google";
 import { Bar } from "@/components/outpace/bar";
 import { ReturnTab } from "@/components/shared/return-tab";
@@ -35,6 +36,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </footer>
         <ReturnTab slug="outpace" />
+        <Analytics />
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Ysabeau } from "next/font/google";
 import { Nav } from "@/components/form-field/nav";
 import { ReturnTab } from "@/components/shared/return-tab";
@@ -30,6 +31,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <p>Form / Field is a fictional studio, and none of these buildings exist. The site is a concept project by <a target="_top" href="/work/form-field">BotWeb</a>, a student group that builds websites for nonprofits and clubs. Every building was modeled and rendered for it.</p>
         </footer>
         <ReturnTab slug="form-field" />
+        <Analytics />
       </body>
     </html>
   );

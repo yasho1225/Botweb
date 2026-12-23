@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import { Atkinson_Hyperlegible_Next, Dela_Gothic_One } from "next/font/google";
 import "@/app/(botweb)/botweb.css";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
@@ -19,6 +20,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <Header />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Grenze_Gotisch, Hanken_Grotesk } from "next/font/google";
 import { Corners } from "@/components/afterlight/corners";
 import { ReturnTab } from "@/components/shared/return-tab";
@@ -32,6 +33,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <p>Afterlight is not a real museum. It is a concept project by <a target="_top" href="/work/afterlight">BotWeb</a>, a student group that builds websites for nonprofits and clubs. The artists, works and opening hours are fictional, and every image was made for this site.</p>
         </footer>
         <ReturnTab slug="afterlight" />
+        <Analytics />
       </body>
     </html>
   );

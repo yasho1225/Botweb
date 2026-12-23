@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Albert_Sans, Caprasimo } from "next/font/google";
 import Link from "next/link";
 import { ReturnTab } from "@/components/shared/return-tab";
@@ -41,6 +42,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </footer>
         <ReturnTab slug="wild-signal" />
+        <Analytics />
       </body>
     </html>
   );

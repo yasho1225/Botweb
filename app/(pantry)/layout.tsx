@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Gabarito } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 import "./pantry.css";
@@ -19,5 +20,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#12351f" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={gabarito.variable} suppressHydrationWarning><body>{children}</body></html>;
+  return <html lang="en" className={gabarito.variable} suppressHydrationWarning><body>{children}<Analytics /></body></html>;
 }
