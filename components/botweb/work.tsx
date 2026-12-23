@@ -7,8 +7,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { showcaseFonts } from "@/app/fonts";
-import { Food } from "@/components/pantry/food";
-import { Turntable } from "@/components/shared/turntable";
 import { useReduced } from "@/components/shared/use-media";
 import { getProject, type ProjectSlug } from "@/lib/projects";
 import { EnterLink } from "./enter-link";
@@ -38,19 +36,17 @@ function Sheet({ slug, children, onPointerMove, innerRef }: { slug: ProjectSlug;
   );
 }
 
-const shelf = ["bread", "milk", "carrots", "beans"] as const;
-
 /** The everyday one comes first: it is the site a small nonprofit can most easily picture owning. */
 function Pantry() {
   return (
     <article className="ws ws-pantry" aria-labelledby="ws-pantry">
       <div className="ws-inner">
+        <Image src="/pantry/handover-wide.webp" fill sizes="(max-aspect-ratio: 4/5) 190vw, 100vw" alt="Two people’s hands reach for the same bundle of leeks." className="ws-photo" />
         <h3 id="ws-pantry">Elm Street Pantry</h3>
-        <div className="ep-shelf" aria-hidden>{shelf.map((id) => <Food key={id} id={id} />)}</div>
         <div className="ws-actions">
           <p>A one-page site for a food pantry, in English and Spanish. It says when you’re open, plans a visit and shows what the shelves need.</p>
           <p className="ws-for">For a real group, this could be the whole website.</p>
-          <div><EnterLink href="/examples/elm-street-pantry" color="#bfe37a" from=".ws" className="ws-open">Open Elm Street Pantry</EnterLink></div>
+          <div><EnterLink href="/examples/elm-street-pantry" color="#0b0a08" from=".ws" className="ws-open">Open Elm Street Pantry</EnterLink></div>
         </div>
       </div>
     </article>
@@ -80,14 +76,9 @@ function Afterlight() {
 function FormField() {
   return (
     <Sheet slug="form-field">
+      <Image src="/form-field/turf-house.webp" fill sizes="(max-aspect-ratio: 4/5) 150vw, 100vw" alt={getProject("form-field")!.cover.alt} className="ws-photo" />
+      <div className="ff-earth"><Image src="/form-field/cut-earth.webp" fill sizes="(max-aspect-ratio: 4/5) 200vw, 100vw" alt="" /></div>
       <h3 id="ws-form-field">Form / Field</h3>
-      <div className="ff-strip">
-        <Image src="/form-field/long.webp" width={1760} height={1120} sizes="(max-width: 800px) 140vw, 46vw" alt="A long rammed-earth house in tall grass." className="a" />
-        <Image src="/form-field/cistern-c.webp" width={1760} height={1120} sizes="(max-width: 800px) 95vw, 30vw" alt="A circular library seen from above, with a round pool at its center." className="b" />
-        <Image src="/form-field/marsh.webp" width={1760} height={1120} sizes="(max-width: 800px) 150vw, 52vw" alt={getProject("form-field")!.cover.alt} className="c" />
-        <Image src="/form-field/orchard.webp" width={1760} height={1120} sizes="(max-width: 800px) 120vw, 40vw" alt="A school of repeated timber vaults behind fruit trees." className="d" />
-      </div>
-      <span className="ff-ground" aria-hidden />
       <Actions slug="form-field" />
     </Sheet>
   );
@@ -138,28 +129,10 @@ function WildSignal() {
 }
 
 function Outpace() {
-  const frame = useRef(31);
-  const target = useRef(31);
-  const reduced = useReduced();
-
-  useEffect(() => {
-    if (reduced) return;
-    let raf = 0;
-    const loop = () => {
-      raf = requestAnimationFrame(loop);
-      frame.current += (target.current - frame.current) * 0.09;
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [reduced]);
-
   return (
-    <Sheet
-      slug="outpace"
-      onPointerMove={(e) => { target.current = 22 + (e.clientX / window.innerWidth) * 20; }}
-    >
+    <Sheet slug="outpace">
+      <Image src="/outpace/dawn-road.webp" fill sizes="(max-aspect-ratio: 4/5) 150vw, 100vw" alt={getProject("outpace")!.cover.alt} className="ws-photo" />
       <h3 id="ws-outpace">Outpace</h3>
-      <Turntable frame={frame} className="op-shoe" label="An orange running shoe that turns as you move across it." />
       <Actions slug="outpace" />
     </Sheet>
   );
@@ -190,7 +163,7 @@ export function Work() {
             });
           }
         });
-        gsap.fromTo(".ff-strip", { xPercent: 6 }, { xPercent: -34, ease: "none", scrollTrigger: { trigger: ".ws-form-field", start: "top bottom", end: "bottom top", scrub: true } });
+        gsap.fromTo(".ff-earth", { yPercent: 38 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".ws-form-field", start: "top 60%", end: "top top", scrub: true } });
         gsap.fromTo(".wsg-photo img", { scale: 1.25, yPercent: -6 }, { scale: 1.02, yPercent: 4, ease: "none", scrollTrigger: { trigger: ".ws-wild-signal", start: "top bottom", end: "bottom top", scrub: true } });
       });
       return () => mm.revert();

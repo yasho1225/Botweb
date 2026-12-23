@@ -150,7 +150,7 @@ const CORNERS = [[606, 417], [992, 421], [986, 641], [611, 637]] as const;
 export type Lake = {
   /** 0 is night, 1 is morning everywhere. */
   spread(p: number): void;
-  /** Which website is on the sheet. 0.5 is halfway through the change from the first to the second. */
+  /** Puts another website on the sheet. It fades over from whichever one is there, and waits if its picture is still loading. */
   show(site: number): void;
   /** How bright the screen is, from 0 to 1. */
   light(level: number): void;
@@ -187,11 +187,14 @@ export function lake(canvas: HTMLCanvasElement, images: { lake: string; mask: st
   gl.enableVertexAttribArray(slot); gl.vertexAttribPointer(slot, 2, gl.FLOAT, false, 0, 0);
   const at = (n: string) => gl.getUniformLocation(program, n);
   const u = { res: at("uRes"), from: at("uFrom"), time: at("uTime"), scale: at("uScale"), ring: at("uRing"), wake: at("uWake"), light: at("uLight"), turn: at("uTurn"), sheet: at("uSheet"), crowd: at("uCrowd"), point: at("uPoint"), ripple: at("uRipple"), a: at("uSiteA"), b: at("uSiteB") };
-  gl.uniformMatrix3fv(at("uCloth"), false, clothFrom(CORNERS));
+  
 
   let stopped = false, loaded = false, seen = true, frame = 0, last = 0, clock = 0, awake = 0;
   let slow = 0, limit = 2, w = 0, h = 0, ratio = 1, scale = 1, fromX = 0, fromY = 0, crowd = [0, 0, 1, 1];
-  let ring = 0, spread = 0, site = 0, level = still ? 1 : 0;
+  let ring = 0, spread = 0, level = still ? 1 : 0;
+  // The website on the sheet, the one replacing it, how far that has got, and the one asked for last.
+  let from = 0, to = 0, turn = 1, wanted = 0;
+  const arrived = new Set<number>();
   const pointer = { x: 0, y: 0, on: 0, to: 0 }, sway = { x: 0, y: 0, tx: 0, ty: 0 };
   const ripples: { x: number; z: number; age: number; power: number }[] = [];
   const data = new Float32Array(RIPPLES * 4);
@@ -214,6 +217,7 @@ export function lake(canvas: HTMLCanvasElement, images: { lake: string; mask: st
     img.onerror = () => fail(new Error(src));
     img.src = src;
   });
+  gl.uniformMatrix3fv(at("uCloth"), false, clothFrom(CORNERS));
   gl.uniform1i(at("uLake"), 0); gl.uniform1i(at("uMask"), 1); gl.uniform1i(at("uPeople"), 2);
 
   const size = () => {
@@ -243,17 +247,24 @@ export function lake(canvas: HTMLCanvasElement, images: { lake: string; mask: st
     draw();
   };
 
+  /** How much of the sheet is left. It goes as the morning arrives. */
+  const hung = () => 1 - Math.min(1, Math.max(0, (Math.min(1, ring / 62) - 0.62) / 0.3));
+
+  const change = () => {
+    if (turn < 1 || wanted === to || !arrived.has(wanted)) return;
+    from = to; to = wanted; turn = still ? 1 : 0;
+    if (still) draw(); else stir();
+  };
+
   const draw = () => {
     if (!loaded || stopped) return;
-    const now = Math.min(images.sites.length - 1, Math.max(0, site)), a = Math.min(images.sites.length - 1, Math.floor(now)), part = now - a;
-    const morning = Math.min(1, ring / 62);
-    gl.uniform1i(u.a, 3 + a); gl.uniform1i(u.b, 3 + Math.min(images.sites.length - 1, a + 1));
-    gl.uniform1f(u.turn, part * part * (3 - 2 * part));
+    gl.uniform1i(u.a, 3 + from); gl.uniform1i(u.b, 3 + to);
+    gl.uniform1f(u.turn, turn * turn * (3 - 2 * turn));
     gl.uniform2f(u.res, canvas.width, canvas.height);
     gl.uniform2f(u.from, fromX + sway.x * 5, fromY + sway.y * 3);
     gl.uniform1f(u.time, clock); gl.uniform1f(u.scale, scale * ratio);
     gl.uniform1f(u.ring, ring); gl.uniform1f(u.wake, still ? 1 : 0.4 + 0.6 * awake);
-    gl.uniform1f(u.light, level); gl.uniform1f(u.sheet, 1 - Math.min(1, Math.max(0, (morning - 0.62) / 0.3)));
+    gl.uniform1f(u.light, level); gl.uniform1f(u.sheet, hung());
     gl.uniform4f(u.crowd, (crowd[0] - sway.x * 16) * ratio, (crowd[1] - sway.y * 7) * ratio, crowd[2] * ratio, crowd[3] * ratio);
     gl.uniform3f(u.point, pointer.x * ratio, pointer.y * ratio, pointer.on);
     data.fill(0);
@@ -274,12 +285,13 @@ export function lake(canvas: HTMLCanvasElement, images: { lake: string; mask: st
     clock += dt * Math.min(1, awake * 2);
     for (const r of ripples) r.age += dt;
     while (ripples.length && ripples[0].age > 7) ripples.shift();
+    if (turn < 1) { turn = Math.min(1, turn + dt / 0.3); change(); }
     const goal = spread * 68;
     ring += (goal - ring) * ease(9);
     sway.x += (sway.tx - sway.x) * ease(3.5); sway.y += (sway.ty - sway.y) * ease(3.5);
     pointer.on += (pointer.to - pointer.on) * ease(5);
     draw();
-    if (awake > 0 || ripples.length || Math.abs(goal - ring) > 0.01 || Math.abs(sway.tx - sway.x) + Math.abs(sway.ty - sway.y) > 0.004 || Math.abs(pointer.to - pointer.on) > 0.004) wake();
+    if (awake > 0 || turn < 1 || ripples.length || Math.abs(goal - ring) > 0.01 || Math.abs(sway.tx - sway.x) + Math.abs(sway.ty - sway.y) > 0.004 || Math.abs(pointer.to - pointer.on) > 0.004) wake();
   };
   const wake = () => { if (!frame && !still && !stopped && seen && loaded) frame = requestAnimationFrame(tick); };
   const stir = () => { awake = 1; if (!frame) last = performance.now(); wake(); };
@@ -295,15 +307,16 @@ export function lake(canvas: HTMLCanvasElement, images: { lake: string; mask: st
   const view = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { last = performance.now(); wake(); } });
   const lost = (e: Event) => { e.preventDefault(); stopped = true; canvas.style.visibility = "hidden"; };
   canvas.addEventListener("webglcontextlost", lost);
-  Promise.all([load(0, images.lake), load(1, images.mask), load(2, images.people, true), ...images.sites.map((s, i) => load(3 + i, s))]).then(() => {
+  Promise.all([load(0, images.lake), load(1, images.mask), load(2, images.people, true), load(3, images.sites[0])]).then(() => {
     if (stopped) return;
-    loaded = true; size(); watch.observe(canvas); view.observe(canvas); ready(); stir();
+    loaded = true; arrived.add(0);
+    images.sites.slice(1).forEach((s, i) => load(4 + i, s).then(() => { arrived.add(i + 1); change(); }, () => {})); size(); watch.observe(canvas); view.observe(canvas); ready(); stir();
   }, () => {});
 
   let trail = { x: -999, y: -999 };
   return {
     spread(p) { spread = p; stir(); },
-    show(n) { site = n; stir(); },
+    show(n) { wanted = n; change(); },
     light(n) { level = n; stir(); },
     splash(x, y, strength = 1) { splash(x, y, strength); },
     point(x, y) {

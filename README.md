@@ -33,7 +33,7 @@ Optionally set **`NEXT_PUBLIC_SITE_URL`** to the site's public address, includin
 
 ## Images and licenses
 
-Afterlight, Form / Field and Outpace images are original 3D renders. Wild Signal photographs are CC0 from iNaturalist. Every source is listed on the `/credits` page. Add new ones there.
+Afterlight images are original 3D renders. Wild Signal photographs are CC0 from iNaturalist. The photographs in the home page opening, Form / Field, Outpace and Elm Street Pantry are from Unsplash, under the Unsplash License. Every source is listed on the `/credits` page. Add new ones there.
 
 ## Deploy
 
