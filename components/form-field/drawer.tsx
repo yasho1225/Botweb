@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { buildings } from "./data";
 import { look, makeRoom } from "./world";
 
-/** The opening. Scrolling, the numbers and the arrow keys all choose what the field builds. */
+/** Four buildings made of pins. The stage waits under the opening, which slides off it like a sheet. Scrolling, the numbers and the arrow keys all choose what the field builds. */
 export function Drawer() {
   const root = useRef<HTMLDivElement>(null), tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const [now, setNow] = useState(0);
@@ -13,7 +13,8 @@ export function Drawer() {
   useEffect(() => {
     const el = root.current!;
     const read = () => {
-      const run = el.offsetHeight - innerHeight, far = Math.min(1, Math.max(0, -el.getBoundingClientRect().top / run));
+      // The first screen of scrolling belongs to the opening.
+      const run = el.offsetHeight - innerHeight * 2, far = Math.min(1, Math.max(0, (-el.getBoundingClientRect().top - innerHeight) / run));
       setNow(Math.round(far * (buildings.length - 1)));
     };
     read();
@@ -24,7 +25,7 @@ export function Drawer() {
 
   const go = (i: number, focus = false) => {
     const el = root.current!, n = (i + buildings.length) % buildings.length;
-    window.scrollTo({ top: el.offsetTop + ((el.offsetHeight - innerHeight) * n) / (buildings.length - 1), behavior: "instant" });
+    window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + innerHeight + 2 + ((el.offsetHeight - innerHeight * 2) * n) / (buildings.length - 1), behavior: "instant" });
     setNow(n);
     if (focus) tabs.current[n]?.focus({ preventScroll: true });
   };
@@ -35,13 +36,14 @@ export function Drawer() {
   };
 
   return (
-    <div className="drawer" ref={root}>
+    <section className="drawer" ref={root} aria-labelledby="four-title" onFocus={(e) => { if (scrollY < innerHeight * 0.9 && e.target.matches(":focus-visible")) go(now); }}>
+      <span id="four" className="four" />
       <div className="stage">
-        <h1 data-gone={now > 0 || undefined}><span data-press={now > 0 ? undefined : "lines"}>Buildings for places that don’t exist.</span></h1>
+        <h2 id="four-title" className="first" data-gone={now > 0 || undefined}><span data-press={now > 0 ? undefined : "lines"}>Buildings for places that don’t exist.</span></h2>
         <div className="says">
           {buildings.map((b, i) => (
             <div key={b.slug} role="tabpanel" id={`p-${b.slug}`} aria-labelledby={`t-${b.slug}`} className="say" data-on={i === now || undefined} data-first={i === 0 || undefined}>
-              <h2><span data-press={i === now ? "lines" : undefined}>{b.name}</span></h2>
+              <h3><span data-press={i === now ? "lines" : undefined}>{b.name}</span></h3>
               <div data-press={i === now ? "" : undefined}>
                 <p>{b.lead}</p>
                 <Link href={`/form-field/projects/${b.slug}`}>Walk around it<span className="sr">: {b.name}</span></Link>
@@ -55,6 +57,6 @@ export function Drawer() {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
