@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Gabarito } from "next/font/google";
+import { Sofia_Sans, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 import "./pantry.css";
 
-const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito", display: "swap" });
+const sofia = Sofia_Sans({ subsets: ["latin"], variable: "--font-sofia", display: "swap" });
+const sign = Sofia_Sans_Extra_Condensed({ subsets: ["latin"], variable: "--font-sign", display: "swap" });
 const title = "Elm Street Pantry (example by BotWeb)";
 const description = "An example website for a made-up food pantry, designed and built by BotWeb.";
 
@@ -16,8 +17,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/examples/elm-street-pantry" },
   openGraph: { title, description, siteName: "BotWeb", images: ["/og.png"] },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#12351f" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#12150f" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={gabarito.variable} suppressHydrationWarning><body>{children}</body></html>;
+  return <html lang="en" className={`${sofia.variable} ${sign.variable}`} suppressHydrationWarning><body>{children}</body></html>;
 }
