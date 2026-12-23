@@ -1,7 +1,7 @@
 /**
- * A real lake, photographed at sunrise, painted on a canvas in two lights.
+ * A real lake, photographed at sunrise, painted on a canvas as night. Scrolling flies over the water and into the screen.
  * Night is the same photograph graded down. A sheet hangs between two pines and shows websites, and their light falls on the
- * water, the mist and the people watching. Morning is the photograph as it was taken, and it spreads out from the screen.
+ * water, the mist and the people watching. The pointer and the ripples it makes let the photograph's own morning show through.
  * Every position in the scene is in "photo units": the photograph is 1500 wide and 1125 high.
  */
 const VERT = `#version 300 es
@@ -9,7 +9,7 @@ in vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }`;
 
 const FRAG = `#version 300 es
 precision highp float;
-uniform vec2 uRes, uFrom; uniform float uTime, uScale, uRing, uWake, uLight, uTurn, uSheet;
+uniform vec2 uRes, uFrom; uniform float uTime, uScale, uWake, uLight, uTurn, uDive;
 uniform sampler2D uLake, uMask, uPeople, uSiteA, uSiteB;
 uniform mat3 uCloth;             // from photo units to a place on the sheet
 uniform vec4 uCrowd;             // where the people sit, in pixels: x, y, width, height
@@ -45,7 +45,11 @@ vec3 slope(vec2 at) {
 }
 
 vec3 cloth(vec2 p) { vec3 q = uCloth * vec3(p, 1.); return vec3(q.xy / q.z, 1.); }
-vec3 picture(vec2 at, float blur) { return lin(mix(texture(uSiteA, at, blur).rgb, texture(uSiteB, at, blur).rgb, uTurn)); }
+/** The next website pushes the last one up and off the sheet, the way a page scrolls. */
+vec3 picture(vec2 at, float blur) {
+  vec3 a = texture(uSiteA, vec2(at.x, at.y + uTurn), blur).rgb, b = texture(uSiteB, vec2(at.x, at.y + uTurn - 1.), blur).rgb;
+  return lin(mix(a, b, step(1., at.y + uTurn)));
+}
 
 void main() {
   vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
@@ -55,7 +59,7 @@ void main() {
 
   // The colour of whatever is on the sheet is the colour of the light it throws.
   vec3 glow = mix(textureLod(uSiteA, vec2(.5), 9.).rgb, textureLod(uSiteB, vec2(.5), 9.).rgb, uTurn);
-  glow = lin(glow); glow = mix(glow, vec3(dot(glow, vec3(.3, .5, .2))), .12) * uLight * uSheet;
+  glow = lin(glow); glow = mix(glow, vec3(dot(glow, vec3(.3, .5, .2))), .12) * uLight;
 
   // The water: how far out this pixel is, and how it is moving.
   float far = 1800. / max(p.y - EYE, 44.);
@@ -86,8 +90,8 @@ void main() {
     float soft = .012 + down * .00045;
     vec2 e = smoothstep(-soft, soft, r) * smoothstep(-soft, soft, 1. - r);
     float grain = clamp(dot(day, vec3(.33)) * 2.2, .35, 1.25);
-    vec3 back = picture(clamp(r, 0., 1.), 1.6 + down * .016) * uLight * uSheet;
-    night = mix(night, back * grain * .8 + night * .35, e.x * e.y * mask.r * exp(-down * .0035) * uLight * uSheet);
+    vec3 back = picture(clamp(r, 0., 1.), 1.6 + down * .016) * uLight;
+    night = mix(night, back * grain * .8 + night * .35, e.x * e.y * mask.r * exp(-down * .0035) * uLight);
     vec2 wide = max(abs(r - .5) - .5, 0.);
     night += glow * mask.r * exp(-length(wide) * 5.) * .10 * grain;
   }
@@ -98,27 +102,23 @@ void main() {
   sheet *= 1. - mask.g * smoothstep(.10, .0, min(c.x, 1. - c.x) + (noise(p * .3) - .5) * .05);
   float fold = 1. + .045 * sin(c.x * 11. + c.y * 1.6 + sin(c.y * 3.)) + .03 * sin(c.x * 27. - c.y * 2.4) + .03 * sin(c.y * 8. + c.x * 3.) + (noise(p * 1.7) - .5) * .05;
   vec2 mid = c - .5;
-  vec3 shown = picture(clamp(c + vec2(sin(c.y * 7.) * .0016, sin(c.x * 9.) * .0026), 0., 1.), .35) * fold * (1.12 - dot(mid, mid) * .95);
+  // Up close the cloth turns into a plain, sharp page.
+  float page = smoothstep(.55, 1., uDive);
+  fold = mix(fold * (1.12 - dot(mid, mid) * .95), 1., page);
+  vec3 shown = picture(clamp(c + vec2(sin(c.y * 7.) * .0016, sin(c.x * 9.) * .0026), 0., 1.), .35 * (1. - page)) * fold;
   vec3 bare = night * .75 + vec3(.006, .011, .022);
 
-  // Morning, wherever it has reached, wherever a ripple is passing, and around the pointer.
-  float reach = mask.r > .5 || p.y > WATER ? length(on - vec2(0., 40.)) : length(vec2((p.x - MIDDLE.x) * 40. / 1350., (WATER - p.y) / 1350. * 88.));
-  reach += ragged * 1.7;
-  float soft = 1.2 + uRing * .16;
-  float morning = 1. - smoothstep(uRing - soft, uRing + soft * .4, reach + soft * .4);
-  morning *= smoothstep(0., 2., uRing);
-  // The whole sky lifts a little before the light arrives, so the headline never sits half in the dark.
-  morning = max(morning, smoothstep(12., 34., uRing) * .8);
-  morning = max(morning, clamp(wave.z * 1.5, 0., .55) * mask.r);
+  // Morning, wherever a ripple is passing and around the pointer.
+  float morning = clamp(wave.z * 1.5, 0., .55) * mask.r;
   float lens = length(px - uPoint.xy) / (uRes.y * .17) + ragged * .07;
   float spot = uPoint.z * (1. - smoothstep(.35, 1., lens));
   morning = max(morning, spot);
   morning = morning * morning * (3. - 2. * morning);
 
   vec3 scene = mix(night, day, morning);
-  vec3 hung = mix(bare, shown * 1.55 + .014, uLight);
+  vec3 hung = mix(bare, shown * mix(1.55, 1.12, page) + .014 * (1. - page), uLight);
   hung = mix(hung, shown * .8 + day * .12, morning);
-  scene = mix(scene, hung, sheet * uSheet);
+  scene = mix(scene, hung, sheet);
 
   // The people, a little out of focus because they are close.
   vec2 q = (px - uCrowd.xy) / uCrowd.zw;
@@ -131,25 +131,25 @@ void main() {
     vec3 coat = lin(who.rgb / max(who.a, .05) * who.a);
     vec3 dark = dot(coat, vec3(.4)) * vec3(.10, .19, .42) + coat * glow * .5 + vec3(.0005, .001, .0024);
     dark += (glow * 1.5 + vec3(.012, .026, .06)) * rim * smoothstep(.95, .2, q.y);
-    float warm = max(1. - smoothstep(uRing - 6., uRing + 3., 34. + ragged * 2.), spot);
-    scene = mix(scene, mix(dark, coat * 1.08, warm), smoothstep(.04, .9, who.a));
+    scene = mix(scene, mix(dark, coat * 1.08, spot), smoothstep(.04, .9, who.a));
   }
 
   // A lens, not a computer: darker corners, highlights that roll off, and grain.
-  vec2 v = px / uRes - .5; scene *= 1. - dot(v, v) * mix(.75, .25, morning);
+  vec2 v = px / uRes - .5; scene *= 1. - dot(v, v) * mix(.75, .25, morning) * (1. - page);
   scene = scene / (1. + scene * .10);
   vec3 o = pow(max(scene, 0.), vec3(1. / 2.2));
   float dust = hash(floor(px * .8) + 3.) + hash(floor(px * .8) + 71.) - 1.;
-  color = vec4(o + dust * mix(.020, .010, morning), 1.);
+  o += dust * mix(.020, .010, morning) * (1. - page);
+  color = vec4(o, 1.);
 }`;
 
 const RIPPLES = 12, WIDE = 1500, HIGH = 1125, WATER = 656, EYE = 612, MIDDLE = 799;
 /** The four corners of the sheet, clockwise from the top left. */
-const CORNERS = [[606, 417], [992, 421], [986, 641], [611, 637]] as const;
+const CORNERS = [[606, 417], [992, 421], [986, 641], [611, 637]] as const, SHEET = [799, 529] as const;
 
 export type Lake = {
-  /** 0 is night, 1 is morning everywhere. */
-  spread(p: number): void;
+  /** 0 is on the shore, 1 is right up against the screen, so the website fills the window. */
+  dive(p: number): void;
   /** Which website is on the sheet. 0.5 is halfway through the change from the first to the second. */
   show(site: number): void;
   /** How bright the screen is, from 0 to 1. */
@@ -186,12 +186,14 @@ export function lake(canvas: HTMLCanvasElement, images: { lake: string; mask: st
   const slot = gl.getAttribLocation(program, "p");
   gl.enableVertexAttribArray(slot); gl.vertexAttribPointer(slot, 2, gl.FLOAT, false, 0, 0);
   const at = (n: string) => gl.getUniformLocation(program, n);
-  const u = { res: at("uRes"), from: at("uFrom"), time: at("uTime"), scale: at("uScale"), ring: at("uRing"), wake: at("uWake"), light: at("uLight"), turn: at("uTurn"), sheet: at("uSheet"), crowd: at("uCrowd"), point: at("uPoint"), ripple: at("uRipple"), a: at("uSiteA"), b: at("uSiteB") };
+  const u = { res: at("uRes"), from: at("uFrom"), time: at("uTime"), scale: at("uScale"), wake: at("uWake"), light: at("uLight"), turn: at("uTurn"), dive: at("uDive"), crowd: at("uCrowd"), point: at("uPoint"), ripple: at("uRipple"), a: at("uSiteA"), b: at("uSiteB") };
   gl.uniformMatrix3fv(at("uCloth"), false, clothFrom(CORNERS));
 
   let stopped = false, loaded = false, seen = true, frame = 0, last = 0, clock = 0, awake = 0;
   let slow = 0, limit = 2, w = 0, h = 0, ratio = 1, scale = 1, fromX = 0, fromY = 0, crowd = [0, 0, 1, 1];
-  let ring = 0, spread = 0, site = 0, level = still ? 1 : 0;
+  let dive = 0, site = 0, level = still ? 1 : 0;
+  /** Where the camera is now: pixels per photo unit, and the photo unit at the top left corner. */
+  const view = { scale: 1, x: 0, y: 0 };
   const pointer = { x: 0, y: 0, on: 0, to: 0 }, sway = { x: 0, y: 0, tx: 0, ty: 0 };
   const ripples: { x: number; z: number; age: number; power: number }[] = [];
   const data = new Float32Array(RIPPLES * 4);
@@ -246,16 +248,22 @@ export function lake(canvas: HTMLCanvasElement, images: { lake: string; mask: st
   const draw = () => {
     if (!loaded || stopped) return;
     const now = Math.min(images.sites.length - 1, Math.max(0, site)), a = Math.min(images.sites.length - 1, Math.floor(now)), part = now - a;
-    const morning = Math.min(1, ring / 62);
+    // A straight flight at the middle of the sheet. Equal steps of scroll bring it closer by equal factors, which is what flying forward looks like.
+    const full = Math.max(w / 372, h / 206), near = Math.pow(full / scale, dive), s = scale * near, along = full > scale ? (s - scale) / (full - scale) : 0;
+    const startX = (SHEET[0] - fromX) * scale, startY = (SHEET[1] - fromY) * scale;
+    const eyeX = startX + (w / 2 - startX) * along, eyeY = startY + (h / 2 - startY) * along, still0 = 1 - dive;
+    view.scale = s; view.x = SHEET[0] - eyeX / s; view.y = SHEET[1] - eyeY / s;
+    // The people are close, so they pass by much sooner than the trees do.
+    const pass = Math.pow(near, 1.9);
     gl.uniform1i(u.a, 3 + a); gl.uniform1i(u.b, 3 + Math.min(images.sites.length - 1, a + 1));
     gl.uniform1f(u.turn, part * part * (3 - 2 * part));
     gl.uniform2f(u.res, canvas.width, canvas.height);
-    gl.uniform2f(u.from, fromX + sway.x * 5, fromY + sway.y * 3);
-    gl.uniform1f(u.time, clock); gl.uniform1f(u.scale, scale * ratio);
-    gl.uniform1f(u.ring, ring); gl.uniform1f(u.wake, still ? 1 : 0.4 + 0.6 * awake);
-    gl.uniform1f(u.light, level); gl.uniform1f(u.sheet, 1 - Math.min(1, Math.max(0, (morning - 0.62) / 0.3)));
-    gl.uniform4f(u.crowd, (crowd[0] - sway.x * 16) * ratio, (crowd[1] - sway.y * 7) * ratio, crowd[2] * ratio, crowd[3] * ratio);
-    gl.uniform3f(u.point, pointer.x * ratio, pointer.y * ratio, pointer.on);
+    gl.uniform2f(u.from, view.x + sway.x * 5 * still0, view.y + sway.y * 3 * still0);
+    gl.uniform1f(u.time, clock); gl.uniform1f(u.scale, s * ratio);
+    gl.uniform1f(u.dive, dive); gl.uniform1f(u.wake, still ? 1 : 0.4 + 0.6 * awake);
+    gl.uniform1f(u.light, level);
+    gl.uniform4f(u.crowd, (eyeX + (crowd[0] - startX) * pass - sway.x * 16) * ratio, (eyeY + (crowd[1] - startY) * pass - sway.y * 7) * ratio, crowd[2] * pass * ratio, crowd[3] * pass * ratio);
+    gl.uniform3f(u.point, pointer.x * ratio, pointer.y * ratio, pointer.on * Math.max(0, 1 - dive * 2.5));
     data.fill(0);
     ripples.forEach((r, i) => data.set([r.x, r.z, r.age, r.power], i * 4));
     gl.uniform4fv(u.ripple, data);
@@ -274,17 +282,15 @@ export function lake(canvas: HTMLCanvasElement, images: { lake: string; mask: st
     clock += dt * Math.min(1, awake * 2);
     for (const r of ripples) r.age += dt;
     while (ripples.length && ripples[0].age > 7) ripples.shift();
-    const goal = spread * 68;
-    ring += (goal - ring) * ease(9);
     sway.x += (sway.tx - sway.x) * ease(3.5); sway.y += (sway.ty - sway.y) * ease(3.5);
     pointer.on += (pointer.to - pointer.on) * ease(5);
     draw();
-    if (awake > 0 || ripples.length || Math.abs(goal - ring) > 0.01 || Math.abs(sway.tx - sway.x) + Math.abs(sway.ty - sway.y) > 0.004 || Math.abs(pointer.to - pointer.on) > 0.004) wake();
+    if (awake > 0 || ripples.length || Math.abs(sway.tx - sway.x) + Math.abs(sway.ty - sway.y) > 0.004 || Math.abs(pointer.to - pointer.on) > 0.004) wake();
   };
   const wake = () => { if (!frame && !still && !stopped && seen && loaded) frame = requestAnimationFrame(tick); };
   const stir = () => { awake = 1; if (!frame) last = performance.now(); wake(); };
   const splash = (x: number, y: number, power: number) => {
-    const py = y / scale + fromY, px = x / scale + fromX;
+    const py = y / view.scale + view.y, px = x / view.scale + view.x;
     if (py < WATER + 5) return;
     const z = 1800 / (py - EYE);
     if (ripples.length >= RIPPLES) ripples.shift();
@@ -292,17 +298,17 @@ export function lake(canvas: HTMLCanvasElement, images: { lake: string; mask: st
   };
 
   const watch = new ResizeObserver(size);
-  const view = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { last = performance.now(); wake(); } });
+  const inView = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { last = performance.now(); wake(); } });
   const lost = (e: Event) => { e.preventDefault(); stopped = true; canvas.style.visibility = "hidden"; };
   canvas.addEventListener("webglcontextlost", lost);
   Promise.all([load(0, images.lake), load(1, images.mask), load(2, images.people, true), ...images.sites.map((s, i) => load(3 + i, s))]).then(() => {
     if (stopped) return;
-    loaded = true; size(); watch.observe(canvas); view.observe(canvas); ready(); stir();
+    loaded = true; size(); watch.observe(canvas); inView.observe(canvas); ready(); stir();
   }, () => {});
 
   let trail = { x: -999, y: -999 };
   return {
-    spread(p) { spread = p; stir(); },
+    dive(p) { dive = p; stir(); },
     show(n) { site = n; stir(); },
     light(n) { level = n; stir(); },
     splash(x, y, strength = 1) { splash(x, y, strength); },
@@ -313,7 +319,7 @@ export function lake(canvas: HTMLCanvasElement, images: { lake: string; mask: st
     },
     leave() { pointer.to = 0; sway.tx = 0; sway.ty = 0; stir(); },
     stop() {
-      stopped = true; cancelAnimationFrame(frame); watch.disconnect(); view.disconnect();
+      stopped = true; cancelAnimationFrame(frame); watch.disconnect(); inView.disconnect();
       canvas.removeEventListener("webglcontextlost", lost);
     },
   };

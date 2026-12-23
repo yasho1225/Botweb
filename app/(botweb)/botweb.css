@@ -64,18 +64,18 @@
 @media (hover: hover) and (pointer: fine) { .menu li a:hover { transform: translateX(0.28em); } .menu ul:hover a:not(:hover) { opacity: 0.35; } }
 
 /* Lake ------------------------------------------------------------------- */
-/* A real lake at night, a website on a sheet between the pines, and people watching it. --ink turns from white to black as the sky gets light. */
-.lake { --ink: #fff; position: relative; height: 200svh; background: #05080f; color: var(--ink); }
+/* A real lake at night, a website on a sheet between the pines, and people watching it. Scrolling flies into the sheet until the website fills the window. */
+.lake { position: relative; height: 180svh; background: #05080f; color: #fff; }
 .lake-pin { position: sticky; top: 0; height: 100svh; min-height: 21rem; overflow: clip; background: linear-gradient(#15294a, #1c3357 45%, #0a1222 62%, #03060c); }
 .lake canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms; } .lake canvas[data-ready] { opacity: 1; }
-.lake-pin::after { content: ""; position: absolute; inset: auto 0 0; height: 52svh; background: radial-gradient(ellipse 60% 100% at 8% 100%, rgb(2 5 11 / 0.94) 28%, rgb(2 5 11 / 0.72) 58%, transparent); pointer-events: none; }
+.lake-pin::after { content: ""; position: absolute; inset: auto 0 0; height: 52svh; background: radial-gradient(ellipse 60% 100% at 8% 100%, rgb(2 5 11 / 0.94) 28%, rgb(2 5 11 / 0.72) 58%, transparent); pointer-events: none; opacity: var(--shore, 1); }
 .lake-copy { position: absolute; z-index: 1; inset: 0; padding: clamp(5.4rem, 11.5svh, 7.6rem) var(--gutter) clamp(1.8rem, 5svh, 3.4rem); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; pointer-events: none; }
 .lake h1 { font-size: min(6.1vw, 11svh); line-height: 0.98; text-wrap: nowrap; } .lake h1 span { display: block; }
 .lake-card { position: relative; pointer-events: auto; color: #fff; } .lake-card > * { position: relative; }
 .lake-card p { font-size: min(clamp(1.2rem, 1.6vw, 1.75rem), 4svh); line-height: 1.35; font-weight: 700; width: min(17.6em, 34vw); max-width: 100%; margin-bottom: clamp(0.9rem, 2.4svh, 1.4rem); }
 .lake .btn { background: var(--gold); color: #000; min-height: 3.5rem; padding-inline: 1.9rem; font-size: 1.12em; } @media (hover: hover) and (pointer: fine) { .lake .btn:hover { background: #fff; } }
 .magnet, .magnet > span { display: inline-block; } .magnet > span { transition: transform 260ms var(--out); }
-@media (max-aspect-ratio: 1/1) { .lake { height: 190svh; } .lake h1 { font-size: min(13.4vw, 7.2svh); text-wrap: balance; } .lake-copy { padding-top: clamp(5rem, 10.5svh, 8.5rem); padding-bottom: clamp(1.2rem, 3svh, 2.2rem); } .lake-card p { width: auto; max-width: 21em; } .lake-pin::after { content: none; } .lake-card::before { content: ""; position: absolute; inset: -4.5rem -100vw -20rem; background: linear-gradient(transparent, #02050b 5rem); } }
+@media (max-aspect-ratio: 1/1) { .lake h1 { font-size: min(13.4vw, 7.2svh); text-wrap: balance; } .lake-copy { padding-top: clamp(5rem, 10.5svh, 8.5rem); padding-bottom: clamp(1.2rem, 3svh, 2.2rem); } .lake-card p { width: auto; max-width: 21em; } .lake-pin::after { content: none; } .lake-card::before { content: ""; position: absolute; inset: -4.5rem -100vw -20rem; background: linear-gradient(transparent, #02050b 5rem); } }
 @media (max-aspect-ratio: 1/1) and (max-height: 740px) { .lake h1 { font-size: min(12.4vw, 6.6svh); } .lake-copy { padding-top: 5rem; padding-bottom: 1rem; } .lake-card p { font-size: 1.08rem; margin-bottom: 0.8rem; } .lake .btn { min-height: 3rem; } }
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) { .lake h1 { font-size: min(5.3vw, 11svh); } .lake-copy { padding-top: 4.7rem; padding-bottom: 1rem; } .lake-card p { font-size: 1rem; width: 12.6em; margin-bottom: 0.6rem; } .lake .btn { min-height: 2.75rem; font-size: 1rem; } }
 .lake { --still: url(/botweb/lake-still.webp); } @media (max-aspect-ratio: 1/1) { .lake { --still: url(/botweb/lake-still-tall.webp); } } .lake[data-flat] { height: auto; } .lake[data-flat] .lake-pin { position: relative; background: var(--still) 50% / cover; }
