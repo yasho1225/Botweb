@@ -10,9 +10,9 @@ export default function Page() {
   return (
     <>
       <OutHero />
+      <Lanes />
       <Spin />
       <Apart />
-      <Lanes />
       <Lap />
     </>
   );

@@ -6,7 +6,7 @@ import { useReduced } from "@/components/shared/use-media";
 
 /** Drag to spin, let go and it coasts. Left alone, it turns as you scroll past. */
 export function Spin() {
-  const frame = useRef(0);
+  const frame = useRef(31);
   const vel = useRef(0);
   const held = useRef<{ x: number } | null>(null);
   const root = useRef<HTMLElement>(null);
@@ -33,7 +33,7 @@ export function Spin() {
   const nudge = (d: number) => { setTouched(true); vel.current = d * 0.2; };
   return (
     <section ref={root} className="spin" aria-labelledby="spin-t">
-      <h2 id="spin-t">Pick it up.</h2>
+      <h2 id="spin-t">Turn it around.</h2>
       <div
         className="spin-stage" data-touched={touched || undefined}
         onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); held.current = { x: e.clientX }; vel.current = 0; setTouched(true); }}

@@ -38,7 +38,7 @@ function Sheet({ slug, children, onPointerMove, innerRef }: { slug: ProjectSlug;
   );
 }
 
-const shelf = ["bread", "milk", "carrots", "beans", "apples", "cereal"] as const;
+const shelf = ["bread", "milk", "carrots", "beans"] as const;
 
 /** The everyday one comes first: it is the site a small nonprofit can most easily picture owning. */
 function Pantry() {
@@ -50,7 +50,7 @@ function Pantry() {
         <div className="ws-actions">
           <p>A one-page site for a food pantry, in English and Spanish. It says when you’re open, plans a visit and shows what the shelves need.</p>
           <p className="ws-for">For a real group, this could be the whole website.</p>
-          <div><EnterLink href="/examples/elm-street-pantry" color="#ffc629" from=".ws" className="ws-open">Open Elm Street Pantry</EnterLink></div>
+          <div><EnterLink href="/examples/elm-street-pantry" color="#bfe37a" from=".ws" className="ws-open">Open Elm Street Pantry</EnterLink></div>
         </div>
       </div>
     </article>
@@ -191,7 +191,6 @@ export function Work() {
           }
         });
         gsap.fromTo(".ff-strip", { xPercent: 6 }, { xPercent: -34, ease: "none", scrollTrigger: { trigger: ".ws-form-field", start: "top bottom", end: "bottom top", scrub: true } });
-        gsap.fromTo(".ff-ground", { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: ".ws-form-field", start: "top 70%", end: "top top", scrub: true } });
         gsap.fromTo(".wsg-photo img", { scale: 1.25, yPercent: -6 }, { scale: 1.02, yPercent: 4, ease: "none", scrollTrigger: { trigger: ".ws-wild-signal", start: "top bottom", end: "bottom top", scrub: true } });
       });
       return () => mm.revert();

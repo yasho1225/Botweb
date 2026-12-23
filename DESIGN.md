@@ -9,7 +9,7 @@ Student clubs and small nonprofits already have a design tradition: the flyer on
 - **Shape:** paper has square corners.
 - **Opening:** the slogan is the picture. "Good causes. Loud websites." fills the page, the two round letters in "Good" are eyes that follow the visitor, and the one in "Loud" is a mouth that opens for the button. Nothing else competes with it. Tear-off tabs carry the email copy strip and the "Back to BotWeb" tab.
 - **Voice:** plain, warm and confident. Groups we work with are partners with a story, never charity cases. Say what BotWeb does first. Mention cost once, as a fact. Never lead with "free" and never plead. Never invent clients, results or numbers.
-- **Order:** what we do, why it matters to a nonprofit, what we can build, how we build a site, questions, then "Tell us your story". Do not advertise AI chatbots.
+- **Order:** the slogan, why it matters to a nonprofit, how we build a site in four steps, example websites, questions, then "Tell us your story". Do not advertise AI chatbots.
 
 ## The four concepts
 
@@ -18,13 +18,13 @@ Each must look like a different studio made it. They share no typeface, navigati
 | | Palette | Type | Navigation | Motion |
 | --- | --- | --- | --- | --- |
 | Afterlight | Black and white only | Grenze Gotisch, Hanken Grotesk | One label in each corner, a floor plan | Slow, lamp-lit, images burn |
-| Form / Field | Clay, lime, lichen, iron, peat | Ysabeau | A line along the ground | Steady, sideways, drawn |
+| Form / Field | Dry sky above the line, red earth below it, peat | Ysabeau | A line along the ground | Steady, sideways, drawn |
 | Wild Signal | Deep blue, frog orange, leaf green | Caprasimo, Albert Sans | A radio dial | Swelling, liquid, with sound |
 | Outpace | Lilac, night, infrared shoe | Anybody, Archivo | A plain top bar | Calm; the shoe is what moves |
 
 All four are labeled as fictional on every page.
 
-Elm Street Pantry (`/examples/elm-street-pantry`) is the everyday counterpart: one page, cut-paper groceries, Gabarito, big targets, two languages. It says at the top that no pantry exists and points to 211.
+Elm Street Pantry (`/examples/elm-street-pantry`) is the everyday counterpart: one page, cut-paper groceries on lettuce green, Gabarito, big targets, two languages. It says at the top that no pantry exists and points to 211.
 
 ## Motion rules
 

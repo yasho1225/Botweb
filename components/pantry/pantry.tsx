@@ -2,9 +2,12 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Food } from "./food";
+import { StreetMap } from "./street-map";
 import { stock, words, type ItemId, type Lang } from "./words";
 
 const never = () => () => {};
+/** Each job's day (counted from Saturday), start and end, in the order they are listed. */
+const shifts = [[-1, 16, 18], [0, 8.5, 10.5], [0, 10.5, 12.5]] as const;
 const pad = (n: number) => String(n).padStart(2, "0");
 /** Days until the next Saturday opening. Today counts until noon. */
 function daysToSaturday() {
@@ -37,19 +40,24 @@ export function Pantry() {
   const low = picked.level < 3;
   const when = first === null ? t.soon : day(first + week * 7);
 
-  const download = () => {
+  /** Saves a calendar file for one opening or shift. `add` moves off Saturday; hours are decimal. */
+  const save = (add: number, from: number, to: number, what: string, note: string) => {
     if (first === null) return;
-    const d = saturday(first + week * 7);
-    const [h, m] = t.slots[slot].split(":").map(Number);
-    const stamp = (hour: number, min: number) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(hour)}${pad(min)}00`;
-    const end = h * 60 + m + 30;
-    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BotWeb//Example//EN", "BEGIN:VEVENT", `UID:${Date.now()}@example`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, "")}`, `DTSTART:${stamp(h, m)}`, `DTEND:${stamp(Math.floor(end / 60), end % 60)}`, `SUMMARY:${t.event}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const now = new Date();
+    const d = saturday(first + add);
+    d.setHours(Math.floor(from), (from % 1) * 60);
+    if (d < now) d.setDate(d.getDate() + 7);
+    const stamp = (at: number) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(Math.floor(at))}${pad((at % 1) * 60)}00`;
+    const clean = (text: string) => text.replace(/([,;])/g, "\\$1");
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BotWeb//Example//EN", "BEGIN:VEVENT", `UID:${Date.now()}@example`, `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d+/g, "")}`, `DTSTART:${stamp(from)}`, `DTEND:${stamp(to)}`, `SUMMARY:${clean(what)}`, `LOCATION:${clean(t.place)}`, `DESCRIPTION:${clean(`${note} ${t.made}`)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
     a.download = "elm-street-pantry-example.ics";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
+  const visit = 9 + slot / 2;
+  const asks = needs.map((i) => t.options[i]);
 
   return (
     <>
@@ -90,9 +98,9 @@ export function Pantry() {
             <h3>{t.card}</h3>
             <p className="card-when">{when} {t.at} {t.slots[slot]}</p>
             <p>12 Elm Street, {t.forN(people)}. {t.bags(Math.ceil(people / 2))}</p>
-            {needs.length > 0 && <ul>{needs.map((i) => <li key={i}>{t.options[i]}</li>)}</ul>}
+            {asks.length > 0 && <div><p>{t.ask}</p><ul>{asks.map((a) => <li key={a}>{a}</li>)}</ul></div>}
             <p>{t.bring}</p>
-            <button type="button" className="go" onClick={download}>{t.calendar}</button>
+            <button type="button" className="go" onClick={() => save(week * 7, visit, visit + 0.5, t.event, `${t.bring}${asks.length ? ` ${t.ask} ${asks.join(", ")}.` : ""}`)}>{t.calendar}</button>
             <p className="small">{t.stays}</p>
           </div>
         </section>
@@ -115,7 +123,15 @@ export function Pantry() {
         <section id="help" className="help" aria-labelledby="help-t">
           <h2 id="help-t">{t.helpTitle}</h2>
           <p className="lede">{t.helpLede}</p>
-          <ul>{t.jobs.map(([time, job, text]) => <li key={job}><h3>{job}</h3><p>{time}</p><p>{text}</p></li>)}</ul>
+          <ul>{t.jobs.map(([time, job, text], i) => <li key={job}><h3>{job}</h3><p>{time}</p><p>{text}</p><button type="button" className="go" aria-label={`${t.pick}: ${job}`} onClick={() => save(shifts[i][0], shifts[i][1], shifts[i][2], `${job}, ${t.event}`, text)}>{t.pick}</button></li>)}</ul>
+        </section>
+
+        <section id="find" className="find" aria-labelledby="find-t">
+          <div>
+            <h2 id="find-t">{t.findTitle}</h2>
+            <dl>{t.find.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          </div>
+          <StreetMap names={t.streets} label={t.map} />
         </section>
       </main>
 
