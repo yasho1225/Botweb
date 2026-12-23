@@ -26,12 +26,12 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     locale: "en_US",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "A microphone in front of a room full of lights. We build websites. You build impact." }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "A website on a still lake, with morning spreading out from it. We build websites. You build impact." }],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og.png"] },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#000000" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0c2c68" };
 
 const organization = {
   "@context": "https://schema.org",

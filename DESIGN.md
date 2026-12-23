@@ -4,10 +4,10 @@
 
 Student clubs and small nonprofits already have a design tradition: the flyer on the noticeboard with tear-off tabs. BotWeb is that, taken seriously.
 
-- **Color:** four papers only. Blue `#74c0ff` and gold `#ffc629`, with bond `#f3f4f6` and true black. In order: black (the opening room and the section under it), gold, black, gold, blue, black. The room is lit in the same blue and gold. The concept sites keep their own colors. No gradients, blur or glow outside the opening room.
+- **Color:** four papers only. Blue `#74c0ff` and gold `#ffc629`, with bond `#f3f4f6` and true black. In order: the lake (blue night, gold morning), blue, gold, black, gold, blue, black. The concept sites keep their own colors. No gradients, blur or glow outside the lake.
 - **Type:** Dela Gothic One for headlines, Atkinson Hyperlegible Next for everything else.
 - **Shape:** paper has square corners.
-- **Opening:** one dark room. A microphone faces a waiting crowd, and every light is a person. The lights answer the pointer, and scrolling gathers them into a real website on the big screen (`components/botweb/crowd-lights.ts`). The slogan is "We build websites. You build impact." The section under it stays in the same black room. Effects from React Bits live in `components/react-bits`. Tear-off tabs carry the email copy strip and the "Back to BotWeb" tab.
+- **Opening:** the slogan is "We build websites. You build impact.", and the scene acts it out. A website touches a still lake at night, and the ring that leaves it carries the morning, and the neighbors, outward (`components/botweb/lake.ts`). Ripples follow the pointer, scrolling spreads the morning, and the water settles and stops drawing when nobody touches it. Effects from React Bits live in `components/react-bits`. Tear-off tabs carry the email copy strip and the "Back to BotWeb" tab.
 - **Voice:** plain, warm and confident. Groups we work with are partners with a story, never charity cases. Say what BotWeb does first. Mention cost once, as a fact. Never lead with "free" and never plead. Never invent clients, results or numbers.
 - **Order:** the slogan, why it matters to a nonprofit, how we build a site in four steps, example websites, questions, then "Tell us your story". Do not advertise AI chatbots.
 

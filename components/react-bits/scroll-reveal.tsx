@@ -12,7 +12,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
  * Changes: no blur, words start dark enough to read, screen readers get one plain sentence,
  * it cleans up only its own triggers, and it stays still for reduced motion.
  */
-export function ScrollReveal({ children, className = "", baseOpacity = 0.45, baseRotation = 2 }: { children: string; className?: string; baseOpacity?: number; baseRotation?: number }) {
+export function ScrollReveal({ children, className = "", baseOpacity = 0.6, baseRotation = 2 }: { children: string; className?: string; baseOpacity?: number; baseRotation?: number }) {
   const root = useRef<HTMLParagraphElement>(null);
   useGSAP(() => {
     const mm = gsap.matchMedia();
