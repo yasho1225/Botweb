@@ -51,7 +51,9 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .ground-floor { background: var(--peat); color: var(--lime); padding: 4rem var(--g) 5rem; } .ground-floor p { max-width: 38em; }
 ::view-transition-group(.settle) { animation-duration: 850ms; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); } ::view-transition-old(.settle), ::view-transition-new(.settle) { height: 100%; object-fit: cover; }
 
+.ls-hint { display: none; }
 @media (max-width: 900px), (pointer: coarse) {
+  .ls-hint { display: block; font-weight: 600; }
   .ls { margin-top: 0; } .ls-track { height: auto; min-height: 0; padding-top: 2.5rem; padding-bottom: 9.5rem; } .ls-ground { bottom: 9.5rem; } .ls-view .sec { display: none; } .ls-intro { width: min(78vw, 40rem); padding-bottom: 1.5rem; margin-right: 0; }
 }
 @media (max-width: 900px) {

@@ -39,7 +39,7 @@ a { color: inherit; text-underline-offset: 0.2em; } button { font: inherit; colo
 .building { padding: clamp(8rem, 22vh, 15rem) var(--g) 8rem; } .building h2 { font-size: clamp(3rem, 8.6vw, 10rem); line-height: 0.82; margin-bottom: 4rem; max-width: 7em; margin-left: auto; }
 .plan svg { width: 100%; height: auto; max-height: 88svh; display: block; } .plan a { outline: none; cursor: pointer; } .plan a > path:first-child { fill: #000; stroke: var(--lamp); stroke-width: 1.5; transition: fill 350ms; }
 .plan a[data-open] > path:first-child { fill: var(--lamp); } .plan text { fill: var(--lamp); font-family: var(--font-gotisch); font-size: 60px; text-anchor: middle; transition: fill 350ms; } .plan a[data-open] text { fill: #000; }
-.plan-line, .plan-stair { fill: none; stroke: var(--dust); stroke-width: 1.5; } .plan a[data-open] :is(.plan-line, .plan-stair), .plan a[data-open] .plan-line { stroke: #000; } .plan a:focus-visible > path:first-child { stroke-width: 7; }
+.plan-line, .plan-stair { fill: none; stroke: var(--dust); stroke-width: 1.5; } .plan a[data-open] :is(.plan-line, .plan-stair), .plan a[data-open] .plan-line { stroke: #000; } .plan a:focus-visible > path:first-child { stroke-width: 16; } .plan-ring { fill: none; stroke: #000; stroke-width: 8; stroke-dasharray: 22 14; opacity: 0; } .plan a:focus-visible .plan-ring { opacity: 1; }
 .plan-label { min-height: 5rem; max-width: 38rem; margin-top: 1.5rem; } .plan-label b { font-family: var(--font-gotisch); font-weight: 500; font-size: 1.7rem; margin-right: 0.4rem; }
 .big-link { display: inline-block; font-size: clamp(3rem, 9vw, 9rem); line-height: 1; margin-top: 3rem; text-decoration-thickness: 2px; }
 
@@ -65,7 +65,7 @@ a { color: inherit; text-underline-offset: 0.2em; } button { font: inherit; colo
 ::view-transition-group(.burn) { animation-duration: 700ms; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); } ::view-transition-old(.burn), ::view-transition-new(.burn) { height: 100%; object-fit: cover; } ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 400ms; }
 
 @media (max-width: 800px) {
-  .mf-big { grid-column: 1 / -1; text-indent: 0; } .mf-small { grid-column: 3 / -1; } .dark h1 { font-size: 31vw; } .dark h1 .lit, .dark h1 span { padding-bottom: 0.75em; } .dark h1 .gh { bottom: 0.75em; padding: 0; } .dark-foot { bottom: 4.6rem; width: 100%; }
+  .mf-big { grid-column: 1 / -1; text-indent: 0; } .mf-small { grid-column: 3 / -1; } .dark h1 { font-size: 31vw; } .ex-head h1 { bottom: 5.6rem; } .dark h1 .lit, .dark h1 span { padding-bottom: 1.2em; } .dark h1 .gh { bottom: 1.2em; padding: 0; } .dark-foot { bottom: 4.6rem; width: 100%; }
   .rooms-wall::after { background: rgb(0 0 0 / 0.54); } .rooms-label { top: auto; bottom: 4.8rem; transform: none; } .rooms li { padding: 13svh 0; } .rooms ol { max-width: 100%; }
   .ex-wall dl { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; } .ex-lead { grid-column: 1 / -1; } .ex-text { margin-left: 18%; } .night { grid-template-columns: 1fr; } .night .plan { grid-column: 1; grid-row: auto; } .visit-notes { grid-template-columns: 1fr; }
   .colophon-name { grid-column: 1 / -1; margin-bottom: 3rem; } .colophon p:last-child { grid-column: 1 / -1; } .plan text { font-size: 80px; }

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useMedia } from "@/components/shared/use-media";
 import type { Project } from "@/lib/projects";
 
 const sizes = { Desktop: [1280, 800], Tablet: [820, 1060], Phone: [390, 800] } as const;
@@ -10,7 +11,9 @@ type Size = keyof typeof sizes;
 /** The real site, running inside the case study at true device widths. Loads only when asked. */
 export function LiveFrame({ project }: { project: Project }) {
   const [on, setOn] = useState(false);
-  const [size, setSize] = useState<Size>("Desktop");
+  const small = useMedia("(max-width: 700px)");
+  const [picked, setSize] = useState<Size>("Desktop");
+  const size: Size = small ? "Phone" : picked;
   const [room, setRoom] = useState<{ w: number; h: number } | null>(null);
   const stage = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -19,6 +22,7 @@ export function LiveFrame({ project }: { project: Project }) {
     ro.observe(stage.current!);
     return () => ro.disconnect();
   }, []);
+  useEffect(() => { if (on) frame.current?.focus({ preventScroll: true }); }, [on]);
   const [w, h] = sizes[size];
   const scale = room ? Math.min(room.w / w, room.h / h, 1.25) : 0;
 

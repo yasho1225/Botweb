@@ -61,3 +61,6 @@ export const species: Species[] = [
     source: { label: "National Geographic on elk bugles", href: "https://nationalgeographic.com/animals/article/160420-elk-animals-science-sounds-wildlife" },
   },
 ];
+
+/** Lower case for the middle of a sentence, except names that come from a place. */
+export const midSentence = (name: string) => (/^(African|American)/.test(name) ? name : name.toLowerCase());

@@ -6,9 +6,8 @@ import { useReduced } from "@/components/shared/use-media";
 
 const tabs = [
   { label: "Why we do it", href: "#mission" },
-  { label: "What we make", href: "#work" },
-  null, // someone already took this one
   { label: "How it works", href: "#process" },
+  { label: "What we make", href: "#work" },
   { label: "Questions", href: "#questions" },
   { label: "Start a project", href: "#contact" },
 ];
@@ -17,27 +16,30 @@ function Collage() {
   const root = useRef<HTMLDivElement>(null);
   const reduced = useReduced();
 
-  // A lens slides over the photocopy and shows the color underneath. It follows the
-  // pointer when there is one and wanders on its own when there is not.
+  // A lens slides over the photocopy and shows the color underneath. It crosses the page
+  // once, settles on the owl’s face, and after that only moves when someone moves it.
   useEffect(() => {
     const el = root.current;
     if (!el || reduced) return;
-    let x = 0.62, y = 0.42, tx = x, ty = y, r = 0, tr = 0.2, held = 0, raf = 0, visible = true;
+    let x = 0.62, y = 0.42, tx = x, ty = y, r = 0, tr = 0.2, start = 0, held = false, raf = 0, visible = true;
     const move = (e: PointerEvent) => {
       const b = el.getBoundingClientRect();
       tx = (e.clientX - b.left) / b.width;
       ty = (e.clientY - b.top) / b.height;
-      held = performance.now();
+      held = true;
       tr = tx > -0.1 && tx < 1.1 && ty > -0.1 && ty < 1.1 ? 0.26 : 0.17;
     };
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop);
       if (!visible) return;
-      if (t - held > 2600) {
-        tx = 0.52 + 0.3 * Math.sin(t / 2300);
-        ty = 0.5 + 0.27 * Math.cos(t / 1700);
-        tr = 0.2;
+      start ||= t;
+      if (!held) {
+        const k = Math.min(1, (t - start) / 3200);
+        tx = 0.86 - 0.44 * k;
+        ty = 0.26 + 0.08 * Math.sin(k * Math.PI);
+        tr = 0.2 + 0.03 * k;
       }
+      if (Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(tr - r) < 0.0005) return;
       x += (tx - x) * 0.09; y += (ty - y) * 0.09; r += (tr - r) * 0.06;
       el.style.setProperty("--x", `${x * 100}%`);
       el.style.setProperty("--y", `${y * 100}%`);
@@ -52,8 +54,8 @@ function Collage() {
 
   return (
     <div className="collage" ref={root} data-still={reduced || undefined}>
-      <Image src="/botweb/collage-print.webp" width={1651} height={1434} priority sizes="(max-width: 800px) 100vw, 58vw" alt="A photocopied collage of an owl, a pitted moon, a timber lookout tower and a running shoe, all taken from the websites below." />
-      <Image className="collage-color" src="/botweb/collage-color.webp" width={1651} height={1434} sizes="(max-width: 800px) 100vw, 58vw" alt="" aria-hidden />
+      <Image src="/botweb/owl-print.webp" width={1656} height={1298} priority sizes="(max-width: 800px) 100vw, 58vw" alt="A photocopied collage of an owl calling through a megaphone, with a moon and a timber lookout tower behind it." />
+      <Image className="collage-color" src="/botweb/owl-color.webp" width={1656} height={1298} sizes="(max-width: 800px) 100vw, 58vw" alt="" aria-hidden />
       <span className="lens" aria-hidden />
     </div>
   );
@@ -63,25 +65,21 @@ function Strips() {
   const [torn, setTorn] = useState<string | null>(null);
   return (
     <nav className="strips" aria-label="On this page">
-      {tabs.map((t, i) =>
-        t ? (
-          <a
-            key={t.label}
-            href={t.href}
-            className="strip"
-            data-torn={torn === t.href || undefined}
-            style={{ "--tilt": `${(i % 2 ? 1 : -1) * (2 + (i % 3))}deg` } as React.CSSProperties}
-            onClick={() => {
-              setTorn(t.href);
-              window.setTimeout(() => setTorn(null), 1400);
-            }}
-          >
-            <span>{t.label}</span>
-          </a>
-        ) : (
-          <span key="taken" className="strip-gap" aria-hidden />
-        ),
-      )}
+      {tabs.map((t, i) => (
+        <a
+          key={t.label}
+          href={t.href}
+          className="strip"
+          data-torn={torn === t.href || undefined}
+          style={{ "--tilt": `${(i % 2 ? 1 : -1) * (2 + (i % 3))}deg` } as React.CSSProperties}
+          onClick={() => {
+            setTorn(t.href);
+            window.setTimeout(() => setTorn(null), 1400);
+          }}
+        >
+          <span>{t.label}</span>
+        </a>
+      ))}
     </nav>
   );
 }

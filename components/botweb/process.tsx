@@ -7,7 +7,7 @@ const steps = [
   { title: "You tell the story", text: "What you do, who it’s for and what you wish people knew. There’s no application and no commitment. We aim to reply within two business days." },
   { title: "We plan it together", text: "On a short intro call we agree on goals, scope and what success looks like. You get a timeline that fits." },
   { title: "It takes shape", text: "We design and build with your feedback along the way, so nothing at launch is a surprise." },
-  { title: "It’s out in the world", text: "Your site goes live. We aim for one to two weeks after first contact. We hand everything over and stay for a support period." },
+  { title: "It’s out in the world", text: "Your site goes live. We aim for one to two weeks once the plan is agreed. Then we hand everything over, and stay on to help for a period we set with you at the start." },
 ];
 
 const spring = { type: "spring", duration: 0.7, bounce: 0.16 } as const;
@@ -50,7 +50,8 @@ export function Process() {
   useEffect(() => {
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => { if (e.isIntersecting) setStage(Number((e.target as HTMLElement).dataset.i)); }),
-      { rootMargin: "-48% 0px -48% 0px" },
+      // On phones the picture fills the top half, so a step is current once it reaches the space below it.
+      { rootMargin: matchMedia("(max-width: 800px)").matches ? "-72% 0px -24% 0px" : "-48% 0px -48% 0px" },
     );
     list.current?.querySelectorAll("li").forEach((li) => io.observe(li));
     return () => io.disconnect();

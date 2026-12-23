@@ -47,6 +47,12 @@ export function Contact() {
   const done = useRef<HTMLHeadingElement>(null);
   // Runs after the confirmation is on the page, however slow the device is.
   useEffect(() => { if (status === "sent") done.current?.focus(); }, [status]);
+  const problemBox = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (!error) return;
+    problemBox.current?.focus({ preventScroll: true });
+    problemBox.current?.scrollIntoView({ block: "center" });
+  }, [error]);
 
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
@@ -65,6 +71,7 @@ export function Contact() {
           <form
             onSubmit={async (e) => {
               e.preventDefault();
+              if (status === "sending") return;
               setError(null);
               setStatus("sending");
               const problem = await sendRequest(e.currentTarget);
@@ -84,10 +91,10 @@ export function Contact() {
             </label>
             <label className="wide">What do you do, and what should people know about it?<textarea name="message" required rows={4} /></label>
             <div className="wide form-end">
-              <button type="submit" className="btn" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send it to us"}</button>
+              <button type="submit" className="btn" aria-disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send it to us"}</button>
               <p className="fine">No commitment. We only use this to reply to you. <Link href="/privacy">Privacy</Link></p>
             </div>
-            <p className="wide form-error" role="alert">{error}</p>
+            <p className="wide form-error" role="alert" ref={problemBox} tabIndex={-1}>{error && <>{error} <a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>Email us instead</a></>}</p>
           </form>
         )}
       </div>

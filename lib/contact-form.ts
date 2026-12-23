@@ -1,6 +1,6 @@
 type FormspreeResponse = { error?: string; errors?: { message?: string }[] | Record<string, string | string[]> };
 
-const FALLBACK = "We couldn’t send that just now. Try again in a moment, or email us instead.";
+const FALLBACK = "We couldn’t send that just now. Your answers are still here, so you can try again in a moment.";
 
 /** Quotes around the value are a common copy-paste slip in hosting dashboards. */
 export function formspreeUrl() {
@@ -18,7 +18,7 @@ function readError(data: FormspreeResponse) {
 /** Returns an error message to show, or null when the request was accepted. */
 export async function sendRequest(form: HTMLFormElement): Promise<string | null> {
   const url = formspreeUrl();
-  if (!url) return "This form is not available right now. Please email us instead.";
+  if (!url) return "This form is not available right now.";
   const fd = new FormData(form);
   fd.set("_subject", `BotWeb project request: ${String(fd.get("org") ?? "").trim()}`);
   fd.set("_replyto", String(fd.get("email") ?? "").trim());
@@ -28,6 +28,6 @@ export async function sendRequest(form: HTMLFormElement): Promise<string | null>
     if (res.ok) return null;
     return readError((await res.json().catch(() => ({}))) as FormspreeResponse);
   } catch {
-    return "We couldn’t connect just now. Check your connection and try again, or email us instead.";
+    return "We couldn’t connect just now. Your answers are still here, so check your connection and try again.";
   }
 }

@@ -7,7 +7,7 @@ Student clubs and small nonprofits already have a design tradition: the flyer on
 - **Color:** flat copier paper. Blue `#74c0ff` leads, with gold `#ffc629`, pink `#ff8cc3`, green `#5fe08c`, bond `#f3f4f6` and true black. One paper per section. No gradients, blur or glow.
 - **Type:** Dela Gothic One for headlines, Atkinson Hyperlegible Next for everything else.
 - **Shape:** paper has square corners.
-- **Opening:** "Good causes. Loud websites." over a photocopied collage, with a lens that shows it in color. The line below says plainly what BotWeb does. Tear-off tabs carry the navigation, the email copy strip and the "Back to BotWeb" tab.
+- **Opening:** "Good causes. Loud websites." beside a photocopied owl with a megaphone. A lens shows it in color, crosses once and then rests. The line below says plainly what BotWeb does. Tear-off tabs carry the navigation, the email copy strip and the "Back to BotWeb" tab.
 - **Voice:** plain, warm and confident. Groups we work with are partners with a story, never charity cases. Say what BotWeb does first. Mention cost once, as a fact. Never lead with "free" and never plead. Never invent clients, results or numbers.
 - **Order:** what we do, why it matters to a nonprofit, what we can build, how we build a site, questions, then "Tell us your story". Do not advertise AI chatbots.
 

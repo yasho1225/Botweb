@@ -13,7 +13,7 @@ const statement =
 const promises = [
   { word: "Found.", text: "A clear website that says who you are, what you do and how to join in." },
   { word: "Easy.", text: "Simple to read and use, on a phone or a laptop, for every kind of reader." },
-  { word: "Yours.", text: "At launch we hand over the files, accounts and documents, and train your team to run the site. We don’t charge for our work, and we cover hosting and domain costs to get you launched." },
+  { word: "Yours.", text: "At launch we hand over the files, accounts and documents, and train your team to run the site. We also cover hosting and domain costs to get you launched." },
 ];
 
 export function Mission() {
@@ -24,7 +24,7 @@ export function Mission() {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(".statement [aria-hidden] span", { color: "#717377" }, { color: "#000", stagger: 0.5, ease: "none", scrollTrigger: { trigger: ".statement", start: "top 78%", end: "bottom 45%", scrub: true } });
         gsap.utils.toArray<HTMLElement>(".promise h3").forEach((h) => {
-          gsap.fromTo(h, { xPercent: -14 }, { xPercent: 0, ease: "none", scrollTrigger: { trigger: h, start: "top bottom", end: "top 45%", scrub: true } });
+          gsap.fromTo(h, { x: () => window.innerWidth * 0.08 }, { x: 0, ease: "none", scrollTrigger: { trigger: h, start: "top bottom", end: "top 45%", scrub: true } });
         });
       });
       return () => mm.revert();

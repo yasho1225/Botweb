@@ -34,12 +34,13 @@ export function Plan({ hour }: { hour?: number }) {
               {x.slug === "slow-orbit" && <g className="plan-line">{[22, 40, 58].map((r) => <circle key={r} cx="485" cy="150" r={r} strokeDasharray={`${r * 4.4} ${r}`} />)}</g>}
               {x.slug === "low-tide" && <g className="plan-line"><circle cx="740" cy="400" r="74" /><path d="M614 505H705" strokeWidth="9" /></g>}
               {x.slug === "the-sheet" && <path className="plan-line" d="M690 130q14 26 28 0t28 0 28 0 28 0 28 0 28 0 28 0" />}
+              <path d={s.d} className="plan-ring" />
               <text x={s.x} y={x.slug === "all-the-way-down" ? 480 : x.slug === "low-tide" ? 530 : 230}>{x.room.replace("Room ", "")}</text>
             </Link>
           );
         })}
       </svg>
-      {hour === undefined && <p className="plan-label" aria-hidden>{e ? <><b>{e.title}</b> {e.lead}</> : "Point to a room to light it."}</p>}
+      {hour === undefined && <p className="plan-label" aria-hidden>{e ? <><b>{e.title}</b> {e.lead}</> : "Pick a room to light it."}</p>}
     </div>
   );
 }

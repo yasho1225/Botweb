@@ -171,6 +171,23 @@ export function Work() {
     { scope: root },
   );
 
+  // Keyboard users: bring the focused sheet to its resting place, so the next one never covers it.
+  useEffect(() => {
+    const el = root.current!;
+    const focus = (e: FocusEvent) => {
+      const sheet = (e.target as HTMLElement).closest<HTMLElement>(".ws");
+      if (!sheet || !(e.target as HTMLElement).matches(":focus-visible")) return;
+      const sheets = [...el.querySelectorAll<HTMLElement>(".ws")];
+      if (getComputedStyle(sheet).position !== "sticky") return;
+      const intro = el.querySelector<HTMLElement>(".work-intro")!;
+      const step = sheet.offsetHeight + parseFloat(getComputedStyle(sheets[0]).marginBottom);
+      const top = window.scrollY + intro.getBoundingClientRect().bottom + sheets.indexOf(sheet) * step + 2;
+      requestAnimationFrame(() => window.scrollTo({ top, behavior: "instant" }));
+    };
+    el.addEventListener("focusin", focus);
+    return () => el.removeEventListener("focusin", focus);
+  }, []);
+
   return (
     <section id="work" ref={root} className={`work ${showcaseFonts}`} aria-labelledby="work-title">
       <div className="work-intro">

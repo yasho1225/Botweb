@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition, useCallback, useEffect, useRef, useState } from "react";
 import { useReduced } from "@/components/shared/use-media";
-import { species } from "./data";
+import { midSentence, species } from "./data";
 import { Listen } from "./listen";
 
 const LAST = species.length - 1;
@@ -59,7 +59,7 @@ export function Dial() {
           <p className="dial-tune">{s.tune}</p>
           <h3>{s.name}</h3>
           <p>{s.short}</p>
-          <Link href={`/wild-signal/species/${s.slug}`} className="pill">Meet the {s.name.toLowerCase()}</Link>
+          <Link href={`/wild-signal/species/${s.slug}`} className="pill">Meet the {midSentence(s.name)}</Link>
         </div>
         <Listen call={s.call} name={s.name} />
       </div>

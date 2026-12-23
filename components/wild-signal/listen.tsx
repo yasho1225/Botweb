@@ -1,5 +1,6 @@
 "use client";
 
+import { midSentence } from "./data";
 import { useEffect, useRef, useState } from "react";
 import { contours, playCall, stopCall, type CallName } from "./calls";
 
@@ -29,7 +30,7 @@ export function Listen({ call, name }: { call: CallName; name: string }) {
         })}
         <rect ref={head} x="0" y="0" width="2.5" height="110" style={{ opacity: playing ? 1 : 0 }} />
       </svg>
-      <span>{playing ? "Stop" : `Hear the ${name.toLowerCase()}`}</span>
+      <span>{playing ? "Stop" : `Hear the ${midSentence(name)}`}</span>
     </button>
   );
 }

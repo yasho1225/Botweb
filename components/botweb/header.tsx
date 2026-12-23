@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useScrollingDown } from "@/components/shared/use-media";
 
 const links = [
   { label: "Why we do it", href: "/#mission" },
-  { label: "What we make", href: "/#work" },
   { label: "How it works", href: "/#process" },
+  { label: "What we make", href: "/#work" },
   { label: "Questions", href: "/#questions" },
   { label: "Start a project", href: "/#contact" },
 ];
@@ -14,6 +15,7 @@ const links = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const away = useScrollingDown();
 
   useEffect(() => {
     const d = dialog.current;
@@ -24,7 +26,7 @@ export function Header() {
 
   return (
     <>
-      <header className="top">
+      <header className="top" data-away={away || undefined}>
         <Link href="/" className="wordmark" aria-label="BotWeb home">botweb</Link>
         <div className="top-actions">
           <Link href="/#contact" className="btn btn-small">Start a project</Link>
