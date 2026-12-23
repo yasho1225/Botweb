@@ -8,7 +8,7 @@
 :root {
   --pink: #ff8cc3;
   --gold: #ffc629;
-  --blue: #7fc8ff;
+  --blue: #74c0ff;
   --green: #5fe08c;
   --bond: #f3f4f6;
   --toner: #000;
@@ -22,7 +22,7 @@
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto; }
   .lenis.lenis-stopped { overflow: clip; }
-  body { font-family: var(--font-atkinson), system-ui, sans-serif; font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem); line-height: 1.5; color: var(--toner); background: var(--pink); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body { font-family: var(--font-atkinson), system-ui, sans-serif; font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem); line-height: 1.5; color: var(--toner); background: var(--blue); -webkit-font-smoothing: antialiased; overflow-x: clip; }
   main:focus { outline: none; }
   h1, h2, h3 { font-family: var(--font-dela), Impact, sans-serif; font-weight: 400; line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -62,7 +62,7 @@
 @media (hover: hover) and (pointer: fine) { .menu li a:hover { transform: translateX(0.28em); } .menu ul:hover a:not(:hover) { opacity: 0.35; } }
 
 /* Hero ------------------------------------------------------------------- */
-.hero { position: relative; background: var(--pink); min-height: 100svh; display: grid; grid-template-columns: 41fr 59fr; grid-template-rows: auto 1fr auto; padding-top: clamp(5.4rem, 11.5vh, 7.4rem); overflow: clip; }
+.hero { position: relative; background: var(--blue); min-height: 100svh; display: grid; grid-template-columns: 41fr 59fr; grid-template-rows: auto 1fr auto; padding-top: clamp(5.4rem, 11.5vh, 7.4rem); overflow: clip; }
 .hero h1 { grid-area: 1 / 1 / 2 / 3; font-size: min(8.7vw, 17svh); line-height: 0.94; letter-spacing: -0.055em; padding-left: calc(var(--gutter) - 0.04em); position: relative; z-index: 1; white-space: nowrap; }
 .hero-line { display: block; overflow: clip; padding-bottom: 0.14em; margin-bottom: -0.14em; }
 .hero-line > span { display: inline-block; animation: rise 800ms var(--out) both; }
@@ -79,8 +79,8 @@
 .collage[data-still] .lens { display: none; }
 
 .strips { grid-area: 3 / 1 / 4 / 3; display: grid; grid-template-columns: repeat(6, 1fr); position: relative; z-index: 4; height: clamp(4.6rem, 12vh, 6.6rem); background: #000; }
-.strip { position: relative; display: flex; align-items: flex-end; padding: 0 0 0.8rem 1.1rem; background: var(--pink); font-weight: 700; font-size: clamp(1rem, 1.25vw, 1.25rem); text-decoration: none; transform-origin: 50% 0; border-top: 2px dashed #000; box-shadow: -2px 0 0 #000; transition: transform 420ms var(--out); clip-path: polygon(-2px 0, 100% 0, 100% 96%, 88% 100%, 71% 97%, 52% 100%, 33% 97%, 14% 100%, -2px 97%); }
-.strip-gap { border-top: 2px dashed var(--pink); }
+.strip { position: relative; display: flex; align-items: flex-end; padding: 0 0 0.8rem 1.1rem; background: var(--blue); font-weight: 700; font-size: clamp(1rem, 1.25vw, 1.25rem); text-decoration: none; transform-origin: 50% 0; border-top: 2px dashed #000; box-shadow: -2px 0 0 #000; transition: transform 420ms var(--out); clip-path: polygon(-2px 0, 100% 0, 100% 96%, 88% 100%, 71% 97%, 52% 100%, 33% 97%, 14% 100%, -2px 97%); }
+.strip-gap { border-top: 2px dashed var(--blue); }
 @media (hover: hover) and (pointer: fine) { .strip:hover { transform: rotate(var(--tilt)) translateY(0.7rem); } }
 .strip:focus-visible { outline-offset: -8px; }
 .strip[data-torn] { animation: tear 1400ms var(--inout); }
@@ -187,7 +187,7 @@
 }
 
 /* Questions -------------------------------------------------------------- */
-.questions { background: var(--blue); padding: clamp(6rem, 15vh, 11rem) var(--gutter); display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem clamp(2rem, 7vw, 8rem); align-items: start; }
+.questions { background: var(--pink); padding: clamp(6rem, 15vh, 11rem) var(--gutter); display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem clamp(2rem, 7vw, 8rem); align-items: start; }
 .questions .big { position: sticky; top: 6rem; }
 .faq details { border-bottom: 3px solid #000; } .faq details:first-child { border-top: 3px solid #000; }
 .faq summary { list-style: none; cursor: pointer; font-family: var(--font-dela); letter-spacing: -0.03em; font-size: clamp(1.35rem, 2.5vw, 2.5rem); line-height: 1.1; padding: 1.35rem 3rem 1.35rem 0; position: relative; }
@@ -222,7 +222,7 @@
 /* Footer ----------------------------------------------------------------- */
 .foot { background: #000; color: #fff; padding: 4rem var(--gutter) 0; overflow: clip; position: relative; }
 .foot-cols { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2.5rem; } .foot-cols > p { max-width: 24em; } .foot h2 { font-size: 1.15rem; letter-spacing: -0.02em; margin-bottom: 0.6rem; } .foot li a { display: inline-block; padding: 0.3rem 0; }
-.foot-mark { font-family: var(--font-dela); font-size: 24.8vw; line-height: 0.74; letter-spacing: -0.07em; margin: 4rem 0 -0.115em -0.04em; color: var(--pink); }
+.foot-mark { font-family: var(--font-dela); font-size: 24.8vw; line-height: 0.74; letter-spacing: -0.07em; margin: 4rem 0 -0.115em -0.04em; color: var(--blue); }
 @media (max-width: 800px) { .foot-cols { grid-template-columns: 1fr 1fr; } .foot-cols > p { grid-column: 1 / -1; } }
 .lost { display: grid; gap: 2rem; justify-items: start; align-content: center; }
 

@@ -4,7 +4,7 @@
 
 Student clubs and small nonprofits already have a design tradition: the flyer on the noticeboard with tear-off tabs. BotWeb is that, taken seriously.
 
-- **Color:** flat copier paper. Pink `#ff8cc3` leads, with gold `#ffc629`, blue `#7fc8ff`, green `#5fe08c`, bond `#f3f4f6` and true black. One paper per section. No gradients, blur or glow.
+- **Color:** flat copier paper. Blue `#74c0ff` leads, with gold `#ffc629`, pink `#ff8cc3`, green `#5fe08c`, bond `#f3f4f6` and true black. One paper per section. No gradients, blur or glow.
 - **Type:** Dela Gothic One for headlines, Atkinson Hyperlegible Next for everything else.
 - **Shape:** paper has square corners.
 - **Opening:** "Good causes. Loud websites." over a photocopied collage, with a lens that shows it in color. The line below says plainly what BotWeb does. Tear-off tabs carry the navigation, the email copy strip and the "Back to BotWeb" tab.
