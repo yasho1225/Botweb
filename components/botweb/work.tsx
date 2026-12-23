@@ -65,8 +65,8 @@ function Afterlight() {
         ref.current?.style.setProperty("--y", `${e.clientY - b.top}px`);
       }}
     >
-      <Image src="/afterlight/threads.webp" fill sizes="(max-aspect-ratio: 4/5) 250vw, 100vw" alt="" className="al-dim" />
-      <Image src="/afterlight/threads.webp" fill sizes="(max-aspect-ratio: 4/5) 250vw, 100vw" alt={getProject("afterlight")!.cover.alt} className="al-lit" />
+      <Image src="/afterlight/threads.webp" fill unoptimized alt="" className="al-dim" />
+      <Image src="/afterlight/threads.webp" fill unoptimized alt={getProject("afterlight")!.cover.alt} className="al-lit" />
       <h3 id="ws-afterlight">Afterlight</h3>
       <Actions slug="afterlight" />
     </Sheet>

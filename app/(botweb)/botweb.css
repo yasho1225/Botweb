@@ -99,7 +99,7 @@
 .work-intro { padding: clamp(5rem, 12vh, 8rem) var(--gutter) clamp(3rem, 8vh, 5rem); display: grid; gap: 2rem; }
 .work-note { margin-top: 0.9rem; padding-top: 0.9rem; border-top: 2px dashed currentColor; font-weight: 700; }
 .work-intro .lede { justify-self: end; width: min(100%, 38rem); }
-.work { --rest: 10svh; }
+.work { --rest: 28svh; }
 /* Each sheet rests on screen for a while before the next one slides over it. */
 .ws:not(:last-child) { margin-bottom: var(--rest); }
 .ws { position: sticky; top: 0; height: 100svh; min-height: 36rem; overflow: clip; background: #000 !important; }
