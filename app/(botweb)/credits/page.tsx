@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Credits and licenses", description: "Who made the photographs, typefaces and code that BotWeb builds on.", alternates: { canonical: "/credits" } };
+export const metadata: Metadata = { title: "Credits and licenses", description: "Who made the photographs, typefaces and code that BotWeb builds on, with links to every source and license.", alternates: { canonical: "/credits" } };
 
 const photos = [
   ["Elephants", "Jean-Paul Boerekamps", [110771402, 110763108]],
@@ -32,7 +32,7 @@ export default function Credits() {
       <div className="prose">
         <p className="lede">Everything here is either made by us, in the public domain, or used under a license that allows it.</p>
         <h2>Photographs</h2>
-        <p>All of Wild Signal’s animals were photographed by people who gave their pictures away. They were shared on <a href="https://www.inaturalist.org" rel="noopener">iNaturalist</a> under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>, which asks for no credit. They deserve it anyway. We cropped and color-corrected them.</p>
+        <p>All of Wild Signal’s animals were photographed by people who gave their pictures away. They were shared on <a href="https://www.inaturalist.org" rel="noopener">iNaturalist</a> under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>, which asks for no credit. They deserve it anyway. We cropped and color-corrected them, and added more sky above the cranes for phone screens.</p>
         <ul className="rows">{photos.map(([what, who, ids]) => <li key={what}><strong>{what}</strong><span>{who}</span><span>{ids.map((id, i) => <a key={id} href={`https://www.inaturalist.org/photos/${id}`} rel="noopener">{ids.length > 1 ? `Photo ${i + 1}` : "Photo"}</a>)}</span></li>)}</ul>
         <h2>Images we made</h2>
         <p>Every room in Afterlight, every building in Form / Field and every shoe in Outpace was modeled and rendered for this site in Blender. They don’t show real places or products. The animal calls in Wild Signal are synthesized in your browser, not recordings.</p>
@@ -42,7 +42,7 @@ export default function Credits() {
         <ul className="rows">{code.map(([n, l, h]) => <li key={n}><strong>{n}</strong><span>{l}</span><span><a href={h} rel="noopener">Source</a></span></li>)}</ul>
         <p>The full notices for the fonts and code are in <a href="/third-party-notices.txt">one plain text file</a>.</p>
         <h2>The concept projects</h2>
-        <p>Afterlight, Form / Field, Wild Signal and Outpace are fictional. They are not connected to, or endorsed by, any real organization or product with the same or a similar name. If you think something here belongs to you, <Link href="/#contact">tell us</Link> and we will fix it.</p>
+        <p>Elm Street Pantry, Afterlight, Form / Field, Wild Signal and Outpace are fictional. They are not connected to, or endorsed by, any real organization or product with the same or a similar name. If you think something here belongs to you, <Link href="/#contact">tell us</Link> and we will fix it.</p>
       </div>
     </div>
   );

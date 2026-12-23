@@ -62,8 +62,8 @@ function Collage() {
 
   return (
     <div className="collage" ref={root} data-still={reduced || undefined}>
-      <Image src="/botweb/owl-print.webp" width={1656} height={1298} priority sizes="(max-width: 800px) 80vw, 40vw" alt="A photocopied collage of an owl calling through a megaphone, with a moon and a timber lookout tower behind it." />
-      <Image className="collage-color" src="/botweb/owl-color.webp" width={1656} height={1298} sizes="(max-width: 800px) 80vw, 40vw" alt="" aria-hidden />
+      <Image src="/botweb/owl-print.webp" width={1656} height={1298} priority sizes="(max-width: 800px) 62vw, 40vw" alt="A photocopied collage of an owl calling through a megaphone, with a moon and a timber lookout tower behind it." />
+      <Image className="collage-color" src="/botweb/owl-color.webp" width={1656} height={1298} sizes="(max-width: 800px) 62vw, 40vw" fetchPriority="low" alt="" aria-hidden />
       <span className="lens" ref={lens} aria-hidden />
     </div>
   );
@@ -101,7 +101,8 @@ export function Hero() {
       </h1>
       <Collage />
       <div className="hero-copy">
-        <p>BotWeb is a team of student volunteers. We design and build websites that get nonprofits, school clubs and community groups noticed. We don’t charge for our work.</p>
+        <p className="hero-who">We’re student volunteers who build websites for nonprofits, school clubs and community groups.</p>
+        <p>You bring the cause, we make sure people find it. We don’t charge for our work.</p>
         <a href="#contact" className="btn">Start a project</a>
       </div>
       <Strips />

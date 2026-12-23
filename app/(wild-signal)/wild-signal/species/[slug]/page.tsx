@@ -13,7 +13,7 @@ export const generateStaticParams = () => species.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const s = species.find((x) => x.slug === slug);
-  return s ? { title: s.name, description: s.short, alternates: { canonical: `/wild-signal/species/${slug}` }, openGraph: { title: s.name, description: s.short, images: [s.image] } } : {};
+  return s ? { title: s.name, description: `${s.short} Hear a sketch of its call and see what noise does to it. A BotWeb concept site.`, alternates: { canonical: `/wild-signal/species/${slug}` }, openGraph: { title: s.name, description: s.short, images: [s.image] } } : {};
 }
 
 export default async function Page({ params }: Props) {

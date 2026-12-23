@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Night } from "@/components/afterlight/night";
 
-export const metadata: Metadata = { title: "Plan a night", description: "Pick an hour and see which rooms are open.", alternates: { canonical: "/afterlight/visit" } };
+export const metadata: Metadata = { title: "Plan a night", description: "Pick an hour after dark and see which of the five rooms are open. Part of Afterlight, a fictional night museum by BotWeb.", alternates: { canonical: "/afterlight/visit" } };
 
 export default function Page() {
   return (

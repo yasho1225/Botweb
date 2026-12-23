@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const e = exhibitions.find((x) => x.slug === slug);
   if (!e) return {};
-  return { title: e.title, description: e.lead, alternates: { canonical: `/afterlight/exhibitions/${slug}` }, openGraph: { title: e.title, description: e.lead, images: [e.image] } };
+  return { title: e.title, description: `${e.lead} By ${e.artist}, a fictional artist.`, alternates: { canonical: `/afterlight/exhibitions/${slug}` }, openGraph: { title: e.title, description: e.lead, images: [e.image] } };
 }
 
 export default async function Page({ params }: Props) {

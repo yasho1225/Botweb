@@ -75,6 +75,7 @@ export function Process() {
             <p className="note">We made up Elm Street Pantry. <a href="/examples/elm-street-pantry">Open its finished website</a></p>
           </div>
         </div>
+        <p className="process-end"><a href="#contact" className="btn">Start a project</a> <span>Step one is a short form. There’s no commitment.</span></p>
       </section>
     </MotionConfig>
   );

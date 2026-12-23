@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Studio", description: "How a fictional studio works: dig, draw, build, leave.", alternates: { canonical: "/form-field/studio" } };
+export const metadata: Metadata = { title: "Studio", description: "How Form / Field, a fictional architecture studio made by BotWeb, works through a year: dig, draw, build, leave.", alternates: { canonical: "/form-field/studio" } };
 
 const seasons = [
   { name: "Spring", text: "We walk the site until we stop noticing it. Then we dig, and look at what is there." },

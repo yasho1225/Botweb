@@ -10,7 +10,7 @@ export function Corners() {
   const away = useScrollingDown();
   const here = (p: string) => (path === p ? "page" : undefined);
   return (
-    <header className="corners" data-away={away || undefined}>
+    <header className="corners" data-visit={path === "/afterlight/visit" || undefined} data-away={away || undefined}>
       <Link href="/afterlight" className="c-tl" aria-current={here("/afterlight")}>Afterlight</Link>
       <nav aria-label="Main">
         <Link href="/afterlight#rooms" className="c-tr">Rooms</Link>

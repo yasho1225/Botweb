@@ -27,7 +27,7 @@ export function LongSection() {
         const walk = gsap.to(track, { x: () => -run(), ease: "none", scrollTrigger: { trigger: el, start: "top top", end: () => `+=${run()}`, pin: true, scrub: true, invalidateOnRefresh: true, anticipatePin: 1 } });
         gsap.utils.toArray<HTMLElement>(".ls-plot", el).forEach((plot) => {
           const at = { trigger: plot, containerAnimation: walk };
-          gsap.fromTo(plot.querySelectorAll(".sec path"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, stagger: 0.03, ease: "none", scrollTrigger: { ...at, start: "left 96%", end: "left 48%", scrub: true } });
+          gsap.fromTo(plot.querySelectorAll(".sec path"), { strokeDashoffset: 5 }, { strokeDashoffset: 0, stagger: 0.03, ease: "none", scrollTrigger: { ...at, start: "left 96%", end: "left 48%", scrub: true } });
           gsap.fromTo(plot.querySelector(".ls-photo"), { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power1.inOut", scrollTrigger: { ...at, start: "left 66%", end: "left 22%", scrub: true } });
           gsap.fromTo(plot.querySelector("img"), { xPercent: -5 }, { xPercent: 5, ease: "none", scrollTrigger: { ...at, start: "left right", end: "right left", scrub: true } });
         });

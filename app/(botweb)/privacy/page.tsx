@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
 
-export const metadata: Metadata = { title: "Privacy", description: "What BotWeb collects when you write to us, and what we don’t.", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = { title: "Privacy", description: "What BotWeb collects when you write to us, what we do with it, and what we never collect.", alternates: { canonical: "/privacy" } };
 
 export default function Privacy() {
   return (

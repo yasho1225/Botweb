@@ -31,7 +31,7 @@ export function Pantry() {
   const [people, setPeople] = useState(3);
   const [needs, setNeeds] = useState<number[]>([]);
   const [item, setItem] = useState<ItemId>("rice");
-  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  useEffect(() => { document.documentElement.lang = lang; document.title = lang === "es" ? "Elm Street Pantry (ejemplo de BotWeb)" : "Elm Street Pantry (example by BotWeb)"; }, [lang]);
 
   const picked = stock.find((s) => s.id === item)!;
   const low = picked.level < 3;
