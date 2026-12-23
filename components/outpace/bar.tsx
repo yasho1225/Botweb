@@ -13,9 +13,9 @@ export function Bar() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [done, setDone] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
-  const empty = bag.length === 0;
-  // The button that was pressed is gone after checkout or removing the last pair, so focus goes to the heading.
-  useEffect(() => { if (dialog.current?.open && (done || empty) && !dialog.current.contains(document.activeElement)) title.current?.focus(); }, [done, empty]);
+  const lines = bag.length;
+  // The button that was pressed is gone after checkout or taking a pair out, so focus goes to the heading.
+  useEffect(() => { if (dialog.current?.open && !dialog.current.contains(document.activeElement)) title.current?.focus(); }, [done, lines]);
 
   useEffect(() => {
     const open = () => { setDone(false); if (!dialog.current?.open) dialog.current?.showModal(); };
@@ -47,7 +47,7 @@ export function Bar() {
                     <li key={i.slug + i.size}>
                       <Image className="bag-img" src={`/outpace/${s.photo}.webp`} alt="" width={s.w} height={s.h} sizes="160px" style={{ objectPosition: s.pos }} />
                       <span><strong>{s.name}</strong>US {i.size}</span>
-                      <span className="bag-q"><button type="button" aria-label={`One less ${s.name}, size ${i.size}`} onClick={() => changeQty(i.slug, i.size, -1)}>−</button><span aria-live="polite">{i.qty}</span><button type="button" disabled={i.qty >= 9} aria-label={`One more ${s.name}, size ${i.size}`} onClick={() => changeQty(i.slug, i.size, 1)}>+</button></span>
+                      <span className="bag-q"><button type="button" aria-label={`One less ${s.name}, size ${i.size}`} onClick={() => changeQty(i.slug, i.size, -1)}>−</button><span aria-live="polite">{i.qty}</span><button type="button" aria-disabled={i.qty >= 9} aria-label={`One more ${s.name}, size ${i.size}`} onClick={() => changeQty(i.slug, i.size, 1)}>+</button></span>
                     </li>
                   );
                 })}

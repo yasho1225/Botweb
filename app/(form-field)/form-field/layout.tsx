@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Form / Field, architecture from the ground up (concept)", template: "%s | Form / Field (concept)" },
   description,
-  openGraph: { title: "Form / Field", description, siteName: "BotWeb concept projects", images: ["/form-field/marsh.webp"] },
+  openGraph: { title: "Form / Field (concept)", description, siteName: "BotWeb concept projects", images: ["/form-field/marsh.webp"] },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#dbe6ea" };
 

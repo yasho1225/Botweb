@@ -11,7 +11,7 @@ export const exhibitions: Exhibition[] = [
     detailAlt: "Looking straight up into the threads as they converge on a point.",
     opens: 18, closes: 26,
     lead: "There is no sphere in this room. There are only threads, and the part of each one that remembers it.",
-    text: ["Quennelby hung every thread in the dark and lit only the length that would have passed through a sun five meters wide. Walk around it and the edge stays perfect. Walk under it and there is nothing there.", "Visitors are asked to go in alone, or with someone they can be quiet with."],
+    text: ["Quennelby hung every thread in the dark and lit only the length that would have passed through a sun sixteen feet wide. Walk around it and the edge stays perfect. Walk under it and there is nothing there.", "Visitors are asked to go in alone, or with someone they can be quiet with."],
     note: "Please keep long hair tied back.",
   },
   {
@@ -32,7 +32,7 @@ export const exhibitions: Exhibition[] = [
     opens: 20, closes: 26,
     lead: "Farrowmere wanted to know how large a bedsheet has to be before it stops being comforting.",
     text: ["The linen was dipped in plaster and left to fall. It took one night, and could not be corrected afterwards. The lamp is the only thing that has moved since.", "It smells faintly of rain. We have not been able to find out why."],
-    note: "This room is below 14 degrees. Coats stay on.",
+    note: "This room is kept at 55°F. Coats stay on.",
   },
   {
     slug: "low-tide", room: "Room 4", title: "Low Tide", artist: "Tamsin Okonedo-Vale", medium: "Basalt cast, black water",
@@ -52,7 +52,7 @@ export const exhibitions: Exhibition[] = [
     opens: 18, closes: 27,
     lead: "Nine turns, one hundred and fifty steps, and a hole in the roof where the light gets in.",
     text: ["The stair was here before the museum. The studio’s only change was to take away the handrail lights and cut the roof open.", "At the bottom, lie down. There is a mat. The disc above you is the actual sky."],
-    note: "A lift reaches the lower landing.",
+    note: "An elevator reaches the lower landing.",
   },
 ];
 

@@ -1,4 +1,7 @@
-type FormspreeResponse = { error?: string; errors?: { message?: string }[] | Record<string, string | string[]> };
+type FormspreeResponse = { error?: string; errors?: { field?: string; message?: string }[] | Record<string, string | string[]> };
+
+/** What each answer is called on the page. Formspree names the field and says "should be an email", so together they make a sentence. */
+const names: Record<string, string> = { org: "Your organization’s name", contact: "Your name", email: "Your email address", message: "Your message" };
 
 const FALLBACK = "We couldn’t send that just now. Your answers are still here, so you can try again in a moment.";
 
@@ -8,11 +11,15 @@ export function formspreeUrl() {
 }
 
 function readError(data: FormspreeResponse) {
-  if (data.error) return data.error;
   const list = Array.isArray(data.errors)
-    ? data.errors.map((e) => e?.message)
-    : Object.values(data.errors ?? {}).flat();
-  return list.filter((m): m is string => typeof m === "string" && m.length > 0).join(" ") || FALLBACK;
+    ? data.errors.map((e) => [e?.field, e?.message] as const)
+    : Object.entries(data.errors ?? {}).flatMap(([field, m]) => [m].flat().map((x) => [field, x] as const));
+  const said = list.flatMap(([field, m]) => {
+    if (typeof m !== "string" || !m) return [];
+    const name = names[field ?? ""];
+    return [`${name ? `${name} ${m}` : m}`.replace(/\.?$/, ".")];
+  });
+  return said.join(" ") || data.error || FALLBACK;
 }
 
 /** Returns an error message to show, or null when the request was accepted. */

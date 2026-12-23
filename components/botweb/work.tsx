@@ -94,40 +94,47 @@ function FormField() {
 
 function WildSignal() {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const energy = useRef(0.25);
+  const stir = useRef<(by: number) => void>(() => {});
   const reduced = useReduced();
 
+  // The call sounds once when the sheet comes into view and whenever someone moves over it. Then it settles and the drawing stops.
   useEffect(() => {
     const c = canvas.current!;
     const ctx = c.getContext("2d")!;
-    let raf = 0, on = false;
-    const size = () => { c.width = c.offsetWidth * Math.min(2, devicePixelRatio); c.height = c.offsetHeight * Math.min(2, devicePixelRatio); };
-    size();
-    const draw = (t: number) => {
-      if (!reduced) raf = requestAnimationFrame(draw);
-      if (!on && !reduced) return;
+    let raf = 0, energy = 0, clock = 900, last = 0;
+    const draw = () => {
       const { width: w, height: h } = c;
-      energy.current += (0.25 - energy.current) * 0.02;
       ctx.clearRect(0, 0, w, h);
       const bars = Math.floor(w / (devicePixelRatio > 1 ? 14 : 8));
       ctx.fillStyle = "#ff6a13";
       for (let i = 0; i < bars; i++) {
         const u = i / bars;
-        const env = Math.pow(Math.sin(u * Math.PI), 1.4) * (0.35 + 0.65 * Math.abs(Math.sin(u * 5.2 - t / 900)));
-        const a = Math.max(0.015, env * (0.3 + energy.current) * Math.abs(Math.sin(i * 1.7 + t / 240)));
+        const env = Math.pow(Math.sin(u * Math.PI), 1.4) * (0.35 + 0.65 * Math.abs(Math.sin(u * 5.2 - clock / 900)));
+        const a = Math.max(0.015, env * (0.45 + energy * 0.85) * Math.abs(Math.sin(i * 1.7 + clock / 240)));
         const bh = Math.min(h, a * h);
         ctx.fillRect((i * w) / bars, (h - bh) / 2, (w / bars) * 0.46, bh);
       }
     };
-    const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; });
-    io.observe(c);
-    raf = requestAnimationFrame(draw);
+    const tick = (now: number) => {
+      const dt = Math.min(50, now - last);
+      last = now;
+      energy *= Math.exp(-dt / 900);
+      clock += dt * Math.min(1, energy * 4);
+      draw();
+      raf = energy > 0.01 ? requestAnimationFrame(tick) : 0;
+    };
+    const size = () => { c.width = c.offsetWidth * Math.min(2, devicePixelRatio); c.height = c.offsetHeight * Math.min(2, devicePixelRatio); draw(); };
+    size();
     window.addEventListener("resize", size);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener("resize", size); };
+    if (reduced) return () => window.removeEventListener("resize", size);
+    stir.current = (by) => { energy = Math.min(1, energy + by); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) stir.current(0.6); }, { threshold: 0.4 });
+    io.observe(c);
+    return () => { stir.current = () => {}; cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener("resize", size); };
   }, [reduced]);
 
   return (
-    <Sheet slug="wild-signal" onPointerMove={(e) => { energy.current = Math.min(1, energy.current + (Math.abs(e.movementX) + Math.abs(e.movementY)) / 260); }}>
+    <Sheet slug="wild-signal" onPointerMove={(e) => { stir.current((Math.abs(e.movementX) + Math.abs(e.movementY)) / 260); }}>
       <div className="wsg-photo"><Image src="/wild-signal/whale.webp" fill sizes="(max-width: 800px) 210vw, 82vw" alt={getProject("wild-signal")!.cover.alt} /></div>
       <h3 id="ws-wild-signal">Wild<br />Signal</h3>
       <canvas ref={canvas} className="wsg-wave" aria-hidden />

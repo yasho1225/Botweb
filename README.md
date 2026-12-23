@@ -14,7 +14,7 @@ The site holds six websites in one Next.js app: BotWeb itself, four concept proj
 | `/outpace` | A running brand | `app/(outpace)`, `components/outpace` |
 | `/examples/elm-street-pantry` | A made-up food pantry, in English and Spanish. Kept out of search engines | `app/(pantry)`, `components/pantry` |
 
-Every site is a separate [root layout](https://nextjs.org/docs/app/api-reference/file-conventions/route-groups), so styles never leak between them. Links from one site to another are plain `<a>` tags on purpose. See [DESIGN.md](DESIGN.md) for the design direction.
+Every site is a separate [root layout](https://nextjs.org/docs/app/api-reference/file-conventions/route-groups), so styles never leak between them. Links from one site to another are plain `<a>` tags on purpose. Any address that doesn’t exist gets `app/global-not-found.tsx`. See [DESIGN.md](DESIGN.md) for the design direction.
 
 ## Getting started
 

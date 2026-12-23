@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProject((await params).slug);
   if (!p) return {};
   const title = `How we designed ${p.name}`;
-  return { title, description: `${p.line} A BotWeb concept project.`, alternates: { canonical: `/work/${p.slug}` }, openGraph: { title, description: p.line, images: [p.cover.src] } };
+  return { title, description: `${p.line} A BotWeb concept project.`, alternates: { canonical: `/work/${p.slug}` }, openGraph: { title, description: p.line, siteName: "BotWeb", images: [p.cover.src] }, twitter: { card: "summary_large_image", title, description: p.line, images: [p.cover.src] } };
 }
 
 /** Readable text color for a swatch. */

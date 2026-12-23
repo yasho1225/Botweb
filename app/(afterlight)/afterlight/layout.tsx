@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Afterlight, a museum for the night (concept)", template: "%s | Afterlight (concept)" },
   description,
-  openGraph: { title: "Afterlight", description, siteName: "BotWeb concept projects", images: ["/afterlight/threads.webp"] },
+  openGraph: { title: "Afterlight (concept)", description, siteName: "BotWeb concept projects", images: ["/afterlight/threads.webp"] },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#000000" };
 

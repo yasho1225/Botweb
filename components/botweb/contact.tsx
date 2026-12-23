@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ORG_TYPE_OPTIONS, PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
-import { sendRequest } from "@/lib/contact-form";
+import { formspreeUrl, sendRequest } from "@/lib/contact-form";
 
 function Slips() {
   const [taken, setTaken] = useState<number[]>([]);
@@ -49,12 +49,14 @@ const required = {
 } as const;
 type Field = keyof typeof required;
 
+const never = () => () => {};
+
 function check(form: HTMLFormElement) {
   const errors: Partial<Record<Field, string>> = {};
   for (const name of Object.keys(required) as Field[]) {
     const el = form.elements.namedItem(name) as HTMLInputElement;
     if (!el.value.trim()) errors[name] = required[name];
-    else if (!el.validity.valid) errors[name] = "Check this address. It should look like name@example.org.";
+    else if (!el.validity.valid || (name === "email" && !/@[^@\s]+\.[^@\s]+$/.test(el.value.trim()))) errors[name] = "Check this address. It should look like name@example.org.";
   }
   return errors;
 }
@@ -66,8 +68,15 @@ export function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState<string | null>(null);
   const done = useRef<HTMLHeadingElement>(null);
-  // Runs after the confirmation is on the page, however slow the device is.
-  useEffect(() => { if (status === "sent") done.current?.focus(); }, [status]);
+  const form = useRef<HTMLFormElement>(null);
+  // Without scripts the form posts straight to Formspree, and the browser does the checking.
+  const live = useSyncExternalStore(never, () => true, () => false);
+  // Runs after the confirmation, or the fresh form, is on the page, however slow the device is.
+  const again = useRef(false);
+  useEffect(() => {
+    if (status === "sent") done.current?.focus();
+    if (status === "idle" && again.current) { again.current = false; (form.current?.elements.namedItem("org") as HTMLElement)?.focus(); }
+  }, [status]);
   const problemBox = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     if (!error) return;
@@ -86,11 +95,14 @@ export function Contact() {
           <div className="sent">
             <h3 ref={done} tabIndex={-1}>Got it. Thank you.</h3>
             <p>We aim to reply within two business days. Keep an eye on your inbox, and your spam folder just in case.</p>
-            <button type="button" className="btn" onClick={() => setStatus("idle")}>Send another message</button>
+            <button type="button" className="btn" onClick={() => { again.current = true; setStatus("idle"); }}>Send another message</button>
           </div>
         ) : (
           <form
-            noValidate
+            ref={form}
+            method="post"
+            action={formspreeUrl() || undefined}
+            noValidate={live}
             onSubmit={async (e) => {
               e.preventDefault();
               if (status === "sending") return;

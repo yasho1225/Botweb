@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Outpace, go before you’re ready (concept)", template: "%s | Outpace (concept)" },
   description,
-  openGraph: { title: "Outpace", description, siteName: "BotWeb concept projects", images: ["/outpace/dawn-road.webp"] },
+  openGraph: { title: "Outpace (concept)", description, siteName: "BotWeb concept projects", images: ["/outpace/dawn-road.webp"] },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0b1015" };
 

@@ -31,6 +31,8 @@ export function createBurn(canvas: HTMLCanvasElement, sources: string[]) {
   gl.uniform1i(u("a"), 0);
   gl.uniform1i(u("b"), 1);
 
+  canvas.addEventListener("webglcontextlost", () => { delete canvas.dataset.ready; });
+
   let dead = false, from = 0, to = 0, start = 0, raf = 0, t = 1;
   const DURATION = 950;
   const tex = sources.map((src, i) => {
@@ -57,6 +59,7 @@ export function createBurn(canvas: HTMLCanvasElement, sources: string[]) {
     gl!.uniform1f(U.t, t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
     gl!.uniform2f(U.r, canvas.width, canvas.height); gl!.uniform2f(U.ra, A.w, A.h); gl!.uniform2f(U.rb, B.w, B.h);
     gl!.drawArrays(gl!.TRIANGLES, 0, 3);
+    canvas.dataset.ready = "";
   }
   const step = (now: number) => {
     t = Math.min(1, (now - start) / DURATION);

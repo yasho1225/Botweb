@@ -13,7 +13,8 @@ const acts = [
 
 export function Pledge() {
   const [on, setOn] = useState<number[]>([]);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"yes" | "blocked" | null>(null);
+  const list = on.map((i) => `- ${acts[i].t}`).join("\n");
   const quiet = on.length / acts.length;
   return (
     <div className="pledge" style={{ "--q": quiet } as React.CSSProperties}>
@@ -22,7 +23,7 @@ export function Pledge() {
         <legend>What will you turn down?</legend>
         {acts.map((a, i) => (
           <label key={a.t}>
-            <input type="checkbox" checked={on.includes(i)} onChange={() => { setCopied(false); setOn((o) => (o.includes(i) ? o.filter((x) => x !== i) : [...o, i])); }} />
+            <input type="checkbox" checked={on.includes(i)} onChange={() => { setCopied(null); setOn((o) => (o.includes(i) ? o.filter((x) => x !== i) : [...o, i])); }} />
             <span><strong>{a.t}</strong><span>{a.w}</span></span>
           </label>
         ))}
@@ -30,8 +31,9 @@ export function Pledge() {
       <div className="pledge-end">
         <p role="status">{on.length === 0 ? "Pick anything that sounds possible. The noise above will settle as you go." : on.length === acts.length ? "All of it. Listen to that." : `${on.length} ${on.length === 1 ? "thing" : "things"} quieter already.`}</p>
         <button type="button" className="pill" disabled={!on.length} onClick={async () => {
-          try { await navigator.clipboard.writeText(`I’m getting quieter:\n${on.map((i) => `- ${acts[i].t}`).join("\n")}`); setCopied(true); } catch { setCopied(false); }
-        }}>{copied ? "Copied" : "Copy my list"}</button>
+          try { await navigator.clipboard.writeText(`I’m getting quieter:\n${list}`); setCopied("yes"); } catch { setCopied("blocked"); }
+        }}>{copied === "yes" ? "Copied" : "Copy my list"}</button>
+        <div role="status" className="pledge-list">{copied === "blocked" && <><p>This browser won’t let us copy, so here’s your list to select yourself.</p><pre>{list}</pre></>}</div>
         <small>Your choices stay on this page. Nothing is saved or sent.</small>
       </div>
     </div>

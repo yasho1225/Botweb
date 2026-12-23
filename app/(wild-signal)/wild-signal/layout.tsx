@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Wild Signal, for the voices we drown out (concept)", template: "%s | Wild Signal (concept)" },
   description,
-  openGraph: { title: "Wild Signal", description, siteName: "BotWeb concept projects", images: ["/wild-signal/whale.webp"] },
+  openGraph: { title: "Wild Signal (concept)", description, siteName: "BotWeb concept projects", images: ["/wild-signal/whale.webp"] },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0b1f8f" };
 

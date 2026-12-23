@@ -18,6 +18,8 @@ const csp = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // The sites have separate root layouts, so no single one could hold a 404 page.
+  experimental: { globalNotFound: true },
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 82] },
   async headers() {
     const security = [

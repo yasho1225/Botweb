@@ -13,7 +13,7 @@ export const generateStaticParams = () => species.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const s = species.find((x) => x.slug === slug);
-  return s ? { title: s.name, description: `${s.short} Hear a sketch of its call and see what noise does to it. A BotWeb concept site.`, alternates: { canonical: `/wild-signal/species/${slug}` }, openGraph: { title: s.name, description: s.short, images: [s.image] } } : {};
+  return s ? { title: s.name, description: `${s.short} Hear a sketch of its call and see what noise does to it. A BotWeb concept site.`, alternates: { canonical: `/wild-signal/species/${slug}` }, openGraph: { title: `${s.name} | Wild Signal (concept)`, siteName: "BotWeb concept projects", description: s.short, images: [s.image] } } : {};
 }
 
 export default async function Page({ params }: Props) {
@@ -29,6 +29,7 @@ export default async function Page({ params }: Props) {
           <div className="sp-hero"><Image src={s.image} alt={s.alt} fill priority sizes="(max-aspect-ratio: 4/5) 250vw, 100vw" style={{ objectPosition: s.pos }} /></div>
         </ViewTransition>
         <h1>{s.name}</h1>
+        <a target="_top" href="/work/wild-signal" className="wh-by">Concept by BotWeb</a>
         <p className="sp-latin"><i>{s.latin}</i></p>
       </header>
       <div className="sp-call"><p>{s.short}</p><Listen call={s.call} name={s.name} /></div>

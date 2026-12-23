@@ -32,7 +32,8 @@ export function Rooms() {
       <h2 id="rooms-title" className="sr-only">Rooms open tonight</h2>
       <div className="rooms-wall">
         <ViewTransition name={`room-${e.slug}`} share="burn" default="none">
-          <canvas ref={canvas} role="img" aria-label={e.alt} />
+          {/* The plain picture waits behind the canvas, for browsers that can’t draw on it. */}
+          <div className="rooms-pic" role="img" aria-label={e.alt} style={{ backgroundImage: `url(${e.image})` }}><canvas ref={canvas} aria-hidden /></div>
         </ViewTransition>
         <p className="rooms-label" aria-hidden>
           <span>{e.room}</span><span>{e.artist}</span><span>{e.medium}</span><span>{clock(e.opens)} to {clock(e.closes)}</span>

@@ -13,7 +13,7 @@ export const generateStaticParams = () => shoes.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const s = shoes.find((x) => x.slug === slug);
-  return s ? { title: s.name, description: `${s.line} A fictional shoe from a concept brand.`, alternates: { canonical: `/outpace/shoes/${slug}` }, openGraph: { title: s.name, description: s.line, images: [`/outpace/${s.photo}.webp`] } } : {};
+  return s ? { title: s.name, description: `${s.line} A fictional shoe from a concept brand.`, alternates: { canonical: `/outpace/shoes/${slug}` }, openGraph: { title: `${s.name} | Outpace (concept)`, siteName: "BotWeb concept projects", description: s.line, images: [`/outpace/${s.photo}.webp`] } } : {};
 }
 
 export default async function Page({ params }: Props) {

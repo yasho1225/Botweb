@@ -12,6 +12,10 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 export function OutHero() {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
+    // The paint only gets its worn texture once that picture is here. Before that, or without it, the line is simply solid.
+    const grain = new window.Image();
+    grain.onload = () => { if (root.current) root.current.dataset.grain = ""; };
+    grain.src = "/outpace/road-grain.webp";
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const at = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };

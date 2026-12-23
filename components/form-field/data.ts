@@ -9,7 +9,7 @@ export const buildings: Building[] = [
     slug: "long-grass", name: "House in Long Grass", place: "Dry grassland", use: "A home for two sisters", image: "/form-field/long.webp", alt: "A long, low rammed-earth house half hidden in golden grass.",
     views: [{ src: "/form-field/long-b.webp", alt: "Banded earth walls catching low sun beside a dark window.", note: "The bands are the days of building. Each one is a single batch of soil, tamped by hand." }],
     lead: "The house is dug from the field it sits in, and is only as tall as the grass allows.",
-    text: ["Three thick-walled rooms are pulled apart to leave a sheltered gap between them. That gap is the living room: glass to the south, timber to the north, and open at both ends in summer.", "Walls half a meter deep hold the cool of the night until mid-afternoon. When the house is finished with, it can go back to being a field."],
+    text: ["Three thick-walled rooms are pulled apart to leave a sheltered gap between them. That gap is the living room: glass to the south, timber to the north, and open at both ends in summer.", "Walls twenty inches deep hold the cool of the night until mid-afternoon. When the house is finished with, it can go back to being a field."],
     materials: ["earth", "wood", "lime"],
     section: ["M60 200V112H215V200", "M215 118H345", "M225 200V124M335 200V124", "M345 200V92H470V200", "M470 200V128H560V200", "M84 200V128H191V200", "M369 200V108H446V200", "M255 200V160H300V200"],
   },

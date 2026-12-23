@@ -16,7 +16,6 @@ export type Project = {
   palette: { name: string; hex: string }[];
   type: { family: string; role: string; cssVar: string; sample: string; weight?: number }[];
   moves: { title: string; text: string }[];
-  pages: string[];
 };
 
 export const projects: Project[] = [
@@ -49,7 +48,6 @@ export const projects: Project[] = [
       { title: "Images that burn through", text: "A small shader dissolves one exhibition into the next, starting from its brightest points." },
       { title: "A floor plan you can use", text: "Rooms light up on the building plan as you point to them, and each one is a way in." },
     ],
-    pages: ["The dark room", "Five exhibitions", "Plan a night"],
   },
   {
     slug: "form-field",
@@ -78,7 +76,6 @@ export const projects: Project[] = [
       { title: "Drawings that draw", text: "Each building's section is drawn in line as you reach it, then gives way to the finished place." },
       { title: "Walls up close", text: "Four materials you can bring right to your eye, with plain notes on why each was chosen." },
     ],
-    pages: ["The long section", "Four projects", "Studio"],
   },
   {
     slug: "wild-signal",
@@ -110,7 +107,6 @@ export const projects: Project[] = [
       { title: "Noise you can feel", text: "As you scroll, engine noise rises over a single call until you can no longer pick it out." },
       { title: "A pledge you keep", text: "Choose the quiet things you will do and take them away as a list. Nothing is stored or sent." },
     ],
-    pages: ["The dial", "Six species", "Get quieter"],
   },
   {
     slug: "outpace",
@@ -140,7 +136,6 @@ export const projects: Project[] = [
       { title: "Your pace changes the place", text: "Set how fast you run and land on the hill, the beach or race day, with finish times for four distances." },
       { title: "A working bag", text: "Sizes, quantities and an honest checkout that says nothing here is for sale." },
     ],
-    pages: ["The road", "Your pace", "Three shoes"],
   },
 ];
 

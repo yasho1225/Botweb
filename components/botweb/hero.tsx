@@ -27,6 +27,7 @@ export function Hero() {
 
     mm.add("(prefers-reduced-motion: reduce)", () => {
       const water = lake(canvas, images, true, gap, show);
+      if (!water) el.dataset.flat = "";
       return () => water?.stop();
     });
 
@@ -37,7 +38,7 @@ export function Hero() {
         // The screen comes on the way a projector does: a faint warm-up, then the picture.
         gsap.timeline({ onUpdate: () => water?.light(screen.light) }).to(screen, { light: 0.16, duration: 0.35, ease: "power2.out" }, 0.25).to(screen, { light: 1, duration: 0.9, ease: "power3.inOut" }, 0.75);
       });
-      if (!water) return;
+      if (!water) { el.dataset.flat = ""; ScrollTrigger.refresh(); return; }
 
       const place = (e: PointerEvent) => { const b = pin.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top] as const; };
       const move = (e: PointerEvent) => { if (e.pointerType === "mouse") water.point(...place(e)); };
@@ -67,6 +68,8 @@ export function Hero() {
 
   return (
     <section ref={root} className="lake" aria-labelledby="hero-title">
+      {/* Without scripts or WebGL there is nothing to scroll through, so a still of the same scene stands in. */}
+      <noscript><style>{`.lake{height:auto!important}.lake-pin{position:relative!important;background:var(--still) 50% / cover!important}`}</style></noscript>
       <div className="lake-pin">
         <canvas role="img" aria-label="Five people sit by a dark lake, watching a website on a sheet hung between two pines. As you scroll the website changes, and then the sun comes up over the lake." />
         <div className="lake-copy">

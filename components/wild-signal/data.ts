@@ -49,7 +49,7 @@ export const species: Species[] = [
     short: "Half of what it says goes through the branch.",
     story: ["Males call to females over the pond at night. With each other they are more direct: they grip a branch and shake it, and a rival on the same plant feels the message through its feet.", "When something large gets close, the frog opens its eyes and unfolds its colors all at once. A moment of surprise is often all it needs."],
     drowned: "Night traffic and light at the water’s edge.", helps: "Dark, planted banks around ponds, with branches that hang over the water.",
-    source: { label: "Caldwell and others, vibrational signalling in treefrogs", href: "https://repository.si.edu/items/4edd4d26-0e86-4fcd-bf5a-2b388277633d" },
+    source: { label: "Caldwell and others, vibrational signaling in treefrogs", href: "https://repository.si.edu/items/4edd4d26-0e86-4fcd-bf5a-2b388277633d" },
   },
   {
     slug: "elk", name: "Elk", latin: "Cervus canadensis", tune: "Up to 4,000 Hz", call: "elk",

@@ -51,7 +51,7 @@ export function Process() {
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => { if (e.isIntersecting) setStage(Number((e.target as HTMLElement).dataset.i)); }),
       // On phones the picture fills the top half, so a step is current once it reaches the space below it.
-      { rootMargin: matchMedia("(max-width: 800px)").matches ? "-72% 0px -24% 0px" : "-48% 0px -48% 0px" },
+      { rootMargin: matchMedia("(max-width: 800px) and (max-aspect-ratio: 1/1), (max-width: 800px) and (min-height: 576px)").matches ? "-72% 0px -24% 0px" : "-48% 0px -48% 0px" },
     );
     list.current?.querySelectorAll("li").forEach((li) => io.observe(li));
     return () => io.disconnect();
