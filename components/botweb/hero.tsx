@@ -87,7 +87,7 @@ export function Hero() {
         .to(".leap-ember", { opacity: 0, duration: 0.45, ease: "sine.in" }, 0.15)
         .fromTo(".leap-photo", { scale: 1.16 }, { scale: 1, duration: 0.8, ease: "sine.out" }, 0)
         .fromTo(figures, { yPercent: (i) => ((people[i].ground + 1.5) / TALL) * 100 }, { yPercent: (i) => (-people[i].leap / TALL) * 100, duration: 0.36, ease: "power2.out", stagger: { each: 0.025, from: "center" } }, 0.42)
-        .fromTo(".leap-impact > span", { yPercent: 115 }, { yPercent: 0, duration: 0.26, ease: "power3.out" }, 0.56)
+        .fromTo(".leap-impact > span", { yPercent: 115, visibility: "hidden" }, { yPercent: 0, visibility: "visible", duration: 0.26, ease: "power3.out" }, 0.56)
         .to({}, { duration: 0.1 }, 0.9);
 
       // The button fades as you go in, so tabbing back to it brings the first words back.
