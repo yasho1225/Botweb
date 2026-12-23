@@ -5,6 +5,6 @@ const gotisch = Grenze_Gotisch({ subsets: ["latin"], variable: "--font-gotisch",
 const ysabeau = Ysabeau({ subsets: ["latin"], variable: "--font-ysabeau", preload: false, display: "swap" });
 const caprasimo = Caprasimo({ subsets: ["latin"], weight: "400", variable: "--font-caprasimo", preload: false, display: "swap" });
 const anybody = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-anybody", preload: false, display: "swap" });
-export const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito", preload: false, display: "swap" });
+const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito", preload: false, display: "swap" });
 
 export const showcaseFonts = [gotisch, ysabeau, caprasimo, anybody, gabarito].map((f) => f.variable).join(" ");

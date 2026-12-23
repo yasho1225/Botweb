@@ -11,9 +11,9 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Work />
       <Mission />
       <Process />
+      <Work />
       <Questions />
       <Contact />
     </>

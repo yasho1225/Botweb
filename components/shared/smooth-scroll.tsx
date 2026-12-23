@@ -31,12 +31,8 @@ export function SmoothScroll({ lerp = 0.11 }: { lerp?: number }) {
   }, [lerp, reduced]);
 
   // Lenis keeps its own idea of position, so tell it when a new page starts at the top.
-  // The first page is left alone, so Back and reload return people to where they were.
-  const shown = useRef(pathname);
   useEffect(() => {
-    const moved = shown.current !== pathname;
-    shown.current = pathname;
-    if (moved && !window.location.hash) lenis.current?.scrollTo(0, { immediate: true, force: true });
+    if (!window.location.hash) lenis.current?.scrollTo(0, { immediate: true, force: true });
     const id = window.setTimeout(() => ScrollTrigger.refresh(), 250);
     return () => window.clearTimeout(id);
   }, [pathname]);

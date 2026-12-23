@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { showcaseFonts } from "@/app/fonts";
+import { Food } from "@/components/pantry/food";
 import { Turntable } from "@/components/shared/turntable";
 import { useReduced } from "@/components/shared/use-media";
 import { getProject, type ProjectSlug } from "@/lib/projects";
@@ -33,6 +34,25 @@ function Sheet({ slug, children, onPointerMove, innerRef }: { slug: ProjectSlug;
   return (
     <article className={`ws ws-${slug}`} style={{ background: p.color, color: p.ink }} onPointerMove={onPointerMove} aria-labelledby={`ws-${slug}`}>
       <div className="ws-inner" ref={innerRef}>{children}</div>
+    </article>
+  );
+}
+
+const shelf = ["bread", "milk", "carrots", "beans", "apples", "cereal"] as const;
+
+/** The everyday one comes first: it is the site a small nonprofit can most easily picture owning. */
+function Pantry() {
+  return (
+    <article className="ws ws-pantry" aria-labelledby="ws-pantry">
+      <div className="ws-inner">
+        <h3 id="ws-pantry">Elm Street Pantry</h3>
+        <div className="ep-shelf" aria-hidden>{shelf.map((id) => <Food key={id} id={id} />)}</div>
+        <div className="ws-actions">
+          <p>A one-page site for a food pantry, in English and Spanish. It says when you’re open, plans a visit and shows what the shelves need.</p>
+          <p className="ws-for">For a real group, this could be the whole website.</p>
+          <div><EnterLink href="/examples/elm-street-pantry" color="#ffc629" from=".ws" className="ws-open">Open Elm Street Pantry</EnterLink></div>
+        </div>
+      </div>
     </article>
   );
 }
@@ -150,7 +170,7 @@ export function Work() {
   // The showcase title faces only download once a visitor is heading for this section.
   const [near, setNear] = useState(false);
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "-2% 0px" });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "250% 0px" });
     io.observe(root.current!);
     return () => io.disconnect();
   }, []);
@@ -199,9 +219,10 @@ export function Work() {
   return (
     <section id="work" ref={root} className={near ? `work ${showcaseFonts}` : "work"} aria-labelledby="work-title">
       <div className="work-intro">
-        <h2 id="work-title" className="big">Four websites for organizations that don’t exist.</h2>
-        <p className="lede">We invented a night museum, an architecture studio, a wildlife group and a running brand so you can judge us on finished, working sites. These are concept projects, and nobody hired us to make them. Open any one and look around.</p>
+        <h2 id="work-title" className="big">Five websites for organizations that don’t exist.</h2>
+        <p className="lede">A food pantry, a night museum, an architecture studio, a wildlife group and a running brand. We made them all up to show what we can do, and each one is a finished site you can walk around in. Yours would be just as much its own thing.</p>
       </div>
+      <Pantry />
       <Afterlight />
       <FormField />
       <WildSignal />

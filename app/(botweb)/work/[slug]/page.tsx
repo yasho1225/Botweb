@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
@@ -18,19 +18,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const title = `How we designed ${p.name}`;
   return { title, description: `${p.line} A BotWeb concept project.`, alternates: { canonical: `/work/${p.slug}` }, openGraph: { title, description: p.line, images: [p.cover.src] } };
-}
-
-/** A capture of the real site: the desktop one on large screens, the phone one on phones. */
-function MovePicture({ src, alt }: { src: string; alt: string }) {
-  const wide = getImageProps({ src: `${src}.webp`, alt, width: 1440, height: 900, sizes: "66vw" }).props;
-  const phone = getImageProps({ src: `${src}-phone.webp`, alt, width: 780, height: 1240, sizes: "95vw" }).props;
-  return (
-    <picture>
-      <source media="(max-width: 700px)" srcSet={phone.srcSet} sizes={phone.sizes} width={780} height={1240} />
-      {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes with the props */}
-      <img {...wide} />
-    </picture>
-  );
 }
 
 /** Readable text color for a swatch. */
@@ -77,7 +64,7 @@ export default async function CaseStudy({ params }: Props) {
 
       <section className="case-moves" aria-labelledby="moves">
         <h2 id="moves">Look out for</h2>
-        <dl>{p.moves.map((m, i) => <div key={m.title} className="move"><dt>{m.title}</dt><dd className="pic"><MovePicture src={`/work/${p.slug}-${i + 1}`} alt={m.alt} /></dd><dd>{m.text}</dd></div>)}</dl>
+        <dl>{p.moves.map((m) => <div key={m.title}><dt>{m.title}</dt><dd>{m.text}</dd></div>)}</dl>
       </section>
 
       <section className="case-ask" aria-labelledby="ask">
@@ -88,7 +75,7 @@ export default async function CaseStudy({ params }: Props) {
 
       <Link href={`/work/${next.slug}`} className="case-next" style={{ color: next.ink }}>
         <ViewTransition name={`case-${next.slug}`} share="unfold" default="none"><div className="case-sheet" style={{ background: next.color }} /></ViewTransition>
-        <span>Next case study</span>
+        <span>Next</span>
         <strong style={{ fontFamily: `var(${next.type[0].cssVar})`, fontWeight: next.type[0].weight }}>{next.name}</strong>
       </Link>
     </article>

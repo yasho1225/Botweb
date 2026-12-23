@@ -43,7 +43,7 @@ export function Pantry() {
     const [h, m] = t.slots[slot].split(":").map(Number);
     const stamp = (hour: number, min: number) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(hour)}${pad(min)}00`;
     const end = h * 60 + m + 30;
-    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BotWeb//Example//EN", "BEGIN:VEVENT", `UID:${Date.now()}@example`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, "")}`, `DTSTART:${stamp(h, m)}`, `DTEND:${stamp(Math.floor(end / 60), end % 60)}`, `SUMMARY:${t.event}`, `LOCATION:${t.place}`, `DESCRIPTION:${t.bring} ${t.made}`.replace(/([,;])/g, "\\$1"), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BotWeb//Example//EN", "BEGIN:VEVENT", `UID:${Date.now()}@example`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, "")}`, `DTSTART:${stamp(h, m)}`, `DTEND:${stamp(Math.floor(end / 60), end % 60)}`, `SUMMARY:${t.event}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
     a.download = "elm-street-pantry-example.ics";

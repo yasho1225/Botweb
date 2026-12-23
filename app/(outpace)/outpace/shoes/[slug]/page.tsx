@@ -24,7 +24,7 @@ export default async function Page({ params }: Props) {
   return (
     <article className="shoe" style={{ "--bg": s.bg, "--ac": s.accent, color: s.ink } as React.CSSProperties}>
       <section className="shoe-top">
-        <div className="shoe-name"><a target="_top" href="/work/outpace" className="oh-by">Concept by BotWeb</a><h1>{s.name}</h1></div>
+        <h1>{s.name}</h1>
         <div className="shoe-img"><ViewTransition name={`shoe-${s.slug}`} share="sprint" default="none"><Image src={`/outpace/${s.img}-side.webp`} alt={`Side view of the ${s.name} running shoe.`} width={1400} height={803} priority sizes="(max-width: 800px) 100vw, 74vw" /></ViewTransition></div>
         <div className="shoe-say"><p>{s.line}</p><Buy shoe={s} /></div>
       </section>

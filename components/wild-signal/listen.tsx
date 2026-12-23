@@ -22,7 +22,7 @@ export function Listen({ call, name }: { call: CallName; name: string }) {
   }, [playing, end]);
 
   return (
-    <button type="button" className="listen" data-playing={playing || undefined} onClick={() => { if (playing) stopCall(); else { setPlaying(true); playCall(call, () => setPlaying(false)); } }}>
+    <button type="button" className="listen" aria-pressed={playing} onClick={() => { if (playing) stopCall(); else { setPlaying(true); playCall(call, () => setPlaying(false)); } }}>
       <svg viewBox="0 0 400 110" aria-hidden preserveAspectRatio="none">
         {marks.map(([s, l, a, b, g], i) => {
           const x1 = (s / end) * 400, x2 = ((s + l) / end) * 400, w = 5 + g * 13;

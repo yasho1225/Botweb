@@ -28,7 +28,6 @@ export default async function Page({ params }: Props) {
         <ViewTransition name={`sp-${s.slug}`} share="surface" default="none">
           <div className="sp-hero"><Image src={s.image} alt={s.alt} fill priority sizes="(max-aspect-ratio: 4/5) 250vw, 100vw" style={{ objectPosition: s.pos }} /></div>
         </ViewTransition>
-        <a target="_top" href="/work/wild-signal" className="wh-by">Concept by BotWeb</a>
         <h1>{s.name}</h1>
         <p className="sp-latin"><i>{s.latin}</i></p>
       </header>

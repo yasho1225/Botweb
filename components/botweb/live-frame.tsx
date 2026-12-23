@@ -44,7 +44,7 @@ export function LiveFrame({ project }: { project: Project }) {
           </div>
         ) : (
           <button type="button" className="live-poster" onClick={() => setOn(true)}>
-            <Image src={small ? `/work/${project.slug}-phone.webp` : project.cover.src} alt="" fill sizes="100vw" />
+            <Image src={project.cover.src} alt="" fill sizes="100vw" />
             <span className="btn">Start the live preview</span>
           </button>
         )}

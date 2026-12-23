@@ -9,7 +9,7 @@ export function Footer() {
         <p>Student volunteers building websites for nonprofits, school clubs and community groups. Know a group with a story worth telling? Send them our way.</p>
         <nav aria-label="Concept projects">
           <h2>Concept projects</h2>
-          <ul>{projects.map((p) => <li key={p.slug}><Link href={`/work/${p.slug}`}>{p.name}</Link></li>)}</ul>
+          <ul>{projects.map((p) => <li key={p.slug}><Link href={`/work/${p.slug}`}>{p.name}</Link></li>)}<li><a href="/examples/elm-street-pantry">Elm Street Pantry</a></li></ul>
         </nav>
         <nav aria-label="BotWeb">
           <h2>BotWeb</h2>

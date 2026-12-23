@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { useScrollingDown } from "./use-media";
+import { useMedia, useScrollingDown } from "./use-media";
 import styles from "./return-tab.module.css";
 
 const never = () => () => {};
@@ -10,5 +10,7 @@ const never = () => () => {};
 export function ReturnTab({ slug }: { slug: string }) {
   const framed = useSyncExternalStore(never, () => window.self !== window.top, () => false);
   const away = useScrollingDown();
-  return framed ? null : <nav aria-label="BotWeb"><a href={`/work/${slug}`} className={styles.tab} data-away={away || undefined}>Back to BotWeb</a></nav>;
+  // On phones Afterlight already keeps its way back in a corner.
+  const small = useMedia("(max-width: 800px)");
+  return framed || (small && slug === "afterlight") ? null : <nav aria-label="BotWeb"><a href={`/work/${slug}`} className={styles.tab} data-away={away || undefined}>Back to BotWeb</a></nav>;
 }

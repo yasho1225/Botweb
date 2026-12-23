@@ -1,14 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk } from "next/font/google";
-import localFont from "next/font/local";
+import { Grenze_Gotisch, Hanken_Grotesk } from "next/font/google";
 import { Corners } from "@/components/afterlight/corners";
 import { ReturnTab } from "@/components/shared/return-tab";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
 import { siteUrl } from "@/lib/site";
 import "./afterlight.css";
 
-// Grenze Gotisch at one weight, with overlapping contours merged so outlined titles draw cleanly.
-const gotisch = localFont({ src: "../grenze-gotisch-500.woff2", weight: "500", variable: "--font-gotisch", display: "swap" });
+const gotisch = Grenze_Gotisch({ subsets: ["latin"], variable: "--font-gotisch", display: "swap" });
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
 
 const description = "A fictional museum that only opens after dark. A concept website designed and built by BotWeb.";
