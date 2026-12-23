@@ -14,7 +14,8 @@ Copyright 2023 The Caprasimo Project Authors (https://github.com/docrepair-fonts
 Copyright 2021 The Albert Sans Project Authors (https://github.com/usted/Albert-Sans)
 Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody)
 Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
-Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans)
+Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
+Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007

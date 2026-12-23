@@ -10,7 +10,7 @@ import { lake } from "./lake";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /** The websites the screen shows, in order. They are the same ones the examples section opens. */
-const sites = ["wild-signal", "elm-street", "outpace", "form-field", "afterlight"].map((n) => `/botweb/show-${n}.webp`);
+const sites = ["wild-signal", "elm-street-grain", "outpace", "form-field-pins", "afterlight-lamp"].map((n) => `/botweb/show-${n}.webp`);
 const images = { lake: "/botweb/sunrise.webp", mask: "/botweb/sunrise-mask.webp", people: "/botweb/neighbors.webp", sites };
 
 /** People sit by a dark lake while example websites light up between the pines. One short scroll brings the morning. */

@@ -18,13 +18,13 @@ Each must look like a different studio made it. They share no typeface, navigati
 | | Palette | Type | Navigation | Motion |
 | --- | --- | --- | --- | --- |
 | Afterlight | Black and white only | Grenze Gotisch, Hanken Grotesk | One label in each corner, a floor plan | Slow, lamp-lit, images burn |
-| Form / Field | Peat, ochre, bone, colors from the photographs | Ysabeau, heavy | A plain line over the photograph | Heavy, vertical, ground rising |
+| Form / Field | Vermilion, ink, pale | Ysabeau, heaviest | Small labels pressed into the field | Pins rise, sink and ripple |
 | Wild Signal | Deep blue, frog orange, leaf green | Caprasimo, Albert Sans | A radio dial | Swelling, liquid, with sound |
 | Outpace | Asphalt, road paint, first-light orange | Anybody, Archivo | A plain top bar | Scroll runs you down the road; your pace changes the place |
 
 All four are labeled as fictional on every page.
 
-Elm Street Pantry (`/examples/elm-street-pantry`) is the everyday counterpart: one page, real photographs, near-black, paper and mustard, Sofia Sans Extra Condensed like a shop sign, big targets, two languages. It says at the top that no pantry exists and points to 211.
+Elm Street Pantry (`/examples/elm-street-pantry`) is the everyday counterpart: one field of grain in deep green, rice cream and yolk that spells whatever the page is saying, Fredoka and Figtree, big targets, two languages. It says at the top that no pantry exists and points to 211.
 
 ## Motion rules
 
