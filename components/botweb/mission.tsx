@@ -1,46 +1,23 @@
-"use client";
-
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef } from "react";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-const statement =
-  "Someone nearby is searching for exactly what your group does. A meal, a mentor, a safe place to stay. We build the website they find.";
+import Image from "next/image";
+import type { CSSProperties } from "react";
+import { ScrollReveal } from "@/components/react-bits/scroll-reveal";
 
 const promises = [
-  { word: "Found.", text: "A clear website that says who you are, what you do and how to join in." },
-  { word: "Easy.", text: "Simple to read and use, on a phone or a laptop, for every kind of reader." },
-  { word: "Yours.", text: "At launch we hand over the files, accounts and documents, and train your team to run the site. We also cover hosting and domain costs to get you launched." },
+  { word: "Found.", color: "var(--blue)", text: "A clear website that says who you are, what you do and how to join in." },
+  { word: "Easy.", color: "var(--gold)", text: "Simple to read and use, on a phone or a laptop, for every kind of reader." },
+  { word: "Yours.", color: "#fff", text: "At launch we hand over the files, accounts and documents, and train your team to run the site. We also cover hosting and domain costs to get you launched." },
 ];
 
 export function Mission() {
-  const root = useRef<HTMLElement>(null);
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(".statement [aria-hidden] span", { color: "#717377" }, { color: "#000", stagger: 0.5, ease: "none", scrollTrigger: { trigger: ".statement", start: "top 78%", end: "bottom 45%", scrub: true } });
-        gsap.utils.toArray<HTMLElement>(".promise h3").forEach((h) => {
-          gsap.fromTo(h, { x: () => window.innerWidth * 0.08 }, { x: 0, ease: "none", scrollTrigger: { trigger: h, start: "top bottom", end: "top 45%", scrub: true } });
-        });
-      });
-      return () => mm.revert();
-    },
-    { scope: root },
-  );
   return (
-    <section id="mission" ref={root} className="mission" aria-labelledby="mission-title">
+    <section id="mission" className="mission" aria-labelledby="mission-title">
       <h2 id="mission-title" className="sr-only">What BotWeb does and why</h2>
-      <p className="statement">
-        <span className="sr-only">{statement}</span>
-        <span aria-hidden>{statement.split(" ").map((w, i) => <span key={i}>{w} </span>)}</span>
-      </p>
+      {/* With reduced motion there is no scroll scene above, so the finished screen is shown here instead. */}
+      <Image src="/botweb/on-screen.webp" alt="The example website for Elm Street Pantry. It says free groceries, every Saturday." width={2048} height={1280} sizes="100vw" className="mission-still" />
+      <ScrollReveal className="statement">Someone nearby is searching for exactly what your group does. We build the website they find.</ScrollReveal>
       <div className="promises">
         {promises.map((p) => (
-          <div className="promise" key={p.word}>
+          <div className="promise" key={p.word} style={{ "--c": p.color } as CSSProperties}>
             <h3>{p.word}</h3>
             <p>{p.text}</p>
           </div>

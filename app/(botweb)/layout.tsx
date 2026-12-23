@@ -11,7 +11,7 @@ import "./botweb.css";
 const display = Dela_Gothic_One({ subsets: ["latin"], weight: "400", variable: "--font-dela", display: "swap" });
 const text = Atkinson_Hyperlegible_Next({ subsets: ["latin"], adjustFontFallback: false, fallback: ["Verdana", "sans-serif"], variable: "--font-atkinson", display: "swap" });
 
-const TITLE = "BotWeb: loud websites for good causes";
+const TITLE = "BotWeb: websites for nonprofits and school clubs";
 const DESCRIPTION =
   "Student volunteers who design and build websites for nonprofits, school clubs and community groups. We don’t charge for our work.";
 
@@ -26,12 +26,12 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     locale: "en_US",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "BotWeb. Good causes. Loud websites." }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "A microphone in front of a room full of lights. We build websites. You build impact." }],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og.png"] },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#74c0ff" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#000000" };
 
 const organization = {
   "@context": "https://schema.org",

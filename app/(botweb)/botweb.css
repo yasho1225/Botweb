@@ -3,7 +3,7 @@
 /*
   BotWeb: the photocopied flyer, grown up.
   Flat copier-paper colors, true black toner, one very loud display face.
-  Paper has square corners. Nothing glows, floats or blurs.
+  Paper has square corners. Only the dark opening room has light in it; nothing else glows, floats or blurs.
 */
 :root {
   --gold: #ffc629;
@@ -63,20 +63,37 @@
 .menu li a { display: block; font-family: var(--font-dela); font-size: clamp(2.4rem, 8.4vw, 6.6rem); line-height: 1.08; letter-spacing: -0.04em; text-decoration: none; transition: transform 260ms var(--out); }
 @media (hover: hover) and (pointer: fine) { .menu li a:hover { transform: translateX(0.28em); } .menu ul:hover a:not(:hover) { opacity: 0.35; } }
 
-/* Hero ------------------------------------------------------------------- */
-.hero { background: var(--blue); min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(1.8rem, 5svh, 3.5rem); padding: clamp(5.2rem, 11.5svh, 7rem) var(--gutter) clamp(1.8rem, 5svh, 3.2rem); }
-.face { display: block; width: min(100%, 158svh); height: auto; } .face-tall { display: none; }
-.iris { fill: var(--gold); } .mouth { fill: var(--blue); transition: transform 260ms var(--out); }
-/* The slogan wakes up once, then only moves when someone does. Hovering or tabbing to the button makes it speak up. */
-.lids { animation: wake 900ms 250ms var(--out) both; } @keyframes wake { 0%, 25% { transform: scaleY(0.04); } 60% { transform: scaleY(1); } 72% { transform: scaleY(0.04); } 100% { transform: scaleY(1); } }
-.mouth { animation: hoot 520ms 1150ms var(--inout); } @keyframes hoot { 50% { transform: scale(1.35, 1.9); } }
-.hero:has(.btn:is(:hover, :focus-visible)) .mouth { transform: scale(1.35, 1.9); }
-.hero-copy { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem 4rem; }
-.hero-copy p { font-size: min(clamp(1.45rem, 2.5vw, 2.7rem), 5.2svh); line-height: 1.2; font-weight: 700; max-width: 25em; text-wrap: balance; } .hero-copy .btn { flex: none; min-height: 3.8rem; padding-inline: 2rem; font-size: 1.15em; }
+/* Show ------------------------------------------------------------------- */
+/* One dark room. The microphone waits, the crowd's lights answer, and scrolling gathers them into a website on the screen. */
+.show { position: relative; height: 290svh; background: #000; color: #fff; }
+.show-pin { position: sticky; top: 0; height: 100svh; min-height: 21rem; overflow: clip; background: linear-gradient(#030a1f, #000 78%); }
+.show canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.show-screen { position: absolute; z-index: 1; left: 50%; top: 7.5svh; width: min(88vw, 104svh); aspect-ratio: 1.6; margin-left: calc(min(88vw, 104svh) / -2); visibility: hidden; box-shadow: 0 0 11vw rgb(190 230 122 / 0.22); } .show-screen img { width: 100%; height: 100%; display: block; } .show-screen .tall { display: none; }
+.show-crowd { position: absolute; z-index: 2; left: 50%; bottom: 0; width: max(100vw, 150svh); translate: -50% 0; visibility: hidden; } .show-crowd img { display: block; filter: brightness(1.5); width: 100%; height: auto; }
+.show-mic { position: absolute; z-index: 3; right: -0.5vw; bottom: 0; height: min(84svh, 60vw); } .show-mic img { display: block; height: 100%; width: auto; max-width: none; transform-origin: 70% 100%; }
+.show-copy { position: absolute; z-index: 4; inset: 0; padding: clamp(5.6rem, 14svh, 9rem) var(--gutter) clamp(1.8rem, 5.5svh, 3.6rem); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; pointer-events: none; } .show-copy > div { pointer-events: auto; }
+.show-copy::before { content: ""; position: absolute; inset: auto 0 0; height: 46svh; background: radial-gradient(ellipse 62% 88% at 12% 100%, #000 42%, transparent); }
+@media (max-height: 480px) and (orientation: landscape) { .show-copy::before { height: 62svh; background: linear-gradient(90deg, #000 46%, transparent 74%); mask: linear-gradient(transparent, #000 32%); } }
+.show h1 { position: relative; font-size: min(6vw, 13svh); line-height: 0.98; text-wrap: nowrap; } .show h1 span { display: block; }
+.show-copy > div { position: relative; } .show-copy p { font-size: min(clamp(1.25rem, 1.95vw, 2.1rem), 4svh); line-height: 1.25; font-weight: 700; max-width: 23em; text-wrap: balance; margin-bottom: clamp(1.1rem, 2.8svh, 1.9rem); }
+.show .btn { background: var(--gold); color: #000; min-height: 3.8rem; padding-inline: 2rem; font-size: 1.15em; } @media (hover: hover) and (pointer: fine) { .show .btn:hover { background: #fff; } }
+.magnet, .magnet > span { display: inline-block; } .magnet > span { transition: transform 260ms var(--out); }
 @media (max-width: 800px), (max-aspect-ratio: 1/1) {
-  .hero { justify-content: flex-start; min-height: 0; padding-bottom: 3rem; } .face { width: min(100%, 62svh); } .face-wide { display: none; } .face-tall { display: block; }
-  .hero-copy { flex-direction: column; align-items: flex-start; }
+  .show { height: 250svh; } .show h1 { font-size: min(13.4vw, 9svh); text-wrap: balance; }
+  .show-mic { height: 46svh; right: -16vw; bottom: 15svh; } .show-copy::before { height: 44svh; background: linear-gradient(transparent, #000 48%); }
+  .show-screen { --w: min(84vw, 39svh); width: var(--w); margin-left: calc(var(--w) / -2); top: 9svh; aspect-ratio: 540 / 842; } .show-screen .wide { display: none; } .show-screen .tall { display: block; } .show-crowd { width: 230vw; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .show { height: auto; } .show-pin { position: relative; } .show-screen, .show-crowd { display: none; }
+}
+
+/* Mission ---------------------------------------------------------------- */
+.mission { background: #000; color: #fff; padding: clamp(4rem, 11vh, 7rem) var(--gutter) clamp(4rem, 12vh, 8rem); position: relative; z-index: 1; overflow-x: clip; }
+.mission .statement { font-size: clamp(2.1rem, 5.6vw, 6.2rem); line-height: 1.04; max-width: 17em; }
+.mission-still { display: none; width: 100%; height: auto; margin-bottom: 4rem; } @media (prefers-reduced-motion: reduce) { .mission-still { display: block; } }
+.promises { margin-top: clamp(4rem, 12vh, 8rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(2rem, 4vw, 4.5rem); }
+.promise h3 { font-size: clamp(2.6rem, 5vw, 5.6rem); line-height: 1; color: var(--c); margin-bottom: 1rem; } .promise p { max-width: 24em; }
+@media (max-width: 800px) { .promises { grid-template-columns: 1fr; } .promise h3 { font-size: 3.2rem; } }
 
 /* Work ------------------------------------------------------------------- */
 .work { background: #000; color: #fff; }
@@ -136,13 +153,7 @@
 }
 
 /* Mission ---------------------------------------------------------------- */
-.mission { background: var(--bond); padding: clamp(5rem, 13vh, 8rem) var(--gutter) clamp(2.5rem, 7vh, 5rem); position: relative; z-index: 1; overflow-x: clip; }
 .statement { font-family: var(--font-dela); font-size: clamp(1.9rem, 4.7vw, 5rem); line-height: 1.12; letter-spacing: -0.035em; max-width: 21em; }
-.promises { margin-top: clamp(3.5rem, 9vh, 6rem); }
-.promise { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem); gap: 1.2rem 3rem; align-items: end; border-top: 4px solid #000; padding: 1rem 0 clamp(2.2rem, 6vh, 4.5rem); }
-.promise h3 { font-size: clamp(3.4rem, 11.6vw, 13rem); line-height: 0.92; letter-spacing: -0.06em; }
-.promise p { padding-bottom: 0.6rem; }
-@media (max-width: 800px) { .promise { grid-template-columns: 1fr; } }
 
 /* Process ---------------------------------------------------------------- */
 .process { background: var(--gold); padding: clamp(5rem, 11vh, 7rem) var(--gutter) clamp(4rem, 9vh, 6rem); } .process-end { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; }

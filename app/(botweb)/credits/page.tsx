@@ -21,6 +21,7 @@ const code = [
   ["React", "MIT", "https://github.com/facebook/react"],
   ["Tailwind CSS", "MIT", "https://github.com/tailwindlabs/tailwindcss"],
   ["Lenis", "MIT", "https://github.com/darkroomengineering/lenis"],
+  ["React Bits (Scroll Reveal and Magnet, adapted)", "MIT + Commons Clause", "https://reactbits.dev"],
   ["Motion", "MIT", "https://github.com/motiondivision/motion"],
   ["GSAP", "GSAP standard license", "https://gsap.com/standard-license"],
 ] as const;
@@ -35,7 +36,7 @@ export default function Credits() {
         <p>All of Wild Signal’s animals were photographed by people who gave their pictures away. They were shared on <a href="https://www.inaturalist.org" rel="noopener">iNaturalist</a> under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>, which asks for no credit. They deserve it anyway. We cropped and color-corrected them, and added more sky above the cranes for phone screens.</p>
         <ul className="rows">{photos.map(([what, who, ids]) => <li key={what}><strong>{what}</strong><span>{who}</span><span>{ids.map((id, i) => <a key={id} href={`https://www.inaturalist.org/photos/${id}`} rel="noopener">{ids.length > 1 ? `Photo ${i + 1}` : "Photo"}</a>)}</span></li>)}</ul>
         <h2>Images we made</h2>
-        <p>Every room in Afterlight, every building in Form / Field and every shoe in Outpace was modeled and rendered for this site in Blender. They don’t show real places or products. The animal calls in Wild Signal are synthesized in your browser, not recordings.</p>
+        <p>The microphone and the audience on our home page, every room in Afterlight, every building in Form / Field and every shoe in Outpace were modeled and rendered for this site in Blender. They don’t show real places or products. The animal calls in Wild Signal are synthesized in your browser, not recordings.</p>
         <h2>Typefaces</h2>
         <p>{fonts.join(", ")}. All are available from Google Fonts under the <a href="https://openfontlicense.org" rel="noopener">SIL Open Font License</a>.</p>
         <h2>Code</h2>

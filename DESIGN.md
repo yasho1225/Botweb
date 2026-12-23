@@ -4,10 +4,10 @@
 
 Student clubs and small nonprofits already have a design tradition: the flyer on the noticeboard with tear-off tabs. BotWeb is that, taken seriously.
 
-- **Color:** four papers only. Blue `#74c0ff` leads, gold `#ffc629` answers it, with bond `#f3f4f6` and true black. In order: blue, bond, gold, black, gold, blue, black. The concept sites keep their own colors. No gradients, blur or glow.
+- **Color:** four papers only. Blue `#74c0ff` and gold `#ffc629`, with bond `#f3f4f6` and true black. In order: black (the opening room and the section under it), gold, black, gold, blue, black. The room is lit in the same blue and gold. The concept sites keep their own colors. No gradients, blur or glow outside the opening room.
 - **Type:** Dela Gothic One for headlines, Atkinson Hyperlegible Next for everything else.
 - **Shape:** paper has square corners.
-- **Opening:** the slogan is the picture. "Good causes. Loud websites." fills the page, the two round letters in "Good" are eyes that follow the visitor, and the one in "Loud" is a mouth that opens for the button. Nothing else competes with it. Tear-off tabs carry the email copy strip and the "Back to BotWeb" tab.
+- **Opening:** one dark room. A microphone faces a waiting crowd, and every light is a person. The lights answer the pointer, and scrolling gathers them into a real website on the big screen (`components/botweb/crowd-lights.ts`). The slogan is "We build websites. You build impact." The section under it stays in the same black room. Effects from React Bits live in `components/react-bits`. Tear-off tabs carry the email copy strip and the "Back to BotWeb" tab.
 - **Voice:** plain, warm and confident. Groups we work with are partners with a story, never charity cases. Say what BotWeb does first. Mention cost once, as a fact. Never lead with "free" and never plead. Never invent clients, results or numbers.
 - **Order:** the slogan, why it matters to a nonprofit, how we build a site in four steps, example websites, questions, then "Tell us your story". Do not advertise AI chatbots.
 
