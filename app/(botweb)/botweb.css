@@ -3,7 +3,7 @@
 /*
   BotWeb: the photocopied flyer, grown up.
   Flat copier-paper colors, true black toner, one very loud display face.
-  Paper has square corners. Only the sunrise has light in it; nothing else glows, floats or blurs.
+  Paper has square corners. Only the village has light in it; nothing else glows, floats or blurs.
 */
 :root {
   --gold: #ffc629;
@@ -64,41 +64,35 @@
 @media (hover: hover) and (pointer: fine) { .menu li a:hover { transform: translateX(0.28em); } .menu ul:hover a:not(:hover) { opacity: 0.35; } }
 
 /* Hero ------------------------------------------------------------------- */
-/* Huge words on blue, a real sunrise behind them. Still, it is two sheets: the words, then the photograph. With motion, scrolling goes through the words into the photograph. */
-.leap { position: relative; background: var(--blue); color: #000; }
-.leap-pin, .leap-view { container-type: size; }
-.leap-pin { position: relative; height: 200svh; }
-.leap-view { position: absolute; inset: 50% 0 0; overflow: clip; background: #000; }
-.leap canvas { display: none; }
-.leap-words { position: absolute; inset: 0 0 50%; padding: clamp(5rem, 11svh, 7.4rem) var(--gutter) clamp(1.4rem, 4.6svh, 3rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
-.leap h1 { --fit: calc(100cqw - 2 * var(--gutter)); font-size: min(calc(var(--fit) / 5.27), 28svh); line-height: 0.92; white-space: nowrap; }
-.leap-line { display: block; }
-.leap-card { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; }
-.leap-card p { font-size: min(clamp(1.2rem, 1.75vw, 1.9rem), 4svh); line-height: 1.3; font-weight: 700; max-width: 23em; }
-.leap .btn { background: var(--gold); color: #000; min-height: 3.75rem; padding-inline: 2.1rem; font-size: 1.15em; white-space: nowrap; } @media (hover: hover) and (pointer: fine) { .leap .btn:hover { background: #000; color: #fff; } }
+/* A real village at night. Still, its lights are on. With motion they start out, a website is built above the houses, lands on the square, and lights every window. */
+.vl { position: relative; background: #050a18; color: #fff; }
+.vl-pin { position: relative; height: 100svh; min-height: 21rem; overflow: clip; }
+.vl-photo, .vl-photo :is(img, canvas), .vl-stage { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vl-photo img { object-fit: cover; object-position: 50% 60%; } .vl-lit { filter: brightness(0.6); } .vl-photo canvas, .vl-dark, .vl-stage, .vl-end { display: none; }
+.vl-copy { position: absolute; z-index: 3; inset: 0; padding: clamp(5.4rem, 12svh, 7.8rem) var(--gutter) clamp(1.6rem, 5svh, 3.2rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; pointer-events: none; }
+.vl-copy::before { content: ""; position: absolute; inset: 0; background: linear-gradient(200deg, transparent 45%, rgb(3 7 18 / 0.1) 60%, rgb(3 7 18 / 0.92)), linear-gradient(rgb(3 7 18 / 0.86), rgb(3 7 18 / 0.5) 30%, transparent 52%); }
+.vl h1, .vl-end { position: relative; font-size: min(6.6vw, 12.5svh); line-height: 0.98; white-space: nowrap; } .vl h1 span, .vl-end span { display: block; }
+.vl-card { position: relative; pointer-events: auto; align-self: flex-start; }
+.vl-card p { font-size: min(clamp(1.2rem, 1.7vw, 1.8rem), 4svh); line-height: 1.3; font-weight: 700; max-width: 20em; margin-bottom: clamp(0.9rem, 2.4svh, 1.5rem); text-shadow: 0 0 1.2em #030712; }
+.vl .btn { background: var(--gold); color: #000; min-height: 3.6rem; padding-inline: 2rem; font-size: 1.12em; } @media (hover: hover) and (pointer: fine) { .vl .btn:hover { background: #fff; } }
 .magnet, .magnet > span { display: inline-block; } .magnet > span { transition: transform 260ms var(--out); }
-
-/* The photograph keeps its own shape, with the top of the hill two thirds of the way down the window. */
-.leap-photo { --w: max(100cqw, 157cqh); position: absolute; width: var(--w); aspect-ratio: 16 / 9; left: min(0px, max(100cqw - var(--w), 50cqw - 0.507 * var(--w))); top: calc(67cqh - 0.765 * 0.5625 * var(--w)); transform-origin: 50% 76%; }
-.leap-photo img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; max-width: none; }
-.leap-photo i { position: absolute; width: 10%; height: 24%; background: url(/botweb/leapers.webp) 0 0 / 600% 100% no-repeat; }
-.leap-ember, .leap-night { position: absolute; inset: 0; display: none; } .leap-ember { background: linear-gradient(#000 8%, #a64200 56%); mix-blend-mode: multiply; } .leap-night { background: #000; }
-.leap-impact { position: absolute; inset: auto var(--gutter) 2.4cqh; overflow: clip; font-family: var(--font-dela), Impact, sans-serif; letter-spacing: -0.035em; font-size: min(calc((100cqw - 2 * var(--gutter)) / 9.4), 22cqh); line-height: 1.12; color: var(--bond); white-space: nowrap; } .leap-impact span { display: block; padding-bottom: 0.16em; }
-
+.vl-end { position: absolute; z-index: 2; left: var(--gutter); top: clamp(5.4rem, 12svh, 7.8rem); font-family: var(--font-dela), Impact, sans-serif; letter-spacing: -0.035em; font-size: min(9.4vw, 17svh); } .vl-end span { position: relative; padding-bottom: 0.14em; margin-bottom: -0.14em; } .vl-end::before { content: ""; position: absolute; inset: -60svh -30vw -40svh -10vw; background: radial-gradient(closest-side, rgb(3 7 18 / 0.72), rgb(3 7 18 / 0.5) 45%, transparent); }
+.vl-site { position: absolute; left: 50%; top: 50%; width: var(--w); height: calc(var(--w) * var(--r)); margin: calc(var(--w) * var(--r) / -2) 0 0 calc(var(--w) / -2); transform-style: preserve-3d; visibility: hidden; }
+.vl-wide { --w: min(74vw, 122svh); --r: 0.625; } .vl-tall { --w: min(86vw, 52svh); --r: 1.4286; display: none; }
+.vl-site i { position: absolute; background-image: url(/botweb/site-parts.webp); background-repeat: no-repeat; opacity: 0; will-change: transform; } .vl-tall i { background-image: url(/botweb/site-parts-tall.webp); }
+.vl-site i[data-sheet] { background: #bfe37a; } .vl-site i[data-sheet="bar"] { background: #12351f; }
 @media (max-aspect-ratio: 1/1) {
-  .leap h1 { line-height: 0.9; } .leap-line:first-child { white-space: normal; line-height: 0; } .leap-line:first-child [data-word] { line-height: 0.86; } .leap-line:first-child [data-word]:first-child { font-size: min(calc(var(--fit) / 1.72), 24svh); } .leap-line:first-child [data-word]:last-child { font-size: min(calc(var(--fit) / 2.67), 17svh); }
-  .leap-card { flex-direction: column; align-items: flex-start; }
-  .leap-photo { --w: calc(100cqw / 0.565); left: calc(-0.225 * var(--w)); } .leap-photo img { left: 22.5%; width: 56.5%; }
-  .leap-impact { white-space: normal; font-size: min(calc((100cqw - 2 * var(--gutter)) / 5.3), 11cqh); line-height: 1; max-width: 5.6em; }
+  .vl h1 { font-size: min(13.2vw, 8svh); white-space: normal; text-wrap: balance; } .vl-end { font-size: min(16.4vw, 11svh); }
+  .vl-wide { display: none; } .vl-tall { display: block; }
+  .vl-copy::before { background: linear-gradient(rgb(3 7 18 / 0.86), rgb(3 7 18 / 0.4) 34%, transparent 46%, transparent 52%, rgb(3 7 18 / 0.94) 76%); }
 }
-@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .leap h1 { font-size: min(calc(var(--fit) / 5.27), 26svh); } .leap-words { padding-top: 4.4rem; padding-bottom: 0.9rem; } .leap-card p { font-size: 1rem; } .leap .btn { min-height: 2.75rem; font-size: 1rem; } }
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .vl-copy { padding-top: 4.6rem; padding-bottom: 0.9rem; } .vl-card p { font-size: 1rem; margin-bottom: 0.6rem; } .vl .btn { min-height: 2.75rem; font-size: 1rem; } }
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .leap { height: 190svh; }
-  .leap-pin { position: sticky; top: 0; height: 100svh; overflow: clip; }
-  .leap-view { inset: 0; } .leap-words { inset: 0; background: var(--blue); } .leap-ember, .leap-night { display: block; }
-  .leap canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-  .leap[data-ready] .leap-words { background: none; } .leap[data-ready] h1 { color: transparent; }
+  .vl { height: 230svh; }
+  .vl-pin { position: sticky; top: 0; }
+  .vl-dark, .vl-stage, .vl-end { display: block; } .vl-photo canvas { display: block; opacity: 0; } .vl[data-ready] canvas { opacity: 1; } .vl-lit { visibility: hidden; } .vl-end { visibility: hidden; } .vl-end span { overflow: clip; }
+  .vl[data-flat] { height: auto; } .vl[data-flat] .vl-pin { position: relative; } .vl[data-flat] :is(.vl-dark, .vl-stage, .vl-end) { display: none; } .vl[data-flat] .vl-lit { visibility: visible; }
 }
 
 /* Mission ---------------------------------------------------------------- */
