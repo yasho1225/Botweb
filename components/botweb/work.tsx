@@ -42,7 +42,7 @@ function Pantry() {
   return (
     <article className="ws ws-pantry" aria-labelledby="ws-pantry">
       <div className="ws-inner">
-        <ArtImage src="/pantry/sheet.webp" tall="/pantry/sheet-tall.webp" asMade alt="Rice grains laid in circles, spirals and rings on a dark green field." className="ws-photo" />
+        <ArtImage src="/pantry/lamp.webp" tall="/pantry/lamp-tall.webp" asMade alt="A paper bag of groceries under a lamp. Its shadow on the green wall is a table full of people eating." className="ws-photo" />
         <h3 id="ws-pantry">Elm Street Pantry</h3>
         <div className="ws-actions">
           <p>A one-page site for a food pantry, in English and Spanish. It says when you’re open, plans a visit and shows what the shelves need.</p>
@@ -77,7 +77,7 @@ function Afterlight() {
 function FormField() {
   return (
     <Sheet slug="form-field">
-      <ArtImage src="/form-field/sheet.webp" tall="/form-field/sheet-tall.webp" asMade alt={getProject("form-field")!.cover.alt} className="ws-photo" />
+      <ArtImage src="/form-field/ring.webp" tall="/form-field/ring-tall.webp" asMade alt={getProject("form-field")!.cover.alt} className="ws-photo" />
       <h3 id="ws-form-field">Form / <br />Field</h3>
       <Actions slug="form-field" />
     </Sheet>

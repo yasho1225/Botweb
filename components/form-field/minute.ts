@@ -116,14 +116,14 @@ void main() {
   vec2 vanish = (vec2(uSize.x * .5, uHorizon) - uOff) * uScale;
   float face = textureLod(uText, here, 0.).r, body = 0., depth = 1.;
   if (face < .99) for (int i = 1; i <= 9; i++) {
-    float s = float(i) / 9.; vec2 k = vanish + (px - vanish) * (1. + s * .032); float t = textureLod(uText, k / uRes, .5).r;
+    float s = float(i) / 9.; vec2 k = vanish + (px - vanish) * (1. + s * .012); float t = textureLod(uText, k / uRes, .5).r;
     if (t > body) { body = t; depth = s; }
   }
   if (max(face, body) > .004) {
     float grit = .82 + .36 * fbm(vec2(at.x * .045, at.y * .008)) + .10 * (noise(at * .35) - .5);
     vec3 front = vec3(.016, .002, .0015) * grit + beam * halo * .005;
     vec3 flank = vec3(.25, .020, .010) * (1.15 - depth * .35) + beam * halo * .22 * depth;
-    scene = mix(scene, flank, body * (1. - face)); scene = mix(scene, front, face); if (max(face, body) > .5) reach = FAR;
+    scene = mix(scene, flank, body * (1. - face) * (1. - depth * .7)); scene = mix(scene, front, face); if (max(face, body) > .5) reach = FAR;
   }
 
   // Haze. Every step along the view asks whether the sun gets there, which is what makes the beams.

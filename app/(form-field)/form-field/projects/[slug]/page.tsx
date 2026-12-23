@@ -11,7 +11,7 @@ export const generateStaticParams = () => [...buildings.map((b) => b.slug), ...O
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const b = buildings.find((x) => x.slug === slug);
-  return b ? { title: b.name, description: `${b.lead} A drawing by Form / Field, a fictional studio made by BotWeb.`, alternates: { canonical: `/form-field/projects/${slug}` }, openGraph: { title: b.name, description: b.lead, images: ["/form-field/sheet.webp"] } } : {};
+  return b ? { title: b.name, description: `${b.lead} A drawing by Form / Field, a fictional studio made by BotWeb.`, alternates: { canonical: `/form-field/projects/${slug}` }, openGraph: { title: b.name, description: b.lead, images: ["/form-field/ring.webp"] } } : {};
 }
 
 export default async function Page({ params }: Props) {

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Form / Field, buildings for places that don’t exist (concept)", template: "%s | Form / Field (concept)" },
   description,
-  openGraph: { title: "Form / Field", description, siteName: "BotWeb concept projects", images: ["/form-field/sheet.webp"] },
+  openGraph: { title: "Form / Field", description, siteName: "BotWeb concept projects", images: ["/form-field/ring.webp"] },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#180402" };
 

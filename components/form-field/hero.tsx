@@ -77,8 +77,8 @@ export function Hero() {
   return (
     <section className="minute" ref={root} aria-labelledby="minute-title" data-plain={plain || undefined}>
       <picture>
-        <source media={plain ? "(max-aspect-ratio: 1/1)" : "(prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1)"} srcSet="/form-field/sheet-tall.webp" />
-        <source media={plain ? "all" : "(prefers-reduced-motion: reduce)"} srcSet="/form-field/sheet.webp" />
+        <source media={plain ? "(max-aspect-ratio: 1/1)" : "(prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1)"} srcSet="/form-field/ring-tall.webp" />
+        <source media={plain ? "all" : "(prefers-reduced-motion: reduce)"} srcSet="/form-field/ring.webp" />
         <source media="(max-aspect-ratio: 1/1)" srcSet={`${art}-first-tall.webp`} />
         {/* Served as the file we made, so the first picture never waits to be converted */}
         <img src={`${art}-first.webp`} alt="A colossal ring-shaped building of red concrete stands alone in a wide field at dusk. One person in a long coat stands in the grass in front of it." fetchPriority="high" />

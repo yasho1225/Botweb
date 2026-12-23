@@ -56,14 +56,14 @@ export const projects: Project[] = [
     name: "Form / Field",
     href: "/form-field",
     kind: "Architecture studio",
-    line: "Buildings for places that don’t exist, raised out of one red field.",
+    line: "One building, finished for one minute a day. You move the sun.",
     proves: "For a real group, this is a way to show donors a place before it’s built.",
     color: "#180402",
     ink: "#ffe8dc",
-    cover: { src: "/form-field/sheet.webp", alt: "A square stair of red pins that climbs back to where it began." },
+    cover: { src: "/form-field/ring.webp", alt: "A colossal ring of red concrete in a field, with the sun in the middle of it." },
     concept: [
       "An architecture site usually shows what was built. This studio is made up, so it draws what can’t be.",
-      "There are no pictures here. Thousands of pins move up and down in your browser, and even the words push them out of the way.",
+      "Move the sun and wait for it to line up with the ring. Below, four more buildings rise out of thousands of pins.",
     ],
     palette: [
       { name: "Ink", hex: "#180402" },
@@ -73,11 +73,11 @@ export const projects: Project[] = [
     ],
     type: [{ family: "Ysabeau", role: "Everything", cssVar: "--font-ysabeau", sample: "The Long Way Round", weight: 900 }],
     moves: [
-      { title: "Press the field", text: "Your pointer or finger leaves a slow wave behind it." },
+      { title: "Move the sun", text: "Shadows, beams and grass follow it, and for one spot in the sky everything lights up." },
       { title: "Four impossible buildings", text: "Scroll or pick a number, and one sinks as the next rises." },
       { title: "Walk around it", text: "Drag or use the slider to see every side." },
     ],
-    pages: ["The field", "Four buildings", "Studio"],
+    pages: ["The ring", "Four buildings", "Studio"],
   },
   {
     slug: "wild-signal",

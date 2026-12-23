@@ -119,19 +119,20 @@
 .ws-photo { object-fit: cover; }
 .ws-pantry .ws-inner { background: #082517; } .ws-pantry { color: #fbf4dd; }
 .ws-outpace .ws-inner::before { content: ""; position: absolute; z-index: 1; inset: 0; background: radial-gradient(ellipse 62% 78% at 100% 100%, rgb(8 9 10 / 0.95) 30%, rgb(8 9 10 / 0.7) 62%, transparent); }
-/* Words over these two fields get a clear patch, the way both sites clear one for theirs. */
-:is(.ws-pantry, .ws-form-field) .ws-actions { padding: 1.4rem 1.5rem; margin: 0 -0.4rem -0.4rem 0; width: min(28rem, calc(100% - 2 * var(--gutter))); }
-.ws-pantry .ws-actions { background: #082517; border-radius: 1.6rem; } .ws-pantry .ws-open { background: #ffcb3d; color: #082517; border-radius: 999px; }
-.ws-pantry h3, .ws-pantry .ws-actions { font-family: var(--font-figtree), sans-serif; } .ws-pantry h3 { font-family: var(--font-fredoka), sans-serif; font-weight: 700; font-size: min(12.5vw, 25svh); line-height: 0.88; letter-spacing: -0.02em; left: var(--gutter); top: calc(4.4rem + 2svh); max-width: 4em; }
+/* The foot of each scene falls into its own dark, where the small words are. */
+.ws-pantry .ws-inner::before, .ws-form-field .ws-inner::before { content: ""; position: absolute; z-index: 1; inset: 0; background: radial-gradient(ellipse 62% 70% at 0 100%, rgb(var(--dark) / 0.95) 34%, rgb(var(--dark) / 0.6) 66%, transparent); }
+.ws-pantry { --dark: 4 18 11; } .ws-form-field { --dark: 24 4 2; } .ws-form-field .ws-inner::before { background-size: 100% 90%; background-position: 0 100%; background-repeat: no-repeat; } :is(.ws-pantry, .ws-form-field) .ws-actions { right: auto; left: var(--gutter); }
+.ws-pantry .ws-open { background: #ffcb3d; color: #082517; border-radius: 999px; }
+.ws-pantry h3, .ws-pantry .ws-actions { font-family: var(--font-figtree), sans-serif; } .ws-pantry h3 { font-family: var(--font-young-serif), serif; font-weight: 400; font-size: min(11vw, 21svh); line-height: 0.92; letter-spacing: -0.02em; left: var(--gutter); top: calc(4.4rem + 2svh); }
 .ws-afterlight .ws-open { background: #f1f1ef; color: #000; }
 .al-dim, .al-lit { object-fit: cover; }
 .al-dim { opacity: 0.2; }
 .al-lit { --m: radial-gradient(circle 24vw at var(--x, 49%) var(--y, 46%), #000 30%, transparent 100%); mask-image: var(--m); -webkit-mask-image: var(--m); }
 .ws-afterlight h3 { font-family: var(--font-gotisch); font-weight: 500; font-size: clamp(6rem, 25vw, 30rem); line-height: 0.7; letter-spacing: -0.04em; left: calc(var(--gutter) - 0.05em); top: 0.2em; mix-blend-mode: difference; }
 
-.ws-form-field .ws-actions { background: #180402; color: #ffe8dc; } .ws-form-field .ws-open { background: #ffe8dc; color: #180402; }
+.ws-form-field .ws-actions { color: #ffe8dc; } .ws-form-field .ws-open { background: #ffe8dc; color: #180402; }
 .ws-form-field h3, .ws-form-field .ws-actions { font-family: var(--font-ysabeau); }
-.ws-form-field h3 { font-weight: 900; font-size: min(12.5vw, 25svh); line-height: 0.9; letter-spacing: -0.02em; left: var(--gutter); top: 5.6rem; padding: 0.1em 0.2em 0.16em; background: #180402; color: #ffe8dc; }
+.ws-form-field h3 { font-weight: 900; font-size: min(12.5vw, 25svh); line-height: 0.9; letter-spacing: -0.02em; left: var(--gutter); top: 5.6rem; color: #180402; }
 
 .ws-wild-signal .ws-open { background: #ff6a13; color: #050b33; border-radius: 1.6rem 1.6rem 1.6rem 0.3rem; }
 .wsg-photo { position: absolute; right: -6vw; top: -9vh; width: 82vw; height: 92svh; overflow: hidden; border-radius: 38% 62% 55% 45% / 52% 40% 60% 48%; }
@@ -142,8 +143,8 @@
 .ws-outpace .ws-open { background: #ff5f1f; color: #0b1015; } .ws-outpace .ws-photo { object-position: 50% 30%; }
 .ws-outpace h3 { font-family: var(--font-anybody); font-weight: 900; font-variation-settings: "wdth" 100; font-size: min(calc((100vw - 25rem - 3 * var(--gutter)) / 4.75), 34svh); letter-spacing: -0.035em; line-height: 0.8; left: calc(var(--gutter) - 0.04em); bottom: calc(var(--gutter) * 0.9 + 0.1em); color: #f4efe7; }
 @media (max-width: 800px) {
-  .ws-pantry h3 { font-size: min(19vw, 12svh); left: 0.8rem; top: 5rem; padding: 0.16em 0.24em 0.24em; border-radius: 1.6rem; background: #082517; } .ws-form-field h3 { font-size: 15.5vw; left: 0.8rem; top: 5rem; } .ws-form-field h3 br { display: none; } .ws-outpace h3 { font-size: 20vw; bottom: auto; top: 46%; }
-  .ws-outpace .ws-inner::before { background: linear-gradient(transparent 38%, rgb(8 9 10 / 0.92) 60%); } :is(.ws-pantry, .ws-form-field) .ws-actions { width: calc(100% - 1.6rem); right: 0.8rem; bottom: 0.8rem; margin: 0; padding: 1.2rem; }
+  .ws-pantry h3 { font-size: min(18vw, 11svh); max-width: 5em; } .ws-form-field h3 { font-size: 17vw; } .ws-form-field h3 br { display: none; } .ws-outpace h3 { font-size: 20vw; bottom: auto; top: 46%; }
+  .ws-outpace .ws-inner::before { background: linear-gradient(transparent 38%, rgb(8 9 10 / 0.92) 60%); } :is(.ws-pantry, .ws-form-field) .ws-inner::before { background: linear-gradient(transparent 50%, rgb(var(--dark) / 0.95) 76%); } :is(.ws-pantry, .ws-form-field) .ws-photo { height: 90% !important; }
   .ws-afterlight h3 { top: 1.05em; } .al-lit { --m: radial-gradient(circle 60vw at var(--x, 49%) var(--y, 46%), #000 30%, transparent 100%); }
   .wsg-photo { width: 124vw; right: -22vw; height: 62svh; } .ws-wild-signal h3 { bottom: auto; top: 43svh; font-size: 26vw; } .wsg-wave { bottom: max(27svh, 15.5rem); height: 9svh; opacity: 0.7; }
 }
@@ -178,7 +179,7 @@
 :is([data-stage="1"], [data-stage="2"], [data-stage="3"]) .fl-title { grid-area: title; font-size: clamp(1.7rem, 3.9vw, 3.9rem); align-self: end; } :is([data-stage="1"], [data-stage="2"], [data-stage="3"]) .fl-pic { grid-area: pic; } :is([data-stage="1"], [data-stage="2"], [data-stage="3"]) .fl-text { grid-area: text; font-size: clamp(0.9rem, 1.2vw, 1.15rem); } :is([data-stage="1"], [data-stage="2"], [data-stage="3"]) .fl-btn { grid-area: btn; padding: 0.6rem 1rem; } :is([data-stage="1"], [data-stage="2"], [data-stage="3"]) .fl-tabs { grid-area: tabs; display: flex; justify-content: flex-end; gap: 1.1rem; font-size: 1rem; }
 [data-stage="1"] .flyer { background: transparent; border: 3px solid #000; } [data-stage="1"] .flyer > * { border: 2px dashed #000; } [data-stage="1"] .fl-ink { fill: none; } [data-stage="1"] .fl-ink * { fill: none; } [data-stage="1"] .fl-tabs { border: 0 !important; } [data-stage="1"] .fl-tabs i { border: 2px dashed #000; padding: 0 0.6rem; } [data-stage="1"] .fl-title { color: transparent; -webkit-text-stroke: 1.5px #000; }
 [data-stage="2"] .flyer { background: #fbf4dd; } [data-stage="2"] .fl-btn { background: #ffcb3d; }
-.fl-pic { position: relative; } .fl-photo { object-fit: cover; object-position: 64% 50%; }
+.fl-pic { position: relative; } .fl-photo { object-fit: cover; object-position: 72% 50%; }
 [data-stage="3"] .flyer { background: #082517; color: #fbf4dd; grid-template-rows: auto auto 1.5fr auto 1fr; grid-template-areas: "bar bar" "tabs tabs" "title pic" "text pic" "btn pic"; } [data-stage="3"] .fl-btn { background: #ffcb3d; color: #082517; } [data-stage="3"] .fl-bar { grid-area: bar; margin: -1.1rem -1.1rem 0; padding: 0.55rem 0.9rem; background: #fbf4dd; color: #082517; display: flex; align-items: center; gap: 0.4rem; font-size: 0.95rem; } .fl-bar i { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: currentColor; opacity: 0.55; } .fl-bar span { margin-left: 0.6rem; }
 .fl-hours { position: absolute; right: 1.7rem; bottom: 1.7rem; width: min(16rem, 46%); background: #fbf4dd; color: #082517; padding: 0.8rem 0.9rem; font-size: clamp(0.85rem, 1vw, 1rem); line-height: 1.35; display: grid; gap: 0.35rem; transform-origin: 100% 100%; border-radius: 0.25rem; }
 @media (max-width: 800px) {
