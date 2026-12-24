@@ -1,6 +1,7 @@
 "use client";
 
 import { MotionConfig, motion } from "motion/react";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const steps = [
@@ -15,7 +16,7 @@ const spring = { type: "spring", duration: 0.7, bounce: 0.16 } as const;
 /** One made-up organization's flyer, which rearranges itself into its website. The same pieces move; nothing is swapped. */
 function Flyer({ stage }: { stage: number }) {
   return (
-    <div className="flyer-stage" data-stage={stage} role="img" aria-label={["A photocopied flyer for an example food pantry.", "The same flyer reduced to an outlined page plan.", "The page plan filled with color and pictures.", "The finished website in a browser, with the opening hours up front."][stage]}>
+    <div className="flyer-stage" data-stage={stage} role="img" aria-label={["A photocopied flyer for an example food pantry.", "The same flyer reduced to an outlined page plan.", "The page plan with a picture and a color for the button.", "The finished website in a browser, with the opening hours up front."][stage]}>
       <motion.div layout transition={spring} className="flyer" style={{ borderRadius: stage === 3 ? 10 : 0 }}>
         {stage === 3 && <motion.div className="fl-bar" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}><i /><i /><i /><span>elmstreetpantry.example</span></motion.div>}
         <motion.p layout transition={spring} className="fl-title"><motion.span layout="position">Elm Street Pantry</motion.span></motion.p>
@@ -27,6 +28,7 @@ function Flyer({ stage }: { stage: number }) {
               <path d="M78 50h30l-4 26H82z" className="fl-bowl" /><path d="M82 50c0-12 22-12 22 0" className="fl-bread" />
             </g>
           </svg>
+          {stage >= 2 && <motion.div className="fl-photo-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}><Image src="/pantry/lamp.webp" alt="" fill sizes="(max-width: 800px) 50vw, 30vw" className="fl-photo" /></motion.div>}
         </motion.div>
         <motion.p layout transition={spring} className="fl-text"><motion.span layout="position">Free groceries every Saturday, 9 to noon. No questions asked.</motion.span></motion.p>
         <motion.span layout transition={spring} className="fl-btn"><motion.span layout="position">{stage === 0 ? "Everyone welcome" : "Plan a visit"}</motion.span></motion.span>
