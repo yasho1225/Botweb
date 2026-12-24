@@ -5,7 +5,7 @@ html { background: var(--ground); color: var(--rice); scroll-behavior: smooth; -
 body { font-family: var(--font-figtree), system-ui, sans-serif; font-size: clamp(1.0625rem, 1rem + 0.24vw, 1.25rem); line-height: 1.42; overflow-x: clip; font-variant-numeric: lining-nums; }
 .ground { position: relative; isolation: isolate; } .ground > canvas { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100lvh; pointer-events: none; opacity: 0; } .ground[data-grain] > canvas { opacity: 1; }
 /* Once the grains hold a word, or the wall does, the real one goes clear. It stays there for reading aloud, finding and copying. */
-[data-line] { font-family: var(--fat); font-weight: 400; display: block; width: fit-content; white-space: nowrap; } .ground[data-grain] [data-pour] [data-line], .top[data-lit] h1 [data-line] { color: transparent; }
+[data-line] { font-family: var(--fat); font-weight: 400; display: block; width: fit-content; white-space: nowrap; } .ground [data-here] [data-line], .top[data-lit] h1 [data-line] { color: transparent; } [data-pour] [data-line] { transition: color 260ms; } [data-here] [data-line] { transition: color 300ms 380ms; }
 main:focus { outline: none; }
 h1, h2, h3 { font-family: var(--fat); font-weight: 400; letter-spacing: -0.015em; line-height: 1; text-wrap: balance; } h2 { font-size: clamp(2.5rem, 4.6vw, 4.9rem); } h3 { font-size: 1.6rem; }
 p { text-wrap: pretty; } a { color: inherit; text-underline-offset: 0.2em; } ul { list-style: none; } button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; } fieldset { border: 0; min-width: 0; }
@@ -24,9 +24,11 @@ p { text-wrap: pretty; } a { color: inherit; text-underline-offset: 0.2em; } ul 
 /* The opening: one lit set. The bag marker says where the bag stands, and the scene is built around it. */
 .head { height: 3.6rem; } .top { position: relative; margin-top: -3.6rem; height: calc(100svh - 2.95rem); min-height: 28rem; overflow: hidden; touch-action: pan-y; --f: min(12.8vw, 23.5svh); }
 .top > canvas, .top img { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(#000 calc(100% - 6rem), transparent); mask-image: linear-gradient(#000 calc(100% - 6rem), transparent); } .top img { object-fit: cover; object-position: 70% 74%; } .top > canvas { opacity: 0; transition: opacity 500ms; } .top[data-lit] > canvas { opacity: 1; } .top[data-lit] img { opacity: 0; transition: opacity 0s 500ms; } .top h1 [data-line] { transition: color 500ms; } .top:not([data-lit]) .top-lamp { visibility: hidden; }
+/* Under the words the wall is in shade, as `lamp.ts` does it live. */
+.top h1::before { content: ""; position: absolute; z-index: -1; inset: 0 0 -1.2em; background: linear-gradient(rgb(4 18 11 / 0.72) 72%, transparent); transition: opacity 500ms; } .top[data-lit] h1::before { opacity: 0; }
 :lang(es) .top { --f: min(11.9vw, 23.5svh); }
 [data-bag] { position: absolute; left: 71%; bottom: 11.3%; height: min(53.75%, 39vw); width: 0; }
-.top h1 { position: relative; pointer-events: none; padding: 4.1rem var(--g) 0; font-size: var(--f); line-height: 0.87; color: #d9cda6; } .top h1 > span { display: block; } .top h1 [data-line] { margin-left: -0.03em; }
+.top h1 { position: relative; isolation: isolate; pointer-events: none; padding: 4.1rem var(--g) 0; font-size: var(--f); line-height: 0.87; color: #f1e6c0; } .top h1 > span { display: block; } .top h1 [data-line] { margin-left: -0.03em; }
 .top-say { position: absolute; left: var(--g); bottom: clamp(1.2rem, 3.6svh, 2.4rem); width: min(56vw, 44rem); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.9rem 2.5rem; align-items: end; }
 .top-lede { grid-column: 1 / -1; font-size: 1.15em; font-weight: 550; } .top-say dl { display: grid; gap: 0.25rem; } .top-say dt { font-size: 1rem; } .top-say dd { font: 400 1.35rem/1.15 var(--fat); } .top-say dd::first-letter { text-transform: uppercase; } .top-day dd { font-size: clamp(1.5rem, 2.1vw, 2.1rem); color: var(--yolk); text-wrap: balance; } .top-day dd span { white-space: nowrap; }
 .top-say div:not(.top-day) { display: flex; align-items: baseline; gap: 0.7rem; } .top-say a:not(.go) { display: inline-block; padding-block: 0.65rem; margin-block: -0.65rem; text-decoration-thickness: 2px; }
@@ -46,12 +48,12 @@ legend { font-weight: 700; margin-bottom: 0.55rem; } .picks { display: flex; fle
 
 .give { padding: var(--v) var(--g); } .give-say { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.6rem 3rem; } .give-say .lede { max-width: 25em; }
 .plates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 1.6vw; margin-top: 1.4rem; } .plates button { display: grid; justify-items: center; text-align: center; border-radius: 1.5rem; }
-.plates i { display: block; width: min(100%, 46svh); aspect-ratio: 1; border-radius: 50%; } .ground:not([data-grain]) .plates i { border: 0.5rem dotted var(--rice); }
+.plates i { display: block; width: min(100%, 46svh); aspect-ratio: 1; border-radius: 50%; } /* Until the grains arrive, and where they can't, a plate or clock is drawn still. The yolk part of the clock is the shift. */
+.plates i, .clock { position: relative; } :is(.plates i, .clock)::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, var(--rice) 26%, transparent 32%) 50% 50% / 0.8rem 0.8rem; transition: opacity 260ms; } .help .clock::before { background: conic-gradient(from var(--from), var(--yolk) 60deg, transparent 0), radial-gradient(circle, var(--rice) 26%, transparent 32%) 50% 50% / 0.9rem 0.9rem; } [data-here] i::before, .clock[data-here]::before { opacity: 0; transition: opacity 300ms 380ms; }
 .plates strong { font: 400 clamp(1.5rem, 2.2vw, 2.3rem)/1 var(--fat); margin-top: 0.7rem; } .plates span { font-weight: 650; padding: 0.35rem 1rem; margin-top: 0.6rem; min-height: 2.4rem; border: 2px solid; border-radius: 99rem; background: var(--ground); display: grid; place-items: center; line-height: 1.2; } .plates [aria-pressed="true"] span { background: var(--yolk); color: var(--ground); border-color: var(--yolk); } @media (hover: hover) and (pointer: fine) { .plates button:not([aria-pressed="true"]):hover span { background: var(--rice); color: var(--ground); } }
 .drop { margin-top: 1.7rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 3rem; align-items: center; } .drop-when { font: 400 clamp(1.5rem, 2.4vw, 2.4rem)/1.1 var(--fat); } .drop .go { grid-area: 1 / 2 / 4; }
 
 .help { padding: var(--v) var(--g); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5vw; align-items: center; } .clock { width: min(100%, 78svh); aspect-ratio: 1; justify-self: center; }
-.ground:not([data-grain]) .clock { border: 0.8rem dotted var(--rice); border-radius: 50%; }
 .help ul { margin-top: 1rem; } .help li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 1.5rem; padding: 1rem 0; align-items: center; } .help li + li { border-top: 2px solid rgb(251 244 221 / 0.4); } .help li > :is(h3, p) { grid-column: 1; } .help .time { font-weight: 700; } .help li[data-on] :is(h3, .time) { color: var(--yolk); } .help li button { grid-area: 1 / 2 / 4; }
 
 /* A made-up address can't have a real map, so it gets a sign instead. */
@@ -59,22 +61,27 @@ legend { font-weight: 700; margin-bottom: 0.55rem; } .picks { display: flex; fle
 .find dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem 3vw; margin-top: 1.2rem; } .find dt { font: 400 1.4rem/1.1 var(--fat); margin-bottom: 0.2rem; } .find dd { max-width: 24em; }
 .foot { background: #041a0f; padding: 1.6rem var(--g); display: flex; justify-content: space-between; align-items: center; gap: 1.2rem 4rem; } .foot > p:first-child { max-width: 36em; } .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1.6rem; font-weight: 700; } .acts a:not(.go) { padding: 0.65rem 0; }
 
-@media (max-width: 1100px) { .picks span { padding-inline: 0.7rem; } .visit-form { column-gap: 1.4rem; } .foot { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 1360px) { .picks span { padding-inline: 0.7rem; } }
+@media (max-width: 700px) { .head nav { display: none; } }
+@media (max-width: 1100px) { .visit-form { column-gap: 1.4rem; } .foot { flex-direction: column; align-items: flex-start; } }
 @media (max-width: 900px) {
-  .visit, .help { grid-template-columns: minmax(0, 1fr); } .head nav { display: none; } .card-time { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; } .card-time [data-line] { font-size: min(24vw, 9rem); } [data-people] { width: 100%; height: 5.4rem; aspect-ratio: auto; }
+  .visit, .help { grid-template-columns: minmax(0, 1fr); } .head nav { gap: 1.1rem; } .card-time { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; } .card-time [data-line] { font-size: min(24vw, 9rem); } [data-people] { width: 100%; height: 5.4rem; aspect-ratio: auto; }
   .plates { grid-template-columns: 1fr 1fr; gap: 1.4rem 1rem; } .plates i { width: min(100%, 24svh); } .drop { grid-template-columns: minmax(0, 1fr); } .drop .go { grid-area: auto; justify-self: start; margin-top: 0.8rem; } .drop .hint { margin-top: 0.4rem; }
   .clock { width: min(68vw, 38svh); } .find dl { grid-template-columns: 1fr; } .find dd { max-width: 34em; }
 }
-@media (max-height: 720px) and (min-aspect-ratio: 4/5) { .top-say { gap: 0.6rem 2rem; } .top-lede { font-size: 1em; } .top-day dd { font-size: 1.4rem; } }
+@media (max-height: 720px) and (min-aspect-ratio: 4/5) { .top { --f: min(12.8vw, 19svh); } :lang(es) .top { --f: min(11.9vw, 19svh); } [data-bag] { height: min(46%, 39vw); } .top-say { gap: 0.6rem 2rem; } .top-lede { font-size: 1em; } .top-day dd { font-size: 1.4rem; } }
 /* Tall screens: the bag stands in the middle of the picture, and the practical words sit on the floor in front of it. */
 @media (max-aspect-ratio: 4/5) {
-  .top { --f: min(13.6vw, 11svh); } .top img { object-position: 64% 50%; } .top h1 { padding-top: 3.9rem; } .top h1 > span:first-child > span { font-size: 1.55em; }
+  .top { --f: min(13.1vw, 11svh); } .top img { object-position: 64% 50%; } .top h1 { padding-top: 3.9rem; } .top h1 > span:first-child > span { font-size: 1.55em; }
   :lang(es) .top { --f: min(11.6vw, 11svh); } :lang(es) .top h1 > span:first-child > span { font-size: 1.36em; }
   [data-bag] { left: 66%; bottom: 19.4rem; height: min(76vw, 100% - 23.3rem - 2.1 * var(--f)); }
   .top-say { right: var(--g); width: auto; bottom: 4.2rem; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; } .top-say .go { justify-self: stretch; } .top-lamp { left: var(--g); width: auto; bottom: 0.7rem; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; }
-  .sign { font-size: 17.6vw; } .sign > span:first-child { font-size: 2.1em; line-height: 0.86; }
+  .sign { font-size: 15.9vw; } .sign > span:first-child { font-size: 2.1em; line-height: 0.86; }
 }
 @media (max-width: 600px) { .notice { display: block; font-size: 0.95rem; padding-block: 0.4rem; } .notice p, .notice p + a { display: inline; } .notice p + a { margin-left: 0.5rem; padding-block: 0.8rem; } .head { column-gap: 0.5rem; padding-top: 0.4rem; } .lang button { padding-inline: 0.55rem; } :root { --v: 1.9rem; } .top { height: calc(100svh - 4.7rem); min-height: 41rem; } .visit-form { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; } .visit fieldset:not(.needs) .picks { display: grid; grid-template-columns: repeat(3, 1fr); } .visit .picks span { padding-inline: 0.7rem; } .card .go { justify-self: stretch; } .help li > p:last-of-type { grid-column: 1 / -1; } .help li button { grid-area: 1 / 2 / 3; } .plates span { padding-inline: 0.7rem; } }
 @media (max-width: 430px) { .name { font-size: 1.3rem; } .lang { margin-right: -0.45rem; } .lang button { padding-inline: 0.45rem; } }
+@media (max-width: 385px) { .head { column-gap: 0.2rem; } .name { font-size: 1.2rem; } }
 @media (max-width: 359px) { .top { min-height: 39.5rem; } .top-lede { font-size: 1em; } .head { column-gap: 0.2rem; } .name { font-size: 1.1rem; } .lang { font-size: 0.95rem; margin-right: -0.3rem; } .lang button { padding-inline: 0.3rem; } .go { padding-inline: 1.2rem; } }
+/* Without scripts nothing can be planned or saved, so only the facts are shown. */
+@media (scripting: none) { .needs-js, .visit fieldset, .card, .lang, .plates span, .drop > :is([role="status"], .go), .help li button, .top-lamp { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: 1ms !important; animation: none !important; } }

@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   // Made up, so it should never turn up when someone searches for food near them.
   robots: { index: false, follow: true },
   alternates: { canonical: "/examples/elm-street-pantry" },
-  openGraph: { title, description, siteName: "BotWeb", images: ["/og-crowd.jpg"] },
+  openGraph: { title, description, siteName: "BotWeb", images: [{ url: "/og-pantry.jpg", width: 1200, height: 630, alt: "A bag of groceries under a lamp. Its shadow is a table full of people. One bag. A whole table." }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og-pantry.jpg"] },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#082517" };
 

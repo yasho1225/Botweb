@@ -75,7 +75,7 @@ export function Hero() {
     <section ref={root} className="show" aria-labelledby="hero-title">
       <div className="show-pin">
         <canvas aria-hidden />
-        <div className="show-screen"><Image src="/botweb/on-screen-3.webp" alt={SCREEN} width={2048} height={1280} sizes="75vw" className="wide" /><Image src="/botweb/on-screen-tall-3.webp" alt={SCREEN} width={1080} height={1684} sizes="88vw" className="tall" /></div>
+        <div className="show-screen"><Image src="/botweb/on-screen-4.webp" alt={SCREEN} width={2048} height={1280} sizes="75vw" className="wide" /><Image src="/botweb/on-screen-tall-4.webp" alt={SCREEN} width={1080} height={1684} sizes="88vw" className="tall" /></div>
         <div className="show-crowd" aria-hidden><Image src="/botweb/audience.webp" alt="" width={2400} height={303} sizes="(max-width: 800px) 330vw, 100vw" /></div>
         <div className="show-mic" aria-hidden><Image src="/botweb/microphone.webp" alt="" width={1279} height={1841} sizes="(max-width: 800px) 80vw, 46vw" priority /></div>
         <div className="show-copy">

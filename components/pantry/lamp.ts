@@ -69,7 +69,10 @@ void main() {
     // Bottle green in the dark, and yellow comes up in it where the lamp is strong.
     vec3 wall = mix(vec3(.032, .118, .062), vec3(.085, .215, .036), smoothstep(.05, 1.15, e)) * (.72 + .56 * slow) * (.80 + .40 * h);
     float sheen = pow(max(dot(n, normalize(to + normalize(vec3(-uv.x, YC - uv.y, D)))), 0.), 26.) * e * .05;
-    float paint = uPainted > 0. ? texture(uPaint, px * uRatio / uRes).r * uPainted : 0.;
+    vec2 sign = uPainted > 0. ? texture(uPaint, px * uRatio / uRes).rg * uPainted : vec2(0.);
+    float paint = sign.r;
+    // The wall is stained darker around the letters, so they stand out even next to the lamp.
+    wall *= 1. - .62 * smoothstep(0., .5, sign.g);
     // The letters are old sign paint: thin on the high spots, a little brighter than the dark allows so they can always be read.
     float worn = paint * (1. - .30 * smoothstep(.50, .78, h * .55 + grit(uv / .23) * .55) - .5 * smoothstep(.668, .695, h * .62 + grit(uv / .53 + .4) * .38));
     vec3 albedo = mix(wall, vec3(.93, .83, .60) * (.88 + .2 * h), worn);
@@ -210,15 +213,20 @@ export function lamp(canvas: HTMLCanvasElement, stage: HTMLElement, still: boole
   const paint = () => {
     const lines = [...stage.querySelectorAll<HTMLElement>("[data-line]")]; if (!lines.length || !w) return;
     const c = document.createElement("canvas"); c.width = canvas.width; c.height = canvas.height;
-    const x = c.getContext("2d")!, box = stage.getBoundingClientRect(), q = canvas.height / h; x.fillRect(0, 0, c.width, c.height); x.scale(q, q); x.fillStyle = "#fff";
+    const x = c.getContext("2d")!, box = stage.getBoundingClientRect(), q = canvas.height / h; x.fillRect(0, 0, c.width, c.height); x.scale(q, q); x.fillStyle = "#f00"; x.globalCompositeOperation = "lighter";
     for (const l of lines) {
       const range = document.createRange(); range.selectNodeContents(l);
       const b = range.getBoundingClientRect(), s = getComputedStyle(l); x.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; if ("letterSpacing" in x) x.letterSpacing = s.letterSpacing === "normal" ? "0px" : s.letterSpacing;
       const m = x.measureText(l.textContent!), a = m.fontBoundingBoxAscent, d = m.fontBoundingBoxDescent;
-      x.fillText(l.textContent!, b.left - box.left, b.top - box.top + (b.height * a) / (a + d));
+      const left = b.left - box.left, base = b.top - box.top + (b.height * a) / (a + d);
+      x.fillText(l.textContent!, left, base);
+      // Green holds a wide blur of the same word, thrown in from far outside the canvas.
+      x.shadowColor = "#0f0"; x.shadowBlur = b.height * q * 0.42; x.shadowOffsetX = 9999 * q;
+      for (let k = 0; k < 2; k++) x.fillText(l.textContent!, left - 9999, base);
+      x.shadowColor = "transparent";
     }
     if (sign) gl.deleteTexture(sign);
-    texture(4, c, "gray"); sign = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.uniform1f(at.uPainted, 1);
+    texture(4, c, "color"); sign = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.uniform1f(at.uPainted, 1);
   };
   const resize = () => { if (!up) return; const was = { ...rest }; fit(); paint(); if (!held) { want.x += rest.x - was.x; want.y += rest.y - was.y; now.x = want.x; now.y = want.y; } draw(); };
 

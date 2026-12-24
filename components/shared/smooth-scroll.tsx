@@ -20,10 +20,25 @@ export function SmoothScroll({ lerp = 0.11 }: { lerp?: number }) {
     const l = new Lenis({ lerp, anchors: true });
     lenis.current = l;
     l.on("scroll", ScrollTrigger.update);
-    const tick = (time: number) => l.raf(time * 1000);
-    gsap.ticker.add(tick);
+    // The clock only runs while the page is gliding, so a page nobody touches costs nothing.
+    let running = false, idle = 0;
+    const tick = (time: number) => {
+      l.raf(time * 1000);
+      if (l.isScrolling) idle = 0;
+      else if (++idle > 20) { running = false; gsap.ticker.remove(tick); }
+    };
+    const wake = () => {
+      idle = 0;
+      if (running) return;
+      running = true;
+      l.time = 0; // the time asleep must not count as one long frame
+      gsap.ticker.add(tick);
+    };
+    l.on("virtual-scroll", wake);
+    window.addEventListener("click", wake, true); // links to a place on this page glide too
     gsap.ticker.lagSmoothing(0);
     return () => {
+      window.removeEventListener("click", wake, true);
       gsap.ticker.remove(tick);
       l.destroy();
       lenis.current = null;

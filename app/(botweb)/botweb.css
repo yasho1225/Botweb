@@ -84,7 +84,7 @@
   .show-mic { height: 46svh; right: -16vw; bottom: 15svh; } .show-copy::before { height: max(44svh, 19rem); background: linear-gradient(transparent, #000 44%); }
   .show-screen { --w: min(84vw, 45svh); width: var(--w); margin-left: calc(var(--w) / -2); top: 9svh; aspect-ratio: 540 / 842; } .show-screen .wide { display: none; } .show-screen .tall { display: block; }
 }
-@media (scripting: none) { .show-pin { background: #000 url(/botweb/crowd.webp) 50% 50% / cover; } }
+@media (scripting: none) { .top [aria-haspopup] { display: none; } .show-pin { background: #000 url(/botweb/crowd.webp) 50% 50% / cover; } }
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .show { height: 225svh; }

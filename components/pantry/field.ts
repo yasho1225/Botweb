@@ -138,7 +138,7 @@ export function grain(canvas: HTMLCanvasElement, root: HTMLElement, still: boole
       const c = i - F, food = rnd();
       const type = i < F ? 0 : c >= C ? 4 : food < 0.014 ? 2 : food < 0.026 ? 3 : 1;
       kind.set([(0.82 + rnd() * 0.36) * (type === 3 ? 1.15 : 1), type, rnd()], i * 3);
-      pull[i] = 38 + rnd() * 60; own[i] = (rnd() - 0.5) * 6;
+      pull[i] = 62 + rnd() * 70; own[i] = (rnd() - 0.5) * 6;
       if (i < F) { homeX[i] = field[i * 3]; homeY[i] = field[i * 3 + 1]; homeA[i] = turn[i] = field[i * 3 + 2]; }
     }
     gl.bindBuffer(gl.ARRAY_BUFFER, fixed); gl.bufferData(gl.ARRAY_BUFFER, kind, gl.STATIC_DRAW);
@@ -203,7 +203,7 @@ export function grain(canvas: HTMLCanvasElement, root: HTMLElement, still: boole
   /** Sends every grain to its place in another shape. They keep where they are on the screen and travel from there. */
   const pour = (to: Shape, quiet = false) => {
     const fresh = !shown;
-    shown = to; want = Math.min(19, Math.max(w < 700 ? 4.8 : 8, to.gap * 2.05));
+    shown = to; for (const el of root.querySelectorAll<HTMLElement>("[data-pour]")) el.toggleAttribute("data-here", el.dataset.pour === to.name); want = Math.min(19, Math.max(w < 700 ? 4.8 : 8, to.gap * 2.05));
     if (fresh) size = want;
     for (const [first, pool, spots] of [[F, C, to.cream], [F + C, Y, to.yolk]] as const) for (let k = 0; k < pool; k++) {
       const i = first + k, s = spots[Math.min(spots.length - 1, Math.floor((k * spots.length) / pool))];
@@ -215,7 +215,7 @@ export function grain(canvas: HTMLCanvasElement, root: HTMLElement, still: boole
       if (fresh || still) { offX[i] = offY[i] = velX[i] = velY[i] = 0; turn[i] = homeA[i]; continue; }
       offX[i] = x - homeX[i]; offY[i] = y - homeY[i];
       const far = Math.abs(offX[i]) + Math.abs(offY[i]);
-      if (far > 3 && !quiet) { hold[i] = Math.max(hold[i], Math.random() * 0.75); velX[i] += (Math.random() - 0.5) * 240; velY[i] += Math.random() * 260; }
+      if (far > 3 && !quiet) { hold[i] = Math.max(hold[i], Math.random() * 0.42); velX[i] += (Math.random() - 0.5) * 200; velY[i] += Math.random() * 200; }
     }
   };
   const choose = () => {
@@ -303,7 +303,9 @@ export function grain(canvas: HTMLCanvasElement, root: HTMLElement, still: boole
     ["pointerdown", (e: PointerEvent) => { if (!(e.target as Element).closest?.("a, button, label, input")) { bursts.push([e.clientX, e.clientY]); wake(); } }],
   ];
   const scroll = () => { if (!begun || hidden()) return; choose(); if (!frame) { draw(); requestAnimationFrame(draw); wake(); } };
-  const lost = (e: Event) => { e.preventDefault(); stopped = true; delete root.dataset.grain; };
+  /** Hands the page back its own words and pictures. */
+  const bare = () => { delete root.dataset.grain; for (const el of root.querySelectorAll("[data-here]")) el.removeAttribute("data-here"); };
+  const lost = (e: Event) => { e.preventDefault(); stopped = true; bare(); };
   const watch = new ResizeObserver(resize);
   for (const [n, f] of listen) window.addEventListener(n, f as EventListener, { passive: true });
   window.addEventListener("scroll", scroll, { passive: true }); document.addEventListener("visibilitychange", wake); canvas.addEventListener("webglcontextlost", lost);
@@ -316,7 +318,7 @@ export function grain(canvas: HTMLCanvasElement, root: HTMLElement, still: boole
   return {
     measure(next) { say = next; resize(); },
     stop() {
-      stopped = true; cancelAnimationFrame(frame); watch.disconnect(); delete root.dataset.grain;
+      stopped = true; cancelAnimationFrame(frame); watch.disconnect(); bare();
       for (const [n, f] of listen) window.removeEventListener(n, f as EventListener);
       window.removeEventListener("scroll", scroll); document.removeEventListener("visibilitychange", wake); canvas.removeEventListener("webglcontextlost", lost);
     },

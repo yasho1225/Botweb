@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { type CSSProperties, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useReduced } from "@/components/shared/use-media";
 import { ArtImage } from "@/components/shared/art-image";
 import { grain, type Field, type Say } from "./field";
@@ -49,6 +49,8 @@ export function Pantry() {
   const root = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), field = useRef<Field | null>(null);
   const still = useReduced();
   const stage = useRef<HTMLElement>(null), set = useRef<HTMLCanvasElement>(null), slide = useRef<HTMLInputElement>(null), light = useRef<Lamp | null>(null);
+  // Spanish has its own type sizes, so the page says its language before anything is measured.
+  useEffect(() => { document.documentElement.lang = lang; document.title = lang === "es" ? "Elm Street Pantry (ejemplo de BotWeb)" : "Elm Street Pantry (example by BotWeb)"; }, [lang]);
   // The lamp over the bag. The still picture stays underneath, for windows that can't light the set live.
   useEffect(() => {
     const el = stage.current!, l = lamp(set.current!, el, still, () => { el.dataset.lit = ""; }, (x) => { slide.current!.value = String(Math.round(x * 100)); });
@@ -67,7 +69,6 @@ export function Pantry() {
     told.current = { people, bringing: low.map((id) => bringing.includes(id)), hours: [shifts[job][1], shifts[job][2]] };
     field.current?.measure(told.current);
   }, [lang, slot, people, bringing, job]);
-  useEffect(() => { document.documentElement.lang = lang; document.title = lang === "es" ? "Elm Street Pantry (ejemplo de BotWeb)" : "Elm Street Pantry (example by BotWeb)"; }, [lang]);
 
   /** Saves a calendar file for one opening or shift. `day` is counted from today; hours are decimal. */
   const save = (day: number, start: number, end: number, what: string, note: string) => {
@@ -85,7 +86,8 @@ export function Pantry() {
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
   const visit = START + slot / 2;
-  const asks = needs.map((i) => t.options[i]);
+  // The step-free door is somewhere else, so nobody who needs it is sent to the front to ask.
+  const stepFree = needs.includes(0), asks = needs.filter((i) => i > 0).map((i) => t.options[i]);
   const list = low.filter((id) => bringing.includes(id)).map((id) => t.items[id]).join(", ");
   // Food is dropped off the day before an opening. Once Friday’s drop-off has started, that means next week.
   const friday = first === null ? null : first > 1 || (first === 1 && new Date().getHours() < 16) ? first - 1 : first + 6;
@@ -100,7 +102,7 @@ export function Pantry() {
       </aside>
       <header className="head">
         <p className="name">Elm Street Pantry</p>
-        <nav aria-label="Main">{t.nav.map(([l, h]) => <a key={h} href={h}>{l}</a>)}</nav>
+        <nav aria-label={t.menu}>{t.nav.map(([l, h]) => <a key={h} href={h}>{l}</a>)}</nav>
         <div className="lang" role="group" aria-label="Language / Idioma">
           {(["en", "es"] as const).map((l) => <button key={l} type="button" lang={l} aria-pressed={lang === l} onClick={() => setLang(l)}>{l === "en" ? "English" : "Español"}</button>)}
         </div>
@@ -125,7 +127,8 @@ export function Pantry() {
         <section id="visit" className="visit" aria-labelledby="visit-t">
           <div className="visit-form">
             <h2 id="visit-t">{t.visitTitle}</h2>
-            <p className="lede">{t.visitLede}</p>
+            <p className="lede needs-js">{t.visitLede}</p>
+            <noscript><p>{t.noScript}</p></noscript>
             <fieldset><legend>{t.day}</legend><div className="picks">{[0, 1, 2].map((w) => <label key={w}><input type="radio" name="week" checked={week === w} onChange={() => setWeek(w)} /><span>{from === null ? t.weeks[w] : day(from + w * 7, "short")}</span></label>)}</div></fieldset>
             <fieldset><legend>{t.people}</legend><div className="count"><button type="button" aria-label={t.fewer} aria-disabled={people === 1} onClick={() => setPeople(Math.max(1, people - 1))}>−</button><output aria-live="polite">{people}</output><button type="button" aria-label={t.more} aria-disabled={people === 12} onClick={() => setPeople(Math.min(12, people + 1))}>+</button></div></fieldset>
             <fieldset className="full"><legend>{t.time}</legend><div className="picks">{t.slots.map((s, i) => <label key={s}><input type="radio" name="slot" checked={slot === i} disabled={gone(i)} onChange={() => setSlot(i)} /><span>{s}</span></label>)}</div><p className="hint">{t.quiet}</p></fieldset>
@@ -138,16 +141,17 @@ export function Pantry() {
               <h3>{t.card}</h3>
               <p className="card-when"><span>{from === null ? t.weeks[week] : day(from + week * 7)},</span> <span>{t.at} {t.slots[slot]}</span></p>
               <p>12 Elm Street, {t.forN(people)}. {t.bags(Math.ceil(people / 2))}</p>
+              {stepFree && <p>{t.stepFree}</p>}
               {asks.length > 0 && <p>{t.ask}: <strong>{asks.join(", ")}.</strong></p>}
               <p>{t.bring}</p>
             </div>
-            <button type="button" className="go" onClick={() => from !== null && save(from + week * 7, visit, visit + 0.5, t.event, `${t.bring}${asks.length ? ` ${t.ask}: ${asks.join(", ")}.` : ""}`)}>{t.calendar}</button>
+            <button type="button" className="go" onClick={() => from !== null && save(from + week * 7, visit, visit + 0.5, t.event, `${stepFree ? `${t.stepFree} ` : ""}${t.bring}${asks.length ? ` ${t.ask}: ${asks.join(", ")}.` : ""}`)}>{t.calendar}</button>
             <p className="hint">{t.stays}</p>
           </div>
         </section>
 
         <section id="give" className="give" aria-labelledby="give-t">
-          <div className="give-say"><h2 id="give-t">{t.giveTitle}</h2><p className="lede">{t.giveLede}</p></div>
+          <div className="give-say"><h2 id="give-t">{t.giveTitle}</h2><p className="lede needs-js">{t.giveLede}</p></div>
           <div className="plates" data-pour="plates">
             {low.map((id) => {
               const on = bringing.includes(id);
@@ -167,10 +171,10 @@ export function Pantry() {
         </section>
 
         <section id="help" className="help" aria-labelledby="help-t">
-          <div className="clock" data-pour="clock" aria-hidden />
+          <div className="clock" data-pour="clock" style={{ "--from": `${shifts[job][1] * 30}deg` } as CSSProperties} aria-hidden />
           <div className="help-say">
             <h2 id="help-t">{t.helpTitle}</h2>
-            <p className="lede">{t.helpLede}</p>
+            <p className="lede needs-js">{t.helpLede}</p>
             <ul>{t.jobs.map(([time, name, text], i) => <li key={name} data-on={i === job || undefined} onPointerEnter={() => setJob(i)} onFocus={() => setJob(i)}><h3>{name}</h3><p className="time">{time}</p><p>{text}</p><button type="button" className="go line" aria-label={`${t.pick}: ${name}`} onClick={() => first !== null && save(first + shifts[i][0], shifts[i][1], shifts[i][2], `${name}, ${t.event}`, text)}>{t.pick}</button></li>)}</ul>
           </div>
         </section>
