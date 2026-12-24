@@ -7,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { showcaseFonts } from "@/app/fonts";
-import { Food } from "@/components/pantry/food";
+import { ArtImage } from "@/components/shared/art-image";
 import { useReduced } from "@/components/shared/use-media";
 import { getProject, type ProjectSlug } from "@/lib/projects";
 import { EnterLink } from "./enter-link";
@@ -37,19 +37,17 @@ function Sheet({ slug, children, onPointerMove, innerRef }: { slug: ProjectSlug;
   );
 }
 
-const shelf = ["bread", "milk", "carrots", "beans"] as const;
-
 /** The everyday one comes first: it is the site a small nonprofit can most easily picture owning. */
 function Pantry() {
   return (
     <article className="ws ws-pantry" aria-labelledby="ws-pantry">
       <div className="ws-inner">
+        <ArtImage src="/pantry/lamp.webp" tall="/pantry/lamp-tall.webp" asMade alt="A paper bag of groceries under a lamp. Its shadow on the green wall is a table full of people eating." className="ws-photo" />
         <h3 id="ws-pantry">Elm Street Pantry</h3>
-        <div className="ep-shelf" aria-hidden>{shelf.map((id) => <Food key={id} id={id} />)}</div>
         <div className="ws-actions">
           <p>A one-page site for a food pantry, in English and Spanish. It says when you’re open, plans a visit and shows what the shelves need.</p>
           <p className="ws-for">For a real group, this could be the whole website.</p>
-          <div><EnterLink href="/examples/elm-street-pantry" color="#bfe37a" from=".ws" className="ws-open">Open Elm Street Pantry</EnterLink></div>
+          <div><EnterLink href="/examples/elm-street-pantry" color="#082517" from=".ws" className="ws-open">Open Elm Street Pantry</EnterLink></div>
         </div>
       </div>
     </article>
