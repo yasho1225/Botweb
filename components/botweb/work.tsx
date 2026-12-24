@@ -42,7 +42,7 @@ function Pantry() {
   return (
     <article className="ws ws-pantry" aria-labelledby="ws-pantry">
       <div className="ws-inner">
-        <ArtImage src="/pantry/lamp.webp" tall="/pantry/lamp-tall.webp" asMade alt="A paper bag of groceries under a lamp. Its shadow on the green wall is a table full of people eating." className="ws-photo" />
+        <ArtImage src="/pantry/grain.webp" tall="/pantry/grain-tall.webp" asMade alt="Rice grains laid in circles, spirals and rings on a dark green field." className="ws-photo" />
         <h3 id="ws-pantry">Elm Street Pantry</h3>
         <div className="ws-actions">
           <p>A one-page site for a food pantry, in English and Spanish. It says when you’re open, plans a visit and shows what the shelves need.</p>

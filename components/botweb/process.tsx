@@ -28,7 +28,7 @@ function Flyer({ stage }: { stage: number }) {
               <path d="M78 50h30l-4 26H82z" className="fl-bowl" /><path d="M82 50c0-12 22-12 22 0" className="fl-bread" />
             </g>
           </svg>
-          {stage >= 2 && <motion.div className="fl-photo-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}><Image src="/pantry/lamp.webp" alt="" fill sizes="(max-width: 800px) 50vw, 30vw" className="fl-photo" /></motion.div>}
+          {stage >= 2 && <motion.div className="fl-photo-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}><Image src="/pantry/grain.webp" alt="" fill sizes="(max-width: 800px) 50vw, 30vw" className="fl-photo" /></motion.div>}
         </motion.div>
         <motion.p layout transition={spring} className="fl-text"><motion.span layout="position">Free groceries every Saturday, 9 to noon. No questions asked.</motion.span></motion.p>
         <motion.span layout transition={spring} className="fl-btn"><motion.span layout="position">{stage === 0 ? "Everyone welcome" : "Plan a visit"}</motion.span></motion.span>

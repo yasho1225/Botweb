@@ -33,7 +33,7 @@ Optionally set **`NEXT_PUBLIC_SITE_URL`** to the site's public address, includin
 
 ## Images and licenses
 
-The home page opening, Afterlight, Form / Field and Elm Street Pantry images are original 3D renders. The photographs in Outpace are from Unsplash, under the Unsplash License. Wild Signal photographs are CC0 from iNaturalist. Every source is listed on the `/credits` page. Add new ones there.
+The home page opening, Afterlight and Form / Field images are original 3D renders. Elm Street Pantry is drawn live in WebGL, and `grain.webp` is a still of that. The photographs in Outpace are from Unsplash, under the Unsplash License. Wild Signal photographs are CC0 from iNaturalist. Every source is listed on the `/credits` page. Add new ones there.
 
 ## Deploy
 

@@ -24,7 +24,7 @@ Each must look like a different studio made it. They share no typeface, navigati
 
 All four are labeled as fictional on every page.
 
-Elm Street Pantry (`/examples/elm-street-pantry`) is the everyday counterpart: one lamp, one grocery bag and its shadow, a table full of people. The visitor moves the lamp. Below it, a field of grain draws the visit time, the foods and the clock. Deep green, rice cream and yolk, Young Serif and Figtree, big targets, two languages. It says at the top that no pantry exists and points to 211.
+Elm Street Pantry (`/examples/elm-street-pantry`) is the everyday counterpart: one field of grain in deep green, rice cream and yolk that spells whatever the page is saying, Fredoka and Figtree, big targets, two languages. Only one word or drawing holds the grains at a time; the others show a still version until it is their turn. It says at the top that no pantry exists and points to 211.
 
 ## Motion rules
 

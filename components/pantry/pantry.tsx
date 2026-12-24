@@ -2,9 +2,7 @@
 
 import { type CSSProperties, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useReduced } from "@/components/shared/use-media";
-import { ArtImage } from "@/components/shared/art-image";
 import { grain, type Field, type Say } from "./field";
-import { lamp, type Lamp } from "./lamp";
 import { low, words, type ItemId, type Lang } from "./words";
 
 const never = () => () => {};
@@ -48,16 +46,8 @@ export function Pantry() {
   const [job, setJob] = useState(0);
   const root = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), field = useRef<Field | null>(null);
   const still = useReduced();
-  const stage = useRef<HTMLElement>(null), set = useRef<HTMLCanvasElement>(null), slide = useRef<HTMLInputElement>(null), light = useRef<Lamp | null>(null);
   // Spanish has its own type sizes, so the page says its language before anything is measured.
   useEffect(() => { document.documentElement.lang = lang; document.title = lang === "es" ? "Elm Street Pantry (ejemplo de BotWeb)" : "Elm Street Pantry (example by BotWeb)"; }, [lang]);
-  // The lamp over the bag. The still picture stays underneath, for windows that can't light the set live.
-  useEffect(() => {
-    const el = stage.current!, l = lamp(set.current!, el, still, () => { el.dataset.lit = ""; }, (x) => { slide.current!.value = String(Math.round(x * 100)); });
-    light.current = l;
-    return () => l?.stop();
-  }, [still]);
-  useEffect(() => { light.current?.paint(); }, [lang]);
   const told = useRef<Say>({ people, bringing: [], hours: [16, 18] });
   // The field goes first, so it is there when the page has something new to say.
   useEffect(() => {
@@ -108,20 +98,17 @@ export function Pantry() {
         </div>
       </header>
       <main id="main" tabIndex={-1}>
-        <section ref={stage} className="top">
-          <ArtImage src="/pantry/first.webp" tall="/pantry/first-tall.webp" alt={t.scene} priority />
-          <canvas ref={set} aria-hidden />
-          <i data-bag aria-hidden />
-          <h1>{t.title.map((line) => <span key={line}><span data-line>{line}</span>{" "}</span>)}</h1>
-          <div className="top-say">
-            <p className="top-lede">{t.lede}</p>
+        <section className="top">
+          <h1 data-pour="words">{t.title.map(([a, b]) => <span key={a}><span data-line>{a}</span> <span data-line>{b}</span>{" "}</span>)}</h1>
+          <p className="top-lede">{t.lede}</p>
+          <div className="top-when">
             <dl>
-              <div className="top-day"><dt>{t.nextOpen}</dt><dd>{first === null ? t.soon : day(first)}<span>, {t.hours}</span></dd></div>
+              <div className="top-day"><dt>{t.nextOpen}</dt><dd>{first === null ? t.soon : day(first)}</dd></div>
+              <div><dt>{t.hoursLabel}</dt><dd>{t.hours}</dd></div>
               <div><dt>{t.where}</dt><dd><a href="#find">12 Elm Street</a></dd></div>
             </dl>
             <a href="#visit" className="go">{t.plan}</a>
           </div>
-          <label className="top-lamp" data-lamp><span>{t.lamp}</span><input ref={slide} type="range" min="0" max="100" step="1" defaultValue="80" onInput={(e) => light.current?.hold(e.currentTarget.valueAsNumber / 100)} /></label>
         </section>
 
         <section id="visit" className="visit" aria-labelledby="visit-t">
