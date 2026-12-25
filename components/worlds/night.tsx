@@ -38,7 +38,7 @@ export function Night({ name, live, run = 0, reduced, level }: WorldProps & { /*
 
   return (
     <div ref={ref} className={`${s.world} ${s.night}`}>
-      <div className={s.plate} style={{ width: iw, height: ih, left: (box.w - iw) * 0.52, top: y }}>
+      <div className={s.plate}>
         {/* eslint-disable @next/next/no-img-element */}
         <img src="/worlds/night-dusk-1200.webp" srcSet="/worlds/night-dusk-1200.webp 1200w, /worlds/night-dusk-2400.webp 2400w" sizes="(max-aspect-ratio: 3/2) 154vh, 100vw" alt="" className={s.full} />
         <img src="/worlds/night-stars-1200.webp" srcSet="/worlds/night-stars-1200.webp 1200w, /worlds/night-stars-2400.webp 2400w" sizes="(max-aspect-ratio: 3/2) 154vh, 100vw" alt="" className={`${s.full} ${s.stars}`} />
@@ -47,7 +47,7 @@ export function Night({ name, live, run = 0, reduced, level }: WorldProps & { /*
         ))}
         {/* eslint-enable @next/next/no-img-element */}
       </div>
-      <div className={s.lamp} aria-hidden style={{ top: fit?.top, height: fit?.h, fontSize: fit?.size ?? 0 }}>{fit?.lines.map((l, i) => <div key={i}>{l}</div>)}</div>
+      <div key={fit ? 1 : 0} className={s.lamp} aria-hidden style={{ top: fit?.top, height: fit?.h, fontSize: fit?.size ?? 0 }}>{fit?.lines.map((l, i) => <div key={i}>{l}</div>)}</div>
       <i className={s.shade} />
     </div>
   );

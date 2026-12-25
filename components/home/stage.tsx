@@ -67,6 +67,7 @@ export function Stage() {
       el.style.transform = `translate3d(${r.x - cx * k}px,${r.y - cy * k}px,0) scale(${k})`;
       el.style.clipPath = `inset(${cy}px ${cx}px ${spare - cy}px)`;
       el.style.setProperty("--warm", String(Math.max(0, 1 - e * 7)));
+      el.style.visibility = "visible";
       el.style.zIndex = q.leaving === i ? "9" : "2";
       const g = glows.current[i]!;
       g.style.transform = `translate3d(${cxw}px,${cyw}px,0)`; g.style.opacity = String(Math.max(0, 1 - e * 9));
@@ -148,9 +149,9 @@ export function Stage() {
           <a className={s.down} href="#work" onClick={(e) => { e.preventDefault(); reach(0); }}>Five sites we made</a>
         </div>
 
-        <div className={s.notes} inert={!row}>
+        <div className={s.notes} data-on={row || undefined}>
           {sites.map((site, i) => (
-            <article key={site.slug} data-on={lead === i || undefined} onFocus={() => { if (row && lead !== i) reach(i); }}>
+            <article key={site.slug} data-on={lead === i || undefined} onFocus={() => { if (!row || lead !== i) reach(i); }}>
               <h2>{site.name}</h2>
               <p>{site.kind}. {site.line} <span>We made this group up to show what we can do.</span></p>
               <div>
@@ -162,6 +163,10 @@ export function Stage() {
         </div>
       </div>
       <span id="work" className={s.mark} />
+      <noscript>
+        <style>{"h1.sr{width:100%;height:auto;top:24svh;clip-path:none;text-align:center;color:#e6ecff;font:200 16vw/.9 var(--f-tall)}"}</style>
+        <ul className={s.plain}>{sites.map((site) => <li key={site.slug}><a href={site.href}>{site.name}</a> {site.kind}, made up by us. {site.line}</li>)}</ul>
+      </noscript>
     </section>
   );
 }
