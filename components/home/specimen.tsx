@@ -8,7 +8,7 @@ export function Specimen({ type }: { type: Project["type"] }) {
   const text = useGroup();
   return (
     <>
-      <label><span>Your group’s name, in this typeface</span><input value={text} maxLength={28} onChange={(e) => setGroup(e.target.value)} placeholder="Type it here" autoComplete="organization" /></label>
+      <label><span>Your group’s name, in this typeface</span><input value={text} maxLength={60} onChange={(e) => setGroup(e.target.value)} placeholder="Type it here" autoComplete="organization" /></label>
       {type.map((t) => (
         <figure key={t.family}>
           <p style={{ fontFamily: `var(${t.cssVar})`, fontWeight: t.weight }}>{text.trim() || t.sample}</p>

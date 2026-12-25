@@ -1,0 +1,27 @@
+.say { position: absolute; inset: auto 32px 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.say p { font-size: clamp(19px, 1.7vw, 28px); line-height: 1.24; letter-spacing: -.02em; max-width: 20em; }
+
+.lamp { --x: 56%; --y: 40%; position: relative; height: 100svh; background: #000; color: #fff; overflow: hidden; }
+/* The site's own picture is very dark, so the lamp here is a little stronger. */
+.lamp img { filter: brightness(1.9); position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask: radial-gradient(circle at var(--x) var(--y), #000 0, rgb(0 0 0 / .85) 13vmax, transparent 30vmax); mask: radial-gradient(circle at var(--x) var(--y), #000 0, rgb(0 0 0 / .85) 13vmax, transparent 30vmax); }
+.lamp[data-lit] img { -webkit-mask: none; mask: none; }
+
+.road { --t: 0; height: 240svh; background: #0b1015; } .road > div { position: sticky; top: 0; height: 100svh; overflow: hidden; perspective: 90vh; perspective-origin: 50% 46%; }
+.road img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1 + var(--t) * .16)); transform-origin: 50% 46%; }
+.paint { position: absolute; left: 0; right: 0; top: 46%; height: 54%; display: grid; justify-items: center; transform-style: preserve-3d; transform: rotateX(69deg); transform-origin: 50% 0; }
+.paint span { font: 900 min(13vw, 30vh)/.84 var(--font-anybody); font-stretch: 130%; text-align: center; color: #f4efe7; opacity: .94; mix-blend-mode: screen; transform: translateY(calc(2vh + var(--t) * 74vh)); max-width: 92vw; overflow-wrap: anywhere; }
+
+.dial { position: relative; height: 100svh; background: #050b33; color: #eef3ff; overflow: hidden; } .dial img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dial::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgb(5 11 51 / .85)); } .dial .say { z-index: 1; display: grid; justify-content: stretch; }
+.dial .beast { font: 400 clamp(48px, 9vw, 170px)/.92 var(--font-caprasimo); letter-spacing: -.02em; max-width: none; }
+.dial input { appearance: none; width: 100%; height: 64px; background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px calc((100% - 1px) / 60)) 0 50% / 100% 22px no-repeat; cursor: ew-resize; margin: 0; }
+.dial input::-webkit-slider-thumb { appearance: none; width: 6px; height: 60px; background: #ff6a13; border: 0; border-radius: 0; } .dial input::-moz-range-thumb { width: 6px; height: 60px; background: #ff6a13; border: 0; border-radius: 0; }
+
+.walk { --t: 0; height: 420svh; background: #2a2016; } .walk > div { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.walk > div > div { display: flex; width: max-content; height: 100%; transform: translateX(calc((100vw - 100%) * var(--t))); } .walk img { height: 100%; width: auto; flex: none; display: block; }
+.walk[data-still] { height: auto; } .walk[data-still] > div { position: static; height: 80svh; overflow-x: auto; } .walk[data-still] > div > div { transform: none; }
+
+.compare { padding: 0 32px 4vh; } .compare > div { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--ink); } .compare img { position: absolute; inset: 0; width: 100%; height: 100%; } .over { clip-path: inset(0 calc(100% - var(--v)) 0 0); }
+.compare i { position: absolute; top: 0; bottom: 0; left: var(--v); width: 3px; background: #ffcb3d; pointer-events: none; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; } .compare div:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 4px; } .compare p { margin-top: 16px; }
+@media (max-width: 899px) { .say { inset: auto 16px 24px; flex-direction: column; align-items: flex-start; } .compare { padding-inline: 16px; } .paint span { font-size: 19vw; } }

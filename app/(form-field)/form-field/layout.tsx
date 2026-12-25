@@ -6,6 +6,7 @@ import { ReturnTab } from "@/components/shared/return-tab";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
 import { siteUrl } from "@/lib/site";
 import "./form-field.css";
+import "@/components/shared/arrive.css";
 
 const ysabeau = Ysabeau({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-ysabeau", display: "swap" });
 const description = "A fictional architecture studio building with earth, timber and reed. A concept website designed and built by BotWeb.";

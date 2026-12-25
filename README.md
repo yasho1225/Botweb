@@ -2,12 +2,12 @@
 
 Student-run initiative: websites for nonprofits and school clubs.
 
-The site holds six websites in one Next.js app: BotWeb itself, four concept projects and one small example nonprofit, each with its own look, fonts and code.
+The site holds six websites in one Next.js app: BotWeb itself and five example sites for made-up groups, each with its own look, fonts and code.
 
 | Address | What it is | Code |
 | --- | --- | --- |
-| `/` | BotWeb | `app/(botweb)`, `components/botweb` |
-| `/work/[slug]` | How each concept was designed | `app/(botweb)/work`, text in `lib/projects.ts` |
+| `/` | BotWeb. The sections are in order in `app/(botweb)/page.tsx` | `app/(botweb)`, `components/home`, the night scene in `components/worlds` |
+| `/work/[slug]` | How each example was designed | `app/(botweb)/work`, text in `lib/projects.ts`, the thing to try in `components/home/moment.tsx` |
 | `/afterlight` | A night museum | `app/(afterlight)`, `components/afterlight` |
 | `/form-field` | An architecture studio | `app/(form-field)`, `components/form-field` |
 | `/wild-signal` | A wildlife group | `app/(wild-signal)`, `components/wild-signal` |
@@ -33,7 +33,7 @@ Optionally set **`NEXT_PUBLIC_SITE_URL`** to the site's public address, includin
 
 ## Images and licenses
 
-The home page opening, Afterlight and Form / Field images are original 3D renders. Elm Street Pantry is drawn live in WebGL, and `grain.webp` is a still of that. The photographs in Outpace are from Unsplash, under the Unsplash License. Wild Signal photographs are CC0 from iNaturalist. Every source is listed on the `/credits` page. Add new ones there.
+The town at night and the groups on the home page are photographs from Unsplash. The pictures of the example sites in `public/sites` are screenshots: take new ones when an example changes. Afterlight and Form / Field images are original 3D renders. Elm Street Pantry is drawn live in WebGL, and `grain.webp` is a still of that. The photographs in Outpace are from Unsplash, under the Unsplash License. Wild Signal photographs are CC0 from iNaturalist. Every source is listed on the `/credits` page. Add new ones there.
 
 ## Deploy
 

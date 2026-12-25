@@ -13,3 +13,4 @@
 
 @media (max-width: 699px) { .shade { height: 62%; background: linear-gradient(rgb(6 12 10 / 0), rgb(6 12 10 / .5) 42%, rgb(6 12 10 / .8)); } }
 @keyframes up { from { opacity: 0; } }
+@media (max-width: 699px) { .lamp { line-height: 1; } }

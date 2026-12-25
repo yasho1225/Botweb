@@ -1,0 +1,8 @@
+/* Arriving from BotWeb's home page: the picture that filled the window stays up while this site starts, then lifts off it.
+   The home page only asks for this when one of its windows was opened, so every other way in is unaffected. */
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: 1.5s; }
+::view-transition-old(root) { z-index: 1; mix-blend-mode: normal; animation: lift-off .65s .85s cubic-bezier(.4, 0, .2, 1) both; }
+::view-transition-new(root) { mix-blend-mode: normal; animation: none; }
+@keyframes lift-off { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

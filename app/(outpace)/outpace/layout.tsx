@@ -6,6 +6,7 @@ import { ReturnTab } from "@/components/shared/return-tab";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
 import { siteUrl } from "@/lib/site";
 import "./outpace.css";
+import "@/components/shared/arrive.css";
 
 const anybody = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-anybody", display: "swap" });
 const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", display: "swap" });

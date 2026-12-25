@@ -1,21 +1,21 @@
 # Design direction
 
-## BotWeb: the photocopied flyer, grown up
+## BotWeb: a town at night
 
-Student clubs and small nonprofits already have a design tradition: the flyer on the noticeboard with tear-off tabs. BotWeb is that, taken seriously.
+A good group that nobody can find online is a dark window. BotWeb's home page is a town after sunset: the street lights go out, the stars come out, and five windows stay lit. Those windows are the example sites.
 
-- **Color:** four papers only. Blue `#62b6ff` and gold `#ffc629`, with bond `#f3f4f6` and true black. In order: the gold food drive, bond, blue, black, bond, gold, black. The concept sites keep their own colors. No gradients, blur or glow in the interface; depth comes from dots of ink.
-- **Type:** Dela Gothic One for headlines, Atkinson Hyperlegible Next for everything else.
-- **Pictures:** everything BotWeb shows is a three-ink screen print: gold, blue and black dots on paper. `components/botweb/press.ts` prints in the browser, so the dots stay sharp at every size, and `scripts/print.py` makes the still versions. Use `<Print>` for new pictures and never show an unprinted photo or render outside the examples. Real photographs come first; people in them are never presented as clients.
-- **Hand:** Reenie Beanie is only for the pen notes on the flyer.
-- **Shape:** paper has square corners.
-- **Opening:** the slogan is "Good causes. Loud websites.", and one short scroll acts it out. "Good causes." is the label on a soup can at a food drive. The can is a string telephone: scroll, and the camera follows the string to a wall of speakers and screens as they switch on, and "Loud websites." lands. The black bar with the offer and the button never leaves. The scene is our own Blender render in the four papers' colors, 60 pictures printed on a canvas by `components/botweb/can-film.ts`, in a wide and a tall version. The screens show our own example sites and say so. With reduced motion or without scripts it is the last picture, with the whole slogan. Pictures are cached by address, so a new render needs a new folder name. The structure follows "Freight Scroll Hero" by MotionSites. Effects from React Bits live in `components/react-bits`. The other end of the string is the open can beside the contact form, which is one long flyer with tear-off tabs. The tabs carry the email copy strip and the "Back to BotWeb" tab.
-- **Voice:** plain, warm and confident. Groups we work with are partners with a story, never charity cases. Say what BotWeb does first. Mention cost once, as a fact. Never lead with "free" and never plead. Never invent clients, results or numbers.
-- **Order:** the slogan, why it matters to a nonprofit, how we build a site in four steps, example websites, questions, then "Tell us your story". Do not advertise AI chatbots.
+- **Opening:** the words are "Be easy to find". Typing a group's name puts it in the sky instead, and the name follows the visitor to the end of the page, where the form already has it. Scrolling lifts the five windows out of the valley into a row, each takes its turn in full, and opening one lets it fill the window and become the real site (`components/home/stage.tsx`). Where the browser supports it, the open picture stays up until the site behind it has started (`components/shared/arrive.css`).
+- **Color:** night `#0b0e14`, paper `#f3f4f2`, ink `#12151a`, and lamplight `#ffd9a0` for hover and selection only. All other color comes from photographs and from the example sites.
+- **Type:** Imbue at a light weight, large and tight, for anything said out loud. Instrument Sans for everything that has to be read. No third face.
+- **Shape:** full windows, square corners, one thin rule. No cards, badges, glows, glass or numbered labels.
+- **Motion:** scrolling is what moves things, and each move explains something: windows become sites, a message becomes a sketch becomes a page, two words part to show who they mean. Ease out, nothing bounces, nothing loops. With reduced motion every scene shows its final state.
+- **Pictures:** real photographs, a little desaturated. People in them are never presented as clients, and the page says they are stock.
+- **Voice:** plain and warm. Say what BotWeb does first. Mention cost once, as a fact. Never lead with "free", never plead, and never invent clients, results or numbers. Do not advertise AI chatbots.
+- **Start a site:** the button in the corner never leaves, except while a site is being drawn full screen in "How it goes".
 
-## The four concepts
+## The example sites
 
-Each must look like a different studio made it. They share no typeface, navigation or motion.
+Each of the first four must look like a different studio made it. They share no typeface, navigation or motion.
 
 | | Palette | Type | Navigation | Motion |
 | --- | --- | --- | --- | --- |

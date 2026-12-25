@@ -1,19 +1,20 @@
-.who { position: relative; padding: 22vh 32px 16vh; background: var(--paper); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
-.who h2 { grid-column: 1 / 4; font: 450 clamp(20px, 1.85vw, 30px)/1.2 var(--f-sans); letter-spacing: -.02em; }
-.who h2 span { position: sticky; top: calc(50vh - .6em); }
-.who ul { grid-column: 4 / 13; list-style: none; padding: 0; }
-.who li { font: 250 clamp(56px, 11.4vw, 210px)/1.02 var(--f-tall); letter-spacing: -.04em; white-space: nowrap; color: #868d90; transition: color .35s; }
-.who li[data-at] { color: var(--ink); }
-.slot { display: inline-block; vertical-align: -.04em; width: 0; height: .74em; overflow: hidden; position: relative; transition: width .7s cubic-bezier(.6, 0, .1, 1), margin .7s cubic-bezier(.6, 0, .1, 1); }
-.slot img { position: absolute; left: 50%; top: 0; height: 100%; width: auto; transform: translateX(-50%) scale(1.12); transition: transform 1.1s var(--out); }
-.who li[data-at] .slot { width: 1.184em; margin-inline: .06em; }
-.who li[data-at] .slot img { transform: translateX(-50%); }
-.you a { text-decoration-thickness: .02em; text-underline-offset: .1em; text-decoration-color: transparent; transition: text-decoration-color .3s; }
-.you[data-at] a { text-decoration-color: currentColor; }
-.note { grid-column: 4 / 9; margin-top: 7vh; font-size: 14px; color: #586066; }
+.who { position: relative; padding: 20vh 32px 14vh; background: var(--paper); --f: clamp(56px, 10.4vw, 200px); }
+.who h2, .who li { font: 250 var(--f)/1 var(--f-tall); letter-spacing: -.04em; }
+.who h2 { margin-bottom: .34em; }
+.who ul { list-style: none; padding: 0; }
+.who li { display: flex; align-items: center; gap: .1em; height: 1.02em; white-space: nowrap; color: #868d90; transition: height .75s cubic-bezier(.6, 0, .1, 1), color .35s; }
+.who li[data-at] { height: 2.5em; color: var(--ink); }
+/* The two words move apart to the edges of the page, and the picture is what was between them. */
+.slot { flex: 0 1 0; align-self: stretch; margin-block: .06em; overflow: hidden; position: relative; transition: flex-grow .75s cubic-bezier(.6, 0, .1, 1); }
+.slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); transition: transform 1.3s var(--out); }
+.who li[data-at] .slot { flex-grow: 1; } .who li[data-at] .slot img { transform: none; }
+.who .you { height: auto; min-height: 1.02em; color: var(--ink); white-space: normal; }
+.you a { overflow-wrap: anywhere; text-wrap: balance; text-decoration-thickness: .02em; text-underline-offset: .1em; text-decoration-color: transparent; transition: text-decoration-color .3s; }
+@media (hover: hover) { .you a:hover { text-decoration-color: currentColor; } }
+.note { margin-top: 6vh; font-size: 14px; color: #586066; }
 @media (max-width: 899px) {
-  .who { display: block; padding: 18vh 16px 16vh; }
-  .who h2 { margin-bottom: 28px; } .who h2 span { position: static; }
-  .who li { font-size: 17.4vw; line-height: 1.1; }
-  .who li[data-at] .slot { width: .74em; }
+  .who { padding: 16vh 16px 14vh; --f: 16.6vw; }
+  .who h2 { font-size: 13.6vw; }
+  .who li, .who li[data-at] { height: auto; flex-wrap: wrap; column-gap: .2em; row-gap: 0; }
+  .slot { order: 3; flex: 0 0 100%; height: 0; margin: 0; transition: height .75s cubic-bezier(.6, 0, .1, 1); } .slot img { inset: 14px 0 0; height: calc(100% - 14px); } .who li[data-at] .slot { height: 60vw; }
 }

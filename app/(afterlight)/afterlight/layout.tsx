@@ -6,6 +6,7 @@ import { ReturnTab } from "@/components/shared/return-tab";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
 import { siteUrl } from "@/lib/site";
 import "./afterlight.css";
+import "@/components/shared/arrive.css";
 
 const gotisch = Grenze_Gotisch({ subsets: ["latin"], variable: "--font-gotisch", display: "swap" });
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });

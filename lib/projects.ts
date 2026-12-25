@@ -1,4 +1,4 @@
-export type ProjectSlug = "afterlight" | "form-field" | "wild-signal" | "outpace";
+export type ProjectSlug = "afterlight" | "form-field" | "wild-signal" | "outpace" | "pantry";
 
 export type Project = {
   slug: ProjectSlug;
@@ -106,6 +106,35 @@ export const projects: Project[] = [
       { title: "A dial, not a carousel", text: "Six species sit at their own frequency. Drag, scroll or use arrow keys to tune between them, with sound if you want it." },
       { title: "Noise you can feel", text: "As you scroll, engine noise rises over a single call until you can no longer pick it out." },
       { title: "A pledge you keep", text: "Choose the quiet things you will do and take them away as a list. Nothing is stored or sent." },
+    ],
+  },
+  {
+    slug: "pantry",
+    name: "Elm Street Pantry",
+    href: "/examples/elm-street-pantry",
+    kind: "Food pantry",
+    line: "Everything a family or a new volunteer needs to know, written in grains of rice.",
+    proves: "Most groups need just this: when, where, what to bring and who to call, kept up to date by their own team.",
+    color: "#082517",
+    ink: "#fbf4dd",
+    cover: { src: "/sites/pantry-field.webp", alt: "Hundreds of green grains laid in one curving field." },
+    concept: [
+      "People come to a pantry’s website with one question: can I get food, and when? So the first screen answers it. It’s free, it’s Saturday, and you don’t need ID.",
+      "Pantries deal in small things that add up, so the page is made of them. The same grains spell every headline, and they regroup as you move down the page.",
+    ],
+    palette: [
+      { name: "Field", hex: "#082517" },
+      { name: "Rice", hex: "#fbf4dd" },
+      { name: "Yolk", hex: "#ffcb3d" },
+    ],
+    type: [
+      { family: "Fredoka", role: "Headlines", cssVar: "--font-fredoka", sample: "Free groceries, every Saturday", weight: 700 },
+      { family: "Figtree", role: "Reading", cssVar: "--font-figtree", sample: "Come in and choose what your household likes.", weight: 500 },
+    ],
+    moves: [
+      { title: "Plan a visit", text: "Pick a day and how many people are at home, and the page tells you when to come and what to bring." },
+      { title: "Switch to Spanish", text: "The whole page changes language in place, headline included." },
+      { title: "What the shelves need", text: "People who want to give can see what to bring instead of guessing." },
     ],
   },
   {

@@ -11,7 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page("", 1),
     ...projects.map((p) => page(`/work/${p.slug}`, 0.8)),
-    ...projects.map((p) => page(p.href, 0.5)),
+    // The pantry is made up and asks not to be indexed, so nobody finds it when looking for food.
+    ...projects.filter((p) => p.slug !== "pantry").map((p) => page(p.href, 0.5)),
     page("/afterlight/visit", 0.3), ...exhibitions.map((e) => page(`/afterlight/exhibitions/${e.slug}`, 0.3)),
     page("/form-field/studio", 0.3), ...buildings.map((b) => page(`/form-field/projects/${b.slug}`, 0.3)),
     page("/wild-signal/quiet", 0.3), ...species.map((s) => page(`/wild-signal/species/${s.slug}`, 0.3)),

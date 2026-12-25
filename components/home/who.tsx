@@ -14,7 +14,7 @@ const groups = [
   ["youth", "leagues", "huddle", "A team in a huddle before a match"],
 ] as const;
 
-/** Everyone we build for, one line at a time. The line in the middle of the window opens to show them. */
+/** Everyone we build for, one line at a time. The line in the middle of the window parts to show them. */
 export function Who() {
   const typed = useGroup().trim();
   const list = useRef<HTMLUListElement>(null);
@@ -23,10 +23,10 @@ export function Who() {
     let raf = 0;
     const read = () => {
       raf = 0;
-      const mid = window.innerHeight / 2;
-      let best = 0, near = Infinity;
-      [...list.current!.children].forEach((li, i) => { const r = li.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < near) { near = d; best = i; } });
-      setAt(best);
+      // One line is always open, so the list never changes height and its own length can say whose turn it is.
+      const first = list.current!.firstElementChild!.getBoundingClientRect(), last = list.current!.children[groups.length - 1].getBoundingClientRect();
+      const t = (window.innerHeight * 0.52 - first.top) / (last.bottom - first.top);
+      setAt(Math.min(groups.length - 1, Math.max(0, Math.floor(t * groups.length))));
     };
     const ask = () => { raf ||= requestAnimationFrame(read); };
     read();
@@ -35,17 +35,19 @@ export function Who() {
   }, []);
   return (
     <section id="for" className={s.who} data-tone="dark" aria-labelledby="for-title">
-      <h2 id="for-title"><span>We build websites for</span></h2>
+      <h2 id="for-title">We build websites for</h2>
       <ul ref={list}>
         {groups.map(([a, b, img, alt], i) => (
           <li key={img} data-at={at === i || undefined}>
-            {a} <span className={s.slot}>
+            <span>{a}</span>{" "}
+            <span className={s.slot}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/people/${img}.webp`} alt={alt} width={1120} height={700} loading="lazy" />
-            </span> {b}
+              <img src={`/people/${img}.webp`} srcSet={`/people/${img}.webp 1120w, /people/${img}-1800.webp 1800w`} sizes="(max-width: 899px) 100vw, 60vw" alt={alt} width={1120} height={700} loading="lazy" />
+            </span>{" "}
+            <span>{b}</span>
           </li>
         ))}
-        <li data-at={at === groups.length || undefined} className={s.you}><a href="#start">{typed ? `and ${typed}` : "and yours"}</a></li>
+        <li className={s.you}><a href="#start">{typed ? `and ${typed}` : "and yours"}</a></li>
       </ul>
       <p className={s.note}>These are stock photos of the kinds of groups we help, not past clients.</p>
     </section>

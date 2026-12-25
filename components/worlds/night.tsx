@@ -17,7 +17,7 @@ export function Night({ name, live, run = 0, reduced, level }: WorldProps & { /*
     if (!box.w) return null;
     const top = Math.max(76, box.h * 0.1);
     const size = { w: box.w * 0.88, h: y + ih * 0.475 - top };
-    return { top, h: size.h, ...fitLines(name, ruler(200, "--f-tall", -0.035), size, 0.92, box.w * (box.w < 700 ? 0.42 : 0.29)) };
+    return { top, h: size.h, ...fitLines(name, ruler(200, "--f-tall", -0.035), size, box.w < 700 ? 1 : 0.92, box.w * (box.w < 700 ? 0.42 : 0.29)) };
   }, [name, box, ih, y]);
 
   useEffect(() => {

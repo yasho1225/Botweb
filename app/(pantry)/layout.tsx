@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Figtree, Fredoka } from "next/font/google";
 import { siteUrl } from "@/lib/site";
 import "./pantry.css";
+import "@/components/shared/arrive.css";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
 const fredoka = Fredoka({ subsets: ["latin"], weight: "700", variable: "--font-fredoka", display: "swap" });

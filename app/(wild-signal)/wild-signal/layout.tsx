@@ -6,6 +6,7 @@ import { ReturnTab } from "@/components/shared/return-tab";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
 import { siteUrl } from "@/lib/site";
 import "./wild-signal.css";
+import "@/components/shared/arrive.css";
 
 const caprasimo = Caprasimo({ subsets: ["latin"], weight: "400", variable: "--font-caprasimo", display: "swap" });
 const albert = Albert_Sans({ subsets: ["latin"], variable: "--font-albert", display: "swap" });

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { specimenFonts } from "@/app/specimens";
 import { Foot } from "@/components/home/foot";
+import { Moment } from "@/components/home/moment";
 import { Specimen } from "@/components/home/specimen";
 import s from "@/components/home/case.module.css";
 import { getProject, projects } from "@/lib/projects";
@@ -43,6 +44,7 @@ export default async function Case({ params }: Props) {
         <h2 className="sr">The idea</h2>
         <p>{p.concept[0]}</p><p>{p.concept[1]}</p>
       </section>
+      <Moment slug={p.slug} />
       <section aria-labelledby="color" data-tone="dark">
         <h2 id="color" className="sr">Colors</h2>
         <ul className={s.ink}>{p.palette.map((c) => <li key={c.hex} style={{ background: c.hex, color: on(c.hex) }}><b>{c.name}</b> <span>{c.hex}</span></li>)}</ul>

@@ -1,7 +1,7 @@
 .start { position: relative; background: #06080c; color: var(--paper); overflow: clip; }
 .sky { position: absolute; inset: 0 0 auto; height: 100svh; -webkit-mask: linear-gradient(#000 72%, transparent); mask: linear-gradient(#000 72%, transparent); }
 .in { position: relative; margin-bottom: 14vh; padding: 17vh 32px 0; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 34vh; }
-.in h2 { grid-column: 1 / 13; justify-self: center; text-align: center; max-width: 13em; font: 220 clamp(60px, 10.6vw, 200px)/.88 var(--f-tall); letter-spacing: -.035em; text-wrap: balance; }
+.in h2 { overflow-wrap: anywhere; grid-column: 1 / 13; justify-self: center; text-align: center; max-width: 13em; font: 220 clamp(60px, 10.6vw, 200px)/.88 var(--f-tall); letter-spacing: -.035em; text-wrap: balance; }
 .in form, .sent { grid-column: 4 / 13; }
 .in form { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 24px; }
 .wide { grid-column: 1 / 3; }
@@ -9,7 +9,7 @@
 .in input, .in select, .in textarea { width: 100%; display: block; background: none; border: 0; border-bottom: 1px solid #7a828e; border-radius: 0; padding: 8px 0 12px; font-size: clamp(20px, 1.8vw, 28px); letter-spacing: -.02em; line-height: 1.3; outline: 0; transition: border-color .2s; }
 .in select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f3f4f2' stroke-width='1.4'/%3E%3C/svg%3E") 100% 50% / 14px no-repeat; } .in option { color: #12151a; }
 .in textarea { resize: vertical; }
-.in :is(input, select, textarea):hover { border-color: #d5d9df; } .in :is(input, select, textarea):focus { border-color: #fff; box-shadow: 0 1px #fff; }
+.in :is(input, select, textarea):hover { border-color: #d5d9df; } .in :is(input, select, textarea):focus { border-color: #fff; box-shadow: 0 2px #fff; }
 .in [aria-invalid] { border-color: #ffb59a; }
 .wrong { display: block; margin-top: 8px; font-size: 15px; color: #ffb59a; }
 .end { display: flex; align-items: center; gap: 28px; } .end p { font-size: 15px; color: #b9c0ca; }

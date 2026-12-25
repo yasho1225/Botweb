@@ -10,7 +10,18 @@ const steps = [
   ["You run it", "You get the files, the accounts and written instructions. We show your team how to make changes, and stay on to help for a while."],
 ] as const;
 const at = (p: number, a: number, b: number) => Math.min(1, Math.max(0, (p - a) / (b - a)));
-const pic = (n: string) => ({ src: `/sites/${n}-1000.webp`, srcSet: `/sites/${n}-1000.webp 1000w, /sites/${n}-2000.webp 2000w`, sizes: "(max-width: 899px) 100vw, 66vw", width: 2000, height: 1250 });
+
+/** The sheet is a different shape on every window, so there is a drawing and a page for each. */
+function Sheet({ kind, className }: { kind: string; className: string }) {
+  return (
+    <picture className={className}>
+      <source media="(max-width: 599px)" srcSet={`/sites/pantry-phone${kind}.webp`} />
+      <source media="(max-width: 899px), (max-aspect-ratio: 1/1)" srcSet={`/sites/pantry-tablet${kind}.webp`} />
+      <source media="(min-aspect-ratio: 9/5)" srcSet={`/sites/pantry-ultra${kind}.webp`} />
+      <img src={`/sites/pantry-wide${kind}.webp`} alt="" loading="lazy" />
+    </picture>
+  );
+}
 
 /** One of the example sites, from the first message to the finished page. Scrolling does the work. */
 export function How() {
@@ -30,18 +41,16 @@ export function How() {
     return () => { window.removeEventListener("scroll", read); window.removeEventListener("resize", read); };
   }, []);
   return (
-    <section ref={wrap} id="how" className={s.how} data-tone="dark" aria-label="How it goes">
+    <section ref={wrap} id="how" className={s.how} data-tone="dark" data-quiet aria-label="How it goes">
       <div ref={pin} className={s.pin}>
+        <div className={s.frame} aria-hidden>
+          <Sheet kind="-sketch" className={s.sketch} />
+          <Sheet kind="" className={s.done} />
+          <p className={s.letter}>Hi! We run a food pantry on Elm Street. People keep calling to ask when we’re open and whether they need ID. (They don’t.) Could a website help?</p>
+        </div>
         <ol className={s.steps}>
           {steps.map(([t, d], i) => <li key={t} data-on={step === i || undefined}><h2>{t}</h2><p>{d}</p></li>)}
         </ol>
-        <div className={s.frame} aria-hidden>
-          {/* eslint-disable @next/next/no-img-element */}
-          <img {...pic("pantry-sketch")} alt="" className={s.sketch} loading="lazy" />
-          <img {...pic("pantry")} alt="" className={s.done} loading="lazy" />
-          {/* eslint-enable @next/next/no-img-element */}
-          <p className={s.letter}>Hi! We run a food pantry on Elm Street. People keep calling to ask when we’re open and whether they need ID. (They don’t.) Could a website help?</p>
-        </div>
       </div>
     </section>
   );
