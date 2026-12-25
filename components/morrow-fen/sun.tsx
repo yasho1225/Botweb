@@ -19,7 +19,7 @@ export function Sun() {
   const reduced = useReduced();
 
   useEffect(() => {
-    const el = root.current!, canvas = el.querySelector("canvas")!, x = canvas.getContext("2d", { alpha: false })!, hour = el.querySelector<HTMLElement>(".sun-hour b")!, dial = el.querySelector<HTMLElement>(".sun-dial i")!, notes = [...el.querySelectorAll<HTMLElement>(".sun-says p")];
+    const el = root.current!, pin = el.querySelector<HTMLElement>(".sun-pin")!, canvas = el.querySelector("canvas")!, x = canvas.getContext("2d", { alpha: false })!, hour = el.querySelector<HTMLElement>(".sun-hour b")!, dial = el.querySelector<HTMLElement>(".sun-dial i")!, notes = [...el.querySelectorAll<HTMLElement>(".sun-says p")];
     const frames: (HTMLImageElement | undefined)[] = []; let raf = 0, at = 0, dead = false, tall = false;
     const target = () => { if (reduced) return 0.16; const b = el.getBoundingClientRect(); return Math.max(0, Math.min(1, -b.top / (b.height - innerHeight))); };
     const nearest = (i: number) => { for (let d = 0; d < FRAMES; d++) { if (frames[i - d]) return frames[i - d]; if (frames[i + d]) return frames[i + d]; } };
@@ -29,7 +29,7 @@ export function Sun() {
       const put = (m?: HTMLImageElement) => { if (!m) return; const s = Math.max(W / m.width, H / m.height), w = m.width * s, h = m.height * s; x.drawImage(m, (W - w) / 2, tall ? H - h : (H - h) * 0.4, w, h); };
       if (a) { x.globalAlpha = 1; put(a); x.globalAlpha = f - i; put(b); x.globalAlpha = 1; canvas.dataset.ready = "true"; }
       const mins = 420 + at * 720, h = Math.floor(mins / 60), m = Math.floor((mins % 60) / 5) * 5; hour.textContent = `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
-      dial.style.left = `${at * 100}%`; let k = 0; says.forEach((s, j) => { if (at >= s.at - 0.02) k = j; }); notes.forEach((n, j) => { n.dataset.on = String(j === k); }); el.dataset.late = String(at > 0.2);
+      dial.style.left = `${at * 100}%`; let k = 0; says.forEach((s, j) => { if (at >= s.at - 0.02) k = j; }); notes.forEach((n, j) => { n.dataset.on = String(j === k); }); pin.style.setProperty("--noon", `${Math.round(Math.sin(Math.PI * at) * 100)}%`);
       if (at !== to) ask();
     };
     const ask = () => { if (!raf && !dead) raf = requestAnimationFrame(draw); };

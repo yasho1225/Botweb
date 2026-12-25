@@ -63,7 +63,7 @@ export function Windows() {
           names[k].style.opacity = String(k === i ? 1 - leave : arrive);
           names[k].style.transform = `translate3d(0,${((1 - arrive) * 34 - leave * 26).toFixed(1)}%,0)`;
           ghosts[k].style.transform = names[k].style.transform; ghosts[k].style.opacity = String(+names[k].style.opacity * (k === i ? Math.max(0, 1 - open * 2.4) : 1));
-          caps[k].style.opacity = String(k === i ? 1 - leave : arrive); caps[k].style.visibility = arrive > 0.02 && leave < 0.98 ? "visible" : "hidden";
+          caps[k].style.opacity = String(k === i ? 1 - leave : arrive); caps[k].style.pointerEvents = arrive > 0.5 && leave < 0.5 ? "auto" : "none";
         });
         if (swap !== shown) { shown = swap; stage.style.setProperty("--ink", projects[swap].ink); views.forEach((v, k) => { if (k !== next) v.style.opacity = k === i ? "1" : "0"; v.style.zIndex = String(k === next ? 2 : k === i ? 1 : 0); }); arts.forEach((a2, k) => { a2.dataset.on = String(k === swap); }); }
         views.forEach((v, k) => { if (k !== i && k !== next) v.style.opacity = "0"; else if (k === i) v.style.opacity = "1"; v.style.zIndex = String(k === next && next !== i ? 2 : 1); });
