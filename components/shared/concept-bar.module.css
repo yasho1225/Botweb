@@ -1,0 +1,5 @@
+.bar { position: relative; z-index: 60; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.2rem; margin: 0; padding: 0.55rem 1rem; background: #150f3d; color: #fff; font: 500 0.95rem/1.35 system-ui, sans-serif; letter-spacing: 0; text-transform: none; text-align: center; }
+.bar a { color: #8ec6ff; font-weight: 700; text-underline-offset: 0.2em; }
+.bar a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 700px) { .bar { justify-content: flex-start; text-align: left; font-size: 0.85rem; } }
+@media print { .bar { display: none; } }
