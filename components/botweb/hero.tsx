@@ -66,7 +66,7 @@ export function Hero() {
         <h1 id="hero-title"><span><b data-line>Good</b> <b data-line>causes,</b></span> <span><b data-line>in good</b> <b data-line>light.</b></span></h1>
         <div className="pane">
           <p className="pane-lead">Free websites for nonprofits, clubs and community groups.</p>
-          <p>We’re student volunteers. We design it with you, build it, launch it and hand you the keys.</p>
+          <p>We’re student volunteers. We design it with you, build it, launch it, and then it’s yours.</p>
           <p className="pane-do">
             <Magnet><a href="#request" className="btn">Request a website</a></Magnet>
             <a href="#work" className="line">See four sites we made</a>

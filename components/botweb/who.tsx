@@ -17,9 +17,8 @@ export function Who() {
   const [at, setAt] = useState(0);
   const list = useRef<HTMLUListElement>(null);
 
-  // On touch screens, whichever name crosses the middle of the window is the one that casts the shadow.
+  // Whichever name crosses the middle of the window is the one that casts the shadow.
   useEffect(() => {
-    if (matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setAt(Number((e.target as HTMLElement).dataset.i)); }), { rootMargin: "-48% 0px -48% 0px" });
     list.current!.querySelectorAll("li").forEach((li) => io.observe(li));
     return () => io.disconnect();
@@ -44,7 +43,7 @@ export function Who() {
         </div>
         <div>
           <h3>Good to know</h3>
-          <p>We’re students, so we take a limited number of projects each semester and can’t say yes to everyone. We’re not the right people for a business site. If you’re not sure which side of the line you’re on, ask. It costs nothing either.</p>
+          <p>We’re students, so we take a limited number of projects each semester and can’t say yes to everyone. A business that sells for profit should hire someone. If you’re somewhere in between, ask us. Asking is free too.</p>
         </div>
       </div>
     </section>

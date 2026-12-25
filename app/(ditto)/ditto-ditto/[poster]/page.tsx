@@ -18,8 +18,7 @@ export default async function Page({ params }: Props) {
   const p = posters[i], next = posters[(i + 1) % posters.length];
   return (
     <article className="one">
-      <Peel key={p.slug} poster={p} />
-      <div className="one-say"><h1>{p.title}</h1><p>{p.what}, for people we made up.</p><p>{p.note}</p><Link className="one-next" href={`/ditto-ditto/${next.slug}`}>Next: {next.title}</Link></div>
+      <Peel key={p.slug} poster={p}><h1>{p.title}</h1><p>{p.what}, for people we made up.</p><p>{p.note}</p><Link className="one-next" href={`/ditto-ditto/${next.slug}`}>Next: {next.title}</Link></Peel>
     </article>
   );
 }

@@ -33,6 +33,10 @@ export function Bill() {
           .fromTo(row.querySelector(".bill-rule"), { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0)
           .fromTo(row.querySelector(".bill-0 span"), { yPercent: 110, rotate: 9 }, { yPercent: 0, rotate: 0, duration: 0.6, ease: "power2.out" }, 0.4);
       });
+      // The heading waits on the wall and appears once the light has reached it.
+      const hold = (s: ScrollTrigger) => { el.style.pointerEvents = s.progress < 0.6 ? "none" : ""; };
+      gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom bottom", scrub: true, onUpdate: hold, onRefresh: hold } })
+        .fromTo(".bill-top, .bill-lines", { opacity: 0 }, { opacity: 1, duration: 0.24 }, 0.62).set({}, {}, 1);
       // Fly through the zero. The paths are redrawn at every size, so the edge stays sharp all the way in.
       const zoom = el.querySelector<SVGGElement>(".sum-zoom")!, svg = el.querySelector<SVGSVGElement>(".sum svg")!;
       const at = { z: 0 };
@@ -45,10 +49,11 @@ export function Bill() {
       };
       gsap.timeline({ scrollTrigger: { trigger: ".sum", start: "top top", end: "bottom bottom", scrub: 0.3, invalidateOnRefresh: true, onRefresh: draw } })
         .to(at, { z: 1, ease: "power1.in", duration: 1, onUpdate: draw }, 0.08)
-        .to({}, { duration: 0.42 });
+        .fromTo(".win-head", { opacity: 0 }, { opacity: 1, ease: "none", duration: 0.14 }, 0.96)
+        .to({}, { duration: 0.35 });
     });
     return () => mm.revert();
-  }, { scope: root });
+  });
 
   return (
     <section ref={root} className="bill" id="cost" aria-labelledby="cost-title" data-tone="dark-on-light">

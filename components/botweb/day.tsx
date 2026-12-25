@@ -20,7 +20,7 @@ export function Day() {
 
   useGSAP(() => {
     const el = root.current!;
-    const items = [...el.querySelectorAll<HTMLElement>("li")], shadow = el.querySelector<SVGGElement>(".dial-shadow")!;
+    const items = [...el.querySelectorAll<HTMLElement>("li")], shadow = el.querySelector<SVGGElement>(".dial-shadow")!, cast = el.querySelector<SVGPathElement>(".dial-cast")!;
     const mm = gsap.matchMedia();
     mm.add({ wide: "(min-width: 900px) and (min-height: 600px)", still: "(prefers-reduced-motion: reduce)", any: "(min-width: 0px)" }, (ctx) => {
       const { wide, still } = ctx.conditions as { wide: boolean; still: boolean };
@@ -30,11 +30,16 @@ export function Day() {
         const f = p * 3, i = Math.min(2, Math.floor(f)), t = gsap.parseEase("power2.inOut")(gsap.utils.clamp(0, 1, (f - i - 0.2) / 0.6));
         const a = angles[i] + (angles[i + 1] - angles[i]) * t;
         shadow.setAttribute("transform", `rotate(${a.toFixed(2)})`);
+        // Low sun throws a long shadow, noon a short one.
+        cast.setAttribute("transform", `scale(1 ${(0.72 + Math.abs(a) / 150).toFixed(3)})`);
         const on = t > 0.5 ? i + 1 : i;
         items.forEach((x, k) => { if (k === on) x.dataset.on = ""; else delete x.dataset.on; });
       };
+      // On phones the steps scroll past the dial, so the light goes to whichever is in the reading zone below it.
+      const read = () => { const y = innerHeight * 0.68, mid = items.map((x) => { const b = x.getBoundingClientRect(); return b.top + b.height / 2; }); let i = 0; while (i < 2 && mid[i + 1] < y) i++; return (i + gsap.utils.clamp(0, 1, (y - mid[i]) / (mid[i + 1] - mid[i]))) / 3; };
+      const go = (s: ScrollTrigger) => turn(wide ? s.progress : read());
       turn(0);
-      ScrollTrigger.create({ trigger: wide ? ".day-track" : ".day ol", start: wide ? "top top" : "top 62%", end: wide ? "bottom bottom" : "bottom 72%", scrub: true, onUpdate: (s) => turn(s.progress), onRefresh: (s) => turn(s.progress) });
+      ScrollTrigger.create({ trigger: wide ? ".day-track" : ".day ol", start: wide ? "top top" : "top bottom", end: wide ? "bottom bottom" : "bottom top", scrub: true, onUpdate: go, onRefresh: go });
       return () => items.forEach((x) => { delete x.dataset.on; });
     });
     return () => mm.revert();
@@ -44,10 +49,10 @@ export function Day() {
     <section ref={root} className="day" id="how" aria-labelledby="day-title" data-tone="dark-on-light">
       <div className="day-track">
         <div className="day-pin">
-          <h2 id="day-title">From hello to launch, in about four conversations.</h2>
+          <h2 id="day-title">What happens after you write to us.</h2>
           <svg className="dial" viewBox="-1000 -1000 2000 1010" aria-hidden>
             <path d="M-990 0A990 990 0 0 1 990 0Z" className="dial-face" />
-            <g className="dial-shadow" transform="rotate(-67.5)"><path d="M0 0L-379 -915A990 990 0 0 1 379 -915Z" /></g>
+            <g className="dial-shadow" transform="rotate(-67.5)"><path d="M0 0L-379 -915A990 990 0 0 1 379 -915Z" /><path className="dial-cast" d="M-34 0L-9 -330Q0 -345 9 -330L34 0Z" /></g>
             {[-45, 0, 45].map((a) => <line key={a} x1="0" y1="-930" x2="0" y2="-1000" transform={`rotate(${a})`} />)}
             <path className="dial-pin" d="M-46 6L-7 -128Q0 -142 7 -128L46 6Z" />
           </svg>

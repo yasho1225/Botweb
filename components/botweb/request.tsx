@@ -82,7 +82,8 @@ export function Request() {
   const problem = (n: Field) => errors[n] && <span className="field-error" id={`${n}-error`}>{errors[n]}</span>;
 
   useEffect(() => {
-    if (status === "sent") done.current?.focus();
+    // The name stays lit on the wall above the thank-you.
+    if (status === "sent") { done.current?.focus({ preventScroll: true }); done.current?.closest("section")?.scrollIntoView({ behavior: reducedNow() ? "auto" : "smooth" }); }
     if (status === "idle" && again.current) { again.current = false; (form.current?.elements.namedItem("org") as HTMLElement)?.focus(); }
   }, [status]);
   useEffect(() => { if (error) { problemBox.current?.focus({ preventScroll: true }); problemBox.current?.scrollIntoView({ block: "center" }); } }, [error]);
@@ -119,7 +120,7 @@ export function Request() {
             }}
           >
             <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="gotcha" aria-hidden />
-            <div className="wide big-field"><label htmlFor="f-org">Your group’s name</label><input id="f-org" {...field("org")} maxLength={90} autoComplete="organization" onChange={(e) => setName(e.target.value)} onFocus={(e) => { if (matchMedia("(hover: hover) and (min-width: 900px)").matches && !reducedNow()) e.currentTarget.closest("section")!.scrollIntoView({ behavior: "smooth" }); }} />{problem("org")}</div>
+            <div className="wide big-field"><label htmlFor="f-org">Your group’s name</label><input id="f-org" style={{ "--len": Math.max(name.length, 16) } as React.CSSProperties} {...field("org")} maxLength={90} autoComplete="organization" onChange={(e) => setName(e.target.value)} onFocus={(e) => { if (matchMedia("(hover: hover) and (min-width: 900px)").matches && !reducedNow()) e.currentTarget.closest("section")!.scrollIntoView({ behavior: "smooth" }); }} />{problem("org")}</div>
             <div><label htmlFor="f-contact">Your name</label><input id="f-contact" {...field("contact")} autoComplete="name" />{problem("contact")}</div>
             <div><label htmlFor="f-email">Email address</label><input id="f-email" {...field("email")} type="email" autoComplete="email" inputMode="email" />{problem("email")}</div>
             <fieldset className="wide">

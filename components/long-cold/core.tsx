@@ -48,7 +48,7 @@ export function Core() {
       const left = cx + cw + (phone ? 14 : 40), wide = phone ? W - left - 16 : W * 0.215, X = (c: number) => left + ((c - 160) / 140) * wide, light = p > 0.3;
       const ink = light ? "255 255 255" : "13 42 74";
       x.strokeStyle = `rgb(${ink} / 0.35)`; x.lineWidth = 1; for (const c of [200, 250, 300]) { x.beginPath(); x.moveTo(X(c), start); x.lineTo(X(c), H); x.stroke(); }
-      x.fillStyle = `rgb(${ink} / 0.95)`; x.font = `600 ${phone ? 17 : 18}px ${getComputedStyle(el).fontFamily}`; x.textAlign = "center"; for (const c of [200, 250, 300]) x.fillText(String(c), X(c), Math.max(start - 12, H - (phone ? 92 : 28)));
+      x.fillStyle = `rgb(${ink} / 0.95)`; x.font = `600 ${phone ? 18 : 22}px ${getComputedStyle(el).fontFamily}`; x.textAlign = "center"; for (const c of [200, 250, 300]) x.fillText(String(c), X(c), Math.max(start - 12, H - (phone ? 92 : 28)));
       x.save(); if (phone && p > 0.004) { x.beginPath(); x.rect(0, H * 0.33, W, H); x.clip(); }
       x.beginPath(); if (depth < top) x.moveTo(X(NOW), start);
       for (let y = Math.max(-10, start); y <= H + 10; y += 3) x.lineTo(X(co2At(at(y))), y);
@@ -59,7 +59,7 @@ export function Core() {
       x.strokeStyle = `rgb(${ink} / 0.9)`; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - (phone ? 0 : 26), top); x.lineTo(cx + cw, top); x.stroke();
       age.textContent = p < 0.004 ? "Today" : years(here); unit.textContent = p < 0.004 ? "" : here < 1000 ? "the year" : "years ago"; ppm.textContent = value.toFixed(p < 0.004 ? 0 : 1);
       el.dataset.moving = String(p > 0.012); el.style.setProperty("--ink", light ? "#fff" : "#0d2a4a"); if (document.activeElement !== jump) jump.value = String(Math.round(p * 1000));
-      el.querySelectorAll<HTMLElement>(".lc-stop").forEach((s, i) => { const q = i / (stops.length - 1); s.dataset.near = String(Math.abs(q - p) < 0.056); });
+      el.querySelectorAll<HTMLElement>(".lc-stop").forEach((s, i) => { const q = i / (stops.length - 1); s.dataset.near = String(Math.abs(q - p) < 0.026 || (i === 0 && p < 0.02)); });
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
     const go = () => { const b = el.getBoundingClientRect(); window.scrollTo({ top: window.scrollY + b.top + (b.height - H) * (+jump.value / 1000), behavior: "instant" }); };

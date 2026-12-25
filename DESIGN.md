@@ -8,7 +8,7 @@ Two other directions were worked through first. **Paper theater:** cut-paper sce
 
 - **Color:** morning olive `#48562c`, butter `#ffdf9a`, bean green, rose `#efb4a2`, noon marigold `#f4a259`, berry `#8c1a35`, evening wine `#5b1430`. Text is ink `#2c0f1f` or cream. Flat color only. Light is the one thing allowed a soft edge.
 - **Type:** Rakkas for anything said out loud, Atkinson Hyperlegible Next for anything read.
-- **Sections:** each has its own composition. A wall of light, a bill, a window that changes shape, shadows of the things people do, a sundial, a statement, a list, a wall you write on. No cards.
+- **Sections:** each has its own composition. A wall of light, a bill, four walls with openings you walk up to, a flyer that fills in a website, shadows of the things people do, a sundial, a statement with the sun crossing it, a list, a wall you write on. No cards.
 - **Voice:** plain, short, a little dry. Say what is free and what we need. Never invent clients, numbers, names or testimonials.
 
 The wall is a WebGL shader in `components/botweb/wall.ts`. It draws text and shapes as light, with a sun that follows the pointer. Without WebGL the same words are ordinary text on a flat wall.

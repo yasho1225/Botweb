@@ -220,7 +220,7 @@ Copyright (c) 2008-2026, GreenSock. All rights reserved.
 Used under the GSAP Standard "No Charge" License: https://gsap.com/standard-license
 
 
-== React Bits (ScrollReveal and Magnet, adapted)
+== React Bits (Magnet, adapted)
 https://github.com/DavidHDev/react-bits
 
 MIT + Commons Clause License Condition v1.0

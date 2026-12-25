@@ -37,7 +37,7 @@ export function Header() {
         <button type="button" className="top-menu" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>Menu</button>
       </header>
       <dialog ref={dialog} className="menu" aria-label="Menu" onClose={() => { setOpen(false); land(); }} data-lenis-prevent>
-        <button type="button" onClick={() => setOpen(false)}>Close</button>
+        <div><Link href="/" className="mark" onClick={() => setOpen(false)}>BotWeb</Link><button type="button" onClick={() => setOpen(false)}>Close</button></div>
         <nav aria-label="Menu">{[...links, { label: "Questions", href: "/#questions" }, { label: "Request a website", href: "/#request" }].map((l) => <Link key={l.href} href={l.href} onClick={() => { picked.current = l.href.split("#")[1]; setOpen(false); }}>{l.label}</Link>)}</nav>
       </dialog>
     </>

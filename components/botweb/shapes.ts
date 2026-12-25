@@ -1,4 +1,4 @@
-/** Openings cut in the wall, one per concept site. Every outline has the same number of points, so one can turn into the next. */
+/** Openings cut in the wall, one per concept site. Each is a closed outline around its own middle. */
 export type Pt = [number, number];
 const N = 180;
 
@@ -19,23 +19,16 @@ function trace(poly: Pt[]): Pt[] {
 /** Rounds a handful of points into a smooth line that still passes through each of them. */
 const round = (p: Pt[]): Pt[] => p.slice(1).flatMap((c, i) => { const b = p[i], a = p[i - 1] ?? b, d = p[i + 2] ?? c; return Array.from({ length: 10 }, (_, k): Pt => { const t = k / 10, at = (j: 0 | 1) => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3); return [at(0), at(1)]; }); }).concat([p[p.length - 1]]);
 const mirror = (half: Pt[]): Pt[] => [...half, ...half.map(([x, y]): Pt => [-x, y]).reverse()];
-const curve = (f: (t: number) => Pt): Pt[] => Array.from({ length: 200 }, (_, i) => f((i / 200) * Math.PI * 2));
+const rad = Math.PI / 180;
+const bend = (r: number, from: number, to: number): Pt[] => Array.from({ length: 24 }, (_, i) => { const a = (from + ((to - from) * i) / 23) * rad; return [Math.sin(a) * r, 0.5 - Math.cos(a) * r]; });
+const cap = (deg: number, side: 1 | -1): Pt[] => Array.from({ length: 14 }, (_, i) => { const a = deg * rad, t = (i / 13) * Math.PI, u = 0.23 * Math.cos(t) * side, v = 0.23 * Math.sin(t) * side; return [Math.sin(a) * (0.5 + u) + Math.cos(a) * v, 0.5 - Math.cos(a) * (0.5 + u) + Math.sin(a) * v]; });
 
 /** Coordinates run from about -0.5 to 0.5 of the opening's height. */
 export const shapes: Record<string, Pt[]> = {
-  bean: trace(curve((t) => { const x = Math.cos(t), y = Math.sin(t); const X = x * 0.56, Y = y * 0.35 * (1 + 0.2 * x * x) + 0.12 * x * x - 0.05; return [X * 0.92 - Y * 0.38, X * 0.38 + Y * 0.92]; })),
+  // A kidney: one thick line bent along an arc, with round ends, tipped over a little.
+  bean: trace([...bend(0.73, -40, 40), ...cap(40, 1), ...bend(0.27, 40, -40), ...cap(-40, -1)].map(([x, y]): Pt => [x * 0.92 - y * 0.39, x * 0.39 + y * 0.92])),
   carafe: trace(mirror(round([[0.15, -0.5], [0.115, -0.4], [0.1, -0.3], [0.115, -0.2], [0.17, -0.1], [0.25, 0.01], [0.3, 0.12], [0.315, 0.24], [0.29, 0.36], [0.24, 0.45], [0.18, 0.5]]))),
-  sheet: trace([[-0.27, -0.49], [0.37, -0.42], [0.27, 0.49], [-0.37, 0.42]]),
+  // Exactly the outline of the staircase poster on the captured wall, so the first thing you see is one whole poster.
+  sheet: trace([[-0.363, -0.494], [0.345, -0.506], [0.36, 0.494], [-0.345, 0.506]]),
   core: trace([...Array.from({ length: 30 }, (_, i): Pt => { const a = Math.PI + (i / 29) * Math.PI; return [Math.cos(a) * 0.15, -0.46 + Math.sin(a) * 0.045]; }), ...Array.from({ length: 30 }, (_, i): Pt => { const a = (i / 29) * Math.PI; return [Math.cos(a) * 0.15, 0.46 + Math.sin(a) * 0.045]; })]),
 };
-
-/** A rectangle of w by h in pixels, met by the same rays. The nearest rays are pulled onto the four corners. */
-export function frame(w: number, h: number): Pt[] {
-  const p = trace([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]]);
-  for (const [cx, cy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
-    const X = (cx * w) / 2, Y = (cy * h) / 2; let k = 0, d = Infinity;
-    p.forEach(([x, y], i) => { const e = Math.hypot(x - X, y - Y); if (e < d) { d = e; k = i; } });
-    p[k] = [X, Y];
-  }
-  return p;
-}
