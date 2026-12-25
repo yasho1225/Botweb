@@ -20,7 +20,7 @@ export default function Page() {
       <ol className="seasons">{seasons.map((s) => <li key={s.name}><h2>{s.name}</h2><p>{s.text}</p></li>)}</ol>
       <section className="studio-end">
         <p>There’s no inquiry form here, because there’s no studio. If you run a nonprofit or a club and want a website made with this much care, that part is real.</p>
-        <a href="/#contact">Start a project with BotWeb</a>
+        <a href="/#start">Start a project with BotWeb</a>
         <Link href="/form-field">Back to the section</Link>
       </section>
     </div>

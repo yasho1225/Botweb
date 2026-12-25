@@ -7,7 +7,7 @@ const steps = [
   ["You tell us what it’s for", "Write to us in a few lines. We aim to reply within two business days, then we set up a short call."],
   ["We draw it", "You see the whole page as a sketch first. Moving things around is easy at this point, so say so."],
   ["We build it", "A small site usually takes one to two weeks once we agree on the plan. We cover hosting and the domain to get it launched."],
-  ["You run it", "You get the files, the accounts and written instructions. We show your team how to make changes, and stay on to help for a while."],
+  ["You run it", "You get the files, the accounts and written instructions. New opening hours? Your team changes them. We show you how, and stay on to help for a while."],
 ] as const;
 const at = (p: number, a: number, b: number) => Math.min(1, Math.max(0, (p - a) / (b - a)));
 
@@ -33,6 +33,7 @@ export function How() {
       el.style.setProperty("--ask", String(1 - at(p, 0.17, 0.25)));
       el.style.setProperty("--draw", String(at(p, 0.2, 0.42)));
       el.style.setProperty("--make", String(at(p, 0.5, 0.74)));
+      el.toggleAttribute("data-edit", p > 0.84);
       setStep(p < 0.22 ? 0 : p < 0.5 ? 1 : p < 0.77 ? 2 : 3);
     };
     read();
@@ -46,7 +47,8 @@ export function How() {
         <div className={s.frame} aria-hidden>
           <Sheet kind="-sketch" className={s.sketch} />
           <Sheet kind="" className={s.done} />
-          <p className={s.letter}>Hi! We run a food pantry on Elm Street. People keep calling to ask when we’re open and whether they need ID. (They don’t.) Could a website help?</p>
+          <Sheet kind="-edit" className={s.edit} />
+          <p className={s.letter}><small>For example</small>Hi! We run a food pantry on Elm Street. People keep calling to ask when we’re open and whether they need ID. (They don’t.) Could a website help?</p>
         </div>
         <ol className={s.steps}>
           {steps.map(([t, d], i) => <li key={t} data-on={step === i || undefined}><h2>{t}</h2><p>{d}</p></li>)}

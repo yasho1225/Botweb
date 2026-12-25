@@ -7,6 +7,8 @@ import { useBox, type WorldProps } from "./use-box";
 import s from "./worlds.module.css";
 
 export const RATIO = 2400 / 1560;
+/** A few porch lights are left on, or the town would disappear. */
+const REST = 0.075;
 
 /** A town on a lake. As its lights go out, a few streets at a time, the stars that were always there come out. */
 export function Night({ name, live, run = 0, reduced, level }: WorldProps & { /** 1 is every light on. Left out, the scene dims itself. */ level?: number }) {
@@ -17,7 +19,7 @@ export function Night({ name, live, run = 0, reduced, level }: WorldProps & { /*
     if (!box.w) return null;
     const top = Math.max(76, box.h * 0.1);
     const size = { w: box.w * 0.88, h: y + ih * 0.475 - top };
-    return { top, h: size.h, ...fitLines(name, ruler(200, "--f-tall", -0.035), size, box.w < 700 ? 1 : 0.92, box.w * (box.w < 700 ? 0.42 : 0.29)) };
+    return { top, h: size.h, ...fitLines(name, ruler(200, "--f-tall", -0.035), size, box.w < 700 ? 1.06 : 0.92, box.w * (box.w < 700 ? 0.42 : 0.29)) };
   }, [name, box, ih, y]);
 
   useEffect(() => {
@@ -30,9 +32,9 @@ export function Night({ name, live, run = 0, reduced, level }: WorldProps & { /*
     };
     if (level !== undefined) { gsap.to(own.current, { v: level, duration: 0.5, ease: "power2.out", overwrite: true, onUpdate: () => set(own.current.v) }); return; }
     if (!live) { own.current.v = 1; set(1); return; }
-    if (reduced) { set(0); return; }
+    if (reduced) { set(REST); return; }
     own.current.v = 1; set(1);
-    const t = gsap.to(own.current, { v: 0, duration: 3.6, delay: 1.1, ease: "sine.inOut", onUpdate: () => set(own.current.v) });
+    const t = gsap.to(own.current, { v: REST, duration: 3.6, delay: 1.1, ease: "sine.inOut", onUpdate: () => set(own.current.v) });
     return () => { t.kill(); };
   }, [live, run, reduced, level, ref]);
 

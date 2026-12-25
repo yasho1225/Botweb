@@ -51,7 +51,7 @@ export function Start() {
   const say = (name: Field) => errors[name] && <span className={s.wrong} id={`e-${name}`}>{errors[name]}</span>;
   const name = typed.trim();
   return (
-    <section ref={wrap} id="start" className={s.start} data-tone="light" aria-labelledby="start-title">
+    <section ref={wrap} id="start" className={s.start} data-tone="light" data-quiet aria-labelledby="start-title">
       <div className={s.sky} aria-hidden><Night name="" live={false} level={status === "sent" || reduced ? 0 : seen ? 0.12 : 1} /></div>
       <div className={s.in}>
         <h2 id="start-title">{name ? <>Let’s make {name} a website</> : <>Let’s make you a website</>}</h2>

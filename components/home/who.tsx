@@ -25,7 +25,9 @@ export function Who() {
       raf = 0;
       // One line is always open, so the list never changes height and its own length can say whose turn it is.
       const first = list.current!.firstElementChild!.getBoundingClientRect(), last = list.current!.children[groups.length - 1].getBoundingClientRect();
-      const t = (window.innerHeight * 0.52 - first.top) / (last.bottom - first.top);
+      // From the moment the section's top meets the window's, until the last line is halfway up it.
+      const start = first.top - list.current!.parentElement!.getBoundingClientRect().top, end = window.innerHeight * 0.5 - (last.bottom - first.top);
+      const t = (start - first.top) / (start - end);
       setAt(Math.min(groups.length - 1, Math.max(0, Math.floor(t * groups.length))));
     };
     const ask = () => { raf ||= requestAnimationFrame(read); };

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 import { specimenFonts } from "@/app/specimens";
 import { Foot } from "@/components/home/foot";
 import { Moment } from "@/components/home/moment";
 import { Specimen } from "@/components/home/specimen";
 import s from "@/components/home/case.module.css";
-import { getProject, projects } from "@/lib/projects";
+import { getProject, projects, type ProjectSlug } from "@/lib/projects";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -25,11 +26,41 @@ function on(hex: string) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.18 ? "#000" : "#fff";
 }
 
+/** Each one opens on what it is really about. */
+const order: Record<ProjectSlug, ("idea" | "moment" | "color" | "type")[]> = {
+  "wild-signal": ["idea", "moment", "color", "type"],
+  pantry: ["idea", "moment", "type", "color"],
+  afterlight: ["moment", "idea", "type", "color"],
+  outpace: ["moment", "idea", "color", "type"],
+  "form-field": ["color", "idea", "moment", "type"],
+};
+
 export default async function Case({ params }: Props) {
   const p = getProject((await params).slug);
   if (!p) notFound();
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   const own = (q: typeof p) => ({ fontFamily: `var(${q.type[0].cssVar})`, fontWeight: q.type[0].weight });
+  const parts = {
+    idea: (
+      <section className={s.idea} data-tone="dark">
+        <h2 className="sr">The idea</h2>
+        <p>{p.concept[0]}</p><p>{p.concept[1]}</p>
+      </section>
+    ),
+    moment: <Moment slug={p.slug} />,
+    color: (
+      <section aria-labelledby="color" data-tone="dark">
+        <h2 id="color" className="sr">Colors</h2>
+        <ul className={s.ink}>{p.palette.map((c) => <li key={c.hex} style={{ background: c.hex, color: on(c.hex) }}><b>{c.name}</b> <span>{c.hex}</span></li>)}</ul>
+      </section>
+    ),
+    type: (
+      <section className={s.type} aria-labelledby="type" data-tone="dark">
+        <h2 id="type" className="sr">Typefaces</h2>
+        <Specimen type={p.type} />
+      </section>
+    ),
+  };
   return (
     <article className={specimenFonts}>
       <header className={s.top} data-tone="light">
@@ -40,21 +71,10 @@ export default async function Case({ params }: Props) {
           <a href={p.href}>Open {p.name}</a>
         </div>
       </header>
-      <section className={s.idea} data-tone="dark">
-        <h2 className="sr">The idea</h2>
-        <p>{p.concept[0]}</p><p>{p.concept[1]}</p>
-      </section>
-      <Moment slug={p.slug} />
-      <section aria-labelledby="color" data-tone="dark">
-        <h2 id="color" className="sr">Colors</h2>
-        <ul className={s.ink}>{p.palette.map((c) => <li key={c.hex} style={{ background: c.hex, color: on(c.hex) }}><b>{c.name}</b> <span>{c.hex}</span></li>)}</ul>
-      </section>
-      <section className={s.type} aria-labelledby="type" data-tone="dark">
-        <h2 id="type" className="sr">Typefaces</h2>
-        <Specimen type={p.type} />
-      </section>
+      {order[p.slug].map((k) => <Fragment key={k}>{parts[k]}</Fragment>)}
       <section className={s.moves} aria-labelledby="moves" data-tone="light">
         <h2 id="moves">Things to try while you’re there</h2>
+        <Image src={`/sites/${p.slug}-tall.webp`} alt={`${p.name} on a phone.`} width={780} height={1688} sizes="(max-width: 899px) 62vw, 24vw" />
         <dl>{p.moves.map((m) => <div key={m.title}><dt>{m.title}</dt><dd>{m.text}</dd></div>)}</dl>
         <p>{p.proves} <a href="/#start">Tell us about yours</a>.</p>
       </section>

@@ -31,7 +31,7 @@ export const projects: Project[] = [
     cover: { src: "/afterlight/threads.webp", alt: "A visitor in a long coat stands before a glowing sphere drawn in thousands of hanging threads." },
     concept: [
       "Most museum websites are calendars. We wanted this one to feel like being inside the building once everyone else has gone home, so the lights are off when you arrive and your cursor carries the lamp.",
-      "There is no color anywhere on the site. Every room was modeled and lit from scratch, then set against blackletter at a size that behaves more like architecture than text.",
+      "Nothing in the museum has any color. Every room was modeled and lit from scratch, then set against blackletter at a size that behaves more like architecture than text.",
     ],
     palette: [
       { name: "Unlit", hex: "#000000" },
@@ -103,7 +103,7 @@ export const projects: Project[] = [
       { family: "Albert Sans", role: "Reading", cssVar: "--font-albert", sample: "Elephants speak below the limit of our hearing.", weight: 450 },
     ],
     moves: [
-      { title: "A dial, not a carousel", text: "Six species sit at their own frequency. Drag, scroll or use arrow keys to tune between them, with sound if you want it." },
+      { title: "A dial, not a carousel", text: "Six species sit at their own frequency. Drag it or use the arrow keys to tune between them, with sound if you want it." },
       { title: "Noise you can feel", text: "As you scroll, engine noise rises over a single call until you can no longer pick it out." },
       { title: "A pledge you keep", text: "Choose the quiet things you will do and take them away as a list. Nothing is stored or sent." },
     ],
@@ -113,14 +113,14 @@ export const projects: Project[] = [
     name: "Elm Street Pantry",
     href: "/examples/elm-street-pantry",
     kind: "Food pantry",
-    line: "Everything a family or a new volunteer needs to know, written in grains of rice.",
+    line: "Everything a family or a new volunteer needs to know, with the biggest words spelled in grains of rice.",
     proves: "Most groups need just this: when, where, what to bring and who to call, kept up to date by their own team.",
     color: "#082517",
     ink: "#fbf4dd",
     cover: { src: "/sites/pantry-field.webp", alt: "Hundreds of green grains laid in one curving field." },
     concept: [
       "People come to a pantry’s website with one question: can I get food, and when? So the first screen answers it. It’s free, it’s Saturday, and you don’t need ID.",
-      "Pantries deal in small things that add up, so the page is made of them. The same grains spell every headline, and they regroup as you move down the page.",
+      "Pantries deal in small things that add up, so the page is made of them. The same grains spell the biggest words, then regroup to spell the next ones as you move down the page.",
     ],
     palette: [
       { name: "Field", hex: "#082517" },

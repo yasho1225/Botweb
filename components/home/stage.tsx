@@ -17,10 +17,12 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const mixRect = (a: Rect, b: Rect, t: number): Rect => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t) });
 const smooth = (t: number) => { const k = Math.min(1, Math.max(0, t)); return k * k * (3 - 2 * k); };
 // Where in the photograph of the town the five lit windows are.
-const wide = [[0.565, 0.7], [0.64, 0.665], [0.715, 0.705], [0.795, 0.668], [0.885, 0.7]], tall = [[0.405, 0.655], [0.462, 0.635], [0.52, 0.66], [0.575, 0.638], [0.632, 0.66]];
+const wide = [[0.565, 0.7], [0.64, 0.665], [0.715, 0.705], [0.795, 0.668], [0.885, 0.7]], tall = [[0.405, 0.635], [0.462, 0.615], [0.52, 0.64], [0.575, 0.618], [0.632, 0.638]];
 
-// Which part of each tall screenshot a phone shows while it is cropped, 0 is the top.
-const focus = [0.96, 0.16, 0.72, 0.86, 0.6];
+// The height, down each tall screenshot, that a phone's shorter frame is centered on.
+const focus = [0.85, 0.282, 0.706, 0.652, 0.42];
+// No two windows in a town are the same size.
+const size0 = [1.25, 0.95, 1.4, 0.85, 1.15];
 
 /**
  * A town whose lights go out until the stars show, except for five windows. Those are our example sites:
@@ -35,7 +37,7 @@ export function Stage() {
   const glows = useRef<(HTMLElement | null)[]>([]);
   const tags = useRef<(HTMLSpanElement | null)[]>([]);
   // What the frame loop reads: p is how far the row has formed, a which site leads it, out how far one has opened.
-  const m = useRef({ p: 0, a: 0, W: 0, H: 0, leaving: -1, out: 0 });
+  const m = useRef({ p: 0, a: 0, W: 0, H: 0, leaving: -1, out: 0, over: -1 });
   const [row, setRow] = useState(false);
   const [lead, setLead] = useState(0);
   const [live, setLive] = useState(-1);
@@ -46,12 +48,12 @@ export function Stage() {
     if (!W) return;
     const small = W < 900 || W < H * 0.9, phone = W < 600, side = W < 900 ? 16 : 32, gap = small ? 8 : 12;
     // What a picture is drawn on before it is cut to its frame: a whole window, kept at the shape of the screenshots, except on phones.
-    const LH = phone ? H : W / 1.6;
+    const LH = phone ? (W * 844) / 390 : W / 1.6;
     const iw = Math.max(W, H * RATIO), ih = iw / RATIO, ix = (W - iw) * 0.52, iy = (H - ih) * 0.8;
-    const box = small ? { x: side, y: 76, w: W - side * 2, h: phone ? Math.min(H * 0.6, H - 76 - 246) : H * 0.62 } : { x: side, y: Math.max(76, H * 0.11), w: W - side * 2, h: H * 0.62 };
+    const box = small ? { x: side, y: 76, w: W - side * 2, h: phone ? Math.min(H * 0.6, H - 76 - 212) : H * 0.62 } : { x: side, y: Math.max(76, H * 0.11), w: W - side * 2, h: H * 0.62 };
     const long = (small ? box.h : box.w) - gap * (N - 1);
     // The leading site is shown whole where there is room, and the other four share what is left.
-    const big = Math.min(small ? (box.w * LH) / W : box.h * 1.6, long - (N - 1) * (small ? 34 : 64)), thin = (long - big) / (N - 1);
+    const big = Math.min(small ? (box.w * LH) / W : box.h * 1.6, long - (N - 1) * (small ? 34 : 64), phone ? W * 0.68 : Infinity), thin = (long - big) / (N - 1);
     let along = 0;
     for (let i = 0; i < N; i++) {
       const el = layers.current[i];
@@ -59,14 +61,14 @@ export function Stage() {
       const lit = Math.max(0, 1 - Math.abs(q.a - i)), len = thin + (big - thin) * lit;
       const slot: Rect = small ? { x: box.x, y: box.y + along, w: box.w, h: len } : { x: box.x + along, y: box.y, w: len, h: box.h };
       along += len + gap;
-      const [px, py] = (iw > W * 1.6 ? tall : wide)[i], w = Math.max(small ? 13 : 18, W * 0.014), h = w * 0.72;
+      const [px, py] = (iw > W * 1.6 ? tall : wide)[i], w = Math.max(small ? 17 : 20, W * 0.0165) * size0[i], h = w * 0.74;
       const cxw = ix + iw * px, cyw = iy + ih * py;
       const home: Rect = { x: cxw - w / 2, y: cyw - h / 2, w, h };
       // They leave one after the other, and rise before they spread.
       const e = smooth((q.p - i * 0.045) / 0.82);
       let r = mixRect(home, slot, e);
       if (q.leaving === i) r = mixRect(r, { x: 0, y: 0, w: W, h: H }, q.out);
-      const k = Math.max(r.w / W, r.h / LH), cx = (W - r.w / k) / 2, spare = LH - r.h / k, cy = spare * (phone ? focus[i] : 0.5);
+      const k = Math.max(r.w / W, r.h / LH), cx = (W - r.w / k) / 2, spare = LH - r.h / k, cy = phone ? Math.min(spare, Math.max(0, LH * focus[i] - r.h / k / 2)) : spare / 2;
       el.style.height = `${LH}px`;
       el.style.transform = `translate3d(${r.x - cx * k}px,${r.y - cy * k}px,0) scale(${k})`;
       el.style.clipPath = `inset(${cy}px ${cx}px ${spare - cy}px)`;
@@ -76,6 +78,7 @@ export function Stage() {
       const t = tags.current[i]!;
       t.style.transform = small ? `translate3d(${r.x + 14}px,${r.y + r.h / 2}px,0) translateY(-50%)` : `translate3d(${r.x + r.w / 2}px,${r.y + r.h - 20}px,0) translate(-50%,-100%)`;
       t.style.opacity = String(Math.max(0, 1 - lit * 3) * smooth(e * 5 - 4)); t.dataset.up = small ? "" : "yes";
+      if (e < 0.02 && q.over === i) { t.style.transform = `translate3d(${cxw}px,${cyw - h / 2 - 12}px,0) translate(-50%,-100%)`; t.style.opacity = "1"; t.dataset.up = ""; }
       el.style.zIndex = q.leaving === i ? "9" : "2";
       const g = glows.current[i]!;
       g.style.transform = `translate3d(${cxw}px,${cyw}px,0)`; g.style.opacity = String(Math.max(0, 1 - e * 9));
@@ -138,7 +141,7 @@ export function Stage() {
           <i key={site.slug} ref={(el) => { glows.current[i] = el; }} className={s.glow} />
         ))}
         {sites.map((site, i) => (
-          <div key={site.slug} ref={(el) => { layers.current[i] = el; }} className={s.layer} onClick={(e) => { if (m.current.p < 0.9 || lead !== i) reach(i); else open(e, i); }}>
+          <div key={site.slug} ref={(el) => { layers.current[i] = el; }} className={s.layer} onPointerEnter={() => { m.current.over = i; paint(); }} onPointerLeave={() => { m.current.over = -1; paint(); }} onClick={(e) => { if (m.current.p < 0.9 || lead !== i) reach(i); else open(e, i); }}>
             <picture>
               <source media="(max-width: 599px)" srcSet={`/sites/${site.slug}-tall.webp`} />
               <img src={`/sites/${site.slug}-1000.webp`} srcSet={`/sites/${site.slug}-1000.webp 1000w, /sites/${site.slug}-2000.webp 2000w`} sizes="(max-width: 899px) 100vw, 62vw" alt={row ? site.alt : ""} />
@@ -177,6 +180,7 @@ export function Stage() {
         </div>
       </div>
       <span id="work" className={s.mark} />
+      {sites.map((site, i) => <span key={site.slug} id={`work-${site.slug}`} className={s.mark} style={{ top: `${(1.2 + STEP * i + (i ? 0.05 : 0.02)) * 100}svh` }} />)}
       <noscript>
         <style>{"h1.sr{width:100%;height:auto;top:24svh;clip-path:none;text-align:center;color:#e6ecff;font:200 16vw/.9 var(--f-tall)}"}</style>
         <ul className={s.plain}>{sites.map((site) => <li key={site.slug}><a href={site.href}>{site.name}</a> {site.kind}, made up by us. {site.line}</li>)}</ul>

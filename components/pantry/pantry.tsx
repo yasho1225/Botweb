@@ -88,7 +88,7 @@ export function Pantry() {
       <a className="skip" href="#main">{t.skip}</a>
       <aside className="notice" aria-label="BotWeb">
         <p><strong>{t.made}</strong> {t.real} <a href="tel:211">{t.call}</a> {t.or} <a href="https://www.211.org" rel="noopener">211.org</a>.</p>
-        <a href="/#process">{t.back}</a>
+        <a href="/#work-pantry">{t.back}</a>
       </aside>
       <header className="head">
         <p className="name">Elm Street Pantry</p>
@@ -173,7 +173,7 @@ export function Pantry() {
       </main>
       <footer className="foot">
         <p>{t.foot}</p>
-        <p className="acts"><a href="/#contact" className="go">{t.start}</a><a href="/#process">{t.back}</a><a href="/credits">{t.credits}</a></p>
+        <p className="acts"><a href="/#start" className="go">{t.start}</a><a href="/#work-pantry">{t.back}</a><a href="/credits">{t.credits}</a></p>
       </footer>
     </div>
   );
