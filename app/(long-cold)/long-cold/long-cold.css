@@ -17,7 +17,7 @@ input[type="range"] { appearance: none; background: linear-gradient(currentColor
 @media (max-width: 800px) {
   .lc-read { top: 4.6rem; bottom: auto; left: auto; right: var(--g); width: auto; text-align: right; } .lc-read b { font-size: 18vw; } .lc-ppm { margin-top: 0.6rem; } .lc-ppm b { font-size: 10vw; } .lc-jump { right: var(--g); width: auto; }
   .lc h1 { font-size: 21vw; top: auto; bottom: 57svh; left: auto; right: var(--g); white-space: normal; width: 3em; text-align: right; } .lc:not([data-moving="true"]) .lc-read { display: none; }
-  .lc-text { left: calc(27vw + 1.6rem); right: 0.8rem; width: auto; top: auto; bottom: 4.6rem; } .lc-stop { inset: auto 0 0; background: var(--deep); color: #fff; padding: 1rem 1.1rem 1.2rem; } .lc-stop h2 { font-size: 10vw; } .lc-stop p { font-size: 1.0625rem; line-height: 1.38; }
+  .lc-read span { font-size: 1.15rem; } .lc-text { left: calc(27vw + 1.6rem); right: 0.8rem; width: auto; top: auto; bottom: 4.6rem; } .lc-stop { inset: auto 0 0; background: var(--deep); color: #fff; padding: 0.7rem 0.9rem 0.8rem; } .lc-stop h2 { font-size: 10vw; } .lc-stop p { font-size: 1rem; line-height: 1.32; }
   .steps li { grid-template-columns: 1fr; } .steps svg { justify-self: start; max-width: 15rem; } .chart text { font-size: 56px; } .bar { gap: 1rem; font-size: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 1ms !important; } }

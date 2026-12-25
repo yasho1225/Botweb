@@ -47,7 +47,7 @@ export function Hero() {
       if (still) return;
       // Sunrise: the light arrives low and soft, slides across the wall and comes into focus.
       gsap.fromTo(s, { slant: 1.5, slide: 0.42, focus: 0.05, power: 0, leaf: 0 }, { slant: 0, slide: 0, focus: 0, power: 1, duration: 1.7, ease: "expo.out" });
-      gsap.to(s, { leaf: 1, duration: 2.2, delay: 0.5, ease: "sine.inOut" });
+      gsap.to(s, { leaf: innerWidth < 900 ? 0.6 : 1, duration: 2.2, delay: 0.5, ease: "sine.inOut" });
       gsap.fromTo(".pane > *", { opacity: 0 }, { opacity: 1, duration: 0.7, stagger: 0.09, delay: 0.75, ease: "none" });
     });
     if (!still) {

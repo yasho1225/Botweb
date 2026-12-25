@@ -5,7 +5,7 @@ import { projects } from "@/lib/projects";
 export function Footer() {
   return (
     <footer className="foot" data-tone="light-on-dark">
-      <p className="foot-say">Know a group that deserves better than an old flyer? Send them our way.</p>
+      <div className="foot-light"><p className="foot-say">Know a group whose website is an old flyer? Send them our way.</p></div>
       <nav aria-label="Concept projects"><h2>Concept projects</h2><ul>{projects.map((p) => <li key={p.slug}><a href={p.href}>{p.name}</a></li>)}<li><a href="/afterlight">Afterlight</a></li></ul></nav>
       <nav aria-label="BotWeb"><h2>BotWeb</h2><ul>
         <li><a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>Email</a></li>

@@ -48,7 +48,7 @@ export function Core() {
       const left = cx + cw + (phone ? 14 : 40), wide = phone ? W - left - 16 : W * 0.215, X = (c: number) => left + ((c - 160) / 140) * wide, light = p > 0.3;
       const ink = light ? "255 255 255" : "13 42 74";
       x.strokeStyle = `rgb(${ink} / 0.35)`; x.lineWidth = 1; for (const c of [200, 250, 300]) { x.beginPath(); x.moveTo(X(c), start); x.lineTo(X(c), H); x.stroke(); }
-      x.fillStyle = `rgb(${ink} / 0.95)`; x.font = `600 ${phone ? 15 : 17}px ${getComputedStyle(el).fontFamily}`; x.textAlign = "center"; for (const c of [200, 250, 300]) x.fillText(String(c), X(c), Math.max(start - 12, H - (phone ? 92 : 28)));
+      x.fillStyle = `rgb(${ink} / 0.95)`; x.font = `600 ${phone ? 17 : 18}px ${getComputedStyle(el).fontFamily}`; x.textAlign = "center"; for (const c of [200, 250, 300]) x.fillText(String(c), X(c), Math.max(start - 12, H - (phone ? 92 : 28)));
       x.save(); if (phone && p > 0.004) { x.beginPath(); x.rect(0, H * 0.33, W, H); x.clip(); }
       x.beginPath(); if (depth < top) x.moveTo(X(NOW), start);
       for (let y = Math.max(-10, start); y <= H + 10; y += 3) x.lineTo(X(co2At(at(y))), y);

@@ -19,7 +19,7 @@ export function PosterWall() {
     const el = root.current!, items = [...el.querySelectorAll<HTMLElement>("a")];
     let x = 0, y = 0, tx = 0, ty = 0, vx = 0, vy = 0, slip = 0, raf = 0, down = false, moved = 0, lx = 0, ly = 0, U = 0, V = 0, W = 0, H = 0, idle = 0;
     const wrap = (v: number, m: number) => ((v % m) + m) % m;
-    const measure = () => { W = el.clientWidth; H = el.clientHeight; U = Math.max(W / (W < 700 ? 1.72 : 3.9), H * 0.4); V = U * 1.44; el.style.setProperty("--u", `${U * 0.97}px`); tx = x = x || (W < 700 ? -U * 0.16 : -U * 0.1); ty = y = y || (W < 700 ? -H * 0.42 : -H * 0.36); place(); };
+    const measure = () => { W = el.clientWidth; H = el.clientHeight; U = Math.max(W / (W < 700 ? 1.72 : 3.9), H * 0.4); V = U * 1.44; el.style.setProperty("--u", `${U * 0.97}px`); const one = W < 700; tx = x = x || (one ? 2.1 * U - (W - U * 1.03) / 2 : -U * 0.1); ty = y = y || (one ? -0.06 * V - (H - V) / 2 : -H * 0.36); place(); };
     const place = () => items.forEach((a, i) => {
       const [c, r, rot, s] = spots[i], w = COLS * U, h = ROWS * V;
       const X = wrap(c * U - x + U * 1.2, w) - U * 1.2, Y = wrap(r * V - y + V * 1.2, h) - V * 1.2;
@@ -48,7 +48,7 @@ export function PosterWall() {
     // Tabbing to a poster brings it to the middle of the wall.
     const focus = (e: FocusEvent) => { const i = items.indexOf(e.target as HTMLElement); if (i < 0 || !(e.target as HTMLElement).matches(":focus-visible")) return; el.scrollTo(0, 0); const [c, r] = spots[i]; tx = x = c * U - (W - U * 0.9) / 2; ty = y = r * V - (H - U * 0.9 * 1.44) / 2; vx = vy = 0; place(); wake(); };
     measure(); el.dataset.ready = "";
-    if (!reduced) { vx = 9; vy = 4; wake(); }
+    if (!reduced) { vx = W < 700 ? 1.2 : 9; vy = W < 700 ? 0.5 : 4; wake(); }
     const ro = new ResizeObserver(measure); ro.observe(el);
     el.addEventListener("pointerdown", press); el.addEventListener("pointermove", drag); el.addEventListener("pointerup", lift); el.addEventListener("pointercancel", lift);
     el.addEventListener("click", click, true); el.addEventListener("wheel", wheel, { passive: false }); window.addEventListener("keydown", key); el.addEventListener("focusin", focus);

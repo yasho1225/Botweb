@@ -16,6 +16,7 @@ const required = {
 } as const;
 type Field = keyof typeof required;
 const never = () => () => {};
+const reducedNow = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function check(form: HTMLFormElement) {
   const errors: Partial<Record<Field, string>> = {};
@@ -30,7 +31,7 @@ function check(form: HTMLFormElement) {
 /** Breaks a name into at most three lines of similar length. */
 function wrap(name: string) {
   const words = name.trim().split(/\s+/); if (name.length < 13 || words.length === 1) return [words.join(" ")];
-  const want = Math.min(3, Math.ceil(name.length / 13)), goal = name.length / want, out = [""];
+  const want = Math.min(4, Math.ceil(name.length / 13)), goal = name.length / want, out = [""];
   for (const w of words) { const l = out[out.length - 1]; if (l && out.length < want && l.length + w.length / 2 > goal) out.push(w); else out[out.length - 1] = l ? `${l} ${w}` : w; }
   return out;
 }
@@ -40,7 +41,7 @@ function NameInLight({ name }: { name: string }) {
   const host = useRef<HTMLDivElement>(null), text = useRef<HTMLParagraphElement>(null);
   const run = useRef<ReturnType<typeof runWall> | null>(null);
   const reduced = useReduced();
-  const shown = name.trim() ? name.trim().slice(0, 48) : "Your name here";
+  const shown = name.trim() ? name.trim().slice(0, 90) : "Your name here";
   const lines = wrap(shown), longest = Math.max(...lines.map((l) => l.length));
 
   useEffect(() => {
@@ -118,7 +119,7 @@ export function Request() {
             }}
           >
             <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="gotcha" aria-hidden />
-            <div className="wide big-field"><label htmlFor="f-org">Your group’s name</label><input id="f-org" {...field("org")} maxLength={90} autoComplete="organization" onChange={(e) => setName(e.target.value)} />{problem("org")}</div>
+            <div className="wide big-field"><label htmlFor="f-org">Your group’s name</label><input id="f-org" {...field("org")} maxLength={90} autoComplete="organization" onChange={(e) => setName(e.target.value)} onFocus={(e) => { if (matchMedia("(hover: hover) and (min-width: 900px)").matches && !reducedNow()) e.currentTarget.closest("section")!.scrollIntoView({ behavior: "smooth" }); }} />{problem("org")}</div>
             <div><label htmlFor="f-contact">Your name</label><input id="f-contact" {...field("contact")} autoComplete="name" />{problem("contact")}</div>
             <div><label htmlFor="f-email">Email address</label><input id="f-email" {...field("email")} type="email" autoComplete="email" inputMode="email" />{problem("email")}</div>
             <fieldset className="wide">

@@ -44,8 +44,8 @@ export function Bill() {
         zoom.setAttribute("transform", `translate(${x} ${y}) scale(${k}) translate(${-cx} ${-cy})`);
       };
       gsap.timeline({ scrollTrigger: { trigger: ".sum", start: "top top", end: "bottom bottom", scrub: 0.3, invalidateOnRefresh: true, onRefresh: draw } })
-        .to(at, { z: 1, ease: "power1.in", duration: 1, onUpdate: draw }, 0.12)
-        .to(".sum-note", { opacity: 0, duration: 0.18, ease: "none" }, 0.12);
+        .to(at, { z: 1, ease: "power1.in", duration: 1, onUpdate: draw }, 0.08)
+        .to({}, { duration: 0.42 });
     });
     return () => mm.revert();
   }, { scope: root });
@@ -66,12 +66,12 @@ export function Bill() {
           </li>
         ))}
       </ul>
+      <p className="bill-fine">Before we start, we tell you how long we cover hosting, and what running the site could cost you afterward.</p>
       <div className="sum">
         <div className="sum-pin">
           <svg viewBox="0 -785 1120 900" role="img" aria-label="Total: zero dollars">
             <g className="sum-zoom"><path d={DOLLAR} transform="translate(0 0) scale(1 -1)" /><g transform="translate(486 0) scale(1 -1)"><path d={ZERO} fillRule="evenodd" /><path d={HOLE} className="sum-hole" /></g></g>
           </svg>
-          <p className="sum-note">Before we start, we tell you how long we cover hosting, and what running the site could cost you afterward.</p>
         </div>
       </div>
     </section>

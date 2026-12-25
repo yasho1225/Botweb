@@ -19,7 +19,7 @@ export function Nav() {
   const n = useBag().reduce((s, l) => s + l.n, 0), path = usePathname();
   return (
     <header className="nav"><Link href="/morrow-fen" className="nav-home" data-hide={path === "/morrow-fen"}>Morrow &amp; Fen</Link>
-      <nav aria-label="Main"><Link href="/morrow-fen#pieces">The pieces</Link><Link href="/morrow-fen#color">Color</Link><Link href="/morrow-fen/bag" aria-current={path.endsWith("/bag") ? "page" : undefined}>Bag{n > 0 && ` (${n})`}</Link></nav>
+      <nav aria-label="Main"><Link href="/morrow-fen#pieces">Pieces</Link><Link href="/morrow-fen#color">Color</Link><Link href="/morrow-fen/bag" aria-current={path.endsWith("/bag") ? "page" : undefined}>Bag{n > 0 && ` (${n})`}</Link></nav>
     </header>
   );
 }
@@ -46,7 +46,7 @@ export function Bag() {
   return (
     <div className="bag">
       <h1>{bag.length ? "Your bag" : "An empty table"}</h1>
-      {bag.length === 0 ? <p><Link href="/morrow-fen#pieces">Put something on it</Link></p> : (
+      {bag.length === 0 ? <p className="bag-none"><Link href="/morrow-fen#pieces">Put something on it</Link></p> : (
         <>
           <ul>{bag.map((l) => { const p = pieces.find((x) => x.slug === l.slug)!, t = tints.find((x) => x.id === l.tint)!; return (
             <li key={l.slug + l.tint}><Image src={picture(l.slug, l.tint)} alt="" width={960} height={1120} sizes="(max-width: 800px) 45vw, 24vw" /><div><h2><Link href={`/morrow-fen/${l.slug}`}>{p.name}</Link></h2><p>{t.name}, ${p.price * l.n}</p><div className="count"><button type="button" onClick={() => change(l.slug, l.tint, -1)} aria-label={`One fewer ${p.name} in ${t.name}`}>−</button><span aria-live="polite">{l.n}</span><button type="button" onClick={() => change(l.slug, l.tint, 1)} aria-label={`One more ${p.name} in ${t.name}`}>+</button></div></div></li>); })}</ul>

@@ -28,10 +28,10 @@ export function Who() {
   return (
     <section className="who" id="who" aria-labelledby="who-title" data-tone="dark-on-light">
       <div className="who-wall">
-        <div className="who-light" aria-hidden>
+        <div className="who-soft" aria-hidden><div className="who-light">
           <svg viewBox="0 0 400 290">{things.map((t, i) => <g key={t.word} data-on={i === at || undefined}>{t.shadow}</g>)}</svg>
-        </div>
-        <h2 id="who-title">We build for</h2>
+        </div></div>
+        <h2 id="who-title">We want to build for</h2>
         <ul ref={list}>
           {things.map((t, i) => <li key={t.word} data-i={i} data-on={i === at || undefined} onPointerEnter={(e) => { if (e.pointerType === "mouse") setAt(i); }}><span>{t.word}</span></li>)}
           <li className="who-you"><a href="#request">and probably you</a></li>
