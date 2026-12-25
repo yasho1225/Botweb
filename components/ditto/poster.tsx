@@ -19,7 +19,7 @@ const art: Record<Poster["art"], [ReactNode, ReactNode]> = {
 };
 
 export function PosterArt({ kind, words, foot, title }: { kind: Poster["art"]; words: string[]; foot?: string; title?: string }) {
-  const [a, b] = art[kind], longest = Math.max(...words.map((w) => w.length), 1), size = Math.min(150, 760 / longest, 330 / words.length + 40);
+  const [a, b] = art[kind], longest = Math.max(...words.map((w) => w.length), 1), size = Math.min(150, (longest > 9 ? 650 : 760) / longest, 330 / words.length + 40);
   const y0 = 676 - (words.length - 1) * size * 0.84;
   const id = `cut${useId().replace(/\W/g, "")}`;
   const say = words.map((w, i) => <text key={i} x="18" y={y0 + i * size * 0.84} fontSize={size} className="loud">{w}</text>);

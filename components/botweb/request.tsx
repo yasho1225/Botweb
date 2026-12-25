@@ -41,7 +41,7 @@ function NameInLight({ name }: { name: string }) {
   const host = useRef<HTMLDivElement>(null), text = useRef<HTMLParagraphElement>(null);
   const run = useRef<ReturnType<typeof runWall> | null>(null);
   const reduced = useReduced();
-  const shown = name.trim() ? name.trim().slice(0, 90) : "Your name here";
+  const shown = name.trim() ? name.trim().slice(0, 90) : "Your group here";
   const lines = wrap(shown), longest = Math.max(...lines.map((l) => l.length));
 
   useEffect(() => {

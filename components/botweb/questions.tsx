@@ -12,7 +12,7 @@ export function Questions() {
       <h2 id="ask-title">Fair questions</h2>
       <div className="ask-list">
         {faqs.map((f, i) => (
-          <details key={f.q} name="faq" open={i === 0}>
+          <details key={f.q} open={i === 0 || i === 2}>
             <summary><span>{f.q}</span><i aria-hidden /></summary>
             <p>{f.a}</p>
           </details>

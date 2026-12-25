@@ -21,7 +21,7 @@ export function Header() {
   // The words take their color from whichever wall they are standing in front of.
   useEffect(() => {
     const els = [...document.querySelectorAll<HTMLElement>("[data-tone]")];
-    const look = () => { const y = 36; const s = els.find((e) => { const b = e.getBoundingClientRect(); return b.top <= y && b.bottom > y; }); if (bar.current && s) bar.current.dataset.on = s.dataset.tone; bar.current?.toggleAttribute("data-solid", window.scrollY > 90); };
+    const look = () => { const y = 36; const s = els.find((e) => { const b = e.getBoundingClientRect(); return b.top <= y && b.bottom > y; }); if (bar.current && s) bar.current.dataset.on = s.dataset.tone; bar.current?.toggleAttribute("data-solid", window.scrollY > 90); const ask = document.getElementById("request"); bar.current?.toggleAttribute("data-asked", !!ask && ask.getBoundingClientRect().top < innerHeight * 0.6); };
     look(); window.addEventListener("scroll", look, { passive: true }); window.addEventListener("resize", look);
     return () => { window.removeEventListener("scroll", look); window.removeEventListener("resize", look); };
   }, [path]);

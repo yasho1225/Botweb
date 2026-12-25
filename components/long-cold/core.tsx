@@ -45,7 +45,7 @@ export function Core() {
       x.restore();
       x.fillStyle = "rgb(255 255 255 / 0.95)"; x.beginPath(); x.ellipse(cx + cw / 2, start, cw / 2, cw * 0.1, 0, 0, 7); if (depth < top + 60) x.fill();
       // The air: 160 to 300 parts per million fills the space beside the core.
-      const left = cx + cw + (phone ? 14 : 40), wide = phone ? W - left - 16 : W * 0.215, X = (c: number) => left + ((c - 160) / 140) * wide, light = p > 0.3;
+      const left = cx + cw + (phone ? 14 : 40), wide = phone ? W - left - 32 : W * 0.215, X = (c: number) => left + ((c - 160) / 140) * wide, light = p > 0.3;
       const ink = light ? "255 255 255" : "13 42 74";
       x.strokeStyle = `rgb(${ink} / 0.35)`; x.lineWidth = 1; for (const c of [200, 250, 300]) { x.beginPath(); x.moveTo(X(c), start); x.lineTo(X(c), H); x.stroke(); }
       x.fillStyle = `rgb(${ink} / 0.95)`; x.font = `600 ${phone ? 18 : 22}px ${getComputedStyle(el).fontFamily}`; x.textAlign = "center"; for (const c of [200, 250, 300]) x.fillText(String(c), X(c), Math.max(start - 12, H - (phone ? 92 : 28)));

@@ -22,9 +22,9 @@ export function Day() {
     const el = root.current!;
     const items = [...el.querySelectorAll<HTMLElement>("li")], shadow = el.querySelector<SVGGElement>(".dial-shadow")!, cast = el.querySelector<SVGPathElement>(".dial-cast")!;
     const mm = gsap.matchMedia();
-    mm.add({ wide: "(min-width: 900px) and (min-height: 600px)", still: "(prefers-reduced-motion: reduce)", any: "(min-width: 0px)" }, (ctx) => {
-      const { wide, still } = ctx.conditions as { wide: boolean; still: boolean };
-      if (still) { items.forEach((x) => { x.dataset.on = ""; }); return; }
+    mm.add({ low: "(max-height: 599px)", still: "(prefers-reduced-motion: reduce)", any: "(min-width: 0px)" }, (ctx) => {
+      const { low, still } = ctx.conditions as { low: boolean; still: boolean };
+      if (still || low) { items.forEach((x) => { x.dataset.on = ""; }); return; }
       const angles = [-67.5, -22.5, 22.5, 67.5];
       const turn = (p: number) => {
         const f = p * 3, i = Math.min(2, Math.floor(f)), t = gsap.parseEase("power2.inOut")(gsap.utils.clamp(0, 1, (f - i - 0.2) / 0.6));
@@ -35,11 +35,8 @@ export function Day() {
         const on = t > 0.5 ? i + 1 : i;
         items.forEach((x, k) => { if (k === on) x.dataset.on = ""; else delete x.dataset.on; });
       };
-      // On phones the steps scroll past the dial, so the light goes to whichever is in the reading zone below it.
-      const read = () => { const y = innerHeight * 0.68, mid = items.map((x) => { const b = x.getBoundingClientRect(); return b.top + b.height / 2; }); let i = 0; while (i < 2 && mid[i + 1] < y) i++; return (i + gsap.utils.clamp(0, 1, (y - mid[i]) / (mid[i + 1] - mid[i]))) / 3; };
-      const go = (s: ScrollTrigger) => turn(wide ? s.progress : read());
       turn(0);
-      ScrollTrigger.create({ trigger: wide ? ".day-track" : ".day ol", start: wide ? "top top" : "top bottom", end: wide ? "bottom bottom" : "bottom top", scrub: true, onUpdate: go, onRefresh: go });
+      ScrollTrigger.create({ trigger: ".day-track", start: "top top", end: "bottom bottom", scrub: true, onUpdate: (s) => turn(s.progress), onRefresh: (s) => turn(s.progress) });
       return () => items.forEach((x) => { delete x.dataset.on; });
     });
     return () => mm.revert();

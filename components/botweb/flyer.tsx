@@ -27,16 +27,16 @@ export function Flyer() {
   return (
     <section ref={root} className="plain" id="example" aria-labelledby="plain-title" data-tone="light-on-dark">
       <div className="plain-say">
-        <h2 id="plain-title">Most groups need something plainer.</h2>
-        <p>Hours, an address, what to bring, how to help. Say this flyer is yours. Change anything on it, and the website keeps up.</p>
+        <h2 id="plain-title">Your flyer could do this.</h2>
+        <p>Most groups need the same few things online: when you’re open, what you’re short of, how to help. Write on the paper, and watch the website keep up.</p>
       </div>
       <div className="paper">
-        <label className="paper-name"><span className="sr-only">Name on the flyer</span><textarea rows={2} value={name} maxLength={34} onChange={(e) => setName(e.target.value.replace(/\n/g, " "))} /></label>
+        <label className="paper-name"><span className="sr-only">Name on the flyer</span><span className="paper-grow" aria-hidden style={{ fontSize: name.length > 44 ? "0.68em" : name.length > 26 ? "0.8em" : undefined }}>{name || " "}</span><textarea rows={1} value={name} maxLength={80} style={{ fontSize: name.length > 44 ? "0.68em" : name.length > 26 ? "0.8em" : undefined }} onChange={(e) => setName(e.target.value.replace(/\n/g, " "))} /></label>
         <div className="paper-row"><label htmlFor="p-day">Open every</label><select id="p-day" value={day} onChange={(e) => setDay(e.target.value)}>{days.map((d) => <option key={d}>{d}</option>)}</select></div>
         <div className="paper-row"><label htmlFor="p-hours">from</label><input id="p-hours" value={hours} maxLength={18} onChange={(e) => setHours(e.target.value)} autoComplete="off" /></div>
         <label htmlFor="p-needs">We’re short of</label>
         <textarea id="p-needs" rows={3} value={needs} maxLength={90} onChange={(e) => setNeeds(e.target.value)} />
-        <div className="paper-tabs" aria-hidden>{days.map((d) => <span key={d}>{title}</span>)}</div>
+        <div className="paper-tabs" aria-hidden>{days.map((d) => <span key={d}><b>{title}</b></span>)}</div>
       </div>
       <div className="site" role="group" aria-label="The website made from the flyer">
         <div className="site-bar" aria-hidden><i /><i /><i /><span>{title.toLowerCase().replace(/[^a-z0-9]+/g, "") || "yourgroup"}.example</span></div>
@@ -48,7 +48,7 @@ export function Flyer() {
         </div>
         <div className="site-help"><p role="status">{helping ? `See you ${day}. (Not really. This one is made up.)` : `Two spare hours on ${day}?`}</p><button type="button" onClick={() => setHelping((h) => !h)}>{helping ? "Take me off" : "Put me down to help"}</button></div>
       </div>
-      <p className="plain-note">{"This pantry is made up too. On a real site, you’d change these from your own login, and we’d show you how."}</p>
+      <p className="plain-note">{"This pantry is made up. On a real site, you’d change these from your own login, and we’d show you how."}</p>
     </section>
   );
 }

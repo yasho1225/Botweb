@@ -14,6 +14,7 @@ const lines = [
   ["Domain and hosting to launch", "We cover both to get you live."],
   ["Training your team", "So changing the opening hours never needs us."],
   ["Handover", "You own the files, the accounts and the instructions."],
+  ["After launch", "Hosting and the domain may cost you something later. You’ll hear the figure before we start.", "$?"],
 ];
 
 const DOLLAR = "M328 336Q378 308 408 286Q438 265 459 234Q480 204 480 164Q480 121 455 82Q430 43 382 17Q335 -9 272 -14V-133H230V-15Q74 -8 8 125L118 190Q157 117 215 26H217Q259 26 288 52Q317 78 317 112Q317 145 289 170Q261 195 201 230Q150 260 118 283Q87 306 65 340Q43 373 43 417Q43 482 95 530Q147 578 230 588V703H272V591Q346 591 396 563Q446 535 481 484L379 413Q363 435 318 498Q285 545 276 556Q238 553 216 531Q195 509 195 475Q195 445 213 421Q231 397 257 379Q283 361 328 336Z";
@@ -49,7 +50,7 @@ export function Bill() {
       };
       gsap.timeline({ scrollTrigger: { trigger: ".sum", start: "top top", end: "bottom bottom", scrub: 0.3, invalidateOnRefresh: true, onRefresh: draw } })
         .to(at, { z: 1, ease: "power1.in", duration: 1, onUpdate: draw }, 0.08)
-        .fromTo(".win-head", { opacity: 0 }, { opacity: 1, ease: "none", duration: 0.14 }, 0.96)
+        .fromTo(".plain-say, .site", { opacity: 0 }, { opacity: 1, ease: "none", duration: 0.14 }, 0.96)
         .to({}, { duration: 0.35 });
     });
     return () => mm.revert();
@@ -62,19 +63,18 @@ export function Bill() {
         <p>A clear website shouldn’t depend on having a budget for one. If your group does some good where you live, this is what working with us costs.</p>
       </div>
       <ul className="bill-lines">
-        {lines.map(([what, why]) => (
+        {lines.map(([what, why, cost = "$0"]) => (
           <li className="bill-line" key={what}>
             <h3>{what}</h3>
             <p>{why}</p>
-            <span className="bill-0"><span>$0</span></span>
+            <span className="bill-0"><span>{cost}</span></span>
             <i className="bill-rule" aria-hidden />
           </li>
         ))}
       </ul>
-      <p className="bill-fine">Before we start, we tell you how long we cover hosting, and what running the site could cost you afterward.</p>
       <div className="sum">
         <div className="sum-pin">
-          <svg viewBox="0 -785 1120 900" role="img" aria-label="Total: zero dollars">
+          <svg viewBox="0 -785 1120 900" role="img" aria-label="Our price: zero dollars">
             <g className="sum-zoom"><path d={DOLLAR} transform="translate(0 0) scale(1 -1)" /><g transform="translate(486 0) scale(1 -1)"><path d={ZERO} fillRule="evenodd" /><path d={HOLE} className="sum-hole" /></g></g>
           </svg>
         </div>

@@ -12,5 +12,5 @@ import { Windows } from "@/components/botweb/windows";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Page() {
-  return <><Hero /><Bill /><Windows /><Flyer /><Who /><Day /><About /><Questions /><Request /></>;
+  return <><Hero /><Bill /><Flyer /><Windows /><Who /><Day /><About /><Questions /><Request /></>;
 }

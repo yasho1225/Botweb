@@ -16,7 +16,7 @@ const n = projects.length;
 /** Where each new wall slides in from: across, up like a sheet of paper, or down like a drill. */
 const from: [number, number][] = [[0, 0], [1, 0], [0, 1], [0, -1]];
 /** What shows through each opening before you reach it: a point on the page and how close up, on wide and on tall screens. */
-const aims = [[[0.42, 0.47, 2.1], [0.45, 0.29, 1.7]], [[0.29, 0.42, 1.3], [0.29, 0.46, 1.35]], [[0.5, 0.5, 1], [0.5, 0.5, 1]], [[0.37, 0.6, 3], [0.14, 0.7, 2.6]]];
+const aims = [[[0.42, 0.47, 2.1], [0.45, 0.29, 1.7]], [[0.29, 0.42, 1.3], [0.29, 0.46, 1.35]], [[0.5, 0.5, 1], [0.5, 0.5, 1]], [[0.5, 0.6, 2.2], [0.14, 0.7, 2.6]]];
 const clamp = gsap.utils.clamp(0, 1);
 
 const inside = (poly: Pt[], x: number, y: number) => { let hit = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [a, b] = poly[i], [c, d] = poly[j]; if (b > y !== d > y && x < ((c - a) * (y - b)) / (d - b) + a) hit = !hit; } return hit; };
@@ -84,6 +84,7 @@ export function Windows() {
           const s = scenes[k], o = here ? open : 0, size = s.size * Math.exp(Math.log(s.big / s.size) * o), m = clamp(o * 1.5), drift = 1 - m;
           const x = s.x + (s.X - s.x) * m + px * 12 * drift, y = s.y + (s.Y - s.y) * m + py * 9 * drift;
           views[k].style.clipPath = o > 0.999 ? "none" : `polygon(${shapes[projects[k].shape].map(([a, b]) => `${(x + a * size).toFixed(1)}px ${(y + b * size).toFixed(1)}px`).join(",")})`;
+          if (k !== 3 || upright) names[k].style.opacity = String(1 - clamp(o * 5));
           a.style.transform = coming ? `translate3d(${(from[k][0] * (1 - slide) * W).toFixed(1)}px,${(from[k][1] * (1 - slide) * H).toFixed(1)}px,0)` : "none";
           // The glass keeps the page still for a whole day of sun before it moves on, and the posters never scroll: they slide.
           const d = !here || k === 2 ? 0 : k === 1 ? Math.max(0, (look - 0.55) / 0.45) * 0.5 : look;
@@ -109,7 +110,7 @@ export function Windows() {
         at = (to + 0.45) / n; draw(); caps[to].querySelector("a")!.focus({ preventScroll: true });
       };
       el.addEventListener("keydown", key);
-      return () => { delete el.dataset.live; ro.disconnect(); near.disconnect(); stage.removeEventListener("pointermove", move); el.removeEventListener("keydown", key); [...arts, ...views, ...tall].forEach((x) => { for (const q of ["visibility", "transform", "clip-path", "left", "top", "width", "height"]) x.style.removeProperty(q); }); };
+      return () => { delete el.dataset.live; ro.disconnect(); near.disconnect(); stage.removeEventListener("pointermove", move); el.removeEventListener("keydown", key); [...arts, ...views, ...tall, ...names].forEach((x) => { for (const q of ["visibility", "opacity", "transform", "clip-path", "left", "top", "width", "height"]) x.style.removeProperty(q); }); };
     });
     return () => mm.revert();
   }, { scope: root });
@@ -117,8 +118,8 @@ export function Windows() {
   return (
     <section ref={root} id="work" className="win" aria-labelledby="work-title" data-tone="dark-on-light">
       <div className="win-head">
-        <h2 id="work-title">Four sites we made up to show you what we can do.</h2>
-        <p>None of these organizations exist. They’re concept projects, not clients, but every one is a working website you can open and use.</p>
+        <h2 id="work-title">Four invented groups. Four working websites.</h2>
+        <p>And if your group is anything but ordinary, we like that too. These are concept projects, not clients. Every one is a real site you can open and use.</p>
       </div>
       <div className="win-track" style={{ "--n": n } as React.CSSProperties}>
         <div className="win-stage">

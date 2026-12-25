@@ -53,7 +53,7 @@ export function Hero() {
     if (!still) {
       gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.4, onUpdate: run.wake } })
         .to(s, { flood: 1, duration: 0.8, ease: "power1.in" }, 0.06)
-        .to(pane, { autoAlpha: 0, duration: 0.22 }, 0.3)
+        .to(pane, { autoAlpha: 0, duration: 0.2 }, 0.42)
         .to({}, { duration: 0.12 }, 0.88);
     }
     return () => { gone = true; run.stop(); wall.destroy(); };

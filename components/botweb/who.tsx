@@ -43,7 +43,7 @@ export function Who() {
         </div>
         <div>
           <h3>Good to know</h3>
-          <p>We’re students, so we take a limited number of projects each semester and can’t say yes to everyone. A business that sells for profit should hire someone. If you’re somewhere in between, ask us. Asking is free too.</p>
+          <p>We’re students, so we take a limited number of projects each semester and can’t say yes to everyone. A business that sells for profit should hire someone. If you’re somewhere in between, ask us.</p>
         </div>
       </div>
     </section>
