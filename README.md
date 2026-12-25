@@ -32,7 +32,7 @@ Optionally set **`NEXT_PUBLIC_SITE_URL`** to the site's public address, includin
 
 ## Images and licenses
 
-The beans, the glass and the Afterlight rooms are original Blender renders. `public/work` holds captures of the concept sites for the home page: retake them if a site's opening changes. Fonts are open source and the ice core data is cited on the `/credits` page. Add anything new there.
+The beans, the glass and the Afterlight rooms are original Blender renders. `public/work` holds captures of the concept sites for the home page, and `public/hill` and `public/og.jpg` captures of the home page itself: retake them if those openings change. Fonts are open source and the ice core data is cited on the `/credits` page. Add anything new there.
 
 ## Deploy
 

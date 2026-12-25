@@ -3,24 +3,24 @@ import Link from "next/link";
 
 export const metadata: Metadata = { title: "Credits and licenses", description: "Who made the data, typefaces and code that BotWeb builds on, with links to every source and license.", alternates: { canonical: "/credits" } };
 
-const fonts = ["Rakkas", "Atkinson Hyperlegible Next", "Modak", "Rethink Sans", "Antic Didone", "Figtree", "Dela Gothic One", "Familjen Grotesk", "Sofia Sans Extra Condensed", "Newsreader", "Grenze Gotisch", "Hanken Grotesk"];
+const fonts = ["Bowlby One", "Atkinson Hyperlegible Next", "Modak", "Rethink Sans", "Antic Didone", "Figtree", "Dela Gothic One", "Familjen Grotesk", "Sofia Sans Extra Condensed", "Newsreader", "Grenze Gotisch", "Hanken Grotesk"];
 
 const code = [
   ["Next.js", "MIT", "https://github.com/vercel/next.js"],
   ["React", "MIT", "https://github.com/facebook/react"],
   ["Lenis", "MIT", "https://github.com/darkroomengineering/lenis"],
-  ["React Bits (Scroll Reveal and Magnet, adapted)", "MIT + Commons Clause", "https://reactbits.dev"],
+  ["three.js", "MIT", "https://github.com/mrdoob/three.js"],
   ["GSAP", "GSAP standard license", "https://gsap.com/standard-license"],
 ] as const;
 
 export default function Credits() {
   return (
-    <div className="doc" data-tone="dark-on-light">
+    <div className="doc" data-tone="light-solid">
       <h1>Borrowed, with thanks.</h1>
       <div className="doc-body">
         <p>Everything here is either made by us, in the public domain, or used under a license that allows it.</p>
         <h2>Images</h2>
-        <p>There are no stock photographs on this site. The beans in Pocketful, the glass in Morrow &amp; Fen and every room in Afterlight were modeled and rendered by us in Blender. The sunlight, posters, vines and ice are drawn by your browser as you look at them.</p>
+        <p>There are no stock photographs on this site. The beans in Pocketful, the glass in Morrow &amp; Fen and every room in Afterlight were modeled and rendered by us in Blender. The hill, the barley, the sign, the posters and the ice are drawn by your browser as you look at them.</p>
         <h2>Data</h2>
         <p>The Long Cold uses real measurements of Antarctic ice, compiled by B. Bereiter and others in <a href="https://doi.org/10.1002/2014GL061957" rel="noopener">Geophysical Research Letters, 2015</a>, and the 2025 average from <a href="https://gml.noaa.gov/ccgg/trends/" rel="noopener">NOAA’s Global Monitoring Laboratory</a>. Neither is connected with BotWeb.</p>
         <h2>Typefaces</h2>

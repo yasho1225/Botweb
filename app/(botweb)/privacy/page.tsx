@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Privacy", description: "What BotWeb 
 
 export default function Privacy() {
   return (
-    <div className="doc" data-tone="dark-on-light">
+    <div className="doc" data-tone="light-solid">
       <h1>What we know about you.</h1>
       <div className="doc-body">
         <p>What you type into the contact form, the basic technical data any website receives, and anonymous visit counts. This site has no advertising and no cookies.</p>

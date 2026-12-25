@@ -1,17 +1,18 @@
 # Design direction
 
-## BotWeb: daylight
+## BotWeb: the sign on the hill
 
-"Good causes, in good light." Sunlight falls on a painted wall and spells out what BotWeb does. The page then follows the day, from a green morning wall to a wine-colored evening one, and the last wall writes your group's name in light as you type it.
+"A free website for" and then your group's name, standing on a barley hill in letters as tall as a house. Type the name and it goes up. The page is one place and one day: the front of the sign in the morning, the timber behind it at dusk, the letters lit at night above the request form.
 
-Two other directions were worked through first. **Paper theater:** cut-paper scenes that slide apart on scroll. Charming, but close to children's publishing and it needed a new illustration for every idea. **The noticeboard:** loud posters pasted over each other. Strong type, but it was the flyer look again, and it shouted over the organizations it was meant to serve. Daylight won because one idea carries everything (the wall, the shadows, the sundial, the openings in the wall) and because it says something true: good work deserves to be seen.
+It replaced "Daylight" (commit `4dcc4a1`), which had one idea per section and was judged too busy. The rule now is one idea for the whole page. A type-only version, "Fill in the blank", was dropped after review because it was words on a color, not a place.
 
-- **Color:** morning olive `#48562c`, butter `#ffdf9a`, bean green, rose `#efb4a2`, noon marigold `#f4a259`, berry `#8c1a35`, evening wine `#5b1430`. Text is ink `#2c0f1f` or cream. Flat color only. Light is the one thing allowed a soft edge.
-- **Type:** Rakkas for anything said out loud, Atkinson Hyperlegible Next for anything read.
-- **Sections:** each has its own composition. A wall of light, a bill, a flyer that fills in a website, four walls with openings you walk up to, shadows of the things people do, a sundial, a statement with the sun crossing it, a list, a wall you write on. No cards.
+- **Color:** morning sky, barley gold `#eda92f`, sign red `#c02a12`, cream `#fff3dc` for the letters and anything you can write in, night `#0b1130`. Solid color between the scenes.
+- **Type:** Bowlby One for the sign and anything said out loud, Atkinson Hyperlegible Next for anything read.
+- **Order:** the sign, how it works, four concept sites at full size, straight answers, the request. No cards, no accordions, no menu to open.
 - **Voice:** plain, short, a little dry. Say what is free and what we need. Never invent clients, numbers, names or testimonials.
+- **Motion:** letters swing up, the camera walks round, the day passes. Nothing else.
 
-The wall is a WebGL shader in `components/botweb/wall.ts`. It draws text and shapes as light, with a sun that follows the pointer. Without WebGL the same words are ordinary text on a flat wall.
+The scene is three.js in `components/botweb/sign`: `layout.ts` breaks a name into rows, `land.ts` is the hill and barley, `sky.ts` the sky, `scene.ts` the letters, timber, light and camera, `stage.tsx` ties it to the page. It rests when covered or in a background tab, and drops resolution, then stalks, on slow machines. Names the typeface can't spell are painted on one board. Without WebGL, `public/hill` holds a still picture. The letter outlines come from `scripts/make-sign-font.py`.
 
 ## The concepts
 

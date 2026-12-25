@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
-import { About } from "@/components/botweb/about";
-import { Bill } from "@/components/botweb/bill";
-import { Day } from "@/components/botweb/day";
-import { Flyer } from "@/components/botweb/flyer";
-import { Hero } from "@/components/botweb/hero";
+import { Open } from "@/components/botweb/open";
 import { Questions } from "@/components/botweb/questions";
 import { Request } from "@/components/botweb/request";
-import { Who } from "@/components/botweb/who";
-import { Windows } from "@/components/botweb/windows";
+import { NameProvider } from "@/components/botweb/sign/name";
+import { Stage } from "@/components/botweb/sign/stage";
+import { Work } from "@/components/botweb/work";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Page() {
-  return <><Hero /><Bill /><Flyer /><Windows /><Who /><Day /><About /><Questions /><Request /></>;
+  return <NameProvider><Stage /><Open /><Work /><Questions /><Request /></NameProvider>;
 }
