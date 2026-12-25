@@ -30,9 +30,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <main id="main" tabIndex={-1}>{children}</main>
         <footer className="colophon">
           <p className="colophon-name" aria-hidden>Afterlight</p>
-          <p>Afterlight is not a real museum. It is a concept project by <a target="_top" href="/work/afterlight">BotWeb</a>, a student group that builds websites for nonprofits and clubs. The artists, works and opening hours are fictional, and every image was made for this site.</p>
+          <p>Afterlight is not a real museum. It is a concept project by <a target="_top" href="/#work">BotWeb</a>, a student group that builds websites for nonprofits and clubs. The artists, works and opening hours are fictional, and every image was made for this site.</p>
         </footer>
-        <ReturnTab slug="afterlight" />
+        <ReturnTab />
         <Analytics />
       </body>
     </html>

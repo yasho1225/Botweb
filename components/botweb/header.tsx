@@ -6,57 +6,39 @@ import { useEffect, useRef, useState } from "react";
 import { useScrollingDown } from "@/components/shared/use-media";
 
 const links = [
-  { label: "Why we do it", href: "/#mission" },
-  { label: "How it works", href: "/#process" },
-  { label: "What we make", href: "/#work" },
-  { label: "Questions", href: "/#questions" },
-  { label: "Start a project", href: "/#contact" },
+  { label: "What it costs", href: "/#cost" },
+  { label: "Work", href: "/#work" },
+  { label: "Who we help", href: "/#who" },
+  { label: "How it works", href: "/#how" },
+  { label: "About", href: "/#about" },
 ];
 
 export function Header() {
+  const path = usePathname(), away = useScrollingDown();
+  const bar = useRef<HTMLElement>(null), dialog = useRef<HTMLDialogElement>(null), picked = useRef<string | null>(null);
   const [open, setOpen] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const away = useScrollingDown();
-  const path = usePathname();
-  // The section someone picked. Focus goes there too, so the next Tab carries on from what they are looking at.
-  const picked = useRef<string | null>(null);
-  const land = () => {
-    const el = picked.current && document.getElementById(picked.current);
-    if (!el) return;
-    picked.current = null;
-    el.tabIndex = -1;
-    el.focus({ preventScroll: true });
-  };
-  const pick = (href: string) => { picked.current = href.split("#")[1]; };
-  useEffect(land, [path]);
 
+  // The words take their color from whichever wall they are standing in front of.
   useEffect(() => {
-    const d = dialog.current;
-    if (!d) return;
-    if (open && !d.open) d.showModal();
-    if (!open && d.open) d.close();
-  }, [open]);
+    const els = [...document.querySelectorAll<HTMLElement>("[data-tone]")];
+    const look = () => { const y = 36; const s = els.find((e) => { const b = e.getBoundingClientRect(); return b.top <= y && b.bottom > y; }); if (bar.current && s) bar.current.dataset.on = s.dataset.tone; };
+    look(); window.addEventListener("scroll", look, { passive: true }); window.addEventListener("resize", look);
+    return () => { window.removeEventListener("scroll", look); window.removeEventListener("resize", look); };
+  }, [path]);
+  useEffect(() => { const d = dialog.current!; if (open && !d.open) d.showModal(); if (!open && d.open) d.close(); }, [open]);
+  const land = () => { const el = picked.current ? document.getElementById(picked.current) : null; picked.current = null; if (el) { el.tabIndex = -1; el.focus({ preventScroll: true }); } };
 
   return (
     <>
-      <header className="top" data-away={away || undefined}>
-        <Link href="/" className="wordmark" aria-label="BotWeb home">botweb</Link>
-        <div className="top-actions">
-          <Link href="/#contact" className="btn btn-small" onClick={() => { pick("/#contact"); land(); }}>Start a project</Link>
-          <button type="button" className="menu-btn" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>Menu</button>
-        </div>
+      <header ref={bar} className="top" data-away={away || undefined} data-on="light-on-dark">
+        <Link href="/" className="mark" aria-label="BotWeb home">BotWeb</Link>
+        <nav aria-label="Main">{links.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}</nav>
+        <Link href="/#request" className="top-do">Request a website</Link>
+        <button type="button" className="top-menu" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>Menu</button>
       </header>
       <dialog ref={dialog} className="menu" aria-label="Menu" onClose={() => { setOpen(false); land(); }} data-lenis-prevent>
-        <button type="button" className="menu-btn menu-close" onClick={() => setOpen(false)}>Close</button>
-        <nav aria-label="Main">
-          <ul>
-            {links.map((l, i) => (
-              <li key={l.href} style={{ "--i": i } as React.CSSProperties}>
-                <Link href={l.href} onClick={() => { pick(l.href); setOpen(false); }}>{l.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <button type="button" onClick={() => setOpen(false)}>Close</button>
+        <nav aria-label="Menu">{[...links, { label: "Questions", href: "/#questions" }, { label: "Request a website", href: "/#request" }].map((l) => <Link key={l.href} href={l.href} onClick={() => { picked.current = l.href.split("#")[1]; setOpen(false); }}>{l.label}</Link>)}</nav>
       </dialog>
     </>
   );

@@ -1,35 +1,34 @@
 # Design direction
 
-## BotWeb: the photocopied flyer, grown up
+## BotWeb: daylight
 
-Student clubs and small nonprofits already have a design tradition: the flyer on the noticeboard with tear-off tabs. BotWeb is that, taken seriously.
+"Good causes, in good light." Sunlight falls on a painted wall and spells out what BotWeb does. The page then follows the day, from a green morning wall to a wine-colored evening one, and the last wall writes your group's name in light as you type it.
 
-- **Color:** four papers only. Blue `#74c0ff` and gold `#ffc629`, with bond `#f3f4f6` and true black. In order: the dark room, blue, gold, black, gold, blue, black. The concept sites keep their own colors. No gradients, blur or glow outside the dark room.
-- **Type:** Dela Gothic One for headlines, Atkinson Hyperlegible Next for everything else.
-- **Shape:** paper has square corners.
-- **Opening:** the slogan is "Good causes. Loud websites.", and one short scroll acts it out. A microphone stands in front of a dark room with one light per person. Lights answer the pointer. Scroll, and they leave their seats, gather into a real website on the big screen, and the screen lights up the crowd. The lights are drawn in `components/botweb/crowd-lights.ts`; the microphone and audience are our own Blender renders. The website is our own example, Elm Street Pantry: if its opening changes, retake `on-screen` under a new file name, with "This Saturday" in place of the date. With reduced motion the room stays still, and without scripts it is a picture. Effects from React Bits live in `components/react-bits`. Tear-off tabs carry the email copy strip and the "Back to BotWeb" tab.
-- **Voice:** plain, warm and confident. Groups we work with are partners with a story, never charity cases. Say what BotWeb does first. Mention cost once, as a fact. Never lead with "free" and never plead. Never invent clients, results or numbers.
-- **Order:** the slogan, why it matters to a nonprofit, how we build a site in four steps, example websites, questions, then "Tell us your story". Do not advertise AI chatbots.
+Two other directions were worked through first. **Paper theater:** cut-paper scenes that slide apart on scroll. Charming, but close to children's publishing and it needed a new illustration for every idea. **The noticeboard:** loud posters pasted over each other. Strong type, but it was the flyer look again, and it shouted over the organizations it was meant to serve. Daylight won because one idea carries everything (the wall, the shadows, the sundial, the openings in the wall) and because it says something true: good work deserves to be seen.
 
-## The four concepts
+- **Color:** morning olive `#48562c`, butter `#ffdf9a`, bean green, rose `#efb4a2`, noon marigold `#f4a259`, berry `#8c1a35`, evening wine `#5b1430`. Text is ink `#2c0f1f` or cream. Flat color only. Light is the one thing allowed a soft edge.
+- **Type:** Rakkas for anything said out loud, Atkinson Hyperlegible Next for anything read.
+- **Sections:** each has its own composition. A wall of light, a bill, a window that changes shape, shadows of the things people do, a sundial, a statement, a list, a wall you write on. No cards.
+- **Voice:** plain, short, a little dry. Say what is free and what we need. Never invent clients, numbers, names or testimonials.
 
-Each must look like a different studio made it. They share no typeface, navigation or motion.
+The wall is a WebGL shader in `components/botweb/wall.ts`. It draws text and shapes as light, with a sun that follows the pointer. Without WebGL the same words are ordinary text on a flat wall.
 
-| | Palette | Type | Navigation | Motion |
+## The concepts
+
+Each must look like a different studio made it. They share no typeface, palette, navigation or motion.
+
+| | Color | Type | Idea | Motion |
 | --- | --- | --- | --- | --- |
-| Afterlight | Black and white only | Grenze Gotisch, Hanken Grotesk | One label in each corner, a floor plan | Slow, lamp-lit, images burn |
-| Form / Field | Dry sky above the line, red earth below it, peat | Ysabeau | A line along the ground | Steady, sideways, drawn |
-| Wild Signal | Deep blue, frog orange, leaf green | Caprasimo, Albert Sans | A radio dial | Swelling, liquid, with sound |
-| Outpace | Asphalt, road paint, first-light orange | Anybody, Archivo | A plain top bar | Scroll runs you down the road; your pace changes the place |
+| Pocketful | Lilac, mustard, maroon, then the color of each bean | Modak, Rethink Sans | Letters full of beans | Beans tumble and can be flicked, a vine grows as you read |
+| Morrow & Fen | Pale plaster, oxblood, and light through glass | Antic Didone, Figtree | One table over one day | Scroll moves the sun across 24 renders |
+| Ditto Ditto | Two inks you choose | Dela Gothic One, Familjen Grotesk | The whole site prints from two plates | An endless wall of posters you drag, plates that pull apart |
+| The Long Cold | Snow to deep ice | Sofia Sans Extra Condensed, Newsreader | Scrolling is drilling | A core and a curve drawn from real measurements |
 
-All four are labeled as fictional on every page.
-
-Elm Street Pantry (`/examples/elm-street-pantry`) is the everyday counterpart: one lamp, one grocery bag and its shadow, a table full of people. The visitor moves the lamp. Below it, a field of grain draws the visit time, the foods and the clock. Deep green, rice cream and yolk, Young Serif and Figtree, big targets, two languages. It says at the top that no pantry exists and points to 211.
+Afterlight (Grenze Gotisch, Hanken Grotesk, black and white, one lamp) stays from the previous site. All are labeled as fictional on every page.
 
 ## Motion rules
 
-- Motion explains something or responds to someone. If it does neither, remove it.
+- Motion explains something or answers someone. If it does neither, remove it.
 - Interface feedback stays under 300 ms and eases out. Scenes follow scroll, so the visitor holds the speed.
-- Animate transform, opacity and clip-path.
-- Anything that moves by itself can be stopped.
-- `prefers-reduced-motion` gets a designed still version, not a broken one.
+- Every page has to look finished with motion off. `prefers-reduced-motion` gets a designed still version.
+- Nothing takes over the scroll wheel.

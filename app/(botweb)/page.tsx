@@ -1,21 +1,15 @@
-import { Contact } from "@/components/botweb/contact";
+import type { Metadata } from "next";
+import { About } from "@/components/botweb/about";
+import { Bill } from "@/components/botweb/bill";
+import { Day } from "@/components/botweb/day";
 import { Hero } from "@/components/botweb/hero";
-import { Mission } from "@/components/botweb/mission";
-import { Process } from "@/components/botweb/process";
 import { Questions } from "@/components/botweb/questions";
-import { Work } from "@/components/botweb/work";
+import { Request } from "@/components/botweb/request";
+import { Who } from "@/components/botweb/who";
+import { Windows } from "@/components/botweb/windows";
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-export default function Home() {
-  return (
-    <>
-      <Hero />
-      <Mission />
-      <Process />
-      <Work />
-      <Questions />
-      <Contact />
-    </>
-  );
+export default function Page() {
+  return <><Hero /><Bill /><Windows /><Who /><Day /><About /><Questions /><Request /></>;
 }

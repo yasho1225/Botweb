@@ -17,7 +17,7 @@ export function Corners() {
         <Link href="/afterlight/visit" className="c-br" aria-current={here("/afterlight/visit")}>Plan a night</Link>
       </nav>
       {/* A plain link: BotWeb is a separate document with its own styles. */}
-      <a target="_top" href="/work/afterlight" className="c-bl">Concept by BotWeb</a>
+      <a target="_top" href="/#work" className="c-bl">Concept by BotWeb</a>
     </header>
   );
 }

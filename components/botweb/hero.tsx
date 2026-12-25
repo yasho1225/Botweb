@@ -3,87 +3,74 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Image from "next/image";
 import { useRef } from "react";
 import { Magnet } from "@/components/react-bits/magnet";
-import { crowdLights } from "./crowd-lights";
+import { createWall, paintText, rgb } from "./wall";
+import { runWall } from "./run-wall";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const SCREEN = "The example website for Elm Street Pantry on a big screen, in front of a full room. A bag of groceries stands under a lamp, and it says: One bag. A whole table.";
+/** A pane of sunlight shaped like a browser window, sheared the way low sun lands on a wall. */
+function paintPane(x: CanvasRenderingContext2D, b: DOMRect, box: DOMRect) {
+  const l = b.left - box.left, t = b.top - box.top, w = b.width, h = b.height, k = Math.min(0.055, 26 / w);
+  x.save(); x.translate(l, t); x.transform(1, k, -0.05, 1, h * 0.025, -w * k * 0.5);
+  const bar = Math.min(46, Math.max(34, w * 0.07));
+  x.fillRect(0, 0, w, bar - 5); x.fillRect(0, bar, w, h - bar);
+  x.fillStyle = "#000";
+  for (let i = 0; i < 3; i++) { x.beginPath(); x.arc(22 + i * 19, (bar - 5) / 2, 5, 0, 7); x.fill(); }
+  x.fillRect(92, (bar - 5) / 2 - 5, Math.min(w * 0.34, 190), 10);
+  x.restore();
+}
 
-/** A microphone in front of a waiting room. Scroll, and the lights in the crowd gather into a website on the big screen. */
+/** Sunlight comes through a window and spells the message on the wall. Scroll, and the wall fills with sun. */
 export function Hero() {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(() => {
-    const el = root.current!;
-    const get = <T extends Element>(s: string) => el.querySelector<T>(s)!;
-    const pin = get<HTMLElement>(".show-pin"), pictures = [...el.querySelectorAll<HTMLImageElement>(".show-screen img")];
-    const mm = gsap.matchMedia();
-
-    mm.add({ motion: "(prefers-reduced-motion: no-preference)", still: "(prefers-reduced-motion: reduce)" }, (context) => {
-      // Browsers that can't tell CSS that scripts run keep the still version too.
-      if (!context.conditions!.motion || getComputedStyle(pin).position !== "sticky") {
-        const room = crowdLights(get("canvas"), get(".show-screen"), pictures, true);
-        return () => room.stop();
-      }
-
-      const mic = get<HTMLElement>(".show-mic img"), card = get<HTMLElement>(".show-card"), button = get<HTMLElement>(".show-card .btn");
-      const room = crowdLights(get("canvas"), get(".show-screen"), pictures, false);
-      const tilt = gsap.quickTo(mic, "rotation", { duration: 0.7, ease: "power3.out" });
-      const speak = () => { const b = mic.getBoundingClientRect(), p = pin.getBoundingClientRect(); room.ripple(b.left - p.left + b.width * 0.25, b.top - p.top + b.height * 0.2); };
-
-      const move = (e: PointerEvent) => { if (e.pointerType !== "mouse") return; const b = pin.getBoundingClientRect(); room.point(e.clientX - b.left, e.clientY - b.top); tilt(gsap.utils.clamp(-3, 3, ((e.clientX - b.left) / b.width - 0.5) * 6)); };
-      const press = (e: PointerEvent) => { const b = pin.getBoundingClientRect(); room.ripple(e.clientX - b.left, e.clientY - b.top); };
-      const leave = () => { room.leave(); tilt(0); };
-      // The button leaves as the lights start to move, so tabbing back to it brings the first screen back.
-      const back = () => { if (window.scrollY > innerHeight * 0.05) window.scrollTo({ top: 0, behavior: "instant" }); };
-      pin.addEventListener("pointermove", move, { passive: true });
-      pin.addEventListener("pointerdown", press, { passive: true });
-      pin.addEventListener("pointerleave", leave);
-      button.addEventListener("pointerenter", speak);
-      button.addEventListener("focus", speak);
-      card.addEventListener("focusin", back);
-
-      const gather = { p: 0 };
-      gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.3 } })
-        .to(".show-copy", { yPercent: -14, opacity: 0, duration: 0.17, ease: "power1.in" }, 0.02)
-        .set(card, { pointerEvents: "none" }, 0.17)
-        .to(".show-mic", { xPercent: 45, yPercent: 160, duration: 0.42, ease: "power2.in" }, 0.02)
-        .to(gather, { p: 1, duration: 0.68, onUpdate: () => room.gather(gather.p) }, 0.06)
-        .fromTo(".show-crowd", { yPercent: 100, visibility: "visible" }, { yPercent: 0, duration: 0.34, ease: "power2.out" }, 0.3)
-        .fromTo(".show-screen", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1 }, 0.66)
-        // The finished screen lights the faces in front of it.
-        .fromTo(".show-crowd img", { opacity: 0.45 }, { opacity: 1, duration: 0.18, ease: "power1.out" }, 0.66)
-        .to({}, { duration: 0.14 }, 0.86);
-
-      return () => {
-        room.stop();
-        pin.removeEventListener("pointermove", move);
-        pin.removeEventListener("pointerdown", press);
-        pin.removeEventListener("pointerleave", leave);
-        button.removeEventListener("pointerenter", speak);
-        button.removeEventListener("focus", speak);
-        card.removeEventListener("focusin", back);
-      };
+    const el = root.current!, pin = el.querySelector<HTMLElement>(".hero-pin")!, canvas = el.querySelector("canvas")!;
+    const title = el.querySelector<HTMLElement>("h1")!, pane = el.querySelector<HTMLElement>(".pane")!;
+    const wall = createWall(canvas, { shade: rgb("#48562c"), lit: rgb("#ffdf9a"), rim: rgb("#f08a3c") });
+    if (!wall) { el.dataset.wall = "off"; return; }
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const s = wall.state;
+    const paint = () => {
+      const box = pin.getBoundingClientRect(), b = pane.getBoundingClientRect();
+      wall.origin.x = (b.left + b.width / 2 - box.left) / box.width; wall.origin.y = (b.top + b.height / 2 - box.top) / box.height;
+      wall.paint((x) => { paintText(x, title, box); x.fillStyle = "#fff"; paintPane(x, b, box); });
+    };
+    const run = runWall(pin, wall, paint, still);
+    let gone = false;
+    document.fonts.load(`100px ${getComputedStyle(title).fontFamily}`).catch(() => {}).then(() => {
+      if (gone) return;
+      run.start();
+      el.dataset.wall = "on";
+      if (still) return;
+      // Sunrise: the light arrives low and soft, slides across the wall and comes into focus.
+      gsap.fromTo(s, { slant: 1.5, slide: 0.42, focus: 0.05, power: 0, leaf: 0 }, { slant: 0, slide: 0, focus: 0, power: 1, duration: 1.7, ease: "expo.out" });
+      gsap.to(s, { leaf: 1, duration: 2.2, delay: 0.5, ease: "sine.inOut" });
+      gsap.fromTo(".pane > *", { opacity: 0 }, { opacity: 1, duration: 0.7, stagger: 0.09, delay: 0.75, ease: "none" });
     });
-    return () => mm.revert();
+    if (!still) {
+      gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.4, onUpdate: run.wake } })
+        .to(s, { flood: 1, duration: 0.8, ease: "power1.in" }, 0.06)
+        .to(pane, { autoAlpha: 0, duration: 0.22 }, 0.3)
+        .to({}, { duration: 0.12 }, 0.88);
+    }
+    return () => { gone = true; run.stop(); wall.destroy(); };
   }, { scope: root });
 
   return (
-    <section ref={root} className="show" aria-labelledby="hero-title">
-      <div className="show-pin">
+    <section ref={root} className="hero" aria-labelledby="hero-title" data-tone="light-on-dark">
+      <div className="hero-pin">
         <canvas aria-hidden />
-        <div className="show-screen"><Image src="/botweb/on-screen-4.webp" alt={SCREEN} width={2048} height={1280} sizes="75vw" className="wide" /><Image src="/botweb/on-screen-tall-4.webp" alt={SCREEN} width={1080} height={1684} sizes="88vw" className="tall" /></div>
-        <div className="show-crowd" aria-hidden><Image src="/botweb/audience.webp" alt="" width={2400} height={303} sizes="(max-width: 800px) 330vw, 100vw" /></div>
-        <div className="show-mic" aria-hidden><Image src="/botweb/microphone.webp" alt="" width={1279} height={1841} sizes="(max-width: 800px) 80vw, 46vw" priority /></div>
-        <div className="show-copy">
-          <h1 id="hero-title">Good causes. <span>Loud websites.</span></h1>
-          <div className="show-card">
-            <p>We’re student volunteers who build websites for nonprofits, school clubs and community groups.</p>
-            <Magnet><a href="#contact" className="btn">Start a project</a></Magnet>
-          </div>
+        <h1 id="hero-title"><span><b data-line>Good</b> <b data-line>causes,</b></span> <span><b data-line>in good</b> <b data-line>light.</b></span></h1>
+        <div className="pane">
+          <p className="pane-lead">Free websites for nonprofits, clubs and community groups.</p>
+          <p>We’re student volunteers. We design it with you, build it, launch it and hand you the keys.</p>
+          <p className="pane-do">
+            <Magnet><a href="#request" className="btn">Request a website</a></Magnet>
+            <a href="#work" className="line">See four sites we made</a>
+          </p>
         </div>
       </div>
     </section>

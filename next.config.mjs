@@ -21,9 +21,13 @@ const nextConfig = {
   // The sites have separate root layouts, so no single one could hold a 404 page.
   experimental: { globalNotFound: true },
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 82] },
+  // Concepts that were retired in the December 2026 rebuild now lead to the current ones.
+  async redirects() {
+    const work = "/#work";
+    return ["/form-field/:path*", "/wild-signal/:path*", "/outpace/:path*", "/examples/:path*", "/work/:slug(form-field|wild-signal|outpace|afterlight)"].map((source) => ({ source, destination: work, permanent: false }));
+  },
   async headers() {
     const security = [
-      // SAMEORIGIN, not DENY: case studies embed the showcase sites live.
       { key: "X-Frame-Options", value: "SAMEORIGIN" },
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
