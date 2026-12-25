@@ -16,11 +16,9 @@ export function fitLines(name: string, width: (line: string) => number, box: { w
 }
 
 let pen: CanvasRenderingContext2D | null = null;
-/** Width of text at 100px in the font an element uses. */
-export function ruler(el: Element, tracking = 0) {
+/** Width of text at 100px. The family is the name of a CSS variable on the root element. */
+export function ruler(weight: number, family: string, tracking = 0) {
   pen ??= document.createElement("canvas").getContext("2d")!;
-  const s = getComputedStyle(el);
-  const font = `${s.fontWeight} 100px ${s.fontFamily}`;
+  const font = `${weight} 100px ${getComputedStyle(document.documentElement).getPropertyValue(family)}`;
   return (t: string) => { pen!.font = font; return pen!.measureText(t).width + tracking * 100 * t.length; };
 }
-export const penFor = (el: Element) => { ruler(el)(""); return pen!; };

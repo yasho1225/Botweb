@@ -6,7 +6,7 @@ import { fitLines, ruler } from "./fit";
 import { useBox, type WorldProps } from "./use-box";
 import s from "./worlds.module.css";
 
-const RATIO = 2400 / 1560;
+export const RATIO = 2400 / 1560;
 
 /** A town on a lake. As its lights go out, a few streets at a time, the stars that were always there come out. */
 export function Night({ name, live, run = 0, reduced, level }: WorldProps & { /** 1 is every light on. Left out, the scene dims itself. */ level?: number }) {
@@ -14,11 +14,11 @@ export function Night({ name, live, run = 0, reduced, level }: WorldProps & { /*
   const own = useRef({ v: 1 });
   const iw = Math.max(box.w, box.h * RATIO), ih = iw / RATIO, y = (box.h - ih) * 0.8;
   const fit = useMemo(() => {
-    if (!box.w || !ref.current) return null;
+    if (!box.w) return null;
     const top = Math.max(76, box.h * 0.1);
     const size = { w: box.w * 0.88, h: y + ih * 0.475 - top };
-    return { top, h: size.h, ...fitLines(name, ruler(ref.current.querySelector(`.${s.lamp}`)!, -0.035), size, 0.92, box.w * (box.w < 700 ? 0.42 : 0.29)) };
-  }, [name, box, ih, y, ref]);
+    return { top, h: size.h, ...fitLines(name, ruler(200, "--f-tall", -0.035), size, 0.92, box.w * (box.w < 700 ? 0.42 : 0.29)) };
+  }, [name, box, ih, y]);
 
   useEffect(() => {
     const el = ref.current;

@@ -1,24 +1,8 @@
-/** The four concept sites, in the order the opening shows them. */
+/** The five example sites, in the order the home page opens them. */
 export const sites = [
-  {
-    slug: "dimmer", name: "Dimmer", kind: "Dark sky group",
-    line: "A town learns to turn its lights down. The page starts at dusk and ends under the Milky Way.",
-    alt: "A lakeside town at dusk. Its lights go out and the Milky Way appears.",
-  },
-  {
-    slug: "backlot", name: "Backlot", kind: "Community garden",
-    line: "A garden behind a laundromat. Find a free bed, see what’s ready to pick, take some home.",
-    alt: "Two people in a community garden, with the name painted on the brick wall behind them.",
-  },
-  {
-    slug: "long-tail", name: "Long Tail", kind: "Kite club",
-    line: "Sundays on the hill. Check the wind, build a kite, and fly the one on the screen while you wait.",
-    alt: "A red kite over a grassy hill, its tail spelling the name.",
-  },
-  {
-    slug: "basement", name: "Basement", kind: "Free practice room",
-    line: "A room under the library with a drum kit and no neighbors. Book an hour and make some noise.",
-    alt: "A dim practice room with guitars and drums, lit through the letters of the name.",
-  },
+  { slug: "wild-signal", name: "Wild Signal", href: "/wild-signal", how: true, kind: "Wildlife group", line: "Turn the dial, hear the animals, and find out what we’re drowning out.", alt: "A humpback whale just under the surface of deep blue water." },
+  { slug: "pantry", name: "Elm Street Pantry", href: "/examples/elm-street-pantry", how: false, kind: "Food pantry", line: "Opening hours, a visit planner and what the shelves need, in English and Spanish.", alt: "Grains of rice laid in circles and spirals on dark green, with the headline written in them." },
+  { slug: "afterlight", name: "Afterlight", href: "/afterlight", how: true, kind: "Night museum", line: "The lights are off when you arrive. Your cursor carries the lamp.", alt: "A visitor in a long coat in front of a glowing sphere made of threads." },
+  { slug: "outpace", name: "Outpace", href: "/outpace", how: true, kind: "Running brand", line: "The headline is painted on the road, and scrolling runs you over it.", alt: "Someone running down a wet road at first light." },
+  { slug: "form-field", name: "Form / Field", href: "/form-field", how: true, kind: "Architecture studio", line: "One long drawing you walk along sideways, with the earth cut open below.", alt: "A long, low earth house in tall grass." },
 ] as const;
-export type Site = (typeof sites)[number];

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import s from "@/components/home/case.module.css";
 import { Shell } from "@/components/home/shell";
 
 export const metadata: Metadata = { title: "Page not found | BotWeb" };
@@ -8,10 +9,10 @@ export const metadata: Metadata = { title: "Page not found | BotWeb" };
 export default function NotFound() {
   return (
     <Shell>
-      <section className="sheet-pad paper-blue lost">
-        <h1 className="big">This page isn’t here.</h1>
-        <p className="lede">It may have moved, or the link may have a typo.</p>
-        <Link className="btn" href="/">Back to BotWeb</Link>
+      <section className={s.lost} data-tone="light">
+        <h1>Lights are off</h1>
+        <p>There’s no page at this address. It may have moved, or the link has a typo.</p>
+        <Link href="/">Back to BotWeb</Link>
       </section>
     </Shell>
   );

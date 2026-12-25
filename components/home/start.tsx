@@ -6,6 +6,7 @@ import { useReduced } from "@/components/shared/use-media";
 import { Night } from "@/components/worlds/night";
 import { ORG_TYPE_OPTIONS, PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
 import { formspreeUrl, sendRequest } from "@/lib/contact-form";
+import { Foot } from "./foot";
 import { setGroup, useGroup } from "./group";
 import s from "./start.module.css";
 
@@ -93,19 +94,7 @@ export function Start() {
           </form>
         )}
       </div>
-      <footer className={s.foot}>
-        <p>BotWeb</p>
-        <ul>
-          <li><a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>{PRIMARY_CONTACT_EMAIL}</a></li>
-          <li><a href="https://www.instagram.com/botweb.development/" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.linkedin.com/company/botweb/" rel="noopener">LinkedIn</a></li>
-        </ul>
-        <ul>
-          <li><Link href="/privacy">Privacy</Link></li>
-          <li><Link href="/terms">Terms</Link></li>
-          <li><Link href="/credits">Credits</Link></li>
-        </ul>
-      </footer>
+      <Foot />
     </section>
   );
 }
