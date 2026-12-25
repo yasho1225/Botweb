@@ -28,4 +28,4 @@
 .draft { background: #f3f4f2 linear-gradient(rgb(36 52 62 / .07) 1px, transparent 1px) 0 0 / 100% 24px; }
 .draft .paint { mix-blend-mode: normal; color: transparent; -webkit-text-stroke: 1.5px #24343e; opacity: 1; }
 .draft .paint span { animation: none; }
-@media (max-width: 699px) { .shade { height: 62%; background: linear-gradient(rgb(6 12 10 / 0), rgb(6 12 10 / .5) 42%, rgb(6 12 10 / .8)); } }
+@media (max-width: 699px) { .paint { justify-content: center; } .shade { height: 62%; background: linear-gradient(rgb(6 12 10 / 0), rgb(6 12 10 / .5) 42%, rgb(6 12 10 / .8)); } }

@@ -1,0 +1,13 @@
+:root { --leaf: #1c2614; --paint: #fbe6c6; --mute: #b9b795; --tomato: #ff7a52; --out: cubic-bezier(.2, .7, .1, 1); }
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { background: var(--leaf); -webkit-text-size-adjust: 100%; color-scheme: dark; }
+html.lenis { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; } .lenis.lenis-stopped { overflow: clip; }
+body { font: 450 18px/1.42 var(--f-wall), system-ui, sans-serif; letter-spacing: -.012em; color: var(--paint); background: var(--leaf); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+main { outline: 0; }
+img, canvas { display: block; max-width: none; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+:focus-visible { outline: 3px solid var(--tomato); outline-offset: 4px; }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 99; padding: 12px 18px; background: var(--paint); color: var(--leaf); } .skip:focus { top: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
