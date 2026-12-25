@@ -1,7 +1,7 @@
 /** The outline file made by scripts/make-sign-font.py. */
 export type SignFont = { resolution: number; capHeight: number; space: number; glyphs: Record<string, { ha: number; o: string }> };
 export type Placed = { ch: string; x: number; row: number };
-export type Fit = { cap: number; rows: number; width: number; letters: Placed[]; ok: boolean };
+export type Fit = { cap: number; rows: number; width: number; letters: Placed[]; ok: boolean; /** Whether the top row carries accents that stand above it. */ accent: boolean };
 
 const GAP = 0.2;
 /** Height of a sign of `rows` rows, in cap heights. */
@@ -20,7 +20,7 @@ export function fit(name: string, font: SignFont, maxW: number, maxH: number, ma
   const raw = [...name.toLocaleUpperCase("en").replace(/ß/g, "SS")].map((c) => (/\s/.test(c) ? " " : toGlyph(c, font)));
   const ok = raw.every((c) => c !== null);
   const words = raw.map((c) => c ?? "").join("").split(" ").filter(Boolean);
-  if (!words.length) return { cap: maxCap, rows: 1, width: 0, letters: [], ok: false };
+  if (!words.length) return { cap: maxCap, rows: 1, width: 0, letters: [], ok: false, accent: false };
   const adv = (c: string) => font.glyphs[c].ha / font.capHeight + 0.03, space = font.space / font.capHeight + 0.12;
   const w = words.map((x) => [...x].reduce((s, c) => s + adv(c), 0));
   const span = (a: number, b: number) => w.slice(a, b).reduce((s, x) => s + x, 0) + (b - a - 1) * space;
@@ -44,5 +44,5 @@ export function fit(name: string, font: SignFont, maxW: number, maxH: number, ma
     for (const ch of word) { letters.push({ ch, x, row }); x += adv(ch); }
     x += space;
   });
-  return { cap, rows: breaks.length + 1, width, letters, ok };
+  return { cap, rows: breaks.length + 1, width, letters, ok, accent: letters.some((l) => l.row === 0 && l.ch.normalize("NFD").length > 1) };
 }

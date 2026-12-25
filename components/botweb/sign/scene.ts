@@ -97,7 +97,7 @@ export function createSign(host: HTMLElement, canvas: HTMLCanvasElement, data: S
 
   const sign = new THREE.Group(), frame = new THREE.Group(); scene.add(sign, frame);
   const state = { walk: 0, night: 0 }, lighting = { n: 0 };
-  let letters: Letter[] = [], laid: Fit | null = null, name = "", W = 1, H = 1, box = { w: 20, h: 6, cap: 4.4 }, foot = 0, running = false, dirty = true, shadows = true, gone = false;
+  let letters: Letter[] = [], laid: Fit | null = null, name = "", W = 1, H = 1, box = { w: 20, h: 6, cap: 4.4 }, foot = 0, accent = 0, running = false, dirty = true, shadows = true, gone = false;
   const poke = () => { dirty = true; };
   const repaint = () => { dirty = true; shadows = true; };
 
@@ -122,7 +122,7 @@ export function createSign(host: HTMLElement, canvas: HTMLCanvasElement, data: S
     m.position.set(w / 2, h / 2, 0.25); m.castShadow = true;
     const pivot = new THREE.Group(); pivot.position.set(-w / 2, foot, 0); pivot.add(m); sign.add(pivot);
     letters = [{ ch: "", pivot, lamp: null }];
-    laid = { cap: h, rows: 1, width: w / h, letters: [], ok: true };
+    laid = { cap: h, rows: 1, width: w / h, letters: [], ok: true, accent: false };
   }
 
   function timber(f: Fit) {
@@ -148,6 +148,8 @@ export function createSign(host: HTMLElement, canvas: HTMLCanvasElement, data: S
 
   function build(animate: boolean) {
     const f = fit(name, data, box.w, box.h, box.cap), still = !animate || opts.reduced;
+    // Small letters are lifted clear of the barley.
+    foot = ground(0, 0) + 0.95 + Math.max(0, 2.1 - f.cap) * 0.4; accent = f.accent ? 0.3 : 0;
     if (!f.ok) { letters.forEach(drop); letters = []; board(name); }
     else {
       const old = letters.filter((l) => l.ch); letters.filter((l) => !l.ch).forEach(drop);
@@ -172,9 +174,9 @@ export function createSign(host: HTMLElement, canvas: HTMLCanvasElement, data: S
   const shotAt = (walk: number, night: number) => {
     const wide = W / H, tan = Math.tan((camera.fov * Math.PI) / 360) * 2, tall = laid ? laid.cap * signHeight(laid.rows) : box.h;
     const span = Math.max(box.w / (wide > 1.1 ? 0.86 : 0.92), 9) / (tan * wide), w = smooth(walk);
-    const front = { az: -0.2, dist: span, up: 1.5, aim: foot + box.h * 0.46, side: wide > 1.1 ? -0.028 : -0.01, drop: wide > 1.1 ? -0.035 : 0.17 };
-    const back = { az: -2.62, dist: wide > 1.1 ? 15.5 : 20, up: 1.35, aim: foot + tall * 0.42, side: wide > 1.1 ? -0.3 : 0, drop: wide > 1.1 ? 0 : 0.16 };
-    const dark = { az: 0.24, dist: span * 1.04, up: 1.3, aim: foot + box.h * 0.46, side: 0, drop: wide > 1.1 ? -0.05 : -0.08 };
+    const front = { az: -0.2, dist: span, up: 1.5, aim: foot + box.h * 0.46, side: wide > 1.1 ? -0.028 : -0.01, drop: wide > 1.1 ? -0.035 : 0.1 };
+    const back = { az: -2.62, dist: wide > 1.1 ? 15.5 : 20, up: 1.35, aim: foot + tall * 0.42, side: wide > 1.1 ? -0.3 : 0, drop: wide > 1.1 ? 0 : 0.22 };
+    const dark = { az: 0.24, dist: span * 1.04, up: 1.3, aim: foot + box.h * 0.46, side: wide > 1.1 ? 0.028 : 0.01, drop: wide > 1.1 ? 0.02 : 0.06 };
     const o = {} as typeof front; (Object.keys(front) as (keyof typeof front)[]).forEach((k) => { o[k] = night ? dark[k] : mix(front[k], back[k], w); });
     // Swing wide of the end of the sign on the way round.
     if (!night) o.dist += Math.sin(w * Math.PI) * (wide > 1.1 ? 5 : 0);
@@ -189,7 +191,7 @@ export function createSign(host: HTMLElement, canvas: HTMLCanvasElement, data: S
   function report() {
     if (!laid) return;
     place();
-    const w = (laid.cap * laid.width) / 2, h = laid.cap * signHeight(laid.rows), b = { left: 1e9, top: 1e9, right: -1e9, bottom: -1e9 }, p = new THREE.Vector3();
+    const w = (laid.cap * laid.width) / 2, h = laid.cap * (signHeight(laid.rows) + accent), b = { left: 1e9, top: 1e9, right: -1e9, bottom: -1e9 }, p = new THREE.Vector3();
     for (const x of [-w, w]) for (const y of [0, h]) for (const z of [0, DEPTH * laid.cap]) { p.set(x, foot + y, z).project(camera); const px = (p.x * 0.5 + 0.5) * W, py = (0.5 - p.y * 0.5) * H; b.left = Math.min(b.left, px); b.right = Math.max(b.right, px); b.top = Math.min(b.top, py); b.bottom = Math.max(b.bottom, py); }
     opts.onBox(b);
   }

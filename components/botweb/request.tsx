@@ -39,24 +39,24 @@ export function Request() {
 
   useEffect(() => {
     // The sign stays lit above the thank-you.
-    if (status === "sent") { done.current?.focus({ preventScroll: true }); document.getElementById("night")?.scrollIntoView({ behavior: reducedNow() ? "auto" : "smooth" }); }
+    if (status === "sent") { done.current?.focus({ preventScroll: true }); document.getElementById("request")?.scrollIntoView({ behavior: reducedNow() ? "auto" : "smooth" }); }
     if (status === "idle" && again.current) { again.current = false; (form.current?.elements.namedItem("org") as HTMLElement)?.focus(); }
   }, [status]);
   useEffect(() => { if (error) { problemBox.current?.focus({ preventScroll: true }); problemBox.current?.scrollIntoView({ block: "center" }); } }, [error]);
 
   return (
-    <section className="request" id="night" aria-labelledby="request-title" data-tone="dark">
-      <h2 id="request-title">{status === "sent" ? "Got it. Thank you." : "Let’s put your name up."}</h2>
-      <div className="request-body" id="request">
-        <div className="request-say">
+    <section className="request" id="request" aria-labelledby="request-title" data-tone="dark" data-sent={status === "sent" || undefined}>
+      <div className="request-top">
+        <h2 id="request-title">{status === "sent" ? "Got it. Thank you." : "Let’s put your name up."}</h2>
+        {status === "sent" && <p ref={done} tabIndex={-1}>We have your request and aim to reply within two business days. Keep an eye on your inbox, and your spam folder just in case.</p>}
+      </div>
+      <div className="request-body" data-tone="solid-dark">
+        {status !== "sent" && <div className="request-say">
           <p>Tell us who you are and what you do. A volunteer aims to reply within two business days, then we set up a short call.</p>
           <p>Rather write an email? <a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>{PRIMARY_CONTACT_EMAIL}</a></p>
-        </div>
+        </div>}
         {status === "sent" ? (
-          <div className="sent">
-            <p ref={done} tabIndex={-1}>We have your request. We aim to reply within two business days. Keep an eye on your inbox, and your spam folder just in case.</p>
-            <button type="button" className="btn" onClick={() => { again.current = true; setName(""); setStatus("idle"); }}>Send another request</button>
-          </div>
+          <button type="button" className="again" onClick={() => { again.current = true; setName(""); setStatus("idle"); }}>Send another request</button>
         ) : (
           <form
             ref={form} method="post" action={formspreeUrl() || undefined} noValidate={live}

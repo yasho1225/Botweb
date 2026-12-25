@@ -42,12 +42,17 @@ export function Stage() {
       if (seen.size) s.setNight(!seen.has("open"));
       s.setRunning(seen.size > 0 && !document.hidden);
     });
-    for (const id of ["open", "night"]) { const el = document.getElementById(id); if (el) eye.observe(el); }
+    for (const id of ["open", "request"]) { const el = document.getElementById(id); if (el) eye.observe(el); }
     ScrollTrigger.create({
       trigger: "#open", start: "top top", end: "bottom bottom",
       onUpdate: (t) => s.setWalk(reduced ? Math.round(t.progress) : gsap.utils.clamp(0, 1, (t.progress - 0.08) / 0.72)),
       onRefresh: (t) => s.setWalk(reduced ? Math.round(t.progress) : gsap.utils.clamp(0, 1, (t.progress - 0.08) / 0.72)),
     });
+    if (!reduced) {
+      // Words leave before the sign reaches them, and arrive once it has cleared.
+      gsap.to(".front > *", { opacity: 0, ease: "none", scrollTrigger: { trigger: "#open", start: "top top", end: () => `+=${innerHeight * 0.32}`, scrub: true } });
+      gsap.fromTo(".request-top h2", { opacity: 0 }, { opacity: 1, ease: "none", scrollTrigger: { trigger: "#request", start: "top 26%", end: "top 4%", scrub: true } });
+    }
     const rest = () => { if (document.hidden) s.setRunning(false); else if (seen.size) s.setRunning(true); };
     document.addEventListener("visibilitychange", rest);
     return () => { eye.disconnect(); document.removeEventListener("visibilitychange", rest); };

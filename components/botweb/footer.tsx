@@ -5,7 +5,7 @@ import { projects } from "@/lib/projects";
 export function Footer() {
   return (
     <footer className="foot" data-tone="dark">
-      <nav aria-label="Concept sites"><h2>Concept sites</h2><ul>{projects.map((p) => <li key={p.slug}><a href={p.href}>{p.name}</a></li>)}<li><a href="/afterlight">Afterlight</a></li></ul></nav>
+      <nav aria-label="Concept sites"><h2>Concept sites</h2><ul>{projects.map((p) => <li key={p.slug}><a href={p.href}>{p.name}</a></li>)}<li><a href="/afterlight">Afterlight, an earlier one</a></li></ul></nav>
       <nav aria-label="Find us"><h2>Find us</h2><ul>
         <li><a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>Email</a></li>
         <li><a href="https://www.instagram.com/botweb.development/" rel="noopener">Instagram</a></li>
