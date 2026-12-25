@@ -3,9 +3,9 @@ import { Shell } from "@/components/botweb/shell";
 import { PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
 import { siteUrl } from "@/lib/site";
 
-const TITLE = "BotWeb: websites for nonprofits and school clubs";
+const TITLE = "BotWeb: free websites for nonprofits, clubs and community groups";
 const DESCRIPTION =
-  "Student volunteers who design and build websites for nonprofits, school clubs and community groups. We don’t charge for our work.";
+  "Student volunteers who design, build and launch free websites for nonprofits, school clubs and community groups. See four concept sites and request yours.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -18,12 +18,12 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     locale: "en_US",
-    images: [{ url: "/og-crowd.jpg", width: 1200, height: 630, alt: "A microphone in front of a room full of lights. Good causes. Loud websites." }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Your group, in giant red and cream letters on a barley hill under a blue sky." }],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og-crowd.jpg"] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og.jpg"] },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#030a1f" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0f55b8" };
 
 const organization = {
   "@context": "https://schema.org",

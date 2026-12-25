@@ -2,17 +2,16 @@
 
 Student-run initiative: websites for nonprofits and school clubs.
 
-The site holds six websites in one Next.js app: BotWeb itself, four concept projects and one small example nonprofit, each with its own look, fonts and code.
+The site holds six websites in one Next.js app: BotWeb itself and five concept projects, each with its own look, fonts and code.
 
 | Address | What it is | Code |
 | --- | --- | --- |
-| `/` | BotWeb | `app/(botweb)`, `components/botweb` |
-| `/work/[slug]` | How each concept was designed | `app/(botweb)/work`, text in `lib/projects.ts` |
-| `/afterlight` | A night museum | `app/(afterlight)`, `components/afterlight` |
-| `/form-field` | An architecture studio | `app/(form-field)`, `components/form-field` |
-| `/wild-signal` | A wildlife group | `app/(wild-signal)`, `components/wild-signal` |
-| `/outpace` | A running brand | `app/(outpace)`, `components/outpace` |
-| `/examples/elm-street-pantry` | A made-up food pantry, in English and Spanish. Kept out of search engines | `app/(pantry)`, `components/pantry` |
+| `/` | BotWeb | `app/(botweb)`, `components/botweb`, project list in `lib/projects.ts` |
+| `/pocketful` | A nonprofit seed library | `app/(pocketful)`, `components/pocketful` |
+| `/morrow-fen` | A glass maker | `app/(morrow-fen)`, `components/morrow-fen` |
+| `/ditto-ditto` | A poster studio | `app/(ditto)`, `components/ditto` |
+| `/long-cold` | An ice core archive, with real data | `app/(long-cold)`, `components/long-cold` |
+| `/afterlight` | A night museum, kept from the previous site | `app/(afterlight)`, `components/afterlight` |
 
 Every site is a separate [root layout](https://nextjs.org/docs/app/api-reference/file-conventions/route-groups), so styles never leak between them. Links from one site to another are plain `<a>` tags on purpose. Any address that doesn’t exist gets `app/global-not-found.tsx`. See [DESIGN.md](DESIGN.md) for the design direction.
 
@@ -33,7 +32,7 @@ Optionally set **`NEXT_PUBLIC_SITE_URL`** to the site's public address, includin
 
 ## Images and licenses
 
-The home page opening, Afterlight, Form / Field and Elm Street Pantry images are original 3D renders. The photographs in Outpace are from Unsplash, under the Unsplash License. Wild Signal photographs are CC0 from iNaturalist. Every source is listed on the `/credits` page. Add new ones there.
+The beans, the glass and the Afterlight rooms are original Blender renders. `public/work` holds captures of the concept sites for the home page, and `public/hill` and `public/og.jpg` captures of the home page itself: retake them if those openings change. Fonts are open source and the ice core data is cited on the `/credits` page. Add anything new there.
 
 ## Deploy
 

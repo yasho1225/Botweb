@@ -6,18 +6,18 @@ export const metadata: Metadata = { title: "Terms", description: "The ground rul
 
 export default function Terms() {
   return (
-    <div className="plain paper-gold">
-      <h1 className="big">The ground rules.</h1>
-      <div className="prose">
-        <p className="lede">These terms cover this website. If we build one for you, we will agree on the details of that project with you separately.</p>
+    <div className="doc" data-tone="light-solid">
+      <h1>The ground rules.</h1>
+      <div className="doc-body">
+        <p>These terms cover this website. If we build one for you, we will agree on the details of that project with you separately.</p>
         <h2>Who we are</h2>
         <p>BotWeb is a group of student volunteers. What we write here is general information, not professional advice.</p>
         <h2>Starting a project</h2>
         <p>Sending us a message commits neither of us to anything. We take on a limited number of projects, so we can’t promise to accept every one. The timelines on this site are what we aim for, not a guarantee.</p>
         <h2>The concept projects</h2>
-        <p>Elm Street Pantry, Afterlight, Form / Field, Wild Signal and Outpace are fictional. Nothing in them is for sale, no tickets exist, and any prices, opening hours, people or places are made up. Wild Signal’s notes on real animals link to their sources, but they are not expert advice.</p>
+        <p>Pocketful, Morrow &amp; Fen, Ditto Ditto, The Long Cold and Afterlight are fictional. Nothing in them is for sale, no beans or tickets are set aside, and any prices, opening hours, people or places are made up. The measurements in The Long Cold are real and link to their sources, but the archive around them is not.</p>
         <h2>Using what you see</h2>
-        <p>The design, writing and images we made belong to BotWeb. Please don’t copy them without asking. Photographs, fonts and code from other people stay under their own licenses, listed on the <Link href="/credits">credits page</Link>.</p>
+        <p>The design, writing and images we made belong to BotWeb. Please don’t copy them without asking. Data, fonts and code from other people stay under their own licenses, listed on the <Link href="/credits">credits page</Link>.</p>
         <h2>If something here is yours</h2>
         <p>Email <a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>{PRIMARY_CONTACT_EMAIL}</a> with a link to it and tell us what you own. We will look into it promptly and take it down if you are right.</p>
         <h2>If something doesn’t work for you</h2>
@@ -25,7 +25,7 @@ export default function Terms() {
         <h2>No warranty</h2>
         <p>We work to keep this site accurate and running, but we offer it as it is. As far as the law allows, BotWeb and its volunteers are not responsible for losses that come from using this website or the sites it links to. Nothing here removes rights that the law says you can’t give up.</p>
         <h2>Changes</h2>
-        <p>If these terms change, we will update this page. Last updated December 22, 2026.</p>
+        <p>If these terms change, we will update this page. Last updated December 25, 2026.</p>
       </div>
     </div>
   );

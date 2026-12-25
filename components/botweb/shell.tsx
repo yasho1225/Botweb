@@ -1,22 +1,19 @@
 import { Analytics } from "@vercel/analytics/next";
-import { Atkinson_Hyperlegible_Next, Dela_Gothic_One } from "next/font/google";
-import "@/app/(botweb)/botweb.css";
+import { Atkinson_Hyperlegible_Next, Bowlby_One } from "next/font/google";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
-import { SheetArrival } from "./enter-link";
 import { Footer } from "./footer";
 import { Header } from "./header";
+import "@/app/(botweb)/botweb.css";
 
-const display = Dela_Gothic_One({ subsets: ["latin"], weight: "400", variable: "--font-dela", display: "swap" });
-const text = Atkinson_Hyperlegible_Next({ subsets: ["latin"], adjustFontFallback: false, fallback: ["Verdana", "sans-serif"], variable: "--font-atkinson", display: "swap" });
+const bowlby = Bowlby_One({ subsets: ["latin"], weight: "400", variable: "--font-bowlby", display: "swap" });
+const atkinson = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--font-atkinson", display: "swap" });
 
-/** The document around every BotWeb page. The 404 page sits outside the layouts, so it uses this too. */
 export function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable}`}>
+    <html lang="en" className={`${bowlby.variable} ${atkinson.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <SmoothScroll />
-        <SheetArrival />
         <Header />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
