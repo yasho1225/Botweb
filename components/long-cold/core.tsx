@@ -7,7 +7,7 @@ import { ageAt, co2At, NOW, stops, years } from "./data";
 const hash = (n: number) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
 const mix = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t);
 const css = (c: number[], a = 1) => `rgb(${c.map(Math.round).join(" ")} / ${a})`;
-const sky = [[232, 243, 247], [176, 211, 226], [94, 150, 184], [38, 84, 128], [16, 44, 84], [9, 25, 56]];
+const sky = [[232, 243, 247], [176, 211, 226], [66, 118, 154], [38, 84, 128], [16, 44, 84], [9, 25, 56]];
 const water = (p: number) => { const f = Math.min(0.9999, Math.max(0, p)) * (sky.length - 1), i = Math.floor(f); return mix(sky[i], sky[i + 1], f - i); };
 
 /** The core, drawn from the measurements. Cold centuries carry more dust, bubbles vanish as the ice is squeezed, and the line beside it is the air itself. */
@@ -45,7 +45,7 @@ export function Core() {
       x.restore();
       x.fillStyle = "rgb(255 255 255 / 0.95)"; x.beginPath(); x.ellipse(cx + cw / 2, start, cw / 2, cw * 0.1, 0, 0, 7); if (depth < top + 60) x.fill();
       // The air: 160 to 300 parts per million fills the space beside the core.
-      const left = cx + cw + (phone ? 14 : 40), wide = phone ? W - left - 32 : W * 0.215, X = (c: number) => left + ((c - 160) / 140) * wide, light = p > 0.3;
+      const left = cx + cw + (phone ? 14 : 40), wide = phone ? W - left - 32 : W * 0.215, X = (c: number) => left + ((c - 160) / 140) * wide, light = p > 0.36;
       const ink = light ? "255 255 255" : "13 42 74";
       x.strokeStyle = `rgb(${ink} / 0.35)`; x.lineWidth = 1; for (const c of [200, 250, 300]) { x.beginPath(); x.moveTo(X(c), start); x.lineTo(X(c), H); x.stroke(); }
       x.fillStyle = `rgb(${ink} / 0.95)`; x.font = `600 ${phone ? 18 : 22}px ${getComputedStyle(el).fontFamily}`; x.textAlign = "center"; for (const c of [200, 250, 300]) x.fillText(String(c), X(c), Math.max(start - 12, H - (phone ? 92 : 28)));

@@ -49,7 +49,7 @@ export function Day() {
           <h2 id="day-title">What happens after you write to us.</h2>
           <svg className="dial" viewBox="-1000 -1000 2000 1010" aria-hidden>
             <path d="M-990 0A990 990 0 0 1 990 0Z" className="dial-face" />
-            <g className="dial-shadow" transform="rotate(-67.5)"><path d="M0 0L-379 -915A990 990 0 0 1 379 -915Z" /><path className="dial-cast" d="M-34 0L-9 -330Q0 -345 9 -330L34 0Z" /></g>
+            <g className="dial-shadow" transform="rotate(-67.5)"><path d="M0 0L-379 -915A990 990 0 0 1 379 -915Z" /><path className="dial-cast" d="M-34 0L-8 -250Q0 -262 8 -250L34 0Z" /></g>
             {[-45, 0, 45].map((a) => <line key={a} x1="0" y1="-930" x2="0" y2="-1000" transform={`rotate(${a})`} />)}
             <path className="dial-pin" d="M-46 6L-7 -128Q0 -142 7 -128L46 6Z" />
           </svg>

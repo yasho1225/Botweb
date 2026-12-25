@@ -18,7 +18,7 @@ h1, h2, h3, .shelf-name, .nav-home { font-family: var(--fat); font-weight: 400; 
 @media (max-width: 1000px) {
   .nav { gap: 1rem; } .nav nav a:first-child { display: none; } .hero h1 span span { display: block; font-size: 1em !important; line-height: 0.74 !important; } .hero h1 { font-size: 30.4vw; margin-top: 1rem; background-size: 260vw auto; } .hero h1 > span:first-child { font-size: 0.62em; } .hero-say { position: static; display: block; width: auto; margin-top: 1.4rem; max-width: 24rem; } .hero-say .btn { margin-top: 1.2rem; }
   .season li { width: 86%; padding: 9vh 0; } .season li:nth-child(odd) { margin-left: 14%; } .season h3 { font-size: 21vw; } .vine { opacity: 0.9; } .season li p { background: #ffc83d; box-shadow: 0 0 1rem 1rem #ffc83d; }
-  .shelf-stage img { width: 78vw; top: auto; bottom: auto; top: 58svh; right: -8vw; } .shelf li a { max-width: none; } .shelf-name { font-size: 14.5vw; } .shelf ul { padding-bottom: 40svh; } .shelf li[data-on="true"] .shelf-look { height: 4.6rem; }
+  .shelf-stage img { width: 78vw; top: auto; bottom: auto; top: 58svh; right: -8vw; } .shelf li a { max-width: none; } .shelf-name { font-size: 13vw; white-space: normal; } .shelf { padding-bottom: 8vh; } .shelf ul { padding-bottom: 30svh; } .shelf li[data-on="true"] .shelf-look { height: 4.6rem; }
   .bean { grid-template-columns: 1fr; padding-top: 6rem; } .bean > * { grid-column: 1 !important; grid-row: auto !important; } .bean h1 { font-size: 21vw; } .bean-pic { margin: -6vw auto 0; width: 88vw; } .mine { grid-template-columns: 1fr; } .mine-pocket { max-width: 20rem; margin: 0 auto; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; } }

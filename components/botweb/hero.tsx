@@ -47,7 +47,7 @@ export function Hero() {
       if (still) return;
       // Sunrise: the light arrives low and soft, slides across the wall and comes into focus.
       gsap.fromTo(s, { slant: 1.5, slide: 0.42, focus: 0.05, power: 0, leaf: 0 }, { slant: 0, slide: 0, focus: 0, power: 1, duration: 1.7, ease: "expo.out" });
-      gsap.to(s, { leaf: innerWidth < 900 ? 0.6 : 1, duration: 2.2, delay: 0.5, ease: "sine.inOut" });
+      gsap.to(s, { leaf: innerWidth < 900 ? 0.5 : 0.75, duration: 2.2, delay: 0.5, ease: "sine.inOut" });
       gsap.fromTo(".pane > *", { opacity: 0 }, { opacity: 1, duration: 0.7, stagger: 0.09, delay: 0.75, ease: "none" });
     });
     if (!still) {
@@ -69,7 +69,7 @@ export function Hero() {
           <p>We’re student volunteers. We design it with you, build it, launch it, and then it’s yours.</p>
           <p className="pane-do">
             <Magnet><a href="#request" className="btn">Request a website</a></Magnet>
-            <a href="#work" className="line">See four sites we made</a>
+            <a href="#work" className="line">See four concept sites</a>
           </p>
         </div>
       </div>

@@ -40,6 +40,7 @@ export function Windows() {
       const names = arts.map((a) => a.querySelector<HTMLElement>(".win-name")!), views = arts.map((a) => a.querySelector<HTMLElement>(".win-view")!), caps = arts.map((a) => a.querySelector<HTMLElement>(".win-cap")!);
       const tall = views.map((v) => v.firstElementChild as HTMLElement);
       const sheets = posters(el.querySelector<HTMLElement>(".live-posters")!);
+      const pile = el.querySelector<HTMLElement>(".win-pile")!;
       let table: ReturnType<typeof glass> | null = null, upright: boolean | null = null, wet = false, W = 0, H = 0, at = 0, px = 0, py = 0, scenes: Scene[] = [];
       const measure = () => {
         W = stage.clientWidth; H = stage.clientHeight; const phone = W / H < 0.85, g = names[0].offsetLeft;
@@ -85,6 +86,7 @@ export function Windows() {
           const x = s.x + (s.X - s.x) * m + px * 12 * drift, y = s.y + (s.Y - s.y) * m + py * 9 * drift;
           views[k].style.clipPath = o > 0.999 ? "none" : `polygon(${shapes[projects[k].shape].map(([a, b]) => `${(x + a * size).toFixed(1)}px ${(y + b * size).toFixed(1)}px`).join(",")})`;
           if (k !== 3 || upright) names[k].style.opacity = String(1 - clamp(o * 5));
+          if (k === 0) pile.style.opacity = String(1 - clamp((o - 0.35) / 0.45));
           a.style.transform = coming ? `translate3d(${(from[k][0] * (1 - slide) * W).toFixed(1)}px,${(from[k][1] * (1 - slide) * H).toFixed(1)}px,0)` : "none";
           // The glass keeps the page still for a whole day of sun before it moves on, and the posters never scroll: they slide.
           const d = !here || k === 2 ? 0 : k === 1 ? Math.max(0, (look - 0.55) / 0.45) * 0.5 : look;
@@ -110,7 +112,7 @@ export function Windows() {
         at = (to + 0.45) / n; draw(); caps[to].querySelector("a")!.focus({ preventScroll: true });
       };
       el.addEventListener("keydown", key);
-      return () => { delete el.dataset.live; ro.disconnect(); near.disconnect(); stage.removeEventListener("pointermove", move); el.removeEventListener("keydown", key); [...arts, ...views, ...tall, ...names].forEach((x) => { for (const q of ["visibility", "opacity", "transform", "clip-path", "left", "top", "width", "height"]) x.style.removeProperty(q); }); };
+      return () => { delete el.dataset.live; ro.disconnect(); near.disconnect(); stage.removeEventListener("pointermove", move); el.removeEventListener("keydown", key); [...arts, ...views, ...tall, ...names, pile].forEach((x) => { for (const q of ["visibility", "opacity", "transform", "clip-path", "left", "top", "width", "height"]) x.style.removeProperty(q); }); };
     });
     return () => mm.revert();
   }, { scope: root });
@@ -119,7 +121,7 @@ export function Windows() {
     <section ref={root} id="work" className="win" aria-labelledby="work-title" data-tone="dark-on-light">
       <div className="win-head">
         <h2 id="work-title">Four invented groups. Four working websites.</h2>
-        <p>And if your group is anything but ordinary, we like that too. These are concept projects, not clients. Every one is a real site you can open and use.</p>
+        <p>These are concept projects, not clients. We made them to show how different a site can look when it’s drawn for one group. Open any of them and use it.</p>
       </div>
       <div className="win-track" style={{ "--n": n } as React.CSSProperties}>
         <div className="win-stage">
@@ -139,6 +141,7 @@ export function Windows() {
                   {p.shape === "carafe" && <div className="live live-glass"><canvas /><picture><source media="(max-aspect-ratio: 85/100)" srcSet="/work/morrow-fen-words-phone.webp" /><img src="/work/morrow-fen-words.webp" alt="" width={1440} height={756} loading="lazy" /></picture></div>}
                   {p.shape === "sheet" && <div className="live live-posters"><i /><i /></div>}
                 </div>
+                {p.shape === "bean" && <div className="win-pile" />}
               </a>
               <div className="win-cap">
                 <p><strong>{p.kind}, concept project.</strong> {p.line} <span className="win-shows">{p.shows}</span></p>
