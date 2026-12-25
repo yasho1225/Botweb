@@ -18,12 +18,12 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     locale: "en_US",
-    images: [{ url: "/og-can.jpg", width: 1200, height: 630, alt: "A soup can on a string, wired to a wall of speakers and websites. Good causes. Loud websites." }],
+    images: [{ url: "/og-print.jpg", width: 1200, height: 630, alt: "A soup can on a string, wired to a wall of speakers and websites. Good causes. Loud websites." }],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og-can.jpg"] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og-print.jpg"] },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ffc21a" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ffc629" };
 
 const organization = {
   "@context": "https://schema.org",

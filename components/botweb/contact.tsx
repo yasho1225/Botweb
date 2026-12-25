@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ORG_TYPE_OPTIONS, PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
 import { formspreeUrl, sendRequest } from "@/lib/contact-form";
+import { Print } from "./print";
 
 function Slips() {
   const [taken, setTaken] = useState<number[]>([]);
@@ -11,8 +12,9 @@ function Slips() {
   return (
     <div className="slips-wrap">
       <p className="slip-say"><span id="slips-label">Rather use email? Pull a tab to copy the address.</span> <span role="status">{note}</span></p>
+      <p className="slip-note"><a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>{PRIMARY_CONTACT_EMAIL}</a></p>
       <div className="slips" role="group" aria-labelledby="slips-label">
-        {Array.from({ length: 9 }, (_, i) => (
+        {Array.from({ length: 8 }, (_, i) => (
           <button
             key={i}
             type="button"
@@ -28,7 +30,7 @@ function Slips() {
                 await navigator.clipboard.writeText(PRIMARY_CONTACT_EMAIL);
                 setNote("Copied. Paste it into a new email.");
               } catch {
-                setNote("Copying is blocked in this browser. Use the email link below.");
+                setNote("Copying is blocked in this browser. Use the email link here.");
               }
             }}
           >
@@ -36,7 +38,6 @@ function Slips() {
           </button>
         ))}
       </div>
-      <p className="slip-note"><a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>{PRIMARY_CONTACT_EMAIL}</a></p>
     </div>
   );
 }
@@ -89,6 +90,7 @@ export function Contact() {
       <div className="contact-head">
         <h2 id="contact-title" className="big">Tell us your story.</h2>
         <p className="lede">Start with what you do and who you do it for. A volunteer aims to reply within two business days, then we set up a short call to plan it together.</p>
+        <Print name="can" alt="An open soup can labeled “Good causes.”, with its string running off to the right." width={1280} height={1143} x={0.5} className="contact-can" />
       </div>
       <div className="slipform">
         {status === "sent" ? (
@@ -136,8 +138,8 @@ export function Contact() {
             <p className="wide form-error" role="alert" ref={problemBox} tabIndex={-1}>{error && <>{error} <a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>Email us instead</a></>}</p>
           </form>
         )}
+        <Slips />
       </div>
-      <Slips />
     </section>
   );
 }

@@ -27,7 +27,7 @@ function By({ people }: { people: readonly (readonly [string, ...string[]])[] })
   ));
 }
 
-const fonts = ["Dela Gothic One", "Atkinson Hyperlegible Next", "Grenze Gotisch", "Hanken Grotesk", "Ysabeau", "Caprasimo", "Albert Sans", "Anybody", "Archivo", "Fredoka", "Figtree"];
+const fonts = ["Dela Gothic One", "Atkinson Hyperlegible Next", "Reenie Beanie", "Grenze Gotisch", "Hanken Grotesk", "Ysabeau", "Caprasimo", "Albert Sans", "Anybody", "Archivo", "Fredoka", "Figtree"];
 
 const code = [
   ["Next.js", "MIT", "https://github.com/vercel/next.js"],
@@ -47,6 +47,7 @@ export default function Credits() {
         <p className="lede">Everything here is either made by us, in the public domain, or used under a license that allows it.</p>
         <h2>Photographs</h2>
         <p>Outpace uses photographs from Unsplash, free to use under the <a href="https://unsplash.com/license" rel="noopener">Unsplash License</a>, by <By people={outpace} />. We cropped and graded them, painted out two small marks and added soil above the muddy shoe. The people and shoes in them have nothing to do with BotWeb or the made-up brand.</p>
+        <p>The people planting by a river on our home page were photographed by <a href="https://unsplash.com/photos/CxL29J-aM5E" rel="noopener">The Tampa Bay Estuary Program</a> and shared under the same license. We printed the picture in three colors. They are not connected to BotWeb.</p>
         <p>All of Wild Signal’s animals were photographed by people who gave their pictures away. They were shared on <a href="https://www.inaturalist.org" rel="noopener">iNaturalist</a> under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>, which asks for no credit. They deserve it anyway. We cropped and color-corrected them, and added more sky above the cranes for phone screens.</p>
         <ul className="rows">{photos.map(([what, who, ids]) => <li key={what}><strong>{what}</strong><span>{who}</span><span>{ids.map((id, i) => <a key={id} href={`https://www.inaturalist.org/photos/${id}`} rel="noopener">{ids.length > 1 ? `Photo ${i + 1}` : "Photo"}</a>)}</span></li>)}</ul>
         <h2>Images we made</h2>

@@ -3,7 +3,6 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { getImageProps } from "next/image";
 import { useRef } from "react";
 import { Magnet } from "@/components/react-bits/magnet";
 import { canFilm } from "./can-film";
@@ -14,9 +13,6 @@ const SCENE = "A blue soup can labeled “Good causes.” lies on a food drive b
 const TALL = "(max-aspect-ratio: 1/1)";
 // The same test as in botweb.css. Everyone else gets the last picture of the scene, as a still.
 const MOVES = "(prefers-reduced-motion: no-preference) and (scripting: enabled)";
-
-const wide = (src: string) => getImageProps({ src, alt: SCENE, width: 2400, height: 1350, sizes: "100vw", loading: "eager", fetchPriority: "high" }).props;
-const tall = (src: string) => getImageProps({ src, alt: SCENE, width: 1080, height: 1920, sizes: "100vw" }).props.srcSet;
 
 /** A soup can on a string. Scroll, and the camera follows the string to the loud end: a wall of speakers and websites. */
 export function Hero() {
@@ -30,9 +26,10 @@ export function Hero() {
 
     mm.add({ motion: "(prefers-reduced-motion: no-preference)", tall: TALL }, (context) => {
       const { motion, tall: upright } = context.conditions!;
-      if (!motion || getComputedStyle(pin).position !== "sticky") return;
+      const still = !motion || getComputedStyle(pin).position !== "sticky";
+      const film = canFilm(get("canvas"), upright ? "tall" : "wide", still);
+      if (still) return () => film.stop();
 
-      const film = canFilm(get("canvas"), get(".show-view img"), upright ? "tall" : "wide");
       const loud = (on: boolean) => {
         if (on === (el.dataset.loud === "true")) return;
         el.dataset.loud = String(on);
@@ -71,11 +68,12 @@ export function Hero() {
       <div className="show-pin">
         <div className="show-scene">
           <div className="show-view">
+            {/* Still prints. Resizing would blur their dots, so they are served as they are. */}
             <picture>
-              <source media={`${MOVES} and ${TALL}`} srcSet={tall("/botweb/can/tall-first.webp")} sizes="100vw" />
-              <source media={MOVES} srcSet={wide("/botweb/can/wide-first.webp").srcSet} sizes="100vw" />
-              <source media={TALL} srcSet={tall("/botweb/can/tall-last.webp")} sizes="100vw" />
-              <img {...wide("/botweb/can/wide-last.webp")} alt={SCENE} />
+              <source media={`${MOVES} and ${TALL}`} srcSet="/botweb/scene/tall-first-still.webp" />
+              <source media={MOVES} srcSet="/botweb/scene/wide-first-still.webp" />
+              <source media={TALL} srcSet="/botweb/scene/tall-last-still.webp" />
+              <img src="/botweb/scene/wide-last-still.webp" alt={SCENE} width={1440} height={810} fetchPriority="high" />
             </picture>
             <canvas aria-hidden />
           </div>

@@ -1,46 +1,58 @@
 "use client";
 
-import { MotionConfig, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const steps = [
-  { title: "You tell the story", text: "What you do, who it’s for and what you wish people knew. There’s no application and no commitment. We aim to reply within two business days." },
+  { title: "You tell the story", text: "What you do, who it’s for and what you wish people knew. There’s no application to fill out. We aim to reply within two business days." },
   { title: "We plan it together", text: "On a short intro call we agree on goals, scope and what success looks like. You get a timeline that fits." },
-  { title: "It takes shape", text: "We design and build with your feedback along the way, so nothing at launch is a surprise." },
-  { title: "It’s out in the world", text: "Your site goes live. We aim for one to two weeks once the plan is agreed. Then we hand everything over, and stay on to help for a period we set with you at the start." },
+  { title: "We build, you check", text: "You see it early and often, and tell us what’s wrong with it. Nothing at launch is a surprise." },
+  { title: "It goes live", text: "We aim for one to two weeks once the plan is agreed. Then we hand everything over, and stay on to help for a period we set with you at the start." },
 ];
 
-const spring = { type: "spring", duration: 0.7, bounce: 0.16 } as const;
+const spring = { type: "spring", duration: 0.7, bounce: 0.12 } as const;
+const VIEWS = [
+  "A photocopied flyer for an example food pantry, with tear-off tabs.",
+  "The same flyer with pen notes: make the hours the first thing people see, use a photo from a real Saturday, and turn the tabs into the menu.",
+  "A first draft of the website, made from the pieces of the flyer.",
+  "The finished website, with the opening hours up front.",
+];
 
-/** One made-up organization's flyer, which rearranges itself into its website. The same pieces move; nothing is swapped. */
+/** Pen marks, drawn over the flyer in the order someone would make them. */
+function Notes() {
+  const line = (d: string, delay: number) => <motion.path d={d} pathLength={1} initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ delay, duration: 0.45, ease: [0.45, 0, 0.3, 1], opacity: { delay, duration: 0.01 } }} />;
+  const say = (text: string, className: string, delay: number) => <motion.span className={className} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay, duration: 0.2 }}>{text}</motion.span>;
+  return (
+    <motion.div className="fl-notes" exit={{ opacity: 0, transition: { duration: 0.15 } }}>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+        {line("M11 69.500C8 65.500 24 64.300 46 64.200C70 64.100 91 65.200 90.500 68C90 71.300 70 72.200 46 72.200C24 72.200 8 71.500 13 67", 0.35)}
+        {line("M92 67C98 66 102 64 108 61.500M102.500 61.200L108.500 61.300L105 64.800", 0.8)}
+        {line("M84 38C92 38 100 36.500 108 33M102 32.600L108.500 32.800L105.500 36.500", 1.25)}
+        {line("M92 92C98 92.500 102 91.500 108 90M102.600 88.200L108.500 89.900L104 93", 1.7)}
+      </svg>
+      {say("use a photo from a real Saturday", "n1", 1.45)}
+      {say("this is what people look for. put it first!", "n2", 1.0)}
+      {say("tabs = menu", "n3", 1.9)}
+    </motion.div>
+  );
+}
+
+/** One made-up organization's flyer, which gets marked up and rearranged into its website. The same pieces move. */
 function Flyer({ stage }: { stage: number }) {
   return (
-    <div className="flyer-stage" data-stage={stage} role="img" aria-label={["A photocopied flyer for an example food pantry.", "The same flyer reduced to an outlined page plan.", "The page plan with a picture and a color for the button.", "The finished website in a browser, with the opening hours up front."][stage]}>
-      <motion.div layout transition={spring} className="flyer" style={{ borderRadius: stage === 3 ? 10 : 0 }}>
-        {stage === 3 && <motion.div className="fl-bar" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}><i /><i /><i /><span>elmstreetpantry.example</span></motion.div>}
+    <div className="flyer-stage" data-stage={stage} role="img" aria-label={VIEWS[stage]}>
+      <motion.div layout transition={spring} className="flyer">
         <motion.p layout transition={spring} className="fl-title"><motion.span layout="position">Elm Street Pantry</motion.span></motion.p>
-        <motion.div layout transition={spring} className="fl-pic">
-          <svg viewBox="0 0 120 90" aria-hidden>
-            <g className="fl-ink">
-              <rect x="14" y="30" width="26" height="46" /><rect x="14" y="40" width="26" height="22" className="fl-label" />
-              <path d="M58 76c-9-10-13-24-7-34 3-5 11-5 14 0 6 10 2 24-7 34z" className="fl-carrot" /><path d="M57 38c-2-9-8-13-13-14m14 14c0-10 2-15 6-19m-5 19c3-8 8-11 13-11" className="fl-leaf" />
-              <path d="M78 50h30l-4 26H82z" className="fl-bowl" /><path d="M82 50c0-12 22-12 22 0" className="fl-bread" />
-            </g>
-          </svg>
-          {stage >= 2 && <motion.div className="fl-photo-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}><Image src="/pantry/grain.webp" alt="" fill sizes="(max-width: 800px) 50vw, 30vw" className="fl-photo" /></motion.div>}
-        </motion.div>
-        <motion.p layout transition={spring} className="fl-text"><motion.span layout="position">Free groceries every Saturday, 9 to noon. No questions asked.</motion.span></motion.p>
-        <motion.span layout transition={spring} className="fl-btn"><motion.span layout="position">{stage === 0 ? "Everyone welcome" : "Plan a visit"}</motion.span></motion.span>
+        <motion.div layout transition={spring} className="fl-pic" />
+        <motion.p layout transition={spring} className="fl-text"><motion.span layout="position"><b>Every Saturday, 9 to noon.</b> Free groceries. No questions asked.</motion.span></motion.p>
+        <motion.span layout transition={spring} className="fl-btn"><motion.span layout="position">{stage < 2 ? "Everyone welcome" : "Plan a visit"}</motion.span></motion.span>
         <motion.div layout transition={spring} className="fl-tabs">
           {["Visit", "Give", "Help", "Ask"].map((t) => <motion.i layout transition={spring} key={t}><motion.span layout="position">{t}</motion.span></motion.i>)}
         </motion.div>
-        {stage === 3 && (
-          <motion.div className="fl-hours" initial={{ opacity: 0, transform: "scale(0.94) translateY(8px)" }} animate={{ opacity: 1, transform: "scale(1) translateY(0px)" }} transition={{ delay: 0.45, duration: 0.3, ease: [0.23, 1, 0.32, 1] }}>
-            <b>Open this Saturday</b><span>9 to noon, 12 Elm Street. Everyone is welcome.</span>
-          </motion.div>
-        )}
+        <Image src="/botweb/pantry-site.webp" alt="" width={1600} height={1000} sizes="(max-width: 800px) 95vw, 56vw" className="fl-site" />
       </motion.div>
+      <AnimatePresence>{stage === 1 && <Notes />}</AnimatePresence>
     </div>
   );
 }

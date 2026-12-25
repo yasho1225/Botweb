@@ -11,13 +11,13 @@ const faqs = [
 export function Questions() {
   return (
     <section id="questions" className="questions" aria-labelledby="questions-title">
-      <h2 id="questions-title" className="big">Fair questions.</h2>
+      <h2 id="questions-title" className="big">Before you write to us</h2>
       <div className="faq">
-        {faqs.map((f, i) => (
-          <details key={f.q} name="faq" open={i === 0}>
-            <summary>{f.q}</summary>
+        {faqs.map((f) => (
+          <div key={f.q}>
+            <h3>{f.q}</h3>
             <p>{f.a}</p>
-          </details>
+          </div>
         ))}
       </div>
       <script
