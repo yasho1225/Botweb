@@ -15,3 +15,17 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## This project
+
+Six separate sites in one Next.js app; `README.md` maps each address to its code.
+Read `DESIGN.md` before visual or copy work.
+
+- Each site is its own root layout. Keep styles, fonts and components from leaking
+  between them, and use plain `<a>` links from one site to another.
+- Never invent clients, results or numbers. The four concepts and the pantry stay
+  labeled as fictional.
+- Credit every new image on the `/credits` page.
+- Check with `npm run lint`, `npm run typecheck` and `npm run build`. For visual
+  changes, look at the rendered page on desktop and phone widths, and with reduced
+  motion on.
