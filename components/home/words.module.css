@@ -1,0 +1,5 @@
+.words { background: var(--night); color: var(--paper); padding: 24vh 32px 26vh; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+.words p { grid-column: 2 / 12; font: 250 clamp(38px, 5.6vw, 104px)/1.02 var(--f-tall); letter-spacing: -.028em; text-wrap: pretty; }
+.words p[data-reading] span { color: #5d6572; transition: color .4s; }
+.words p[data-reading] span[data-read] { color: var(--paper); }
+@media (max-width: 899px) { .words { display: block; padding: 18vh 16px; } }

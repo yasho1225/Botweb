@@ -1,0 +1,11 @@
+.q { background: var(--paper); padding: 18vh 32px 20vh; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+.q h2 { grid-column: 1 / 6; font: 250 clamp(56px, 7.2vw, 128px)/.88 var(--f-tall); letter-spacing: -.035em; }
+.q > div { grid-column: 7 / 13; }
+.q details { border-top: 1px solid var(--ink); } .q details:last-child { border-bottom: 1px solid var(--ink); }
+.q summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 20px 0; font-size: clamp(20px, 1.7vw, 27px); letter-spacing: -.02em; line-height: 1.2; cursor: pointer; list-style: none; }
+.q summary::-webkit-details-marker { display: none; }
+.q summary i { flex: none; width: 15px; height: 15px; background: linear-gradient(currentColor, currentColor) 50% / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) 50% / 1.5px 100% no-repeat; transition: transform .35s var(--out); }
+.q details[open] summary i { transform: rotate(135deg); }
+.q details p { padding: 0 15% 28px 0; line-height: 1.5; }
+.q details { interpolate-size: allow-keywords; } .q details::details-content { height: 0; overflow: clip; transition: height .4s var(--out), content-visibility .4s allow-discrete; } .q details[open]::details-content { height: auto; }
+@media (max-width: 899px) { .q { display: block; padding: 15vh 16px; } .q h2 { margin-bottom: 40px; } .q details p { padding-right: 24px; } }
