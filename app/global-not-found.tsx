@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Shell } from "@/components/botweb/shell";
+import { Shell } from "@/components/home/shell";
 
 export const metadata: Metadata = { title: "Page not found | BotWeb" };
 

@@ -1,9 +1,4 @@
-import { Contact } from "@/components/botweb/contact";
-import { Hero } from "@/components/botweb/hero";
-import { Mission } from "@/components/botweb/mission";
-import { Process } from "@/components/botweb/process";
-import { Questions } from "@/components/botweb/questions";
-import { Work } from "@/components/botweb/work";
+import { Hero } from "@/components/home/hero";
 
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -11,11 +6,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Mission />
-      <Process />
-      <Work />
-      <Questions />
-      <Contact />
+      <div style={{ height: "100vh" }} />
     </>
   );
 }
