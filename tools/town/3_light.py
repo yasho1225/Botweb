@@ -11,15 +11,16 @@ for m in bpy.data.materials:
     m.node_tree.links.new(add.outputs[0],o.inputs[0]); t=n.new('ShaderNodeTexImage'); t.image=im; n.active=t
 def sun(v,e,ang):
     l=bpy.data.lights.new('s','SUN'); l.energy=e; l.angle=ang; o=bpy.data.objects.new('s',l); o.rotation_euler=(-Vector(v)).to_track_quat('-Z','Y').to_euler(); bpy.context.collection.objects.link(o)
-if mode=='day': world('#ffffff',.8); sun((-5.5,-4.2,6.2),2.7,.045)
-if mode=='night': world('#ffffff',.5); sun((6,3,7),1.1,.12)
+if mode=='sun': world('#000000',0); sun((-6.4,-3.5,3.7),3.14,.03)
+if mode=='back': world('#000000',0); sun((-6.6,3.4,2.9),3.6,.03)
+if mode=='sky': world('#ffffff',1)
 if mode=='spill': world('#000000',0)
 def bake(names,hidden,clear):
     for o in D: o.hide_render=o.name in hidden
     bpy.ops.object.select_all(action='DESELECT')
     for n in names: D[n].select_set(True)
     bpy.context.view_layer.objects.active=D[names[0]]
-    t=time.time(); bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},margin=4,margin_type='EXTEND',use_clear=clear); print(names,round(time.time()-t),'s',flush=True)
+    t=time.time(); bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},margin=3,margin_type='EXTEND',use_clear=clear); print(names,round(time.time()-t),'s',flush=True)
 bake(['town_a','town_t'],['town_b','town_t2'],True)
 bake(['town_b','town_t2'],['town_t'],False)
 a=np.empty(N*N*4,'f'); im.pixels.foreach_get(a); a=a.reshape(N,N,4)[::-1,:,0]; np.save(f'work/{mode}.npy',a.astype('f2')); print(mode,'max',a.max(),np.percentile(a,[50,90,99]))

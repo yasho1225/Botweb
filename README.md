@@ -37,7 +37,7 @@ Optionally set **`NEXT_PUBLIC_SITE_URL`** to the site's public address, includin
 
 ## Images and licenses
 
-Afterlight, Form / Field and Elm Street Pantry images are original 3D renders. So are Small Hours, Crossways, One Eye Shut and Samegray. Two trail camera photographs in Crossways are public domain. BotWeb's town is modeled in Blender by the scripts in `tools/town`; the shape is `public/botweb/town.bin` and the light is the three `light-*.webp` files, which belong together. Each new concept site keeps a `cover.webp` and `phone.webp` of its first screen in its own folder in `public`, and the screens in the town use them: if a first screen changes, take them again. The photographs in Outpace are from Unsplash, under the Unsplash License. Wild Signal photographs are CC0 from iNaturalist. Every source is listed on the `/credits` page. Add new ones there.
+Afterlight, Form / Field and Elm Street Pantry images are original 3D renders. So are Small Hours, Crossways, One Eye Shut and Samegray. Two trail camera photographs in Crossways are public domain. BotWeb's town is modeled in Blender by the scripts in `tools/town`; the shape is `public/botweb/town.bin` and the light is the three `light-*.webp` files, which belong together. The project sheets on the home page use pictures from each concept site's own folder in `public`. `public/one-eye-shut/step` holds eleven frames of its yard, from off the spot to on it. The photographs in Outpace are from Unsplash, under the Unsplash License. Wild Signal photographs are CC0 from iNaturalist. Every source is listed on the `/credits` page. Add new ones there.
 
 ## Deploy
 

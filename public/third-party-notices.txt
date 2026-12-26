@@ -5,8 +5,7 @@ This site serves the fonts and code below. Photographs are credited at /credits.
 FONTS
 Each font is licensed under the SIL Open Font License, Version 1.1, printed in full after this list.
 
-Copyright 2019 The Tilt Project Authors (https://github.com/googlefonts/Tilt-Fonts)
-Copyright 2023 The Wix Madefor Project Authors (https://github.com/wix/wixmadefor)
+Copyright 2019 The Commissioner Project Authors (https://github.com/kosbarts/Commissioner)
 Copyright 2020 The Grenze Gotisch Project Authors (https://github.com/Omnibus-Type/Grenze-Gotisch)
 Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
 Copyright 2023 The Ysabeau Project Authors (https://github.com/CatharsisFonts/Ysabeau)

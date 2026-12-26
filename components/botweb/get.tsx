@@ -7,8 +7,8 @@ const services = [
 
 export function Get() {
   return (
-    <section id="get" className="get white" data-cover aria-labelledby="get-title">
-      <h2 id="get-title">What you get for <em>$0</em></h2>
+    <section id="get" className="get paper" data-cover data-tone="light" data-ground aria-labelledby="get-title">
+      <h2 id="get-title">What you get, for nothing</h2>
       <dl>{services.map((s) => <div key={s.name}><dt>{s.name}</dt><dd>{s.text}</dd></div>)}</dl>
     </section>
   );

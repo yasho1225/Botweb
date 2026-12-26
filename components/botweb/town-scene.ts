@@ -8,7 +8,7 @@ import town from "@/lib/town.json";
  */
 
 /** Where the camera stands. `shift` slides the picture across the window so words have room beside it. */
-export type View = { at: [number, number, number]; to: [number, number, number]; fov: number; shift: [number, number]; night: number };
+export type View = { at: [number, number, number]; to: [number, number, number]; fov: number; shift: [number, number]; night: number; blur?: number };
 
 const IDS = 128;
 export const byName = (n: string) => town.buildings.find((b) => b[1] === n)![0] as number;
@@ -17,9 +17,30 @@ const boxes = town.buildings.filter((b) => !["stake", "string", "frame", "walls"
   return { id: id as number, box: new THREE.Box3(new THREE.Vector3(-w / 2, 0, -d / 2), new THREE.Vector3(w / 2, h, d / 2)), inv: new THREE.Matrix4().makeRotationY(((r as number) * Math.PI) / 180).setPosition(x, z, -y).invert() };
 });
 
+/** Colours of the model, by material: wall, glass, roof, trim, road, water, leaf, screen, land. Then the found building. */
+export type Palette = { mat: string[]; found: [string, string, string]; sun: string; sky: string; day: [string, string]; dusk: [string, string]; night: [string, string]; shade: string; lamp: string };
+export const PALETTE: Palette = {
+  mat: ["#efece4", "#30444a", "#66808a", "#fffdf6", "#e6e3d9", "#5f94a3", "#4f7763", "#1c2526", "#a3b490"],
+  found: ["#dc9626", "#b26a18", "#fff6e2"], sun: "#ffdfae", sky: "#a4cbdb",
+  day: ["#eef1ea", "#7fa9b8"], dusk: ["#e0a273", "#3f5c68"], night: ["#17302f", "#061213"], shade: "#2d5454", lamp: "#ffb352",
+};
+
+const lin = (h: string, k = 1) => { const c = new THREE.Color(h); return new THREE.Vector3(c.r * k, c.g * k, c.b * k); };
+
+const noise = /* glsl */ `
+float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float vnoise(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y), mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z); }`;
+
+/** The air: one gradient for the sky, and the same gradient swallows whatever is far away. */
+const air = /* glsl */ `
+uniform vec3 horizon; uniform vec3 zenith; uniform vec3 sunCol; uniform float sunK;
+vec3 airAt(vec3 d) { float h = clamp(d.y, 0.0, 1.0); vec3 c = mix(horizon, zenith, 1.0 - pow(1.0 - h, 3.2)); float g = max(0.0, dot(normalize(vec3(d.x, d.y * 1.6, d.z)), normalize(vec3(-0.86, 0.12, 0.47)))); return c + sunCol * sunK * 0.16 * pow(g, 5.0); }
+vec3 finish(vec3 c) { c *= 1.06; c = c * (1.0 + c / 5.5) / (1.0 + c * 0.42); return pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2)); }`;
+
 const vertex = /* glsl */ `
 attribute vec2 luv; attribute float bid; attribute float kind;
-uniform sampler2D state; uniform sampler2D home; uniform float still;
+uniform sampler2D state; uniform sampler2D home;
 varying vec2 vUv; varying float vOn; varying float vLamp; varying float vId; varying vec3 vPos; flat varying int vKind;
 void main() {
   float u = (bid + 0.5) / ${IDS}.0;
@@ -31,38 +52,54 @@ void main() {
 }`;
 
 const fragment = /* glsl */ `
-precision highp float;
-uniform sampler2D dayMap; uniform sampler2D nightMap; uniform sampler2D lampMap;
-uniform float night; uniform float alpha; uniform float glow; uniform vec3 sky; uniform vec4 lit[8];
+precision highp float; precision highp int;
+uniform sampler2D sunMap; uniform sampler2D skyMap; uniform sampler2D lampMap;
+uniform vec3 mat[9]; uniform vec3 found[3]; uniform vec3 skyCol; uniform vec3 lampCol; uniform float night; uniform float alpha; uniform vec4 lit[8];
 varying vec2 vUv; varying float vOn; varying float vLamp; varying float vId; varying vec3 vPos; flat varying int vKind;
-vec3 c(int h) { return vec3(float((h >> 16) & 255), float((h >> 8) & 255), float(h & 255)) / 255.0; }
+${air}${noise}
 void main() {
-  float d = texture2D(dayMap, vUv).r; d = d * d; float n = texture2D(nightMap, vUv).r; n = n * n; float l = texture2D(lampMap, vUv).r; l = l * l;
-  // Shade and sunlit side of each material: wall and land, glass, roof, white trim, road, water, leaf, screen.
-  vec3 lo = c(0x6f9ce2), hi = c(0xb9d6fb), nl = c(0x0a1846), nh = c(0x1c3886);
-  vec3 rlo = c(0xb3222b), rhi = c(0xff5546), rnl = c(0x4a0e33), rnh = c(0xc93247);
-  if (vKind == 1) { lo = c(0x2c55aa); hi = c(0x5c8ae0); nl = c(0x060f30); nh = c(0x14296b); rlo = c(0x701222); rhi = c(0xa31d2c); rnl = nl; rnh = nh; }
-  else if (vKind == 2) { lo = c(0x5c8bd8); hi = c(0xa3c6f7); nl = c(0x081440); nh = c(0x1e3a88); rlo = c(0x951824); rhi = c(0xec3a33); rnl = c(0x3d0a2c); rnh = c(0x97203c); }
-  else if (vKind == 3) { lo = c(0xa4c4f3); hi = c(0xffffff); nl = c(0x1c3277); nh = c(0x5f80cf); rlo = c(0xf3b4b0); rhi = c(0xffffff); rnl = c(0x6d2a4c); rnh = c(0xe58f97); }
-  else if (vKind == 4) { lo = c(0x9fc0f2); hi = c(0xf6faff); nl = c(0x12265f); nh = c(0x3d60bb); }
-  else if (vKind == 5) { lo = c(0x4a80dc); hi = c(0x7fb0f5); nl = c(0x071238); nh = c(0x16307c); }
-  else if (vKind == 6) { lo = c(0x5785d6); hi = c(0x9dc3f8); nl = c(0x081440); nh = c(0x1f3c8c); }
-  vec3 day = mix(mix(lo, hi, d), mix(rlo, rhi, d), vOn);
-  vec3 dark = mix(mix(nl, nh, n), mix(rnl, rnh, n), vOn);
-  // Lamplight only falls where somebody is in: on their own walls, and on the ground near them.
+  float S = texture2D(sunMap, vUv).r; S = S * S * 1.4; float A = texture2D(skyMap, vUv).r; A = A * A; float L = texture2D(lampMap, vUv).r; L = L * L * 3.0;
+  vec3 V = vPos - cameraPosition; float far = length(V); V /= far;
+  vec3 N = normalize(cross(dFdx(vPos), dFdy(vPos)));
+  // Land outside the model is too large to have been lit in Blender.
+  if (max(abs(vPos.x) / 46.4, abs(vPos.z) / 42.4) > 1.0) { S = max(0.0, dot(N, normalize(vec3(-6.4, 3.7, 3.5)))) ; A = 0.75 + 0.25 * N.y; }
+  vec3 a = mat[vKind];
+  // No two houses are painted quite alike.
+  float own = vId > 0.5 ? hash(vec3(vId * 1.7, vId * 0.3, 4.0)) : 0.5;
+  if (vKind == 0 || vKind == 2) a *= 0.86 + 0.26 * own;
+  if (vKind == 0) a = mix(a, found[0], vOn); else if (vKind == 2) a = mix(a, found[1], vOn); else if (vKind == 3) a = mix(a, found[2], vOn);
+  // Boards on the walls and courses on the roofs, as fine as a model maker's knife. They fade before they shimmer.
+  if ((vKind == 0 || vKind == 2) && vId > 0.5) {
+    float n = vKind == 0 ? 9.0 : 7.0, y = vPos.y * n, w = fwidth(y);
+    if (w > 0.002) a *= 1.0 - (vKind == 0 ? 0.16 : 0.3) * smoothstep(0.62 + w, 0.98, fract(y)) * (1.0 - smoothstep(0.18, 0.5, w));
+  }
+  if (vKind == 6) a *= 0.62 + 0.76 * vnoise(vPos * 6.5);
+  if (vKind == 8) a *= 0.93 + 0.14 * vnoise(vPos * vec3(0.5, 3.0, 0.5));
+  vec3 light = sunCol * S * sunK + skyCol * A * (0.8 + 0.2 * N.y);
+  vec3 col = a * light;
+  if (vKind == 1 || vKind == 5) { float f = 0.1 + 0.7 * pow(1.0 - abs(dot(V, N)), 3.0); vec3 r = reflect(V, N); r.y = abs(r.y); col = mix(col, airAt(r) * (vKind == 1 ? 0.75 : 0.9), f * min(1.0, A * 1.3)); }
+  // Lamplight falls only where somebody can be found: on their own walls, and on the ground around them.
   float near = vLamp;
-  if (vId < 0.5) for (int i = 0; i < 8; i++) near = max(near, lit[i].w * smoothstep(9.0, 3.0, distance(vPos.xz, lit[i].xz)));
-  dark += vec3(1.0, 0.66, 0.26) * l * near * 1.15;
-  if (vKind == 1) { dark = mix(dark, vec3(1.0, 0.83, 0.46), vLamp); }
-  vec3 col = mix(day, dark, night);
-  float far = smoothstep(40.0, 78.0, length(vPos.xz * vec2(1.0, 1.06) + vec2(0.0, 2.0)));
-  gl_FragColor = vec4(mix(col, sky, far), alpha);
+  if (vId < 0.5) for (int i = 0; i < 8; i++) near = max(near, lit[i].w * smoothstep(8.5, 2.5, distance(vPos.xz, lit[i].xz)));
+  col += (a + 0.05) * lampCol * L * near * 1.5;
+  if (vKind == 1) col = mix(col, lampCol * (1.05 + 0.35 * vnoise(vPos * 3.0)), vLamp);
+  float mist = 1.0 - exp(-pow(max(0.0, far - 40.0) / 100.0, 1.35)); mist = max(mist, smoothstep(120.0, 230.0, length(vPos.xz)));
+  gl_FragColor = vec4(finish(mix(col, airAt(vec3(V.x, max(V.y, 0.0), V.z)), mist)), alpha);
 }`;
 
-const screenVertex = `uniform vec2 grow; varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
+const airVertex = `varying vec3 vDir; void main(){ vDir = position; vec4 p = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.0); gl_Position = p.xyww; }`;
+const airFragment = `precision highp float; varying vec3 vDir; ${air} void main(){ gl_FragColor = vec4(finish(airAt(normalize(vDir))), 1.0); }`;
+const screenVertex = `uniform vec4 crop; varying vec2 vUv; void main(){ vUv = uv * crop.xy + crop.zw; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
 const screenFragment = `precision highp float; uniform sampler2D map; uniform float on; varying vec2 vUv; void main(){ vec4 t = texture2D(map, vUv); gl_FragColor = vec4(t.rgb * on, t.a); }`;
 
-const DAY = new THREE.Color().setHex(0xb9d6fb, THREE.LinearSRGBColorSpace), NIGHT = new THREE.Color().setHex(0x1c3886, THREE.LinearSRGBColorSpace);
+/** A lens focused on one place, so the rest goes soft like a photograph of a small model. */
+const flat2 = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+const softFragment = /* glsl */ `precision highp float; varying vec2 vUv; uniform sampler2D map; uniform vec2 dir;
+void main(){ vec3 c = texture2D(map, vUv).rgb * 0.1964; c += (texture2D(map, vUv + dir * 1.411).rgb + texture2D(map, vUv - dir * 1.411).rgb) * 0.2969; c += (texture2D(map, vUv + dir * 3.294).rgb + texture2D(map, vUv - dir * 3.294).rgb) * 0.0945; c += (texture2D(map, vUv + dir * 5.18).rgb + texture2D(map, vUv - dir * 5.18).rgb) * 0.0104; gl_FragColor = vec4(c, 1.0); }`;
+const lensFragment = /* glsl */ `precision highp float; varying vec2 vUv; uniform sampler2D map; uniform sampler2D soft; uniform sampler2D depth; uniform vec2 clip; uniform float focus; uniform float blur;
+float away(vec2 u){ float z = texture2D(depth, u).r * 2.0 - 1.0; return 2.0 * clip.x * clip.y / (clip.y + clip.x - z * (clip.y - clip.x)); }
+float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+void main(){ float d = away(vUv); float c = d < focus ? (focus - d) / focus * 2.1 : (d - focus) / d * 1.25; c = smoothstep(0.16, 0.8, c) * blur; vec3 o = mix(texture2D(map, vUv).rgb, texture2D(soft, vUv).rgb, c); gl_FragColor = vec4(o + (hash(gl_FragCoord.xy) - 0.5) / 255.0, 1.0); }`;
 
 async function inflate(url: string) {
   const r = await fetch(url);
@@ -83,8 +120,8 @@ export class TownScene {
   private ray = new THREE.Raycaster();
   /** What each building should look like. The scene eases toward it. */
   readonly want = Array.from({ length: IDS }, () => ({ on: 0, show: 1, lift: 0, lamp: 0 }));
-  readonly sky = new THREE.Color();
   size = { w: 1, h: 1 };
+  private tier = 0; private slow = 0; private seen = 0;
   private bin: THREE.Texture[] = [];
 
   constructor(canvas: HTMLCanvasElement) {
@@ -97,10 +134,32 @@ export class TownScene {
     this.homeTex.needsUpdate = true;
     for (let i = 0; i < IDS; i++) this.state[i * 4 + 1] = 1;
     this.shared = {
-      state: { value: this.stateTex }, home: { value: this.homeTex }, night: { value: 0 }, sky: { value: this.sky }, still: { value: 0 }, glow: { value: 0 },
-      dayMap: { value: null }, nightMap: { value: null }, lampMap: { value: null }, lit: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) },
+      state: { value: this.stateTex }, home: { value: this.homeTex }, night: { value: 0 }, sunK: { value: 1 },
+      mat: { value: [] }, found: { value: [] }, sunCol: { value: new THREE.Vector3() }, skyCol: { value: new THREE.Vector3() }, lampCol: { value: new THREE.Vector3() }, horizon: { value: new THREE.Vector3() }, zenith: { value: new THREE.Vector3() },
+      sunMap: { value: null }, skyMap: { value: null }, lampMap: { value: null }, lit: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) },
     };
+    this.paint(PALETTE);
+    const dome = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 4), new THREE.ShaderMaterial({ vertexShader: airVertex, fragmentShader: airFragment, uniforms: this.shared, side: THREE.BackSide, depthWrite: false, depthFunc: THREE.LessEqualDepth }));
+    dome.frustumCulled = false; dome.renderOrder = 1; this.scene.add(dome);
+    const plane = (fragmentShader: string, uniforms: Record<string, THREE.IUniform>) => new THREE.ShaderMaterial({ vertexShader: flat2, fragmentShader, uniforms, depthTest: false, depthWrite: false });
+    this.soften = plane(softFragment, { map: { value: null }, dir: { value: new THREE.Vector2() } });
+    this.lens = plane(lensFragment, { map: { value: null }, soft: { value: null }, depth: { value: null }, clip: { value: new THREE.Vector2(2, 400) }, focus: { value: 40 }, blur: { value: 1 } });
+    this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.lens); this.quad.frustumCulled = false; this.flat.add(this.quad);
   }
+
+  private pal: Record<string, THREE.Vector3> = {};
+  paint(p: Palette) {
+    this.shared.mat.value = p.mat.map((h) => lin(h)); this.shared.found.value = p.found.map((h) => lin(h));
+    this.pal = { sun: lin(p.sun, 1.85), sky: lin(p.sky, 0.62), shade: lin(p.shade, 0.85), lamp: lin(p.lamp, 1.25), d0: lin(p.day[0]), d1: lin(p.day[1]), k0: lin(p.dusk[0]), k1: lin(p.dusk[1]), n0: lin(p.night[0]), n1: lin(p.night[1]) };
+    (this.shared.lampCol.value as THREE.Vector3).copy(this.pal.lamp);
+  }
+
+  private flat = new THREE.Scene();
+  private quad: THREE.Mesh;
+  private soften: THREE.ShaderMaterial;
+  private lens: THREE.ShaderMaterial;
+  private full?: THREE.WebGLRenderTarget;
+  private half: THREE.WebGLRenderTarget[] = [];
 
   private texture(url: string, mips = true) {
     return new THREE.TextureLoader().loadAsync(url).then((t) => {
@@ -112,8 +171,8 @@ export class TownScene {
 
   async load(small: boolean) {
     const big = !small && this.renderer.capabilities.maxTextureSize >= 4096;
-    const [buf, day, night, lamp] = await Promise.all([inflate("/botweb/town.bin"), this.texture(`/botweb/light-day${big ? "" : "-s"}.webp`, big), this.texture("/botweb/light-night.webp", false), this.texture("/botweb/light-lamp.webp", false)]);
-    Object.assign(this.shared.dayMap, { value: day }); Object.assign(this.shared.nightMap, { value: night }); Object.assign(this.shared.lampMap, { value: lamp });
+    const [buf, sun, sky, lamp] = await Promise.all([inflate("/botweb/town.bin"), this.texture(`/botweb/light-sun${big ? "" : "-s"}.webp`, big), this.texture("/botweb/light-sky.webp", false), this.texture("/botweb/light-lamp.webp", false)]);
+    Object.assign(this.shared.sunMap, { value: sun }); Object.assign(this.shared.skyMap, { value: sky }); Object.assign(this.shared.lampMap, { value: lamp });
     let at = 0;
     town.meta.forEach(([nv, ni], k) => {
       const axis = (n: number, s: number, norm: number) => {
@@ -141,10 +200,11 @@ export class TownScene {
 
   /** Hangs the first screen of each example site on its board at the edge of town. */
   async hang(urls: string[]) {
-    await Promise.all(urls.map(async (u, i) => {
+    await Promise.all(urls.slice(0, 1).map(async (u, i) => {
       const t = await this.texture(u); t.flipY = true; t.needsUpdate = true;
+      const image = t.image as { width: number; height: number }, cut = image.width / image.height / 1.6; if (cut < 1) { t.repeat.set(1, cut); t.offset.set(0, (1 - cut) / 2); } else { t.repeat.set(1 / cut, 1); t.offset.set((1 - 1 / cut) / 2, 0); }
       const b = town.buildings.find((x) => x[1] === `screen${i}`)!, [x, y] = b[2] as number[], [w, h, z] = b[3] as number[];
-      const m = new THREE.ShaderMaterial({ vertexShader: screenVertex, fragmentShader: screenFragment, uniforms: { map: { value: t }, on: { value: 0.35 }, grow: { value: new THREE.Vector2(1, 1) } } });
+      const m = new THREE.ShaderMaterial({ vertexShader: screenVertex, fragmentShader: screenFragment, uniforms: { map: { value: t }, on: { value: 0.35 }, crop: { value: new THREE.Vector4(t.repeat.x, t.repeat.y, t.offset.x, t.offset.y) } } });
       const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); p.rotation.y = ((b[4] as number) * Math.PI) / 180; p.position.set(x, z + h / 2, -y); p.translateZ(0.05);
       this.screens[i] = m; this.scene.add(p);
     }));
@@ -157,22 +217,27 @@ export class TownScene {
       const c = document.createElement("canvas"); c.width = 1024; c.height = 140;
       const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 8;
       const b = town.buildings.find((x) => x[1] === "fit")!, [x, y] = b[2] as number[], d = (b[3] as number[])[1];
-      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 0.615), new THREE.ShaderMaterial({ vertexShader: screenVertex, fragmentShader: screenFragment, uniforms: { map: { value: tex }, on: { value: 1 }, grow: { value: new THREE.Vector2(1, 1) } }, transparent: true }));
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 0.615), new THREE.ShaderMaterial({ vertexShader: screenVertex, fragmentShader: screenFragment, uniforms: { map: { value: tex }, on: { value: 1 }, crop: { value: new THREE.Vector4(1, 1, 0, 0) } }, transparent: true }));
       mesh.rotation.y = ((b[4] as number) * Math.PI) / 180; mesh.position.set(x, 1.58, -y); mesh.translateZ(d / 2 + 0.23); mesh.renderOrder = 3;
       this.scene.add(mesh); this.sign = { ctx: c.getContext("2d")!, tex, mesh, text: "\0" };
     }
     if (this.sign.text === text) return;
     this.sign.text = text;
     const { ctx, tex } = this.sign, W = 1024;
-    ctx.clearRect(0, 0, W, 140); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    let s = 96; do { ctx.font = `${s}px ${font}`; s -= 4; } while (s > 24 && ctx.measureText(text).width > W - 70);
+    ctx.clearRect(0, 0, W, 140); ctx.fillStyle = "#fff6e2"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    let s = 96; do { ctx.font = `600 ${s}px ${font}`; s -= 4; } while (s > 24 && ctx.measureText(text).width > W - 70);
     ctx.fillText(text, W / 2, 64); tex.needsUpdate = true;
   }
 
   resize(w: number, h: number) {
     this.size = { w, h };
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, w < 800 ? 2 : 1.75));
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, (w < 800 ? 1.75 : 1.5) * [1, 0.75, 0.55][this.tier]));
     this.renderer.setSize(w, h, false);
+    const d = this.renderer.getDrawingBufferSize(new THREE.Vector2());
+    this.full?.dispose(); this.half.forEach((t) => t.dispose());
+    this.full = new THREE.WebGLRenderTarget(d.x, d.y, { samples: this.tier ? 2 : 4, depthTexture: new THREE.DepthTexture(d.x, d.y, THREE.UnsignedIntType) });
+    // The soft copy is small: it has no detail to lose, and phones have less to do.
+    const k = Math.min(1, 460 / d.y); this.half = [0, 1].map(() => new THREE.WebGLRenderTarget(Math.round(d.x * k), Math.round(d.y * k), { depthBuffer: false }));
   }
 
   /** Which building is under the pointer. x and y run from -1 to 1. */
@@ -206,15 +271,45 @@ export class TownScene {
     return busy;
   }
 
+  /** Steps the sharpness down when a computer can't keep up, so scrolling stays smooth. */
+  pace(ms: number) {
+    if (ms > 200 || this.tier > 1) return;
+    this.seen++; if (ms > 26) this.slow++;
+    if (this.seen < 45) return;
+    if (this.slow > 18) { this.tier++; this.resize(this.size.w, this.size.h); }
+    this.seen = this.slow = 0;
+  }
+
+  /** Where a building's roof is in the window, in pixels. */
+  where(name: string): [number, number] {
+    const b = town.buildings.find((x) => x[1] === name)!, [x, y, z] = b[2] as number[], h = (b[3] as number[])[2];
+    const p = new THREE.Vector3(x, z + h, -y).project(this.camera);
+    return [(p.x * 0.5 + 0.5) * this.size.w, (0.5 - p.y * 0.5) * this.size.h];
+  }
+
   draw(v: View) {
     const c = this.camera, { w, h } = this.size;
     c.position.set(...v.at); c.up.set(0, 1, 0); c.fov = v.fov; c.aspect = w / h; c.lookAt(...v.to);
     c.setViewOffset(w, h, -v.shift[0] * w, -v.shift[1] * h, w, h); c.updateProjectionMatrix(); c.updateMatrixWorld();
-    this.shared.night.value = v.night;
-    this.sky.copy(DAY).lerp(NIGHT, v.night);
-    this.renderer.setClearColor(this.sky, 1);
-    this.renderer.render(this.scene, c);
+    this.light(v.night);
+    const r = this.renderer, full = this.full!, [p, q] = this.half, far = Math.hypot(v.at[0] - v.to[0], v.at[1] - v.to[1], v.at[2] - v.to[2]);
+    r.setRenderTarget(full); r.render(this.scene, c);
+    this.quad.material = this.soften;
+    const s = this.soften.uniforms, pass = (from: THREE.Texture, to: THREE.WebGLRenderTarget, x: number, y: number) => { s.map.value = from; s.dir.value.set(x / to.width, y / to.height); r.setRenderTarget(to); r.render(this.flat, c); };
+    pass(full.texture, p, 1, 0); pass(p.texture, q, 0, 1); pass(q.texture, p, 1.6, 0); pass(p.texture, q, 0, 1.6);
+    const l = this.lens.uniforms; l.map.value = full.texture; l.soft.value = q.texture; l.depth.value = full.depthTexture; l.focus.value = far; l.blur.value = v.blur ?? 1;
+    this.quad.material = this.lens; r.setRenderTarget(null); r.render(this.flat, c);
   }
 
-  dispose() { this.bin.forEach((t) => t.dispose()); this.scene.traverse((o) => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); o.material.dispose(); } }); this.renderer.dispose(); }
+  /** The hour. The sun goes first and turns red, then the sky follows, and lamps are left. */
+  private light(n: number) {
+    const u = this.shared, p = this.pal, dusk = Math.min(1, n * 2), dark = Math.max(0, n * 2 - 1);
+    const three = (to: THREE.Vector3, a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3) => { if (n < 0.5) to.lerpVectors(a, b, dusk); else to.lerpVectors(b, c, dark); };
+    u.night.value = n; u.sunK.value = Math.pow(1 - Math.min(1, n * 1.7), 1.4);
+    three(u.horizon.value, p.d0, p.k0, p.n0); three(u.zenith.value, p.d1, p.k1, p.n1);
+    (u.sunCol.value as THREE.Vector3).copy(p.sun).lerp(new THREE.Vector3(1.5, 0.42, 0.16), Math.min(1, n * 1.6));
+    (u.skyCol.value as THREE.Vector3).lerpVectors(p.sky, p.shade, Math.min(1, n * 1.15));
+  }
+
+  dispose() { this.full?.dispose(); this.half.forEach((t) => t.dispose()); this.soften.dispose(); this.lens.dispose(); this.quad.geometry.dispose(); this.bin.forEach((t) => t.dispose()); this.scene.traverse((o) => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); o.material.dispose(); } }); this.renderer.dispose(); }
 }

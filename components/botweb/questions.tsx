@@ -10,7 +10,7 @@ const faqs = [
 
 export function Questions() {
   return (
-    <section id="questions" className="questions white" data-cover aria-labelledby="questions-title">
+    <section id="questions" className="questions paper" data-cover data-tone="light" data-ground aria-labelledby="questions-title">
       <h2 id="questions-title">Questions people ask us</h2>
       <div className="faq">
         {faqs.map((f, i) => (

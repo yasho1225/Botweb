@@ -6,7 +6,7 @@ t2=D['town_t'].copy(); t2.data=t2.data.copy(); t2.name='town_t2'; bpy.context.co
 import numpy as np
 def shrink():
     for o in obs:
-        me=o.data; L=me.uv_layers[0].data; k=[{'leaf':.5,'trim':.55}.get(m.name.split('.')[0],1) for m in me.materials]
+        me=o.data; L=me.uv_layers[0].data; k=[{'leaf':.42,'trim':.62,'wall':.9,'land':.9}.get(m.name.split('.')[0],1) for m in me.materials]
         uv=np.empty(len(L)*2,'f'); L.foreach_get('uv',uv); uv=uv.reshape(-1,2)
         for p in me.polygons:
             q=k[p.material_index]
@@ -27,7 +27,7 @@ for o in obs:
 bpy.context.view_layer.objects.active=obs[0]
 bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
 bpy.ops.uv.smart_project(angle_limit=1.15,island_margin=0,area_weight=0,correct_aspect=False,scale_to_bounds=False); print('proj',time.time()-t,flush=True)
-bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale(); bpy.ops.object.mode_set(mode='OBJECT'); shrink(); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.uv.pack_islands(rotate=True,margin_method='ADD',margin=.00045,shape_method='CONCAVE'); print('pack',time.time()-t,flush=True)
+bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale(); bpy.ops.object.mode_set(mode='OBJECT'); shrink(); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.uv.pack_islands(rotate=True,margin_method='ADD',margin=.0003,shape_method='CONCAVE'); print('pack',time.time()-t,flush=True)
 bpy.ops.object.mode_set(mode='OBJECT')
 import numpy as np
 a=0;l3=0

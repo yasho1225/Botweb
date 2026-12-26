@@ -8,35 +8,37 @@ import { townLink } from "./town-link";
 import type { TownScene, View } from "./town-scene";
 
 type V3 = [number, number, number];
-const v = (at: V3, to: V3, fov: number, shift: [number, number] = [0, 0], night = 0): View => ({ at, to, fov, shift, night });
+const v = (at: V3, to: V3, fov: number, shift: [number, number] = [0, 0], night = 0, blur = 1): View => ({ at, to, fov, shift, night, blur });
 
-/** Stands in front of one of the four boards, `off` metres away and a little to the side. */
-const board = (i: number, off: number, side: number, shift: [number, number]): View => {
-  const b = town.buildings.find((q) => q[1] === `screen${i}`)!, [x, y] = b[2] as number[], turn = b[4] as number, up = 5, fov = 34;
-  const a = (turn * Math.PI) / 180, n: V3 = [Math.sin(a), 0, Math.cos(a)], s: V3 = [Math.cos(a), 0, -Math.sin(a)];
-  return v([x + n[0] * off + s[0] * side, up, -y + n[2] * off + s[2] * side], [x, 4.4, -y], fov, shift, 1);
+/** Straight in front of the big screen, exactly as far away as it takes for its picture to fill the window. */
+const screen = town.buildings.find((q) => q[1] === "screen0")!;
+const facing = (aspect: number): View => {
+  const [x, y] = screen[2] as number[], [w, h, z] = screen[3] as number[], a = ((screen[4] as number) * Math.PI) / 180, fov = 30;
+  const off = Math.min(h, w / aspect) / 2 / Math.tan((fov * Math.PI) / 360) + 0.05, up = z + h / 2;
+  return v([x + Math.sin(a) * off, up, -y + Math.cos(a) * off], [x, up, -y], fov, [0, 0], 1, 0);
 };
 
-/** Every place the page stops on its way through town: once for wide windows, once for tall ones. */
-const places: Record<string, [View, View]> = {
-  far: [v([-20, 22, 62], [1, 3, -4], 30, [0.12, 0.2]), v([-14, 26, 70], [0, 3, -6], 34, [0, 0.17])],
-  hero: [v([-8, 12, 43], [0.6, 3, -2], 31, [0.14, 0.12]), v([-8, 13, 40], [0.6, 3, -3], 32, [0, 0.2])],
-  open: [v([-7, 3.2, 17], [0.4, 3, -1.2], 34, [0.2, 0.1], 1), v([-9, 4, 31], [0.6, 2.6, -1.2], 34, [0, 0.21], 1)],
-  who: [v([-4, 32, 52], [2, 0, 0], 32, [0.24, 0.02], 1), v([0, 50, 62], [0, 0, 3], 55, [0, 0.19], 1)],
-  site0: [board(0, 17, -3, [0.17, 0]), board(0, 32, -3, [0, -0.14])],
-  site1: [board(1, 17, -4, [0.17, 0]), board(1, 32, 3, [0, -0.14])],
-  site2: [board(2, 17, -3, [0.17, 0]), board(2, 32, -3, [0, -0.14])],
-  site3: [board(3, 17, 3, [0.17, 0]), board(3, 32, 3, [0, -0.14])],
-  step0: [v([26, 4, 7], [36, 1.6, -8.5], 32, [0.2, 0.06]), v([24.5, 4, 5], [31.2, 1, -7.6], 32, [0, -0.1])],
-  step1: [v([28, 10, 8], [36, 1, -8.5], 32, [0.2, 0.04]), v([28.5, 15, 17], [36, 1, -8.5], 32, [0, -0.12])],
-  step2: [v([22, 5, 1], [36, 2, -8.5], 32, [0.2, 0.06]), v([18, 8, 9], [36, 2, -8.5], 32, [0, -0.12])],
-  step3: [v([25, 3.2, 6], [36, 2.2, -8.5], 32, [0.2, 0.06]), v([23, 5, 15], [36, 2.2, -8.5], 32, [0, -0.12])],
-  yours: [v([26.6, 2.8, 4.6], [36, 2.2, -8.5], 32, [-0.22, 0.06]), v([23, 4.4, 13], [36, 1.8, -8.5], 32, [0, 0.1])],
+/**
+ * Every place the page stops on its way through town: where the camera arrives, and where it has moved to by the time
+ * it leaves. The first pair is for wide windows, the second for tall ones.
+ */
+type Stop = [View, View?];
+const places: Record<string, [Stop, Stop]> = {
+  far: [[v([-34, 20, 62], [0, 3, -6], 24, [0.1, 0.2])], [v([-26, 26, 74], [0, 3, -6], 30, [0, 0.2])]],
+  hero: [[v([-15, 8.7, 49], [1.5, 3.4, -3], 22, [0.15, 0.27])], [v([-13, 10, 47], [0.4, 3, -3], 26, [0, 0.24])]],
+  open: [[v([-27, 5.4, 27], [2, 3, -5], 25, [0.13, 0.3], 0), v([-10.5, 2.8, 17], [0.3, 2.4, -1], 31, [0.17, 0.1], 1)], [v([-24, 5, 26], [0.5, 3, -4], 30, [0, 0.2], 0), v([-9, 3.4, 24], [0.5, 2.4, -1], 32, [0, 0.24], 1)]],
+  who: [[v([-4, 74, 26], [2, 0, -1], 30, [0.14, 0.02], 1, 0.4), v([1, 69, 24], [2.5, 0, -1.5], 30, [0.14, 0.02], 1, 0.4)], [v([-62, 86, 2], [5, 0, -1], 34, [0, -0.09], 1, 0.4), v([-61, 85, 2], [5, 0, -1], 34, [0, -0.09], 1, 0.4)]],
+  board: [[v([15, 3.2, 60], [22, 6.5, 26], 32, [0.1, -0.02], 1, 0.8)], [v([18, 3.2, 74], [23, 6.5, 26], 32, [0, 0.02], 1, 0.8)]],
+  build: [[v([25.6, 4.6, 2], [36, 1.8, -8.5], 30, [0.2, 0.04]), v([27, 2.8, 1], [36, 2, -8.5], 30, [0.2, 0.05])], [v([24.6, 4.4, 10], [31.8, 1.7, -6.2], 34, [0, -0.13]), v([25, 4.2, 12], [36, 2, -8.5], 36, [0, -0.17])]],
+  yours: [[v([26.4, 2.6, 4.4], [36, 2.2, -8.5], 30, [-0.2, 0.08])], [v([23.4, 4.4, 14.4], [36, 2, -8.5], 36, [0, -0.27])]],
 };
 const helped = ["school", "foodbank", "shelter", "garden"];
 const ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * t * (t * (6 * t - 15) + 10); };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const mix3 = (a: V3, b: V3, t: number) => a.map((x, i) => mix(x, b[i], t)) as V3;
+const between = (A: View, B: View, f: number): View => ({ at: mix3(A.at, B.at, f), to: mix3(A.to, B.to, f), fov: mix(A.fov, B.fov, f), shift: [mix(A.shift[0], B.shift[0], f), mix(A.shift[1], B.shift[1], f)], night: mix(A.night, B.night, f), blur: mix(A.blur ?? 1, B.blur ?? 1, f) });
+/** Daylight until about half past four, dark by nine. */
+const darkness = (hour: number) => ease((hour - 16.2) / 5);
 
 export function Town() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -52,11 +54,12 @@ export function Town() {
       const s = scene = new Scene(canvas.current), tall = () => innerWidth / innerHeight < 0.95;
       await s.load(innerWidth < 800);
       if (dead) return;
-      const font = getComputedStyle(root).getPropertyValue("--font-tilt").split(",")[0] || "sans-serif";
-      await document.fonts.load(`80px ${font}`).catch(() => {});
-      s.hang(demos.map((d) => d.cover)).then(() => { moved = true; wake(); }).catch(() => {});
+      const font = getComputedStyle(root).getPropertyValue("--font-commissioner").split(",")[0] || "sans-serif";
+      await document.fonts.load(`600 80px ${font}`).catch(() => {});
+      s.hang([demos[0].cover]).then(() => { moved = true; wake(); }).catch(() => {});
 
       const plot = ["stake", "string", "frame", "walls", "lid", "fit"].map(byName), hall = byName("hall"), four = helped.map(byName);
+      const labels = [...document.querySelectorAll<HTMLElement>("[data-label]")];
       const mine = new Set<number>(); // the buildings this visitor put on the map
       let stops: { name: string; a: number; b: number }[] = [], covers: [number, number][] = [];
       const measure = () => {
@@ -66,7 +69,7 @@ export function Town() {
         covers = [...document.querySelectorAll<HTMLElement>("[data-cover]")].map((el) => { const r = el.getBoundingClientRect(); return [r.top + y, r.bottom + y]; });
         moved = true; wake();
       };
-      let moved = true, last = 0, born = 0, hover = 0, px = 0, py = 0, qx = 0, qy = 0;
+      let moved = true, last = 0, before = 0, born = 0, hover = 0, px = 0, py = 0, qx = 0, qy = 0;
       const tick = (now: number) => {
         frame = 0;
         const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
@@ -74,45 +77,57 @@ export function Town() {
         if (covers.some(([a, b]) => a <= y && b >= y + h)) return;
         // Which two stops are we between, and how far.
         let i = 0; while (i < stops.length - 1 && y > stops[i + 1].a) i++;
-        const here = stops[i], next = stops[i + 1];
+        const here = stops[i], next = stops[i + 1], at = here.name;
+        let inside = here.b > here.a ? Math.min(1, Math.max(0, (y - here.a) / (here.b - here.a))) : 1;
+        const read = inside; // how far someone has read, also when the camera holds still
         let f = next && y > here.b ? ease((y - here.b) / Math.max(1, next.a - here.b)) : 0;
-        if (reduced) f = Math.round(f);
-        const A = places[here.name][t], B = next ? places[next.name][t] : A;
-        const view: View = { at: mix3(A.at, B.at, f), to: mix3(A.to, B.to, f), fov: mix(A.fov, B.fov, f), shift: [mix(A.shift[0], B.shift[0], f), mix(A.shift[1], B.shift[1], f)], night: mix(A.night, B.night, f) };
+        if (reduced) { f = Math.round(f); inside = 1; }
+        const stand = (name: string, k: number) => { const [A, B] = name === "board" ? ([places.board[t][0], facing(innerWidth / h)] as const) : places[name][t]; return B ? between(A, B, k) : A; };
+        // The screen is reached after one window of scrolling, and stays.
+        const reach = at === "board" ? (reduced ? 1 : ease((y - here.a) / h)) : 0;
+        const view = f ? between(stand(at, 1), stand(next.name, 0), f) : { ...stand(at, at === "board" ? reach : at === "open" || at === "build" ? ease(inside) : inside) };
+        // The hour: scrolling lets the evening fall, and the slider can take over.
+        let hour = 17 + read * 6;
+        if (at === "open" && f < 0.02) { if (townLink.hour !== null) hour = townLink.hour; view.night = darkness(hour); townLink.onHour(hour); }
+        else townLink.hour = null;
+        if (next?.name === "open") view.night = darkness(17) * f;
+        root.toggleAttribute("data-near", reach > 0.3);
+        root.toggleAttribute("data-arrived", reach > 0.985 || i > stops.findIndex((q) => q.name === "board"));
         // Squarer windows have less room beside the subject, so the camera steps back.
-        const back = t ? 1 : Math.min(1.4, Math.max(1, 1.58 / (innerWidth / h)));
+        const back = t || at === "board" ? 1 : Math.min(1.4, Math.max(1, 1.55 / (innerWidth / h)));
         view.at = mix3(view.to, view.at, back);
-        const inside = here.b > here.a ? Math.min(1, Math.max(0, (y - here.a) / (here.b - here.a))) : 1;
-        // The flight between two boards swings out, so it never cuts through one.
-        if (next && here.name.startsWith("site") && next.name.startsWith("site")) { const out = Math.sin(f * Math.PI); view.at[1] += out * 5; view.at[2] += out * 6; }
-        const at = here.name, near = (n: string) => at === n || (next?.name === n && f > 0.5);
-        if (at === "open" && townLink.hour !== null && f < 0.02) view.night = ease((townLink.hour - 16.5) / 4.5);
+        const near = (n: string) => at === n || (next?.name === n && f > 0.5);
         // The opening: one slow approach, once.
         if (!born) born = now;
         const intro = reduced ? 1 : 1 - Math.pow(1 - Math.min(1, (now - born) / 2600), 4);
-        if (intro < 1 && i === 0) { const F = places.far[t]; view.at = mix3(F.at, view.at, intro); view.to = mix3(F.to, view.to, intro); view.fov = mix(F.fov, view.fov, intro); view.shift = [mix(F.shift[0], view.shift[0], intro), mix(F.shift[1], view.shift[1], intro)]; }
+        if (intro < 1 && i === 0) { const F = places.far[t][0]; view.at = mix3(F.at, view.at, intro); view.to = mix3(F.to, view.to, intro); view.fov = mix(F.fov, view.fov, intro); view.shift = [mix(F.shift[0], view.shift[0], intro), mix(F.shift[1], view.shift[1], intro)]; }
         qx += (px - qx) * (1 - Math.exp(-dt * 4)); qy += (py - qy) * (1 - Math.exp(-dt * 4));
-        view.at[0] += qx * 1.1; view.at[1] -= qy * 0.6;
+        const sway = 1 - reach; view.at[0] += qx * 0.9 * sway; view.at[1] -= qy * 0.5 * sway;
 
         // Who can be found right now.
         const dark = view.night;
         const order = stops.findIndex((x) => x.name === "who");
-        const lights = i > order ? 4 : at === "who" ? Math.floor(inside * 4.6) : 0;
+        const lights = i > order ? 4 : at === "who" ? Math.min(4, Math.floor(read * 5.4)) : 0;
         s.want.forEach((w, id) => { w.on = id === hall || mine.has(id) || id === hover ? 1 : 0; w.lift = id === hover ? 0.35 : 0; w.lamp = w.on * dark; });
         if (reduced || now - born < 900) { if (!reduced) s.want[hall].on = 0; }
         four.forEach((id, k) => { if (k < lights) { s.want[id].on = 1; s.want[id].lamp = dark; } });
-        const place = f > 0.55 ? next.name : at, step = place === "yours" ? 3 : Number(/^step(\d)/.exec(place)?.[1] ?? -1);
+        const order2 = stops.findIndex((x) => x.name === "build");
+        const step = i > order2 || (f > 0.6 && next?.name === "yours") ? 3 : at === "build" ? Math.min(3, Math.floor(read * 4.2)) : 0;
+        if (at === "build") townLink.onStep(step);
         const built = [step === 0, step >= 1, step >= 2, step >= 3, step >= 3, step >= 3];
         plot.forEach((id, k) => { const w = s.want[id]; w.show = built[k] ? 1 : 0; w.on = k === 0 || k === 3 || k === 4 || k === 5 ? 1 : 0; w.lift = k === 4 && !built[4] ? 5 : 0; w.lamp = 0; });
         s.name(townLink.name || (near("yours") ? "Your group" : ""), font);
         let busy = s.step(dt, reduced);
-        for (let k = 0; k < demos.length; k++) busy = s.screen(k, near(`site${k}`) ? 1 : 0.42) || busy;
+        busy = s.screen(0, near("board") ? 1 : 0.42) || busy;
         const drift = Math.abs(px - qx) + Math.abs(py - qy) > 0.004;
+        if (before) s.pace(now - before); before = now;
         s.draw(view);
+        if (at === "who") labels.forEach((el, k) => { const [x, yy] = s.where(helped[k]); el.style.transform = `translate(${x}px, ${yy}px)`; el.toggleAttribute("data-left", x > innerWidth - 150); el.toggleAttribute("data-on", k < lights && f < 0.3); });
+        else labels.forEach((el) => el.removeAttribute("data-on"));
         if (root.dataset.town !== "on") root.dataset.town = "on";
-        root.toggleAttribute("data-night", dark > 0.5);
+        root.toggleAttribute("data-night", dark > 0.42);
         list.forEach((el, k) => el.toggleAttribute("data-on", k < lights));
-        if (busy || drift || intro < 1 || moved || now - born < 1200) { moved = false; wake(); }
+        if (busy || drift || intro < 1 || moved || now - born < 1200) { moved = false; wake(); } else before = 0;
       };
       const list = [...document.querySelectorAll("[data-helped]")];
       const wake = () => { if (!frame && !dead) frame = requestAnimationFrame(tick); };
@@ -141,7 +156,7 @@ export function Town() {
       clean = () => { ro.disconnect(); window.removeEventListener("resize", measure); window.removeEventListener("scroll", onScroll); window.removeEventListener("pointermove", point); window.removeEventListener("click", press); document.body.style.cursor = ""; townLink.wake = () => {}; };
     };
     start().catch((e) => { if (process.env.NODE_ENV !== "production") console.warn(e); if (!dead) root.dataset.town = "off"; });
-    return () => { dead = true; cancelAnimationFrame(frame); clean(); scene?.dispose(); delete root.dataset.town; root.removeAttribute("data-night"); };
+    return () => { dead = true; cancelAnimationFrame(frame); clean(); scene?.dispose(); delete root.dataset.town; ["data-night", "data-near", "data-arrived"].forEach((a) => root.removeAttribute(a)); };
   }, [reduced]);
 
   return <canvas ref={canvas} className="town" aria-hidden key={String(reduced)} />;

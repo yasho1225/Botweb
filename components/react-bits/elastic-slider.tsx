@@ -489,7 +489,11 @@ function ElasticSlider({
 
   useEffect(() => {
     const m = motion.current;
-    return () => cancelAnimationFrame(m.raf);
+    // Reset too, or the slider never moves again after React mounts it a second time.
+    return () => {
+      cancelAnimationFrame(m.raf);
+      m.raf = 0;
+    };
   }, []);
 
   const along = (event: ReactPointerEvent<HTMLDivElement>) => {

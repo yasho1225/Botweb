@@ -2,31 +2,29 @@
 
 ## BotWeb: on the map
 
-**In one sentence:** a small town in one color, where a building turns red once people can find it.
+**In one sentence:** an architect's model of a town in low evening light, where a building turns gold once people can find it.
 
-**The fact it stands on:** the groups BotWeb works for already do the work. What they lack is being found. So the town is there from the start, and what BotWeb changes is the color.
+**The fact it stands on:** the groups BotWeb works for already do the work. What they lack is being found. So the town is there from the start, and what BotWeb changes is the light.
 
-**Starting point:** the MotionSites skill, reference "Alpine Tower Ride": one continuous camera move through a real place, with one value driving everything, flat where people read. **Weighed and set aside:** one long pull back from a lit window to the whole town (beautiful once, nothing to hold), and a shelf of small models you take down (a prop, not a place).
-
-- **Color:** four, and no others on BotWeb's own pages. Blue `#b9d6fb`, night blue `#1c3886` with ink `#0b1c4d`, red `#e8352c`, white. Red means "you can find this" or "press this". Lit windows are the only yellow, and only at night. The example sites bring their own colors, on their boards and case studies.
-- **Ground:** the sunlit ground and the page background are the same blue, so the town has no edge and words can stand on open land. Keep that true if either color changes (`DAY` in `town-scene.ts`, `--blue` in the CSS).
-- **Type:** Tilt Warp, drawn from shop-sign lettering, very large. It is also the lettering on the buildings. Wix Madefor Text for reading.
-- **Simple:** one idea per screen, one big line and one short one. Three links and a button in the bar.
+- **Color:** stone, slate and grey-green air, with one color that has a job. Marigold `#dc9626` means "you can find this" by day, and it is the color of a lit window by night, so the idea survives when the sun goes down. Paper `#f1f2ea`, ink `#12302e`, night `#0c2221`. Marigold is for buildings, buttons and small marks, never for words on paper. The example sites bring their own colors inside their own sheets.
+- **Material:** clapboard, slate courses, slim windows, trees like sponge on wire, hills in contour sheets. A shallow depth of field makes it read as a model on a table. No thick outlines, no toy proportions, no flat bright color.
+- **Type:** Commissioner. Headings use its flare, like letters cut in stone. Reading text doesn't. Headings are moderate: the picture carries the size.
+- **Edges:** square, or 2px. No pills, cards or floating bars. The navigation is letters, and takes its tone from what is under it.
 
 | Stop | What moves | What it tells you |
 | --- | --- | --- |
-| Opening | The camera comes in, the hall turns red. Any building does the same under your pointer | What BotWeb does, before you read it |
-| You close at five | Day turns to night. One building stays lit. A slider holds the clock (ElasticSlider, React Bits) | Why a website matters to a small group |
-| Who we help | School, food bank, shelter and garden light up as they are named | It could be you |
-| Four sites | The camera flies round the edge of town, past four outdoor screens | Four complete sites, each unlike the last |
-| How it works | A house goes up on an empty plot, one stage per step | What happens after you write to us |
+| First screen | The camera comes in, the hall turns gold. Any building does the same under your pointer | What BotWeb does, before you read it |
+| You close at five | Scrolling lets the evening fall while the camera comes down to the door. The slider holds the clock (ElasticSlider, React Bits) | Why a website matters to a small group |
+| Who we put on the map | The town from above, like a map. Four places light up and get their label | It could be you |
+| Work | The camera drives up to a billboard until its picture fills the window and becomes Afterlight. Then four full-screen sheets. Each does what its website does: a road runs on, a lamp comes on, paint lines up, color drains out | Five sites, each unlike the last |
+| What you get | Nothing | Plain reading, on purpose |
+| From a story to a front door | One field, one house, four steps on one screen | What happens after you write to us |
 | Request | The house takes the name you type | It is yours |
 
-What you get, the team and the questions stand still on purpose.
-
-- **How it is made:** the town is modeled and lit in Blender (`tools/town`). Light for day, night and lamps is baked once into three pictures. The browser only adds the color, so it stays cheap to draw. It draws only when something changes, and stops when a solid section covers it.
+- **How it is made:** the town is modeled and lit in Blender (`tools/town`). Sun, sky and window light are baked once into three pictures. The browser mixes them, adds color, haze and lens blur, draws only when something changes, and stops when a solid section covers it. If a computer can't keep up it lowers the sharpness by itself (`pace` in `town-scene.ts`).
+- **Tall windows** have their own cameras and compositions (the second half of each stop in `town.tsx`): words in the sky or on a solid sheet, the town in the other half.
 - **Nothing tears.** Deva asked for that. No ripped edges, peeling or paper.
-- **Still version:** with reduced motion the camera cuts between stops instead of flying. Without WebGL the same sections stand on flat color and the four sites are pictures.
+- **Still version:** with reduced motion the camera cuts between stops instead of moving. Without WebGL the same sections stand on flat color and the projects stay pictures.
 - **Voice:** plain, warm and a little funny. Groups are partners with a story, never charity cases. Never invent clients, results, numbers or team members. Do not advertise AI chatbots.
 - **Team:** `lib/team.ts` is empty until people agree to be named. The section shows them once they are added.
 - **Refuses:** three-card rows, badges, fade-ups on every block, a picture that isn't the subject.

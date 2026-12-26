@@ -2,8 +2,8 @@ import { team } from "@/lib/team";
 
 export function Team() {
   return (
-    <section id="team" className="team" data-cover aria-labelledby="team-title">
-      <h2 id="team-title">Built by students.</h2>
+    <section id="team" className="team" data-cover data-tone="dark" data-ground aria-labelledby="team-title">
+      <h2 id="team-title">Built by students, who’d like to be useful.</h2>
       <div>
         <p>BotWeb is a team of student volunteers. We like building things, and we want that work to help our communities.</p>
         <p>We take a limited number of projects each semester, so every one gets real attention. You’ll meet us on the intro call before you agree to anything.</p>

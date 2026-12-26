@@ -5,8 +5,9 @@ random.seed(11); R=random.uniform
 s=reset(960,600,24,False)
 parts=[]          # (object, id, stage) : stage 'a' = always there, 'b' = the plot's house, 't' = tile
 info={}; nid=[0]
-MATS={k:bpy.data.materials.new(k) for k in ['wall','glass','roof','trim','road','water','leaf','screen']}  # index = m
+MATS={k:bpy.data.materials.new(k) for k in ['wall','glass','roof','trim','road','water','leaf','screen','land']}  # index = m
 KEYS=list(MATS)
+BULK={}
 def new(name): nid[0]+=1; info[nid[0]]={'name':name}; return nid[0]
 def mesh(v,f,m,id=0,M=Matrix(),bev=0,smooth=False,stage='a',seg=1,cut=0):
     if cut:   # pieces that pack well in the light map
@@ -14,6 +15,8 @@ def mesh(v,f,m,id=0,M=Matrix(),bev=0,smooth=False,stage='a',seg=1,cut=0):
         for i in range(cut):
             idx=sorted({q for g in f[i*k:(i+1)*k] for q in g}); at={q:j for j,q in enumerate(idx)}; mesh([v[q] for q in idx],[tuple(at[q] for q in g) for g in f[i*k:(i+1)*k]],m,id,M)
         return
+    if bev<.02:   # no rounding needed, so it can join the big mesh at once
+        B=BULK.setdefault((stage,smooth),[[],[],[],[]]); k=len(B[0]); B[0]+=[tuple(M@Vector(p)) for p in v]; B[1]+=[tuple(k+i for i in q) for q in f]; B[2]+=[(id,KEYS.index(m),{'a':0,'b':1,'t':2}[stage])]*len(v); return
     me=bpy.data.meshes.new('m'); me.from_pydata([M@Vector(p) for p in v],[],f); me.update()
     o=bpy.data.objects.new('m',me); bpy.context.collection.objects.link(o); me.materials.append(MATS[m])
     if bev: b=o.modifiers.new('b','BEVEL'); b.width=bev; b.segments=seg; b.limit_method='ANGLE'; b.angle_limit=.6
@@ -26,7 +29,7 @@ def box(x0,x1,y0,y1,z0,z1,m,id=0,M=Matrix(),bev=.03,stage='a',bottom=False):
     if bottom: f.append((0,2,6,4))
     return mesh(v,f,m,id,M,bev,stage=stage)
 def T(x,y,z=0,r=0): return Matrix.Translation((x,y,z))@Matrix.Rotation(math.radians(r),4,'Z')
-def gable(w,d,h,rh,m,id,M,ov=.18,t=.14,stage='a'):
+def gable(w,d,h,rh,m,id,M,ov=.13,t=.07,stage='a'):
     # ridge runs along x, slopes face front and back
     for sgn in(-1,1):
         y=sgn*(d/2+ov); k=rh/(d/2); e=h-ov*k
@@ -34,35 +37,73 @@ def gable(w,d,h,rh,m,id,M,ov=.18,t=.14,stage='a'):
         for x in(-w/2-ov,w/2+ov): v+= [(x,0,h+rh),(x,y,e),(x,0,h+rh+t),(x,y,e+t)]
         f=[(0,1,5,4),(2,6,7,3),(1,3,7,5),(0,2,3,1),(4,5,7,6)]
         if sgn<0: f=[tuple(reversed(q)) for q in f]
-        mesh(v,f,m,id,M,.025,stage=stage)
+        mesh(v,f,m,id,M,.008,stage=stage)
 def walls(w,d,h,rh,id,M,base=1.6,stage='a'):
     # gable ends face left and right
     v=[(-w/2,-d/2,-base),(w/2,-d/2,-base),(w/2,d/2,-base),(-w/2,d/2,-base),(-w/2,-d/2,h),(w/2,-d/2,h),(w/2,d/2,h),(-w/2,d/2,h),(-w/2,0,h+rh),(w/2,0,h+rh)]
     f=[(0,1,5,4),(2,3,7,6),(1,2,6,9,5),(3,0,4,8,7)]
-    mesh(v,f,'wall',id,M,.03,stage=stage)
+    mesh(v,f,'wall',id,M,.012,stage=stage)
 def window(cx,cz,w,h,id,M,stage='a',mull=True):
     # M puts the wall's outside face on y=0, looking to -y
-    mesh([(cx-w/2,-.012,cz-h/2),(cx+w/2,-.012,cz-h/2),(cx+w/2,-.012,cz+h/2),(cx-w/2,-.012,cz+h/2)],[(0,1,2,3)],'glass',id,M,stage=stage)
-    t=.055
-    for a,b,c,d in[(cx-w/2-t,cx+w/2+t,cz+h/2,cz+h/2+t),(cx-w/2-t*1.6,cx+w/2+t*1.6,cz-h/2-t*1.3,cz-h/2),(cx-w/2-t,cx-w/2,cz-h/2,cz+h/2),(cx+w/2,cx+w/2+t,cz-h/2,cz+h/2)]+([(cx-.02,cx+.02,cz-h/2,cz+h/2)] if mull else []):
-        box(a,b,-.06,.0,c,d,'trim',id,M,0,stage,True)
+    mesh([(cx-w/2,-.01,cz-h/2),(cx+w/2,-.01,cz-h/2),(cx+w/2,-.01,cz+h/2),(cx-w/2,-.01,cz+h/2)],[(0,1,2,3)],'glass',id,M,stage=stage)
+    t=.032
+    P=[(cx-w/2-t,cx+w/2+t,cz+h/2,cz+h/2+t,.045),(cx-w/2-t*2,cx+w/2+t*2,cz-h/2-t*1.4,cz-h/2,.075),(cx-w/2-t,cx-w/2,cz-h/2,cz+h/2,.04),(cx+w/2,cx+w/2+t,cz-h/2,cz+h/2,.04)]
+    if mull: P+=[(cx-.009,cx+.009,cz-h/2,cz+h/2,.025),(cx-w/2,cx+w/2,cz-.009+h*.12,cz+.009+h*.12,.025)]
+    for a,b,c,d,o in P: slab(a,b,o,c,d,'trim',id,M,stage)
+def slab(a,b,o,c,d,m,id,M,stage='a'):
+    # a strip standing out from the wall: front, top and sides
+    v=[(a,-o,c),(b,-o,c),(b,-o,d),(a,-o,d),(a,0,c),(b,0,c),(b,0,d),(a,0,d)]
+    mesh(v,[(0,1,2,3),(3,2,6,7),(4,0,3,7),(1,5,6,2)]+([(4,5,1,0)] if b-a>.1 else []),m,id,M,stage=stage)
 def door(cx,w,h,id,M,stage='a'):
-    box(cx-w/2-.07,cx+w/2+.07,-.07,0,0,h+.07,'trim',id,M,0,stage); box(cx-w/2,cx+w/2,-.1,0,0,h,'roof',id,M,0,stage)
-    box(cx-w/2-.2,cx+w/2+.2,-.42,0,-.2,.07,'trim',id,M,.02,stage)
+    slab(cx-w/2-.06,cx+w/2+.06,.05,0,h+.06,'trim',id,M,stage); slab(cx-w/2,cx+w/2,.065,.02,h,'roof',id,M,stage)
+    slab(cx-w/2+.07,cx+w/2-.07,.07,h*.62,h-.08,'glass',id,M,stage)
+    box(cx-w/2-.12,cx+w/2+.12,-.3,0,-.2,.06,'trim',id,M,.01,stage)
 def faces(w,d,M): return [(w,M@Matrix.Translation((0,-d/2,0))),(w,M@T(0,d/2,0,180)),(d,M@T(-w/2,0,0,-90)),(d,M@T(w/2,0,0,90))]
-def house(x,y,z,r,w,d,floors,name='house',rh=None,side=False,chim=True,hall=False,nodoor=False,fh=1.25):
-    id=new(name); M=T(x,y,z,r); h=floors*fh+.15; rh=rh or d*.42
-    walls(w,d,h,rh,id,M,1.6 if z else .05); gable(w,d,h,rh,'roof',id,M)
+def hip(w,d,h,rh,id,M,ov=.14):
+    a,b=w/2+ov,d/2+ov; k=max(.05,w/2-d/2*.9); v=[(-a,-b,h),(a,-b,h),(a,b,h),(-a,b,h),(-k,0,h+rh),(k,0,h+rh),(-a,-b,h-.07),(a,-b,h-.07),(a,b,h-.07),(-a,b,h-.07)]
+    mesh(v,[(0,1,5,4),(1,2,5),(2,3,4,5),(3,0,4),(6,7,1,0),(7,8,2,1),(8,9,3,2),(9,6,0,3)],'roof',id,M)
+def dormer(x,y0,z0,id,M):
+    # a small gabled window standing on the front slope
+    w,h=.52,.5; D=M@Matrix.Translation((x,y0,z0)); L=1.1
+    mesh([(-w/2,0,-.2),(w/2,0,-.2),(w/2,L,-.2),(-w/2,L,-.2),(-w/2,0,h),(w/2,0,h),(w/2,L,h),(-w/2,L,h),(0,0,h+.26),(0,L,h+.26)],[(0,1,5,8,4),(1,2,6,5),(3,0,4,7)],'wall',id,D)
+    for q in(-1,1):
+        f=(0,1,2,3) if q<0 else (3,2,1,0); mesh([(q*(w/2+.07),-.07,h-.07),(0,-.07,h+.29),(0,L,h+.29),(q*(w/2+.07),L,h-.07)],[f],'roof',id,D)
+    window(0,.2,.28,.42,id,D)
+def porch(w,id,M,fh):
+    # posts and a thin roof along the front
+    box(-w/2,w/2,-.75,0,-.2,.06,'trim',id,M,.01); z=fh*.92
+    mesh([(-w/2-.08,-.85,z),(w/2+.08,-.85,z),(w/2+.08,0,z+.24),(-w/2-.08,0,z+.24),(-w/2-.08,-.85,z-.06),(w/2+.08,-.85,z-.06),(w/2+.08,0,z+.1),(-w/2-.08,0,z+.1)],[(0,1,2,3),(4,5,1,0),(5,6,2,1),(7,4,0,3)],'roof',id,M)
+    n=max(2,round(w/.9)); 
+    for i in range(n+1): x=-w/2+.05+i*(w-.1)/n; box(x-.025,x+.025,-.74,-.69,.06,z-.02,'trim',id,M,0)
+def house(x,y,z,r,w,d,floors,name='house',rh=None,side=False,chim=True,hall=False,nodoor=False,fh=1.3,kind='gable',extra=True):
+    id=new(name); M=T(x,y,z,r); h=floors*fh+.12; rh=rh or d*(.5 if kind=='gable' else .36); base=2.4 if z else .05
+    if kind=='flat':
+        rh=.2; box(-w/2,w/2,-d/2,d/2,-base,h,'wall',id,M,.012); 
+        box(-w/2-.1,w/2+.1,-d/2-.1,d/2+.02,h-.22,h-.12,'trim',id,M,.01,bottom=True); box(-w/2-.02,w/2+.02,-d/2-.02,-d/2+.1,h-.05,h+.22,'wall',id,M,.01)
+        for q in(-1,1): box(q*(w/2-.04)-.06,q*(w/2-.04)+.06,-d/2+.1,d/2,h-.05,h+.16,'wall',id,M,.01)
+        mesh([(-w/2+.1,-d/2+.1,h+.02),(w/2-.1,-d/2+.1,h+.02),(w/2-.1,d/2,h+.02),(-w/2+.1,d/2,h+.02)],[(0,1,2,3)],'roof',id,M)
+    elif kind=='hip': box(-w/2,w/2,-d/2,d/2,-base,h,'wall',id,M,.012); hip(w,d,h,rh,id,M)
+    else: walls(w,d,h,rh,id,M,base); gable(w,d,h,rh,'roof',id,M)
+    por=extra and kind!='flat' and floors<3 and random.random()<.34
     for k,(L,F) in enumerate(faces(w,d,M)):
-        n=max(1,int(L/1.15)); 
+        n=max(1,round(L/.92)); shop=kind=='flat' and k==0
         for fl in range(floors):
+            if shop and fl==0:
+                door(-w/2+.45,.42,.95,id,F); m=max(1,int((w-1)/1.0)); q=(w-1.0)/m
+                for i in range(m): window(-w/2+.9+q*(i+.5),.62,q-.14,.78,id,F,mull=False)
+                slab(-w/2+.05,w/2-.05,.1,1.08,1.2,'trim',id,F); continue
             for i in range(n):
                 cx=(i-(n-1)/2)*L/n
-                if k==0 and fl==0 and not nodoor and i==n//2: door(cx,.5,.95,id,F); continue
-                window(cx,fl*fh+.78,.42,.62,id,F)
-    if chim: box(w*.22,w*.22+.36,.1,.5,h,h+rh+.45,'wall',id,M,.03); 
+                if k==0 and fl==0 and not nodoor and i==n//2: door(cx,.4,.92,id,F); continue
+                window(cx,fl*fh+.78,.3,.64,id,F)
+        if k>1 and kind=='gable' and rh>1.1: window(0,h+rh*.32,.24,.42,id,F)
+        if k==0 and por: porch(w*.8,id,F,fh)
+    if extra and kind=='gable' and w>2.7 and random.random()<.55:
+        for q in((-.24,.24) if w>3.3 else (0,)): dormer(q*w,-d*.36,h+rh*.2,id,M)
+    if chim and kind!='flat': 
+        cx=random.choice([-1,1])*w*.3; box(cx-.13,cx+.13,.05,.32,h,h+rh+.32,'wall',id,M,.01); box(cx-.16,cx+.16,.02,.35,h+rh+.32,h+rh+.38,'trim',id,M,0,bottom=True)
     info[id].update(c=[x,y,z],size=[w,d,h+rh],r=r); return id,M,h,rh
-FONT=bpy.data.fonts.load(os.getcwd()+'/work/tilt.ttf')
+FONT=bpy.data.fonts.load(os.getcwd()+'/work/sign.ttf')
 def text(t,size,M,id,m='trim',depth=.05,stage='a'):
     cu=bpy.data.curves.new('t','FONT'); cu.body=t; cu.font=FONT; cu.size=size; cu.extrude=depth; cu.align_x='CENTER'; cu.align_y='CENTER'; cu.resolution_u=3
     o=bpy.data.objects.new('t',cu); bpy.context.collection.objects.link(o); me=o.to_mesh().copy(); bpy.data.objects.remove(o)
@@ -71,20 +112,32 @@ def text(t,size,M,id,m='trim',depth=.05,stage='a'):
     parts.append((n,id,stage))
 def sign(t,w,h,cz,M,id,size,stage='a'):
     box(-w/2,w/2,-.16,0,cz-h/2,cz+h/2,'roof',id,M,.03,stage,True); text(t,size,M@Matrix.Translation((0,-.19,cz-.01)),id,'trim',.04,stage)
+def crown(M,rx,rz,z,sub,amp,seed):
+    bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=sub,radius=1)
+    for q in bm.verts:
+        p=q.co.copy(); k=1+amp*noise.noise(p*1.7+Vector((seed,seed*.3,0)))*1.6+amp*.7*noise.noise(p*4.1+Vector((0,seed,0)))
+        low=max(0,-p.z)*.35; q.co=Vector((p.x*rx*k*(1-low*.3),p.y*rx*k*(1-low*.3),z+p.z*rz*k*(1-low)))
+    me=bpy.data.meshes.new('l'); bm.to_mesh(me); bm.free(); me.transform(M); o=bpy.data.objects.new('l',me); bpy.context.collection.objects.link(o); me.materials.append(MATS['leaf'])
+    for p in me.polygons: p.use_smooth=True
+    parts.append((o,0,'a'))
 def tree(x,y,z,k=1.0,kind=None):
-    kind=kind or random.choice(['r','r','r','c'])
-    M=T(x,y,z,R(0,360))@Matrix.Scale(k,4)
-    box(-.06,.06,-.06,.06,-.4,.7,'wall',0,M,0)
+    kind=kind or random.choice(['r','r','r','r','p','c'])
+    M=T(x,y,z,R(0,360))@Matrix.Scale(k,4); e=R(0,99); near=-32<x<46 and -14<y<13
+    mesh([(.045*math.cos(a*1.2566),.045*math.sin(a*1.2566),-.5) for a in range(5)]+[(.03*math.cos(a*1.2566),.03*math.sin(a*1.2566),1.0) for a in range(5)],[(a,(a+1)%5,5+(a+1)%5,5+a) for a in range(5)],'wall',0,M)
     if kind=='c':
-        for i in range(3):
-            n=9; r0=.62-.16*i; z0=.45+.5*i; v=[(r0*math.cos(a*2*math.pi/n),r0*math.sin(a*2*math.pi/n),z0) for a in range(n)]+[(0,0,z0+.95)]
-            mesh(v,[(a,(a+1)%n,n) for a in range(n)]+[tuple(reversed(range(n)))],'leaf',0,M,smooth=False)
+        n,V,F=11,[],[]; ring=9
+        for i in range(ring):
+            t=i/(ring-1); rad=(.52*(1-t)**.85+.015)*(1 if i%2 else .74)
+            V+=[(rad*(1+R(-.12,.12))*math.cos(a*2*math.pi/n+i),rad*(1+R(-.12,.12))*math.sin(a*2*math.pi/n+i),.35+2.35*t-(.1 if i%2 else 0)) for a in range(n)]
+        for i in range(ring-1): F+=[(i*n+a,i*n+(a+1)%n,(i+1)*n+(a+1)%n,(i+1)*n+a) for a in range(n)]
+        F.append(tuple(reversed(range(n)))); mesh(V,F,'leaf',0,M,smooth=True)
+    elif kind=='p': crown(M,.3,1.25,1.75,3 if near else 2,.34,e)
     else:
-        for q in range(random.choice([1,2,3])):
-            bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=2,radius=R(.42,.62) if q else .66); off=Vector((R(-.4,.4),R(-.4,.4),R(-.1,.3))) if q else Vector()
-            me=bpy.data.meshes.new('l'); bm.to_mesh(me); bm.free(); me.transform(M@Matrix.Translation(Vector((0,0,1.15))+off)); o=bpy.data.objects.new('l',me); bpy.context.collection.objects.link(o); me.materials.append(MATS['leaf'])
-            for p in me.polygons: p.use_smooth=True
-            parts.append((o,0,'a'))
+        # several small crowns on one trunk, open underneath, the way sponge is glued to wire
+        q=random.choice([4,5]) if near else 4; 
+        for i in range(q):
+            a=i*2.4+e; t=i/(q-1); ro=.36*(1-t)**.7+.03
+            crown(M@Matrix.Translation((ro*math.cos(a),ro*math.sin(a),0)),R(.36,.46)*(1.1-.25*t),R(.34,.44),1.05+.8*t+R(-.06,.06),2 if near else 1,.34,e+i*3.1)
 # ---------- land: flat town, and a hill behind it in map contours
 def blob(cx,cy,rx,ry,seed,n=96,amp=.16):
     pts=[]
@@ -93,20 +146,39 @@ def blob(cx,cy,rx,ry,seed,n=96,amp=.16):
         pts.append((cx+rx*q*math.cos(a),cy+ry*q*math.sin(a)))
     return pts
 layers=[]
-STEP=.55
-for i in range(8): layers.append(blob(4-1.2*i,31+.35*i,33-3.9*i,18-2.05*i,3.1+i*.11))
+STEP=.36; N=15
+for i in range(N): layers.append(blob(4-.62*i,31.5+.2*i,34-2.12*i,18.2-1.1*i,3.1+i*.06,128))
 def inside(p,poly):
     x,y=p; c=False; n=len(poly)
     for i in range(n):
         x1,y1=poly[i]; x2,y2=poly[(i+1)%n]
         if (y1>y)!=(y2>y) and x<(x2-x1)*(y-y1)/(y2-y1)+x1: c=not c
     return c
-def ground(x,y): return STEP*sum(inside((x,y),l) for l in layers)
+def ground(x,y):
+    z=STEP*sum(inside((x,y),l) for l in layers)
+    for L,st in swells: z+=st*sum(inside((x,y),l) for l in L)
+    return z
 for i,l in enumerate(layers):
     n=len(l); v=[(x,y,i*STEP) for x,y in l]+[(x,y,(i+1)*STEP) for x,y in l]
-    mesh(v,[(a,(a+1)%n,n+(a+1)%n,n+a) for a in range(n)]+([tuple(range(n,2*n))] if i==7 else []),'wall',0)
-    if i<7: q=layers[i+1]; mesh([(x,y,(i+1)*STEP) for x,y in l]+[(x,y,(i+1)*STEP) for x,y in q],[(a,(a+1)%n,n+(a+1)%n,n+a) for a in range(n)],'wall',0,cut=8)
+    mesh(v,[(a,(a+1)%n,n+(a+1)%n,n+a) for a in range(n)]+([tuple(range(n,2*n))] if i==N-1 else []),'land',0)
+    if i<N-1: q=layers[i+1]; mesh([(x,y,(i+1)*STEP) for x,y in l]+[(x,y,(i+1)*STEP) for x,y in q],[(a,(a+1)%n,n+(a+1)%n,n+a) for a in range(n)],'land',0,cut=8)
 GX,GY=46,42
+def swell(cx,cy,rx,ry,seed,k,step,id=0,n=90):
+    # a low rise, cut in sheets like the hill; sits on top of the flat land
+    L=[blob(cx+.4*i,cy+.3*i,rx*(1-i/(k+.6)),ry*(1-i/(k+.6)),seed+i*.05,n,.2) for i in range(k)]
+    for i,l in enumerate(L):
+        mesh([(x,y,i*step) for x,y in l]+[(x,y,(i+1)*step) for x,y in l],[(a,(a+1)%n,n+(a+1)%n,n+a) for a in range(n)],'land',id)
+        if i<k-1: q=L[i+1]; mesh([(x,y,(i+1)*step) for x,y in l]+[(x,y,(i+1)*step) for x,y in q],[(a,(a+1)%n,n+(a+1)%n,n+a) for a in range(n)],'land',id,cut=6)
+        else: mesh([(x,y,(i+1)*step) for x,y in l],[tuple(range(n))],'land',id)
+    swells.append((L,step))
+swells=[]
+swell(-15,-25,13,6.5,5.2,4,.13); swell(2,-37,12,4,8.8,3,.13)
+for cx,cy,rx,ry,k,st,e in[(-88,92,60,34,8,1.5,1.1),(20,128,95,38,9,2.0,2.7),(112,84,56,36,7,1.5,4.4),(-120,20,40,44,5,1.3,6.1),(128,6,36,40,5,1.3,7.7)]: 
+    n=72; V=[]; F=[]; K=14
+    for i in range(K+1):
+        t=i/K; q=blob(cx,cy,rx*math.cos(t*1.5),ry*math.cos(t*1.5),e,n,.2); V+=[(x,y,k*st*math.sin(t*1.5708)**1.4) for x,y in q]
+    for i in range(K): F+=[(i*n+a,i*n+(a+1)%n,(i+1)*n+(a+1)%n,(i+1)*n+a) for a in range(n)]
+    F.append(tuple(range(K*n,K*n+n))); mesh(V,F,'land',-1,smooth=True)
 PLOT=(36,8.5); PS=8
 # ground with a square hole where the plot's own tile goes
 def quad(x0,x1,y0,y1,z,m,stage='a',id=0): mesh([(x0,y0,z),(x1,y0,z),(x1,y1,z),(x0,y1,z)],[(0,1,2,3)],m,id,stage=stage)
@@ -119,13 +191,14 @@ for i in range(len(CX)-1):
         a=(CX[i],CX[i+1],CY[j],CY[j+1]); q=[(x,y) for x in a[:2] for y in a[2:]]
         under=all(inside(p,layers[0]) for p in q) or (a[0]>=px0 and a[1]<=px1 and a[2]>=py0 and a[3]<=py1)
         if under:
-            if run is not None: quad(a[0],a[1],run,a[2],0,'wall'); run=None
+            if run is not None: quad(a[0],a[1],run,a[2],0,'land'); run=None
         elif run is None: run=a[2]
-    if run is not None: quad(CX[i],CX[i+1],run,CY[-1],0,'wall')
-quad(px0,px1,py0,py1,0,'wall','t')
+    if run is not None: quad(CX[i],CX[i+1],run,CY[-1],0,'land')
+quad(px0,px1,py0,py1,0,'land','t')
 # far away nothing casts a shadow, so the outer land needs almost no room in the light map
-for q in((-200,-GX,-200,200),(GX,200,-200,200),(-GX,GX,-200,-GY),(-GX,GX,GY,200)): quad(*q,0,'wall','a',-1)
+for q in((-240,-GX,-240,240),(GX,240,-240,240),(-GX,GX,-240,-GY),(-GX,GX,GY,240)): quad(*q,0,'land','a',-1)
 # ---------- roads and river, drawn as a map draws them
+ROADS=[]
 def ribbon(pts,w,z,m,h=.05):
     # smooth line through the points
     P=[Vector((*p,0)) for p in pts]; out=[]
@@ -139,9 +212,10 @@ def ribbon(pts,w,z,m,h=.05):
     n=len(out); v=[(q.x,q.y,z+h) for q in L]+[(q.x,q.y,z+h) for q in Rr]+[(q.x,q.y,z) for q in L]+[(q.x,q.y,z) for q in Rr]
     f=[]
     for i in range(n-1): f+=[(n+i,n+i+1,i+1,i),(i,i+1,2*n+i+1,2*n+i),(3*n+i,3*n+i+1,n+i+1,n+i)]
-    mesh(v,f,m); return out
-main=ribbon([(-199,-12),(-90,-11),(-40,-8),(-22,-5.5),(-6,-5),(8,-5),(20,-6),(29,-8),(42,-6),(90,-10),(199,-14)],2.6,0,'road')
-ribbon([(-8.5,-5),(-8.3,0),(-8,4),(-6,12)],2.0,.03,'road'); ribbon([(16,-199),(11,-80),(9,-30),(10,-16),(9.5,-5),(11,5),(16,10)],2.0,.03,'road')
+    mesh(v,f,m); ROADS.append((out,w/2)); return out
+main=ribbon([(-199,-12),(-90,-11),(-40,-8),(-22,-5.5),(-6,-5),(8,-5),(20,-6),(29,-8),(42,-6),(90,-10),(199,-14)],2.3,0,'road')
+ribbon([(-8.5,-5),(-8.3,0),(-7.9,4),(-7,10.2)],1.8,.03,'road'); ribbon([(16,-199),(11,-80),(9,-30),(10,-16),(9.5,-5),(10.6,5),(11,9.8)],1.8,.03,'road')
+ribbon([(-21.5,8.6),(-14,9.9),(-6,10.3),(4,10),(13,9.7),(20,10.6),(25.5,12)],1.7,.02,'road')
 river=ribbon([(-60,199),(-34,70),(-27,30),(-24,16),(-25.5,4),(-24,-8),(-27,-22),(-23,-50),(-30,-199)],4.4,0,'water',.02)
 # bridge
 BM=T(-24.2,-5.9,0,8); 
@@ -158,15 +232,12 @@ for k in range(n+1): a=k/n; x=-3.6+7.2*a; z=.06+.5*math.sin(a*math.pi); v+=[(x,-
 mesh(v,[(2*k,2*k+2,2*k+3,2*k+1) for k in range(n)],'road',0,BM)
 occ=[]
 def free(x,y,r):
-    if r<.6 and x>38 and -6<y<21 and not(px0-.4<x<px1+.4 and py0-.4<y<py1+.4): return not any((x-a)**2+(y-b)**2<(r+c)**2 for a,b,c in occ if c<3)
     if any((x-a)**2+(y-b)**2<(r+c)**2 for a,b,c in occ): return False
-    if any((x-p.x)**2+(y-p.y)**2<(r+1.5)**2 for p in main): return False
-    if any((x-p.x)**2+(y-p.y)**2<(r+2.4)**2 for p in river): return False
-    for a in(-8.2,9.8):
-        if abs(x-a-(0 if y<4 else (y-4)*.25))<r+1.05 and y<11 and (a>0 or y>-6): return False
-    return not(-27<x<5.5 and y<-6) and not(x>23 and -12<y<21)
+    for pts,hw in ROADS:
+        if any((x-p.x)**2+(y-p.y)**2<(r+hw+.12)**2 for p in pts): return False
+    return True
 # ---------- the hall that gets found
-hid,HM,hh,hr=house(0.6,1.2,0,0,6.4,5,1,'hall',rh=2.1,chim=False,nodoor=True,fh=2.1); occ.append((.6,1.2,4.6))
+hid,HM,hh,hr=house(0.6,1.2,0,0,6.4,5,1,'hall',rh=2.1,chim=False,nodoor=True,fh=2.1,extra=False); occ.append((.6,1.2,4.6))
 # its front gable, bell and double door
 FG=HM@Matrix.Translation((0,-2.5,0))
 v=[(-1.5,-.9,-.3),(1.5,-.9,-.3),(1.5,.9,-.3),(-1.5,.9,-.3),(-1.5,-.9,2.5),(1.5,-.9,2.5),(1.5,2,2.5),(-1.5,2,2.5),(0,-.9,3.9),(0,2,3.9)]
@@ -180,7 +251,7 @@ FF=FG@Matrix.Translation((0,-.9,0))
 box(-.72,.72,-.08,0,0,1.55,'trim',hid,FF,0); 
 for q in(-.33,.33): box(q-.29,q+.29,-.12,0,0,1.45,'roof',hid,FF,.01); window(q,1.02,.3,.5,hid,FF@Matrix.Translation((0,-.12,0)),mull=False)
 box(-1.2,1.2,-.6,0,-.3,.1,'trim',hid,FF,.02); box(-1.5,1.5,-.95,0,-.3,.03,'trim',hid,FF,.02)
-sign('HALL',1.9,.6,1.98,FF,hid,.46)
+sign('HALL',1.1,.36,2.05,FF,hid,.27)
 bx=HM@Matrix.Translation((0,0,hh+hr)); box(-.55,.55,-.55,.55,-.8,.5,'wall',hid,bx,.03); box(-.65,.65,-.65,.65,1.25,1.4,'trim',hid,bx,.02,bottom=True)
 for a in(-.45,.45):
     for b in(-.45,.45): box(a-.07,a+.07,b-.07,b+.07,.5,1.25,'trim',hid,bx,0)
@@ -190,38 +261,40 @@ box(-3.2,4.4,-4.4,-2.2,0,.09,'road');
 # ---------- the four it could be
 def named(t,name,x,y,r,w,d,fl,**k):
     z=ground(x,y); id,M,h,rh=house(x,y,z,r,w,d,fl,name,**k); occ.append((x,y,max(w,d)*.62)); return id,M,h,rh
-id,M,h,rh=named('','school',-15,3.6,0,9.2,3.6,2); F=M@Matrix.Translation((0,-1.8,0)); sign('SCHOOL',3.6,.8,2.72,F,id,.62)
+id,M,h,rh=named('','school',-15,3.2,0,9.2,3.6,2,extra=False); F=M@Matrix.Translation((0,-1.8,0)); sign('SCHOOL',2.3,.46,2.78,F,id,.34)
 b=M@Matrix.Translation((0,0,h+rh)); box(-.5,.5,-.5,.5,-.7,.9,'wall',id,b,.03); mesh([(-.68,-.68,.9),(.68,-.68,.9),(.68,.68,.9),(-.68,.68,.9),(0,0,2)],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)],'roof',id,b,.02)
-id,M,h,rh=named('','foodbank',3.4,-11.4,0,5.4,4,1,fh=1.7,chim=False); F=M@Matrix.Translation((0,-2,0)); sign('FOOD BANK',4.1,.74,1.6,F,id,.55); 
-id2,M,h,rh=named('','shelter',17.5,-11.6,0,4.6,4.2,2); F=M@Matrix.Translation((0,-2.1,0)); sign('SHELTER',3.2,.7,1.4,F,id2,.52)
+id,M,h,rh=named('','foodbank',6.5,1.7,0,3.5,4.2,1,fh=1.7,chim=False,extra=False); F=M@Matrix.Translation((0,-2.1,0)); sign('FOOD BANK',2.5,.46,1.62,F,id,.33); 
+id2,M,h,rh=named('','shelter',19.5,-9.8,180,4.6,3.6,2,kind='hip',extra=False); F=M@Matrix.Translation((0,-1.8,0)); sign('SHELTER',2.0,.42,1.4,F,id2,.3)
 # garden: a greenhouse and beds
 gid=new('garden'); GM=T(17.5,1.6); w,d,h,rh=3.6,5.2,1.3,1.1; info[gid].update(c=[17.5,1.6,0],size=[8,6,2.6],r=0); occ.append((18.2,1.6,4.6))
 QM=GM@Matrix.Rotation(math.radians(90),4,'Z')
 v=[(-d/2,-w/2,.35),(d/2,-w/2,.35),(d/2,w/2,.35),(-d/2,w/2,.35),(-d/2,-w/2,h),(d/2,-w/2,h),(d/2,w/2,h),(-d/2,w/2,h),(-d/2,0,h+rh),(d/2,0,h+rh)]
 mesh(v,[(0,1,5,4),(2,3,7,6),(1,2,6,9,5),(3,0,4,8,7),(4,5,9,8),(6,7,8,9)],'glass',gid,QM)
 box(-d/2-.05,d/2+.05,-w/2-.05,w/2+.05,0,.35,'wall',gid,QM,.02)
-def bar(a,b,t,m,id,M):
-    a=Vector(a);b=Vector(b);dv=b-a; q=dv.to_track_quat('Z','Y').to_matrix().to_4x4(); box(-t,t,-t,t,0,dv.length,m,id,M@Matrix.Translation(a)@q,0,bottom=True)
+def bar(a,b,t,m,id,M,stage='a'):
+    a=Vector(a);b=Vector(b);dv=b-a; q=dv.to_track_quat('Z','Y').to_matrix().to_4x4(); box(-t,t,-t,t,0,dv.length,m,id,M@Matrix.Translation(a)@q,0,stage,True)
 for i in range(6):
     x=-d/2+i*d/5
     for sg in(-1,1): bar((x,sg*w/2,.3),(x,sg*w/2,h),.045,'trim',gid,QM); bar((x,sg*w/2,h),(x,0,h+rh),.045,'trim',gid,QM)
 for y,z in((-w/2,h),(w/2,h),(0,h+rh)): bar((-d/2,y,z),(d/2,y,z),.055,'trim',gid,QM)
-sign('GARDEN',2.6,.62,1.05,GM@Matrix.Translation((0,-2.62,.35)),gid,.46)
+sign('GARDEN',1.7,.4,1.05,GM@Matrix.Translation((0,-2.62,.35)),gid,.29)
 for i in range(3):
     for j in range(2):
         x0=20.2+j*1.9; y0=-1+i*1.7; box(x0,x0+1.5,y0,y0+1.2,0,.28,'roof',gid,bev=.03)
         for k in range(8):
             bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=1,radius=R(.13,.2)); me=bpy.data.meshes.new('l'); bm.to_mesh(me); bm.free(); me.transform(Matrix.Translation((x0+.2+(k%4)*.36,y0+.32+(k//4)*.55,.36))); o=bpy.data.objects.new('l',me); bpy.context.collection.objects.link(o); me.materials.append(MATS['leaf']); parts.append((o,0,'a'))
 # ---------- four screens round the edge of town, facing out
-SC=[(-37,4,-78),(-31,-22,-38),(24,-28,18),(42,-15,60)]; W,H,Z=9.6,6.0,1.5
+SC=[(24,-28,18)]; W,H,Z=9.6,6.0,1.5
 for i,(x,y,r) in enumerate(SC):
     id=new(f'screen{i}'); M=T(x,y,0,r); occ.append((x,y,5.6)); a=math.radians(r); 
     for k in range(1,5): occ.append((x+math.sin(a)*3*k,y-math.cos(a)*3*k,3.5))
     mesh([(-W/2,-.02,Z),(W/2,-.02,Z),(W/2,-.02,Z+H),(-W/2,-.02,Z+H)],[(0,1,2,3)],'screen',id,M)
-    t=.22
+    t=.1
     for q in[(-W/2-t,W/2+t,Z+H,Z+H+t),(-W/2-t,W/2+t,Z-t,Z),(-W/2-t,-W/2,Z,Z+H),(W/2,W/2+t,Z,Z+H)]: box(q[0],q[1],-.16,.3,q[2],q[3],'roof',id,M,.03,bottom=True)
     box(-W/2,W/2,.05,.3,Z,Z+H,'roof',id,M,0)
-    for q in(-3.4,0,3.4): box(q-.16,q+.16,.0,.3,0,Z,'wall',id,M,0); bar((q,.3,Z+H*.7),(q,2.4,0),.1,'wall',id,M)
+    for q in(-3.6,-1.2,1.2,3.6):
+        bar((q,.2,0),(q,.2,Z+H),.06,'wall',id,M); bar((q,.25,Z+H*.85),(q,2.6,0),.045,'wall',id,M); bar((q,.2,Z+.2),(q,1.7,Z+.2),.03,'wall',id,M)
+        bar((q,0,Z+H),(q,-1.0,Z+H+.35),.03,'trim',id,M); box(q-.22,q+.22,-1.1,-.95,Z+H+.3,Z+H+.38,'trim',id,M,0,bottom=True)
     info[id].update(c=[x,y,0],size=[W,H,Z],r=r)
 # ---------- the plot, one part per step
 px,py=PLOT; PR=-34; PM=T(px,py,0,PR); w,d,h,rh=5.4,4.2,2.0,1.7
@@ -232,32 +305,87 @@ box(-.08,.08,-.08,.08,-.3,1.7,'trim',p1,PM@Matrix.Translation((-3.7,-3.4,0)),0,'
 box(-.95,.95,-.14,-.04,1.0,1.9,'roof',p1,PM@Matrix.Translation((-3.7,-3.4,0)),.02,'a',True); text('YOU?',.55,PM@Matrix.Translation((-3.7,-3.58,1.45)),p1,'trim',.03,'a')
 for a in[(-w/2,w/2,-d/2-.1,-d/2+.1),(-w/2,w/2,d/2-.1,d/2+.1),(-w/2-.1,-w/2+.1,-d/2,d/2),(w/2-.1,w/2+.1,-d/2,d/2),(-.6,-.45,-d/2,d/2),(-.6,w/2,.35,.5)]: box(a[0],a[1],a[2],a[3],-.1,.16,'trim',p2,PM,0,'b')
 for x in[-w/2+.12+i*(w-.24)/5 for i in range(6)]:
-    for sg in(-1,1): bar((x,sg*(d/2-.12),.1),(x,sg*(d/2-.12),h),.07,'trim',p3,PM); parts[-1]=(parts[-1][0],p3,'b'); bar((x,sg*(d/2-.12),h),(x,0,h+rh-.12),.07,'trim',p3,PM); parts[-1]=(parts[-1][0],p3,'b')
-for y,z in((-d/2+.12,h),(d/2-.12,h),(0,h+rh-.12)): bar((-w/2+.1,y,z),(w/2-.1,y,z),.08,'trim',p3,PM); parts[-1]=(parts[-1][0],p3,'b')
+    for sg in(-1,1): bar((x,sg*(d/2-.12),.1),(x,sg*(d/2-.12),h),.07,'trim',p3,PM,'b'); bar((x,sg*(d/2-.12),h),(x,0,h+rh-.12),.07,'trim',p3,PM,'b')
+for y,z in((-d/2+.12,h),(d/2-.12,h),(0,h+rh-.12)): bar((-w/2+.1,y,z),(w/2-.1,y,z),.08,'trim',p3,PM,'b')
 walls(w,d,h,rh,p4,PM,.2,'b'); gable(w,d,h,rh,'roof',p5,PM,.22,.16,'b')
 F=PM@Matrix.Translation((0,-d/2,0)); door(1.3,.8,1.35,p6,F,'b'); window(-1.1,.92,2.0,.95,p6,F,'b')
 for L,G in faces(w,d,PM)[1:]: 
     for q in(-1,1): window(q*L*.24,1.05,.7,.8,p6,G,'b')
 box(-w/2+.35,w/2-.35,-.2,0,h-.62,h-.1,'roof',p6,F,.02,'b',True)   # its sign, left empty for a name
-# ---------- everybody else
-for tries in range(900):
-    x,y=R(-33,31),R(-22,38); w,d=R(2.6,4.6),R(2.4,3.4); r=max(w,d)*.56
-    z=ground(x,y)
-    if z>STEP*6 or (y>13 and z==0) or (x>24 and y>-2) : continue
-    if not free(x,y,r+.25): continue
-    if any(abs(ground(x+a,y+b)-z)>STEP*1.1 for a in(-r,r) for b in(-r,r)): continue
-    z=min(ground(x+a,y+b) for a in(-r*.7,r*.7) for b in(-r*.7,r*.7)) if z else 0
-    occ.append((x,y,r)); house(x,y,z,random.choice([0,0,90,180,-90])+R(-7,7),w,d,random.choice([1,2,2,2,3] if y>-14 else [1,2,2]))
-    if len(info)>86: break
+# ---------- everybody else: rows along the streets, then houses along the contours of the hill
+occ+=[(-5.0,-1.6,2.2),(-4.6,1.6,1.6),(3,-3.2,1.5)]   # the hall keeps its square
+def clear(x,y,m=0): return not(px0-m<x<px1+m and py0-m<y<py1+m)
+def hedge(M,w,d,back):
+    for q in(-1,1): 
+        L=w/2-.5
+        if L>.4: box(min(q*.45,q*(w/2+.12)),max(q*.45,q*(w/2+.12)),-d/2-back-.1,-d/2-back+.04,-.05,.2,'leaf',0,M,.02)
+def row(pts,hw,side,x0,x1,back=.75,kinds=('gable','gable','hip'),fl=(1,2,2)):
+    # walk along the street and set a front door on it every few metres
+    acc=0; need=0
+    for i in range(1,len(pts)):
+        p,q=pts[i-1],pts[i]; dv=q-p; L=dv.length
+        if L==0: continue
+        for k in range(8):
+            c=p+dv*(k/8); acc+=L/8
+            if acc<need or not(x0<=(c.x if abs(dv.x)>abs(dv.y) else c.y)<=x1): continue
+            w,d=R(2.3,3.5),R(2.4,3.1); kd=random.choice(kinds); f=random.choice(fl); u=dv.normalized(); n=Vector((-u.y,u.x,0))*side; o=c+n*(hw+back+d/2)
+            if math.hypot(o.x/46,o.y/42)>.98 or not clear(o.x,o.y,2.5): continue
+            rr=max(w,d)*.5
+            if any((o.x-a)**2+(o.y-b)**2<(rr+e*.93)**2 for a,b,e in occ): continue
+            if any(any((o.x-t.x)**2+(o.y-t.y)**2<(rr*1.02+h2)**2 for t in P2) for P2,h2 in ROADS if P2 is not pts): continue
+            z=ground(o.x,o.y)
+            if z>.6: continue
+            r=math.degrees(math.atan2(-n.x,n.y))
+            occ.append((o.x,o.y,rr)); id,M,h,rh=house(o.x,o.y,0,r,w,d,f,kind=kd)
+            if kd!='flat' and random.random()<.7: hedge(M,w,d,back*.6)
+            acc=0; need=w*.5+R(1.35,2.0)+.5
+rd=ROADS; print('roads',[len(a) for a,_ in rd])
+MAINR,NA,SB,BACK,RIV=[a for a,_ in rd][:5]
+row(MAINR,1.15,-1,11.8,22,.3,('flat','flat','hip'),(2,2,3)); row(MAINR,1.15,1,-45,-28,.7); row(MAINR,1.15,-1,-45,-28,.7); row(MAINR,1.15,1,9.5,24,.3,('flat',),(2,3,2))
+row(MAINR,1.15,1,-11,-8,.4,('flat',),(2,3))
+row(BACK,.85,-1,-22,26,.55); row(BACK,.85,1,-22,26,.6); row(NA,.9,1,-3,9,.5); row(NA,.9,-1,-3,9,.5); row(SB,.9,1,-26,-9,.8); row(SB,.9,-1,-26,-9,.8)
+def slope(x,y,e=.9): return Vector((ground(x+e,y)-ground(x-e,y)+1.7*(ground(x+2*e,y)-ground(x-2*e,y)),ground(x,y+e)-ground(x,y-e)+1.7*(ground(x,y+2*e)-ground(x,y-2*e)),0))
+for tries in range(2600):
+    if len(info)>116: break
+    x,y=R(-31,33),R(12.5,38); z=ground(x,y)
+    if z<STEP*.9 or z>STEP*(N-2): continue
+    w,d=R(2.2,3.6),R(2.1,2.8); rr=max(w,d)*.52
+    if not free(x,y,rr+.12) or math.hypot(x/46,y/42)>.97: continue
+    g=slope(x,y)
+    if g.length<.2 : continue
+    r=round(math.degrees(math.atan2(-g.x,g.y))/15)*15
+    z=min(ground(x+a*math.cos(b),y+a*math.sin(b)) for a in(rr*.6,) for b in(0,1.57,3.14,4.71)); occ.append((x,y,rr)); house(x,y,max(z,.01),r,w,d,random.choice([1,2,2,2,3]),kind=random.choice(['gable','gable','gable','hip']))
 print('b',len(info),len(parts),flush=True)
 n=0
-for tries in range(4000):
-    x,y=R(-46,46),R(-36,44); 
-    if math.hypot(x/46,y/42)>R(.75,1.05): continue
-    if not free(x,y,.55): continue
-    if px0-.4<x<px1+.4 and py0-.4<y<py1+.4 or (24<x<37 and y<py1): continue
-    occ.append((x,y,.5)); tree(x,y,ground(x,y),R(.8,1.35)); n+=1
-    if n>230: break
+def plant(x,y,r,k,kind=None):
+    global n
+    if not free(x,y,r) or math.hypot(x/46,y/42)>1.02 or (px0-.4<x<px1+.4 and py0-.4<y<py1+.4): return
+    occ.append((x,y,r)); tree(x,y,ground(x,y),k,kind); n+=1
+# an avenue along the main street, poplars by the river
+acc=0
+for i in range(1,len(MAINR)):
+    p,q=MAINR[i-1],MAINR[i]; acc+=(q-p).length
+    if acc>2.7 and -45<p.x<27:
+        acc=0; u=(q-p).normalized(); k=Vector((-u.y,u.x,0)); 
+        for sg in(-1,1): 
+            o=p+k*sg*1.8
+            if not(-3.6<o.x<5.2) and not(sg<0 and -12<o.x<11): plant(o.x,o.y,.4,.9,'r')
+acc=0
+for i in range(1,len(RIV)):
+    p,q=RIV[i-1],RIV[i]; acc+=(q-p).length
+    if acc>1.7 and -40<p.y<33:
+        acc=0; u=(q-p).normalized(); k=Vector((-u.y,u.x,0)); o=p-k*(3.1 if i%2 else -3.0); plant(o.x,o.y,.4,R(.9,1.25),'p')
+for cx,cy,m,rad in[(-20,-31,9,3.2),(-3,-19,3,1.6),(33,-24,7,4),(41,-20,8,4),(-38,-16,8,4),(-6,34,10,5),(20,33,9,5),(40,28,14,5),(-33,14,8,3)]:   # groves
+    kk=random.choice(['r','c','c'])
+    for q in range(m*3): a=R(0,6.28); t=rad*R(0,1)**.6; plant(cx+t*math.cos(a),cy+t*math.sin(a),.5,R(.85,1.3),kk)
+for q in((-4.1,-1.0),(-4.4,1.3)): occ=[o for o in occ if (o[0]-q[0])**2+(o[1]-q[1])**2>7 or o[2]>4]; tree(q[0],q[1],0,1.05,'r'); occ.append((*q,.5))
+for tries in range(3000):
+    if n>300: break
+    x,y=R(-46,46),R(-20,44)
+    if y<-7 and -26<x<12: continue
+    if 23<x<37 and y<py1: continue
+    plant(x,y,.52,R(.75,1.2))
+print('trees',n)
 # ---------- join, with id and material kept on the points
 json.dump({str(k):v for k,v in info.items()},open('work/info.json','w'))
 dg=bpy.context.evaluated_depsgraph_get(); done=[bpy.data.meshes.new_from_object(o.evaluated_get(dg)) if o.modifiers else None for o,_,_ in parts]; print('beveled',flush=True)
@@ -266,6 +394,11 @@ for (o,id,stage),nm in zip(parts,done):
     me=o.data; m=KEYS.index(me.materials[0].name); k=len(me.vertices)
     a=me.attributes.new('_info','FLOAT_VECTOR','POINT'); a.data.foreach_set('vector',np.tile([id,m,{'a':0,'b':1,'t':2}[stage]],k).astype('f'))
     o['stage']=stage
+for (g,sm),(V,F,I,_) in BULK.items():
+    me=bpy.data.meshes.new('k'); me.from_pydata(V,[],F); me.update(); o=bpy.data.objects.new('k',me); bpy.context.collection.objects.link(o)
+    for m in KEYS: me.materials.append(MATS[m])
+    I=np.array(I,'f'); me.attributes.new('_info','FLOAT_VECTOR','POINT').data.foreach_set('vector',I.ravel())
+    lead=np.array([q[0] for q in F]); me.polygons.foreach_set('material_index',I[lead,1].astype('i')); me.polygons.foreach_set('use_smooth',np.full(len(F),sm)); parts.append((o,0,g))
 for g in('a','b','t'):
     bpy.ops.object.select_all(action='DESELECT'); L=[o for o,i,st in parts if st==g]
     for o in L: o.select_set(True)
