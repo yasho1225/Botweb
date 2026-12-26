@@ -9,7 +9,7 @@ import { Yard, type YardState } from "./yard";
 const YardContext = createContext<Yard | null>(null);
 export const useYard = () => useContext(YardContext);
 
-const START: YardState = { ready: false, failed: false, near: "A", aside: false, moved: false };
+const START: YardState = { ready: false, failed: false, near: "A", aside: false, moved: false, walking: false };
 const nothing = () => () => {};
 export function useYardState() {
   const yard = useYard();
@@ -50,9 +50,9 @@ export function YardView({ children }: { children: React.ReactNode }) {
 }
 
 function Backdrop({ failed, home, court, children }: { failed: boolean; home: boolean; court: CourtId; children: React.ReactNode }) {
-  const { ready, near } = useYardState();
+  const { ready, near, walking } = useYardState();
   return (
-    <div className="yard" data-ready={ready || undefined} data-failed={failed || undefined} data-near={near} data-court={court}>
+    <div className="yard" data-ready={ready || undefined} data-failed={failed || undefined} data-near={near} data-walking={walking || undefined} data-court={court}>
       {(home || failed) && (
         <picture>
           <source media="(max-aspect-ratio: 4/5)" srcSet="/one-eye-shut/first-tall.webp" />
@@ -105,7 +105,7 @@ function grabber(yard: Yard | null, stay: boolean, reduced: boolean) {
   }
 }
 
-const ASIDE: Record<CourtId, [number, number, number]> = { A: [3.6, 0.9, 0.3], B: [-3.8, 1.2, 0.5], C: [3.4, 0, 0], D: [3.9, 0, 0.2], E: [-3.4, 1, 0.2] };
+const ASIDE: Record<CourtId, [number, number, number]> = { A: [3.6, 0.9, 0.3], B: [3.4, 1.2, 0.5], C: [3.4, 0, 0], D: [3.9, 0, 0.2], E: [-3.4, 1, 0.2] };
 /** The same move without a mouse: one button that walks you off the spot and back. */
 export function StepAside({ court }: { court: CourtId }) {
   const yard = useYard();

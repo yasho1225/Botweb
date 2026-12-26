@@ -1,7 +1,7 @@
 /* One Eye Shut: five painted courts under one sky. The scene is the page; words stand on its floors. */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --blue: #3a49d6; --deep: #222c96; --red: #dc4226; --green: #bfdcb4; --ochre: #f2ae22; --plaster: #f4f1e9; --cream: #fff1d6; --ink: #17161a;
+  --blue: #3a49d6; --deep: #222c96; --red: #cb3a20; --green: #bfdcb4; --ochre: #f2ae22; --plaster: #f4f1e9; --cream: #fff1d6; --ink: #17161a;
   --dock: 4.25rem; --g: clamp(1.1rem, 3.2vw, 3.2rem); --out: cubic-bezier(0.22, 1, 0.36, 1); --both: cubic-bezier(0.65, 0, 0.35, 1);
   --big: var(--font-gasoek), Impact, sans-serif;
 }
@@ -50,11 +50,11 @@ button, input, textarea { font: inherit; color: inherit; border-radius: 0; }
 .stop { position: relative; min-height: 130svh; margin-bottom: 125svh; display: flex; flex-direction: column; justify-content: flex-end; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .stop[data-held], .field[data-held] { cursor: grabbing; }
 .stop.last, .home[data-still] .stop, .opening.stop, .stop.full { margin-bottom: 0; } .home[data-still] .stop, .opening.stop, .stop.full, .stop.last { min-height: 100svh; }
-.say { position: sticky; bottom: calc(var(--dock) + 1.6rem); width: min(29rem, 100% - 2 * var(--g)); margin: 0 var(--g) calc(var(--dock) + 1.6rem); display: grid; gap: 0.9rem; justify-items: start; transition: opacity 260ms linear; cursor: auto; user-select: text; -webkit-user-select: text; }
+.say { position: sticky; bottom: calc(var(--dock) + 1.6rem); width: min(29rem, 100% - 2 * var(--g)); margin: 0 var(--g) calc(var(--dock) + 1.6rem); display: grid; gap: 0.9rem; justify-items: start; transition: opacity 180ms linear; cursor: auto; user-select: text; -webkit-user-select: text; }
 .say h1 { font-size: clamp(1.75rem, 2.7vw, 2.7rem); } .say h2, .say h1:only-child { font-size: clamp(2.1rem, 4vw, 4rem); } .work .say h1 { font-size: clamp(2.3rem, 4.4vw, 4.4rem); } .say p { max-width: 25em; }
-.first .say { width: min(62rem, 100% - 2 * var(--g)); grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: end; } .first .say h1 { grid-row: span 2; font-size: clamp(1.8rem, 3.5vw, 3.6rem); }
+.first .say { width: min(66rem, 100% - 2 * var(--g)); grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: end; } .first .say h1 { grid-row: span 2; font-size: clamp(1.7rem, min(3.3vw, 5.4svh), 3.1rem); }
 .first, .at-A { color: var(--cream); } .at-B { color: #fff; }
-.yard[data-ready]:not([data-near="A"]) ~ main .home .first .say, .yard[data-ready]:not([data-near="B"]) ~ main .home .at-B .say, .yard[data-ready]:not([data-near="C"]) ~ main .home .at-C .say, .yard[data-ready]:not([data-near="D"]) ~ main .home .at-D .say, .yard[data-ready]:not([data-near="top"]) ~ main .home .at-top .say, .yard[data-ready]:not([data-near="E"]) ~ main .home .desk { opacity: 0; }
+.yard[data-walking] ~ main .home .say:not(:focus-within), .yard[data-ready]:not([data-near="A"]) ~ main .home .first .say, .yard[data-ready]:not([data-near="B"]) ~ main .home .at-B .say, .yard[data-ready]:not([data-near="C"]) ~ main .home .at-C .say, .yard[data-ready]:not([data-near="D"]) ~ main .home .at-D .say, .yard[data-ready]:not([data-near="top"]) ~ main .home .at-top .say, .yard[data-ready]:not([data-near="E"]) ~ main .home .desk { opacity: 0; }
 
 .at-top { cursor: auto; justify-content: flex-start; } .at-top .say { top: 2.4rem; bottom: auto; margin: 2.4rem var(--g) 0; width: min(23rem, 100% - 2 * var(--g)); } .labels { position: fixed; inset: 0; pointer-events: none; visibility: hidden; } .labels[data-on] { visibility: visible; }
 .labels li { position: absolute; left: 0; top: 0; } .labels a { display: block; padding: 0.7rem 0.6rem; transform: translate(-50%, -50%); font: 400 clamp(0.95rem, 1.7vw, 1.7rem)/1 var(--big); text-decoration: none; white-space: nowrap; pointer-events: auto; background: linear-gradient(currentColor, currentColor) 50% 84% / 0 3px no-repeat; transition: background-size 220ms var(--out); } .labels a:hover { background-size: calc(100% - 1.2rem) 3px; }

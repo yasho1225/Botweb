@@ -52,7 +52,7 @@ void main() {
 const depthFragment = /* glsl */ `precision highp float; uniform vec3 eye; in vec3 vW; out vec4 o; void main() { o = vec4(length(vW - eye), 0.0, 0.0, 1.0); }`;
 
 export type Offset = { x: number; y: number; z: number };
-export type YardState = { ready: boolean; failed: boolean; near: CourtId | "top"; aside: boolean; moved: boolean };
+export type YardState = { ready: boolean; failed: boolean; near: CourtId | "top"; aside: boolean; moved: boolean; walking: boolean };
 
 const toThree = (x: number, y: number, z: number) => new THREE.Vector3(x, z, -y);
 const rad = Math.PI / 180;
@@ -84,7 +84,7 @@ export class Yard {
   private listeners = new Set<() => void>(); private frames = new Set<() => void>();
   private arts = {} as Partial<Record<CourtId, Art>>;
   private painted = new Set<string>();
-  state: YardState = { ready: false, failed: false, near: "A", aside: false, moved: false };
+  state: YardState = { ready: false, failed: false, near: "A", aside: false, moved: false, walking: false };
 
   constructor(private canvas: HTMLCanvasElement, private still: boolean) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
@@ -208,7 +208,8 @@ export class Yard {
   private near(leg: Pose[], t: number) {
     const p = t < 0.5 ? leg[0] : leg[leg.length - 1];
     const near = (Object.keys(spots) as (CourtId | "top")[]).find((k) => spots[k] === p) ?? this.state.near;
-    if (near !== this.state.near) this.set({ near });
+    const walking = t > 0.05 && t < (p === spots.top ? 0.94 : 0.72);
+    if (near !== this.state.near || walking !== this.state.walking) this.set({ near, walking });
   }
 
   /** Steps away from the spot, in metres. */

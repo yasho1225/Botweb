@@ -18,12 +18,12 @@ export const works: Work[] = [
     slug: "sun", court: "B", name: "Sun on the stairs",
     line: "One disc and eighteen rays, painted over eight steps, a column, a chair and an arch.",
     lead: "From the spot it is a flat yellow sun. From anywhere else it is a staircase somebody has spilled paint on.",
-    parts: [["First step", "6.8 m"], ["Block on the stairs", "8.9 m"], ["Column", "9.6 m"], ["Top step", "12.8 m"], ["Wall with the arch", "14 m"], ["Back wall", "16.2 m"]],
+    parts: [["First step", "6.8 m"], ["Block on the stairs", "8.4 m"], ["Column", "9.6 m"], ["Top step", "12.8 m"], ["Wall with the arch", "14 m"], ["Back wall", "16.2 m"]],
     text: [
       "Stairs are the best surface we know. Every step catches one stripe on its front and another on its top, and the two only join at eye level, from below.",
       "The arch was there first. We put the centre of the sun on it, so the disc has a hole in it that you can walk through. The missing paint is on the wall two metres behind.",
     ],
-    side: { x: -4.4, y: 2.6, z: 0.6 }, sideNote: "Four metres to the left. The rays bend at every step.",
+    side: { x: 4.2, y: 2.6, z: 0.6 }, sideNote: "Four metres to the right. The rays bend at every step.",
     alt: "A yellow sun with rays, painted flat across red stairs, a wall and an arch.",
   },
   {
