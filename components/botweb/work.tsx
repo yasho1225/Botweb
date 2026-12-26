@@ -48,7 +48,7 @@ export function Work() {
         <article className="sheet s-road" data-sheet aria-labelledby="site-crossways">
           <div className="sheet-pin" data-tone="light">
             <Say slug="crossways" />
-            <div className="sheet-pic"><img className="run" src="/crossways/tall.webp" alt="The Crossways page: a road seen from above runs the whole way down it, past the crossings that take animals over and under." width={1280} height={5000} loading="lazy" /></div>
+            <div className="sheet-pic"><picture><source media="(max-aspect-ratio: 95/100)" srcSet="/crossways/page-tall.webp" /><img className="run" src="/crossways/tall.webp" alt="The Crossways page: a road seen from above runs the whole way down it, past the crossings that take animals over and under." width={1280} height={5000} loading="lazy" /></picture></div>
           </div>
         </article>
         <article className="sheet s-watch" data-sheet aria-labelledby="site-small-hours">

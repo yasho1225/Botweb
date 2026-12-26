@@ -99,6 +99,7 @@ export function Town() {
         let f = next && y > here.b ? ease((y - here.b) / Math.max(1, next.a - here.b)) : 0;
         if (reduced) { f = Math.round(f); inside = at === "build" && read < 0.24 ? 0 : 1; }
         const stand = (name: string, k: number) => {
+          if (name === "who" && !t && innerWidth < 1101) { const [A, B] = places.who[0]; const V = between(A, B!, k), W: View = { ...V, shift: [V.shift[0] + 0.05, V.shift[1]], fov: V.fov * 1.08 }; return W; }
           if (name === "who" && t) return between(map, { ...map, at: mix3(map.at, map.to, 0.02) }, k);
           // On a phone held sideways the list needs a panel, so the house keeps its place beside it.
           if (name === "get" && h < 561 && !t) return places.build[0][1]!;

@@ -134,6 +134,7 @@
 .foot { position: relative; background: var(--night); color: var(--paper); padding: clamp(3rem, 8vh, 5rem) var(--gutter) clamp(2rem, 5vh, 3rem); font-size: 1rem; } .foot-cols { display: grid; grid-template-columns: 1.4fr 1.5fr 1fr; gap: 2.5rem 4rem; } .foot-cols > p { max-width: 24em; } .foot h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: 0; margin-bottom: 0.5rem; } .foot nav:first-of-type { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.6rem; align-content: start; } .foot nav:first-of-type h2 { grid-column: 1 / -1; } .foot li a { display: inline-block; padding: 0.35rem 0; }
 
 @media (max-width: 1100px) and (min-aspect-ratio: 95/100) { .get ul { grid-template-columns: repeat(4, 1fr); } .get li:nth-child(3) { grid-column: auto; } .lines { display: none; } }
+@media (max-width: 1100px) and (min-aspect-ratio: 95/100) { .who .pin::before { background: linear-gradient(90deg, var(--night) 33%, transparent 46%); mask-image: none; } }
 /* Tall windows get their own compositions: words in the sky or on a solid sheet, the town in the other half. */
 @media (max-aspect-ratio: 95/100) {
   .hero .pin { padding-top: calc(var(--bar) + 2.5svh); } .hero h1 { font-size: min(10.4vw, 6svh, 5rem); } .late .pin, .who .pin { justify-content: flex-start; } .late { height: 170svh; } .late .time { margin-top: 0; } .late h2, .board h2 { font-size: min(9.4vw, 4rem); }
@@ -142,7 +143,7 @@
   .lit-room img { left: 0; top: 0; width: 100%; height: 100%; translate: none; aspect-ratio: auto; object-position: 50% 100%; } [data-arrived] .lit { transition: opacity 600ms; }
   .board .pin { padding-top: calc(var(--bar) + 3svh); } .board { height: 370svh; }
   .say { flex-direction: column; align-items: flex-start; gap: 0.7rem; } .say h3 { font-size: min(14vw, 6rem); } .sheet { height: 235svh; } .sheet:last-child { height: 125svh; }
-  .s-road .sheet-pic { inset: var(--bar) 0 max(42svh, 20.5rem) 0; } .s-road .run { width: 172%; left: -36%; right: auto; max-width: none; } .s-road .say { right: 0; top: auto; height: max(42svh, 20.5rem); background: #e8ecf4; justify-content: center; } .s-road .say h3, .s-gray .say h3 { font-size: min(13vw, 5rem); }
+  .s-road .sheet-pic { inset: var(--bar) 0 max(42svh, 20.5rem) 0; } .s-road .say { right: 0; top: auto; height: max(42svh, 20.5rem); background: #e8ecf4; justify-content: center; } .s-road .say h3, .s-gray .say h3 { font-size: min(13vw, 5rem); }
   :is(.s-watch, .s-gray) .sheet-pic img { object-position: 50% 0; }
   .s-watch .sheet-pic { bottom: max(38svh, 18rem); } .s-watch .say { height: max(38svh, 18rem); justify-content: center; align-items: flex-start; }
   .s-eye .sheet-pic { bottom: 40svh; } .s-eye .sheet-pic img { object-fit: contain; height: auto; aspect-ratio: 1.6; bottom: auto; top: 12svh; } .s-eye .say { width: 100%; height: max(42svh, 20.5rem); align-content: center; padding-inline: var(--gutter); }

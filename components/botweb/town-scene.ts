@@ -294,6 +294,7 @@ export class TownScene {
       const i = (id as number) * 4, w = this.want[id as number];
       // The timber frame is taken away behind finished walls, or its edges show through them.
       if (id === frame && wall > 0.02) { s[i] = w.on; s[i + 1] = w.show && wall < 0.98 ? 1 : 0; continue; }
+      if (w.show === 0 && s[i + 1] < 0.08) s[i + 1] = 0; // the last sliver would lie on the grass like a plank
       [w.on, w.show, w.lift, w.lamp].forEach((v, j) => { const d = v - s[i + j]; if (Math.abs(d) > 0.002) { s[i + j] += d * k; busy = true; } else s[i + j] = v; });
     }
     this.stateTex.needsUpdate = true;
