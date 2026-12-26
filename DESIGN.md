@@ -20,7 +20,7 @@
 | Who we put on the map | The town from above, like a map. Four places light up and get their label | It could be you |
 | Work | The camera drives up to a billboard until its picture fills the window and becomes Afterlight. Then four sites, each whole in a BotWeb frame on its own color. Each does what its website does: a road runs on, a lamp comes on, paint lines up, color drains out | Five sites, each unlike the last |
 | From a story to a front door | One field, one house, four steps on one screen. The parts rise out of the ground | What happens after you write to us |
-| What’s yours when we’re done | The finished house is labelled like a drawing: a line runs from each thing you get to the part of the house that does the same job | Four things, seen in one picture |
+| What’s yours when we’re done | The finished house stands whole under the four things that come with it | Four things, seen in one picture |
 | About | Night over the whole town, then down to the volunteers at work in front of the hall | Who does this |
 | Questions | Nothing | Plain reading, on purpose |
 | Request | Dusk. The house takes the name you type | It is yours |

@@ -352,6 +352,12 @@ export class TownScene {
     let seed = 11; const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const P: number[] = [], U: number[] = [], K: number[] = [], less = small ? 0.5 : 1;
     const plot = town.buildings.find((b) => b[1] === "fit")![2] as number[];
+    // Nothing grows through the paving in front of the hall.
+    const paved = new Set<string>(), cell = (x: number, z: number) => `${Math.round(x * 5)},${Math.round(z * 5)}`;
+    for (let t = 0; t < idx.length; t += 3) {
+      const [a, b, c] = [idx[t], idx[t + 1], idx[t + 2]]; if (kind[a] !== 4 || Math.hypot(pos[a * 3] - 2, pos[a * 3 + 2] - 3) > 24) continue;
+      for (let i = 0; i <= 60; i++) for (let j = 0; j <= 60 - i; j++) { const [p, q] = [i / 60, j / 60], at = (n: number) => pos[a * 3 + n] * (1 - p - q) + pos[b * 3 + n] * p + pos[c * 3 + n] * q; paved.add(cell(at(0), at(2))); }
+    }
     for (let t = 0; t < idx.length; t += 3) {
       const a = idx[t], k = kind[a]; if (k !== 6 && k !== 8) continue;
       const b = idx[t + 1], c = idx[t + 2], at = (i: number, j: number) => pos[i * 3 + j];
@@ -370,6 +376,7 @@ export class TownScene {
         const place = (d: number, up: number, size: number, look: number, tint = tone) => { P.push(X + (nx / l) * d, Y + (ny / l) * d + up, Z + (nz / l) * d); for (const j of [0, 1]) U.push(luv[a * 2 + j] + (luv[b * 2 + j] - luv[a * 2 + j]) * r + (luv[c * 2 + j] - luv[a * 2 + j]) * s); K.push(size, tint, look, own); };
         if (k === 6) { const fine = toPlot < 13 ? 0.075 : toHall < 26 ? 0.15 : 0.24; place(next() * 0.06 - 0.01, 0, fine * (0.7 + 0.7 * next()), 0); }
         else if (far) { if (Math.sin(X * 0.09) + Math.sin(Z * 0.13 + X * 0.05) > 0.75) place(0, 0.7, 1.6 + 1.4 * next(), 2); }
+        else if (paved.has(cell(X, Z))) continue;
         else { const size = (toPlot < 11 ? 0.13 : 0.15) * (0.6 + 0.8 * next()); if (tone > 0.985) place(0.09, 0, 0.05, 3, next()); else place(0, size * 0.4, size, 1); }
       }
     }
@@ -396,8 +403,8 @@ export class TownScene {
   clock(hour: number) {
     if (!this.hands.length) {
       const [x, y] = town.buildings.find((b) => b[1] === "hall")![2] as number[], ink = new THREE.ShaderMaterial({ vertexShader: `void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`, fragmentShader: `void main(){ gl_FragColor = vec4(0.13, 0.1, 0.08, 1.0); }`, side: THREE.DoubleSide });
-      // The tower has four faces. Two of them can be seen from the street.
-      for (const turn of [0, -Math.PI / 2]) for (const [long, wide] of [[0.25, 0.045], [0.37, 0.03]]) {
+      // The tower has four faces, and all of them agree.
+      for (const turn of [0, 1, 2, 3].map((q) => (q * Math.PI) / 2)) for (const [long, wide] of [[0.25, 0.045], [0.37, 0.03]]) {
         const g = new THREE.PlaneGeometry(wide, long + 0.06); g.translate(0, long / 2 - 0.03, 0);
         const m = new THREE.Mesh(g, ink), face = new THREE.Group(); m.frustumCulled = false; face.rotation.y = turn; face.position.set(x, 5.32, 1.45 - y); m.position.z = 0.72 + 0.045; face.add(m); this.scene.add(face); this.hands.push(m);
       }
@@ -405,28 +412,31 @@ export class TownScene {
     this.hands.forEach((m, i) => { m.rotation.z = -2 * Math.PI * (i % 2 ? hour % 1 : (hour % 12) / 12); });
   }
 
-  /** A painted sign: gold lettering inside a fine rule, the way a sign writer sets it out. Drawn here so it stays sharp. */
-  private write(ctx: CanvasRenderingContext2D, text: string, font: string) {
+  /** A painted sign: gold lettering inside a fine rule, the way a sign writer sets it out. Signs read from across the town are cut bolder, on a dark ground and without the rule. */
+  private write(ctx: CanvasRenderingContext2D, text: string, font: string, far = false) {
     const { width: W, height: H } = ctx.canvas, caps = text === text.toUpperCase();
-    ctx.clearRect(0, 0, W, H); ctx.fillStyle = ctx.strokeStyle = "#ffeccb"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-    ctx.globalAlpha = 0.62; ctx.lineWidth = H * 0.018; ctx.strokeRect(H * 0.09, H * 0.09, W - H * 0.18, H - H * 0.18); ctx.globalAlpha = 1;
-    let s = H * (caps ? 0.62 : 0.66); do { ctx.font = `560 ${s}px ${font}`; ctx.letterSpacing = `${s * (caps ? 0.075 : -0.01)}px`; s -= 3; } while (s > 20 && ctx.measureText(text).width > W - H * 0.62);
-    const m = ctx.measureText(caps ? text : "Hx"); ctx.fillText(text, W / 2 + (caps ? s * 0.037 : 0), H / 2 + m.actualBoundingBoxAscent / 2);
+    ctx.clearRect(0, 0, W, H); if (far) { ctx.fillStyle = "rgba(34, 17, 10, 0.8)"; ctx.fillRect(0, 0, W, H); } ctx.fillStyle = ctx.strokeStyle = far ? "#fff3da" : "#ffeccb"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    if (!far) { ctx.globalAlpha = 0.62; ctx.lineWidth = H * 0.018; ctx.strokeRect(H * 0.09, H * 0.09, W - H * 0.18, H - H * 0.18); ctx.globalAlpha = 1; }
+    const edge = H * (far ? 0.4 : 0.62); let s = H * (far ? 0.92 : caps ? 0.62 : 0.66); do { ctx.font = `${far ? 700 : 560} ${s}px ${font}`; ctx.letterSpacing = `${s * (caps ? 0.075 : -0.01)}px`; s -= 3; } while (s > 20 && ctx.measureText(text).width > W - edge);
+    if (far) { ctx.lineWidth = s * 0.028; ctx.lineJoin = "round"; }
+    const m = ctx.measureText(caps ? text : "Hx"), x = W / 2 + (caps ? s * 0.037 : 0), y = H / 2 + m.actualBoundingBoxAscent / 2; ctx.fillText(text, x, y); if (far) ctx.strokeText(text, x, y); // a stroke in the same paint keeps the thin strokes from vanishing
   }
 
-  private hangSign(text: string, w: number, h: number, id: number, font: string) {
+  private hangSign(text: string, w: number, h: number, id: number, font: string, far = false) {
     const c = document.createElement("canvas"); c.width = 1024; c.height = Math.round((1024 * h) / w);
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 8;
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.ShaderMaterial({ vertexShader: screenVertex, fragmentShader: screenFragment, uniforms: { map: { value: tex }, on: { value: 1 }, crop: { value: new THREE.Vector4(1, 1, 0, 0) } }, transparent: true, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -60 }));
     mesh.renderOrder = 3; this.scene.add(mesh);
-    const sign = { ctx: c.getContext("2d")!, tex, mesh, text, id, y: 0 }; this.signs.push(sign); this.write(sign.ctx, text, font); return sign;
+    const sign = { ctx: c.getContext("2d")!, tex, mesh, text, id, y: 0 }; this.signs.push(sign); this.write(sign.ctx, text, font, far); return sign;
   }
 
   /** The names on the buildings in town. */
   letter(font: string) {
     for (const [text, x, y, z, r, w, h, id] of town.signs as [string, number, number, number, number, number, number, number][]) {
-      const s = this.hangSign(text, w, h, id, font); s.mesh.rotation.y = (r * Math.PI) / 180; s.mesh.position.set(x, z, -y); s.y = z;
+      const s = this.hangSign(text, w, h, id, font, text !== "YOU?"); s.mesh.rotation.y = (r * Math.PI) / 180; s.mesh.position.set(x, z, -y); s.y = z;
     }
+    // The next sign, painted and waiting by the ladder to be hung.
+    const next = this.hangSign("LIBRARY", 1.1, 0.38, 1, font, true); next.mesh.position.set(3.55, 0.21, 3.1); next.y = 0.21;
   }
 
   /** The board over the new building's door. It takes whatever name is typed into the form. */

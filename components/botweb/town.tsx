@@ -30,13 +30,9 @@ const places: Record<string, [Stop, Stop]> = {
   board: [[v([15, 3.2, 60], [22, 6.5, 26], 32, [0.1, -0.02], 1, 0.8)], [v([18, 3.2, 74], [23, 6.5, 26], 32, [0, 0.02], 1, 0.8)]],
   build: [[v([25.4, 4.2, 2.6], [32.7, 1.9, -6.6], 35.5, [0.185, 0.06]), v([25.6, 2.8, 2.4], [36, 2.2, -8.5], 31, [0.19, 0.03])], [v([24.6, 4.4, 10], [32.6, 1.9, -6.2], 41, [0, -0.13]), v([25, 4.2, 12], [36, 2, -8.5], 43, [0, -0.1])]],
   get: [[v([26, 2.2, 6], [36, 2.3, -8.5], 37.5, [-0.155, 0.2]), v([26.8, 2.1, 5.2], [36, 2.3, -8.5], 37.5, [-0.155, 0.2], 0.08)], [v([24, 3.4, 15], [36, 2.2, -8.5], 41, [0, -0.09]), v([24.6, 3.2, 14], [36, 2.2, -8.5], 41, [0, -0.09], 0.08)]],
-  team: [[v([44, 13, 32], [3, 3, -1], 25, [0.16, 0.16], 1, 0.6), v([6.6, 1.3, 11.4], [1.75, 1.25, 2.9], 28, [0.2, 0.14], 1, 0.7)], [v([48, 17, 38], [4, 2.6, -2], 30, [0, 0.2], 1, 0.6), v([6.8, 1.5, 11.6], [1.8, 1.15, 2.6], 40, [0, 0.265], 1, 0.7)]],
+  team: [[v([44, 13, 32], [3, 3, -1], 25, [0.16, 0.16], 1, 0.6), v([7, 1.9, 11.7], [1.5, 2.1, 2.4], 37, [0.2, 0.08], 1, 0.7)], [v([48, 17, 38], [4, 2.6, -2], 30, [0, 0.2], 1, 0.6), v([7, 1.8, 11.8], [1.7, 1.75, 2.4], 47, [0, 0.24], 1, 0.7)]],
   yours: [[v([25.4, 2.2, 3.4], [36, 2.2, -8.5], 30, [-0.225, 0.06], 0.6)], [v([23.4, 4.4, 14.4], [36, 2.2, -8.5], 41, [0, -0.26], 0.6)]],
 };
-/** Places on the front of the new house, measured from its middle: across, out and up. */
-const newHouse = town.buildings.find((q) => q[1] === "fit")!;
-const onHouse = (across: number, out: number, up: number): V3 => { const [x, y] = newHouse[2] as number[], a = ((newHouse[4] as number) * Math.PI) / 180; return [x + across * Math.cos(a) + out * Math.sin(a), up, -(y + across * Math.sin(a) - out * Math.cos(a))]; };
-const spots: V3[] = [onHouse(-2.0, 2.15, 1.25), onHouse(-1.9, 2.3, 2.17), onHouse(2.15, 2.2, 1.25), onHouse(1.05, 2.25, 0.62)];
 /** What a building turns out to be, once somebody puts it on the map. Kinds of groups, not clients. */
 const kinds = ["Chess club", "Animal rescue", "Youth choir", "Tool library", "Reading program", "Community kitchen", "Debate team", "Bike repair club", "Senior center", "Robotics club", "Little league", "Clothing closet"];
 const own: Record<string, string> = { school: "School club", foodbank: "Food bank", shelter: "Shelter", garden: "Community garden" };
@@ -71,12 +67,10 @@ export function Town() {
       const plot = ["stake", "string", "frame", "walls", "lid", "fit"].map(byName), hall = byName("hall"), four = helped.map(byName);
       const labels = [...document.querySelectorAll<HTMLElement>("[data-label]")];
       const words = ["hero", "open", "who", "board", "build", "team"].map((n) => { const pin = document.querySelector<HTMLElement>(`[data-stop=${n}] .pin`)!; return [pin, [...pin.querySelectorAll<HTMLElement>(n === "board" ? "h2" : n === "build" ? "h2, li" : ":scope > *:not(.labels):not(.found)")], n] as const; });
-      const notes = [...document.querySelectorAll<HTMLElement>("[data-part]")], lines = [...document.querySelectorAll<SVGGElement>(".lines g")];
       const tag = document.querySelector<HTMLElement>("[data-found]")!, tagName = tag.querySelector("b")!;
       const title = document.getElementById("who-title")!, sheet = title.parentElement!.querySelector("ul")!;
       const heroEnd = document.querySelector<HTMLElement>(".hero .btn")!, tryIt = document.querySelector<HTMLElement>(".try")!, teamWords = document.querySelector<HTMLElement>(".team-words")!;
       let eye: V3 = [0, 0, 0];
-      const getPin = document.querySelector<HTMLElement>("[data-stop=get] .pin")!;
       const mine = new Set<number>(); // the buildings this visitor put on the map
       let latest = 0, snap = true;
       const run = (tall: number) => (tall > innerHeight * 1.05 ? tall - innerHeight : tall); // how far a section scrolls while it holds still
@@ -194,17 +188,6 @@ export function Town() {
         if (before) s.pace(now - before); before = now;
         eye = view.at;
         s.draw(view, second);
-        // Notes on the finished house: each line is drawn from the words to the part they are about.
-        if (at === "get" || next?.name === "get") {
-          const box = lines[0].ownerSVGElement!.getBoundingClientRect(), sheetEnd = notes[0].closest(".get-sheet")!.getBoundingClientRect().bottom;
-          const gone = Math.max(0, Math.min(1, 1 + getPin.getBoundingClientRect().top / h / 0.12));
-          notes.forEach((el, k) => {
-            const r = el.getBoundingClientRect(), [x, yy] = s.point(...spots[k]), from = [r.left - box.left + 1, sheetEnd - box.top], to = [x - box.left, yy - box.top], drawn = reduced ? 1 : Math.min(1, Math.max(0, 1 - (notes[0].closest(".pin")!.getBoundingClientRect().top / h - 0.02) / 0.4));
-            const [line, dot] = lines[k].children as unknown as [SVGPolylineElement, SVGCircleElement];
-            line.setAttribute("points", `${from} ${from[0]},${to[1]} ${to}`); line.style.strokeDashoffset = String(1 - drawn); lines[k].style.opacity = String(gone);
-            dot.setAttribute("cx", `${to[0]}`); dot.setAttribute("cy", `${to[1]}`); dot.style.opacity = drawn > 0.97 ? "1" : "0";
-          });
-        }
         const shown = hover && hover !== hall && !mine.has(hover) ? hover : latest;
         tag.toggleAttribute("data-on", !!shown && at === "hero" && f < 0.4);
         if (shown && at === "hero") { const [x, yy] = s.where("", shown), words = shown === hover && !mine.has(hover) ? "Put this one on the map" : kindOf(shown); if (tagName.textContent !== words) tagName.textContent = words; tag.toggleAttribute("data-mine", mine.has(shown)); tag.style.transform = `translate(${Math.min(innerWidth - tagName.offsetWidth - 12, Math.max(12, x - 1))}px, ${yy}px)`; }
