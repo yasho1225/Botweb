@@ -27,7 +27,7 @@ export function LiveFrame({ project }: { project: Project }) {
   const scale = room ? Math.min(room.w / w, room.h / h, 1.25) : 0;
 
   return (
-    <section className="live" aria-labelledby="live-t">
+    <section className="live" data-tone="dark" data-ground aria-labelledby="live-t">
       <div className="live-head">
         <h2 id="live-t">It’s running right here.</h2>
         <fieldset disabled={!on}>

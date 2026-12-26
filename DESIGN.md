@@ -1,17 +1,46 @@
 # Design direction
 
-## BotWeb: the photocopied flyer, grown up
+## BotWeb: on the map
 
-Student clubs and small nonprofits already have a design tradition: the flyer on the noticeboard with tear-off tabs. BotWeb is that, taken seriously.
+**In one sentence:** an architect's model of a town in low evening light, where a building turns gold once people can find it.
 
-- **Color:** four papers only. Blue `#74c0ff` and gold `#ffc629`, with bond `#f3f4f6` and true black. In order: the dark room, blue, gold, black, gold, blue, black. The concept sites keep their own colors. No gradients, blur or glow outside the dark room.
-- **Type:** Dela Gothic One for headlines, Atkinson Hyperlegible Next for everything else.
-- **Shape:** paper has square corners.
-- **Opening:** the slogan is "Good causes. Loud websites.", and one short scroll acts it out. A microphone stands in front of a dark room with one light per person. Lights answer the pointer. Scroll, and they leave their seats, gather into a real website on the big screen, and the screen lights up the crowd. The lights are drawn in `components/botweb/crowd-lights.ts`; the microphone and audience are our own Blender renders. The website is our own example, Elm Street Pantry: if its opening changes, retake `on-screen` under a new file name, with "This Saturday" in place of the date. With reduced motion the room stays still, and without scripts it is a picture. Effects from React Bits live in `components/react-bits`. Tear-off tabs carry the email copy strip and the "Back to BotWeb" tab.
-- **Voice:** plain, warm and confident. Groups we work with are partners with a story, never charity cases. Say what BotWeb does first. Mention cost once, as a fact. Never lead with "free" and never plead. Never invent clients, results or numbers.
-- **Order:** the slogan, why it matters to a nonprofit, how we build a site in four steps, example websites, questions, then "Tell us your story". Do not advertise AI chatbots.
+**The fact it stands on:** the groups BotWeb works for already do the work. What they lack is being found. So the town is there from the start, and what BotWeb changes is the light.
 
-## The four concepts
+- **Color:** stone, slate and grey-green air, with one color that has a job. Marigold `#dc9626` means "you can find this" by day, and it is the color of a lit window by night, so the idea survives when the sun goes down. Paper `#f1f2ea`, ink `#12302e`, night `#0c2221`. Marigold is for buildings, buttons and small marks, never for words on paper. The example sites bring their own colors inside their own sheets.
+- **Material:** clapboard, slate courses, slim windows, trees like sponge on wire, hills in contour sheets. A shallow depth of field makes it read as a model on a table. No thick outlines, no toy proportions, no flat bright color.
+- **Type:** Commissioner. Headings use its flare, like letters cut in stone. Reading text doesn't. Headings are moderate: the picture carries the size.
+- **Edges:** square, or 2px. No pills, cards or floating bars. The navigation is letters on a breath of haze over the town. Over a section with its own ground (`--nav`) it takes that ground.
+
+| Stop | What moves | What it tells you |
+| --- | --- | --- |
+| First screen | The camera comes in, the hall turns gold. Any building does the same under your pointer | What BotWeb does, before you read it |
+| You close at five | Scrolling lets the evening fall while the camera comes down to the door. The slider holds the clock (ElasticSlider, React Bits) | Why a website matters to a small group |
+| Who we put on the map | The town from above, like a map. Four places light up and get their label | It could be you |
+| Work | The camera drives up to a billboard until its picture fills the window and becomes Afterlight. Then four full-screen sheets. Each does what its website does: a road runs on, a lamp comes on, paint lines up, color drains out. What you see inside them are screens of the real sites | Five sites, each unlike the last |
+| From a story to a front door | One field, one house, four steps on one screen | What happens after you write to us |
+| What’s yours when we’re done | The finished house is labelled like a drawing: a line runs from each thing you get to the part of the house that does the same job | Four things, seen in one picture |
+| About | Night over the whole town, everyone found so far with their lights on | Who does this, and why |
+| Questions | Nothing | Plain reading, on purpose |
+| Request | Dusk. The house takes the name you type | It is yours |
+
+- **How it is made:** the town is modeled and lit in Blender (`tools/town`). Sun, sky and window light are baked once into three pictures. The browser mixes them, adds color, haze and lens blur, draws only when something changes, and stops when a solid section covers it. If a computer can't keep up it lowers the sharpness by itself (`pace` in `town-scene.ts`).
+- **Tall windows** have their own cameras and compositions (the second half of each stop in `town.tsx`): words in the sky or on a solid sheet, the town in the other half.
+- **Nothing tears.** Deva asked for that. No ripped edges, peeling or paper.
+- **Still version:** with reduced motion the camera cuts between stops instead of moving. Without WebGL the same sections stand on flat color and the projects stay pictures.
+- **Voice:** plain, warm and a little funny. Groups are partners with a story, never charity cases. Never invent clients, results, numbers or team members. Do not advertise AI chatbots.
+- **Team:** `lib/team.ts` is empty until people agree to be named. The section shows them once they are added.
+- **Refuses:** three-card rows, badges, fade-ups on every block, a picture that isn't the subject.
+
+## The new four
+
+| | Idea | Palette | Type |
+| --- | --- | --- | --- |
+| Small Hours | A watch with no hands that strikes your real time | Oxblood, linen, moonlight | Rosarivo |
+| Crossways | A highway cuts every page in two until you build the bridge | Snow, asphalt, highway green, center line yellow | Overpass |
+| One Eye Shut | Pictures that only line up from one spot | Sign blue, stair red, ochre | Gasoek One, Familjen Grotesk |
+| Samegray | One gray that never looks the same twice | Lamp yellow, lamp blue, the gray | Optician Sans, Radio Canada |
+
+## The earlier concepts
 
 Each must look like a different studio made it. They share no typeface, navigation or motion.
 

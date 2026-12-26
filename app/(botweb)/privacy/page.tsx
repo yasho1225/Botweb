@@ -5,8 +5,8 @@ export const metadata: Metadata = { title: "Privacy", description: "What BotWeb 
 
 export default function Privacy() {
   return (
-    <div className="plain paper-gold">
-      <h1 className="big">What we know about you.</h1>
+    <div className="plain" data-tone="light" data-ground>
+      <h1>What we know about you.</h1>
       <div className="prose">
         <p className="lede">What you type into the contact form, the basic technical data any website receives, and anonymous visit counts. This site has no advertising and no cookies.</p>
         <h2>When you write to us</h2>
@@ -17,7 +17,7 @@ export default function Privacy() {
         <h2>Seeing or deleting it</h2>
         <p>Email <a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>{PRIMARY_CONTACT_EMAIL}</a> and ask. We will show you what we have, correct it or delete it.</p>
         <h2>What stays in your browser</h2>
-        <p>The Outpace concept shop remembers its pretend bag using your browser’s local storage, so it is still there if you come back. It never leaves your device, and emptying the bag clears it. The choices on Wild Signal’s “Get quieter” page are forgotten when you leave.</p>
+        <p>The Outpace concept shop remembers its pretend bag using your browser’s local storage, so it is still there if you come back. It never leaves your device, and emptying the bag clears it. One Eye Shut keeps the word you painted until its next page opens, or until you close the tab. The choices on Wild Signal’s “Get quieter” page are forgotten when you leave.</p>
         <h2>Counting visits</h2>
         <p>We use <a href="https://vercel.com/docs/analytics/privacy-policy" rel="noopener">Vercel Web Analytics</a> to see which pages people read. For each page view it records the time, the page address, the site that linked you here, your approximate location, such as your city, and your device type, operating system and browser. It uses no cookies. It tells visits apart with a code made from your browser’s request, which is discarded after 24 hours, and it doesn’t tie visits to your name or IP address.</p>
         <h2>Hosting</h2>
@@ -25,7 +25,7 @@ export default function Privacy() {
         <h2>Do Not Track</h2>
         <p>We don’t follow you across other websites or let anyone else do it here, so the site behaves the same whether or not your browser sends a Do Not Track or Global Privacy Control signal. Links to other websites, such as Instagram, lead to places with their own policies.</p>
         <h2>Changes</h2>
-        <p>If this changes, we will update this page and the date below. Last updated December 24, 2026.</p>
+        <p>If this changes, we will update this page and the date below. Last updated December 26, 2026.</p>
       </div>
     </div>
   );
