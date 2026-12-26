@@ -87,7 +87,7 @@ export function Town() {
       // The map from above, on tall windows: far enough away for all four places to fit between the heading and the list.
       let map: View = places.who[1][0];
       // What the words leave free for the finished house: the middle of that band and its height, in windows.
-      let room = [0.7, 0.6], said = 0.5; // and how far down the words about us reach, on a tall window
+      let lot = [0.375, 0.36], room = [0.7, 0.6], said = 0.5; // and how far down the words about us reach, on a tall window
       let stops: { name: string; a: number; b: number }[] = [], covers: [number, number][] = [];
       const measure = () => {
         s.resize(innerWidth, innerHeight);
@@ -99,6 +99,8 @@ export function Town() {
         const [head, list, whole] = ["h2", "ul", ".pin"].map((q) => document.querySelector(`[data-stop=get] ${q}`)!.getBoundingClientRect());
         const from = ((tall() ? head.bottom : list.bottom + 20) - whole.top) / h, to = tall() ? (list.top - whole.top) / h : 1;
         room = [(from + to) / 2, Math.max(0.2, to - from)];
+        const [plan, steps, yard] = ["h2", "ol", ".pin"].map((q) => document.querySelector(`[data-stop=build] ${q}`)!.getBoundingClientRect());
+        lot = [((plan.bottom + steps.top) / 2 - yard.top) / h, (steps.top - plan.bottom) / h];
         const us = teamWords.getBoundingClientRect(); said = (us.bottom - teamWords.closest(".pin")!.getBoundingClientRect().top) / h;
         teamWords.closest<HTMLElement>(".pin")!.style.setProperty("--said", `${Math.round(said * 100)}%`);
         stops = [...document.querySelectorAll<HTMLElement>("[data-stop]")].map((el) => { const r = el.getBoundingClientRect(); return { name: el.dataset.stop!, a: r.top + y, b: Math.max(r.top + y, r.bottom + y - h) }; });
@@ -126,6 +128,7 @@ export function Town() {
           // On a phone held sideways the list needs a panel, so the house keeps its place beside it.
           if (name === "get" && h < 561 && !t) return places.build[0][1]!;
           if (name === "get") { const [A, B] = places.get[t], V = between(A, B!, k); return { ...V, fov: V.fov * Math.max(0.92, (t ? 0.36 : 0.6) / room[1]), shift: [V.shift[0], room[0] - 0.5] } as View; }
+          if (name === "build" && t) { const [A, B] = places.build[1], V = between(A, B!, k); return { ...V, fov: V.fov * Math.min(1.5, Math.max(0.82, 0.57 * innerHeight / innerWidth, 0.36 / Math.max(0.1, lot[1]))), shift: [0, lot[0] - 0.495] as [number, number] }; }
           if (name === "team") {
             // Down to the hall over the roofs, not through them: the camera stays high until the square opens up.
             const [A, B] = places.team[t], V = between(A, B!, k); V.at = [V.at[0], mix(B!.at[1], A.at[1], 1 - k ** 3), V.at[2]];
@@ -149,7 +152,7 @@ export function Town() {
           const come = Math.min(1, Math.max(0, t && name === "team" ? 1 : name === "team" ? 1 - (top - 0.05) / 0.17 : name === "build" ? 1 - (top - 0.12) / 0.4 : name === "board" ? 1 - (top - 0.01) / 0.09 : 1 - (top - 0.03) / 0.2));
           pin.style.setProperty("--words", String(top < 0 ? Math.max(0, 1 + top / (name === "who" ? 0.34 : 0.14)) : come));
           // Words on a solid sheet arrive with it. Everything else waits for the picture, and each line goes as it reaches the bar.
-          list.forEach((el) => { const solid = name === "build" && (!t || el.tagName === "LI"); el.style.opacity = String(top < 0 ? Math.min(1, Math.max(0, name === "who" || name === "open" ? 1 + top / 0.3 : 1), Math.max(0, (el.getBoundingClientRect().top - 40) / 50)) : solid ? 1 : come); });
+          list.forEach((el) => { const solid = name === "build" && (!t || el.tagName === "LI"); el.style.opacity = String(top < 0 ? Math.min(1, Math.max(0, name === "who" || name === "open" ? 1 + top / 0.3 : 1), Math.max(0, (el.getBoundingClientRect().top - 38) / 34)) : solid ? 1 : come); });
         });
         if (at === "hero") tryIt.style.opacity = String(f ? Math.max(0, 1 + (tryIt.closest(".pin")!.getBoundingClientRect().top / h) / 0.12) : 1);
         // The hour: scrolling lets the evening fall, and the slider can take over.
