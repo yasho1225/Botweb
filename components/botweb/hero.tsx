@@ -104,7 +104,6 @@ export function Hero() {
             ))}
           </ul>
         </nav>
-        <p className="hint" aria-hidden>Go on, pull one off.</p>
       </div>
       <canvas ref={canvas} aria-hidden />
       <div className="leaves" aria-hidden />
