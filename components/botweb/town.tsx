@@ -66,7 +66,7 @@ export function Town() {
 
       const plot = ["stake", "string", "frame", "walls", "lid", "fit"].map(byName), hall = byName("hall"), four = helped.map(byName);
       const labels = [...document.querySelectorAll<HTMLElement>("[data-label]")];
-      const words = ["hero", "open", "who", "board", "build", "get", "team"].map((n) => { const pin = document.querySelector<HTMLElement>(`[data-stop=${n}] .pin`)!; return [pin, [...pin.querySelectorAll<HTMLElement>(n === "board" ? "h2" : n === "build" ? "h2, li" : n === "get" ? "h2, li, svg" : ":scope > *:not(.labels)")]] as const; });
+      const words = ["hero", "open", "who", "board", "build", "get", "team"].map((n) => { const pin = document.querySelector<HTMLElement>(`[data-stop=${n}] .pin`)!; return [pin, [...pin.querySelectorAll<HTMLElement>(n === "board" ? "h2" : n === "build" ? "h2, li" : n === "get" ? "h2, li, svg" : ":scope > *:not(.labels)")], n] as const; });
       const notes = [...document.querySelectorAll<HTMLElement>("[data-part]")], lines = [...document.querySelectorAll<SVGGElement>(".lines g")];
       const title = document.getElementById("who-title")!, sheet = title.parentElement!.querySelector("ul")!;
       const mine = new Set<number>(); // the buildings this visitor put on the map
@@ -99,14 +99,18 @@ export function Town() {
         const ride = next && (next.name === "build" || next.name === "yours") && next.a - y < h ? { ...stand(next.name, 0), by: (next.a - y) / h } : at === "team" && y > here.b ? { ...stand("team", 1), by: (here.b - y) / h } : at === "yours" ? { ...stand("yours", 0), by: (here.a - y) / h } : null;
         if (ride) Object.assign(view, { ...ride, shift: [ride.shift[0], ride.shift[1] + ride.by] });
         // Words leave before they reach the navigation, and arrive once the picture behind them has settled.
-        words.forEach(([pin, list]) => {
+        words.forEach(([pin, list, name]) => {
           const top = pin.getBoundingClientRect().top / h;
-          if (Math.abs(top) < 1) { const o = String(Math.min(1, Math.max(0, top < 0 ? 1 + top / 0.14 : pin.parentElement!.matches(".get, .team") ? 1 - (top - 0.05) / 0.17 : 1 - (top - 0.12) / 0.4))); pin.style.setProperty("--words", o); list.forEach((el) => { el.style.opacity = o; }); }
+          if (Math.abs(top) >= 1) return;
+          const come = Math.min(1, Math.max(0, name === "get" || name === "team" ? 1 - (top - 0.05) / 0.17 : 1 - (top - 0.12) / 0.4));
+          pin.style.setProperty("--words", String(top < 0 ? Math.max(0, 1 + top / 0.14) : come));
+          // Words on a solid sheet arrive with it. Everything else waits for the picture, and each line goes as it reaches the bar.
+          list.forEach((el) => { const solid = name === "build" ? !t || el.tagName === "LI" : t && name === "get" && el.tagName === "LI"; el.style.opacity = String(top < 0 ? Math.min(1, Math.max(0, (el.getBoundingClientRect().top - 40) / 50)) : solid ? 1 : come); });
         });
         // The hour: scrolling lets the evening fall, and the slider can take over.
         let hour = 17 + read * 6;
         if (at === "open" && f < 0.02) { if (townLink.hour !== null) hour = townLink.hour; view.night = darkness(hour); townLink.onHour(hour); }
-        else townLink.hour = null;
+        else { townLink.hour = null; if (at === "open") townLink.onHour(23); }
         if (next?.name === "open") view.night = darkness(17) * f;
         root.toggleAttribute("data-near", reach > 0.3);
         root.toggleAttribute("data-arrived", reach > 0.985 || i > stops.findIndex((q) => q.name === "board"));
