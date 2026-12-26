@@ -27,21 +27,20 @@ function By({ people }: { people: readonly (readonly [string, ...string[]])[] })
   ));
 }
 
-const fonts = ["Dela Gothic One", "Atkinson Hyperlegible Next", "Grenze Gotisch", "Hanken Grotesk", "Ysabeau", "Caprasimo", "Albert Sans", "Anybody", "Archivo", "Young Serif", "Figtree"];
+const fonts = ["Atkinson Hyperlegible Next", "Grenze Gotisch", "Hanken Grotesk", "Ysabeau", "Caprasimo", "Albert Sans", "Anybody", "Archivo", "Young Serif", "Figtree"];
 
 const code = [
   ["Next.js", "MIT", "https://github.com/vercel/next.js"],
   ["React", "MIT", "https://github.com/facebook/react"],
   ["Tailwind CSS", "MIT", "https://github.com/tailwindlabs/tailwindcss"],
   ["Lenis", "MIT", "https://github.com/darkroomengineering/lenis"],
-  ["React Bits (Scroll Reveal and Magnet, adapted)", "MIT + Commons Clause", "https://reactbits.dev"],
   ["Motion", "MIT", "https://github.com/motiondivision/motion"],
   ["GSAP", "GSAP standard license", "https://gsap.com/standard-license"],
 ] as const;
 
 export default function Credits() {
   return (
-    <div className="plain paper-blue">
+    <div className="plain">
       <h1 className="big">Borrowed, with thanks.</h1>
       <div className="prose">
         <p className="lede">Everything here is either made by us, in the public domain, or used under a license that allows it.</p>
@@ -50,7 +49,7 @@ export default function Credits() {
         <p>All of Wild Signal’s animals were photographed by people who gave their pictures away. They were shared on <a href="https://www.inaturalist.org" rel="noopener">iNaturalist</a> under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>, which asks for no credit. They deserve it anyway. We cropped and color-corrected them, and added more sky above the cranes for phone screens.</p>
         <ul className="rows">{photos.map(([what, who, ids]) => <li key={what}><strong>{what}</strong><span>{who}</span><span>{ids.map((id, i) => <a key={id} href={`https://www.inaturalist.org/photos/${id}`} rel="noopener">{ids.length > 1 ? `Photo ${i + 1}` : "Photo"}</a>)}</span></li>)}</ul>
         <h2>Images we made</h2>
-        <p>The microphone and the audience on our home page, every room in Afterlight, every building in Form / Field and the bag in Elm Street Pantry were modeled and rendered for this site in Blender. They don’t show real places, events or products. The people at the pantry’s table are shadows posed from <a href="https://static.makehumancommunity.org" rel="noopener">MakeHuman</a> figures, which are in the public domain (CC0). The grains further down that site are drawn by your browser. The animal calls in Wild Signal are synthesized in your browser, not recordings.</p>
+        <p>Every room in Afterlight, every building in Form / Field and the bag in Elm Street Pantry were modeled and rendered for this site in Blender. They don’t show real places, events or products. The people at the pantry’s table are shadows posed from <a href="https://static.makehumancommunity.org" rel="noopener">MakeHuman</a> figures, which are in the public domain (CC0). The grains further down that site are drawn by your browser. The animal calls in Wild Signal are synthesized in your browser, not recordings.</p>
         <h2>Typefaces</h2>
         <p>{fonts.join(", ")}. All are available from Google Fonts under the <a href="https://openfontlicense.org" rel="noopener">SIL Open Font License</a>.</p>
         <h2>Code</h2>

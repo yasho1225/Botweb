@@ -3,40 +3,25 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ORG_TYPE_OPTIONS, PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
+import { useGroupName } from "@/lib/group-name";
 import { formspreeUrl, sendRequest } from "@/lib/contact-form";
 
-function Slips() {
-  const [taken, setTaken] = useState<number[]>([]);
+/** The address, for people who would rather write an email. */
+function Address() {
   const [note, setNote] = useState("");
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(PRIMARY_CONTACT_EMAIL);
+      setNote("Copied. Paste it into a new email.");
+    } catch {
+      setNote("Copying is blocked in this browser. Use the link instead.");
+    }
+  };
   return (
-    <div className="slips-wrap">
-      <p className="slip-say"><span id="slips-label">Rather use email? Pull a tab to copy the address.</span> <span role="status">{note}</span></p>
-      <div className="slips" role="group" aria-labelledby="slips-label">
-        {Array.from({ length: 9 }, (_, i) => (
-          <button
-            key={i}
-            type="button"
-            className="slip"
-            tabIndex={i === 0 ? 0 : -1}
-            aria-hidden={i > 0 || undefined}
-            aria-label={`${PRIMARY_CONTACT_EMAIL}, copy this address`}
-            data-taken={taken.includes(i) || undefined}
-            onClick={async () => {
-              setTaken((t) => [...t, i]);
-              window.setTimeout(() => setTaken((t) => t.filter((x) => x !== i)), 2600);
-              try {
-                await navigator.clipboard.writeText(PRIMARY_CONTACT_EMAIL);
-                setNote("Copied. Paste it into a new email.");
-              } catch {
-                setNote("Copying is blocked in this browser. Use the email link below.");
-              }
-            }}
-          >
-            <span>{PRIMARY_CONTACT_EMAIL}</span>
-          </button>
-        ))}
-      </div>
-      <p className="slip-note"><a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>{PRIMARY_CONTACT_EMAIL}</a></p>
+    <div className="address">
+      <p>Rather use email?</p>
+      <p><a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>{PRIMARY_CONTACT_EMAIL}</a> <button type="button" onClick={copy}>Copy</button></p>
+      <p role="status">{note}</p>
     </div>
   );
 }
@@ -77,6 +62,14 @@ export function Contact() {
     if (status === "sent") done.current?.focus();
     if (status === "idle" && again.current) { again.current = false; (form.current?.elements.namedItem("org") as HTMLElement)?.focus(); }
   }, [status]);
+  // The name tried on in the opening starts the form, unless someone has already written one here.
+  const name = useGroupName().trim();
+  const filled = useRef("");
+  useEffect(() => {
+    const org = form.current?.elements.namedItem("org") as HTMLInputElement | undefined;
+    if (!org || org.value !== filled.current) return;
+    org.value = filled.current = name;
+  }, [name, status]);
   const problemBox = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     if (!error) return;
@@ -87,8 +80,9 @@ export function Contact() {
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <div className="contact-head">
-        <h2 id="contact-title" className="big">Tell us your story.</h2>
+        <h2 id="contact-title" className="big">{name ? <>Tell us about <span>{name}.</span></> : "Tell us your story."}</h2>
         <p className="lede">Start with what you do and who you do it for. A volunteer aims to reply within two business days, then we set up a short call to plan it together.</p>
+        <Address />
       </div>
       <div className="slipform">
         {status === "sent" ? (
@@ -137,7 +131,6 @@ export function Contact() {
           </form>
         )}
       </div>
-      <Slips />
     </section>
   );
 }

@@ -3,6 +3,7 @@
 import { MotionConfig, motion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { showcaseFonts } from "@/app/fonts";
 
 const steps = [
   { title: "You tell the story", text: "What you do, who it’s for and what you wish people knew. There’s no application and no commitment. We aim to reply within two business days." },
@@ -61,14 +62,14 @@ export function Process() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="process" className="process" aria-labelledby="process-title">
+      <section id="process" className={`process ${showcaseFonts}`} aria-labelledby="process-title">
         <h2 id="process-title" className="big">From a flyer to a website in four steps.</h2>
         <div className="process-body">
           <ol ref={list}>
             {steps.map((s, i) => (
               <li key={s.title} data-i={i} data-on={stage === i || undefined}>
                 <div className={i === steps.length - 1 ? "process-last" : undefined}>
-                  <h3><span>{i + 1}</span>{s.title}</h3>
+                  <h3><span>{i + 1}</span> {s.title}</h3>
                   <p>{s.text}</p>
                 </div>
               </li>
@@ -79,7 +80,6 @@ export function Process() {
             <p className="note">We made up Elm Street Pantry. <a href="/examples/elm-street-pantry">Open its finished website</a></p>
           </div>
         </div>
-        <p className="process-end"><a href="#contact" className="btn">Start a project</a> <span>Step one is a short form. There’s no commitment.</span></p>
       </section>
     </MotionConfig>
   );

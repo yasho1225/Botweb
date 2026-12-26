@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { useScrollingDown } from "@/components/shared/use-media";
 
 const links = [
   { label: "Why we do it", href: "/#mission" },
   { label: "How it works", href: "/#process" },
-  { label: "What we make", href: "/#work" },
+  { label: "Our examples", href: "/#work" },
   { label: "Questions", href: "/#questions" },
   { label: "Start a project", href: "/#contact" },
 ];
@@ -16,7 +15,6 @@ const links = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
-  const away = useScrollingDown();
   const path = usePathname();
   // The section someone picked. Focus goes there too, so the next Tab carries on from what they are looking at.
   const picked = useRef<string | null>(null);
@@ -39,8 +37,11 @@ export function Header() {
 
   return (
     <>
-      <header className="top" data-away={away || undefined}>
+      <header className="top">
         <Link href="/" className="wordmark" aria-label="BotWeb home">botweb</Link>
+        <nav className="top-links" aria-label="Sections">
+          {links.slice(0, 4).map((l) => <Link key={l.href} href={l.href} onClick={() => { pick(l.href); land(); }}>{l.label}</Link>)}
+        </nav>
         <div className="top-actions">
           <Link href="/#contact" className="btn btn-small" onClick={() => { pick("/#contact"); land(); }}>Start a project</Link>
           <button type="button" className="menu-btn" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>Menu</button>

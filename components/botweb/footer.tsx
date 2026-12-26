@@ -23,7 +23,6 @@ export function Footer() {
           </ul>
         </nav>
       </div>
-      <p className="foot-mark" aria-hidden>botweb</p>
     </footer>
   );
 }
