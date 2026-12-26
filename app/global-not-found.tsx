@@ -9,11 +9,9 @@ export default function NotFound() {
   return (
     <Shell>
       <section className="lost">
-        <div className="scrap">
-          <h1>Somebody took this one.</h1>
-          <p className="lede">The page isn’t here. It may have moved, or the link may have a typo.</p>
-        </div>
-        <Link className="btn" href="/">Back to the wall</Link>
+        <h1>This one isn’t on the map.</h1>
+        <p className="lede">The page isn’t here. It may have moved, or the link may have a typo.</p>
+        <Link className="btn" href="/">Back to town</Link>
       </section>
     </Shell>
   );

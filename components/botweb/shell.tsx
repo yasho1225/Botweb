@@ -1,13 +1,13 @@
 import { Analytics } from "@vercel/analytics/next";
-import { Londrina_Solid, Radio_Canada_Big } from "next/font/google";
+import { Tilt_Warp, Wix_Madefor_Text } from "next/font/google";
 import "@/app/(botweb)/botweb.css";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
 import { SheetArrival } from "./enter-link";
 import { Footer } from "./footer";
 import { Header } from "./header";
 
-const text = Radio_Canada_Big({ subsets: ["latin"], variable: "--font-canada", display: "swap" });
-const title = Londrina_Solid({ subsets: ["latin"], weight: ["400", "900"], variable: "--font-londrina", display: "swap" });
+const text = Wix_Madefor_Text({ subsets: ["latin"], variable: "--font-wix", display: "swap" });
+const title = Tilt_Warp({ subsets: ["latin"], variable: "--font-tilt", display: "swap" });
 
 /** The document around every BotWeb page. The 404 page sits outside the layouts, so it uses this too. */
 export function Shell({ children }: { children: React.ReactNode }) {

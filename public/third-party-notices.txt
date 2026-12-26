@@ -368,7 +368,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-== React Bits (StickerPeel)
+== React Bits (ElasticSlider)
 https://github.com/DavidHDev/react-bits
 
 MIT + Commons Clause License Condition v1.0

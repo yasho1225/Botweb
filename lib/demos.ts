@@ -1,4 +1,4 @@
-/** The four demonstration sites shown on the home page, in the order the posters are pasted. */
+/** The four demonstration sites shown on the home page, in the order the boards are pasted. */
 export type Demo = { slug: string; name: string; href: string; tab: string; kind: string; line: string; color: string; cover: string; phone: string };
 
 export const demos: Demo[] = [
@@ -8,7 +8,7 @@ export const demos: Demo[] = [
   { slug: "samegray", name: "Samegray", href: "/samegray", tab: "tests for your own eyes", kind: "Vision research institute", line: "One gray that never changes and never looks the same twice.", color: "#ffd23f", cover: "/samegray/cover.webp", phone: "/samegray/phone.webp" },
 ];
 
-/** Concept sites from before this set. They keep working, and stay listed below the posters. */
+/** Concept sites from before this set. They keep working, and stay listed below the boards. */
 export const earlier = [
   { name: "Afterlight", href: "/work/afterlight", line: "a museum that opens after dark" },
   { name: "Form / Field", href: "/work/form-field", line: "an architecture studio" },

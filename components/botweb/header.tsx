@@ -40,11 +40,11 @@ export function Header() {
     <>
       <header className="top">
         <Link href="/" className="wordmark" aria-label="BotWeb home">BotWeb</Link>
-        <nav className="top-links" aria-label="Sections">
+        <div className="top-bar">
+          <nav aria-label="Sections">
           {links.filter((l) => l.bar).map((l) => <Link key={l.href} href={l.href} onClick={() => { pick(l.href); land(); }}>{l.label}</Link>)}
         </nav>
-        <div className="top-actions">
-          <Link href="/#contact" className="top-cta" onClick={() => { pick("/#contact"); land(); }}>Get a website</Link>
+                  <Link href="/#contact" className="top-cta" onClick={() => { pick("/#contact"); land(); }}>Get a website</Link>
           <button type="button" className="menu-btn" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>Menu</button>
         </div>
       </header>

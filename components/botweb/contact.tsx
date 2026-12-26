@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ORG_TYPE_OPTIONS, PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
+import { townLink } from "./town-link";
 import { formspreeUrl, sendRequest } from "@/lib/contact-form";
 
 /** The address, for people who would rather write an email. */
@@ -63,6 +64,8 @@ export function Contact() {
   }, [status]);
   // The sheet carries the group's own name as they write it, because by the end it is their flyer.
   const [name, setName] = useState("");
+  // The new building in the town carries the group's own name as they write it.
+  useEffect(() => { townLink.name = name.trim(); townLink.wake(); }, [name]);
   const problemBox = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     if (!error) return;
@@ -71,21 +74,17 @@ export function Contact() {
   }, [error]);
 
   return (
-    <section id="contact" className="contact" aria-labelledby="contact-title" data-sent={status === "sent" || undefined}>
-      <div className="contact-sheet" data-c="pink">
-        <h2 id="contact-title">{name.trim() ? <>A free website for <span>{name.trim()}</span></> : "Now make it your flyer."}</h2>
-        <div className="contact-body">
-        <div className="contact-say">
-        <p>Start with what you do and who you do it for. A volunteer aims to reply within two business days, then we set up a short call to plan it together.</p>
+    <section id="contact" className="contact" data-stop="yours" aria-labelledby="contact-title">
+      <div className="contact-say">
+        <h2 id="contact-title">Let’s put {name.trim() ? <em>{name.trim()}</em> : "you"} on the map.</h2>
         <Address />
-        </div>
-      <div className="slipform">
+      </div>
+      <div className="contact-sheet">
         {status === "sent" ? (
           <div className="sent">
-            <i className="staple" aria-hidden /><i className="staple" aria-hidden />
-            <h3 ref={done} tabIndex={-1}>It’s up on our wall. Thank you.</h3>
+            <h3 ref={done} tabIndex={-1}>We’ve got it. Thank you.</h3>
             <p>We aim to reply within two business days. Keep an eye on your inbox, and your spam folder just in case.</p>
-            <button type="button" className="btn btn-ink" onClick={() => { again.current = true; setName(""); setStatus("idle"); }}>Send another message</button>
+            <button type="button" className="btn" onClick={() => { again.current = true; setName(""); setStatus("idle"); }}>Send another message</button>
           </div>
         ) : (
           <form
@@ -108,7 +107,7 @@ export function Contact() {
             }}
           >
             <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="gotcha" aria-hidden />
-            <p className="wide need">We need every answer except the one marked optional.</p>
+            <p className="wide need">A volunteer aims to reply within two business days, then we set up a short call. We need every answer except the one marked optional.</p>
             <div className="wide"><label>Organization name<input {...field("org")} maxLength={80} autoComplete="organization" onChange={(e) => { setName(e.target.value); if (errors.org) setErrors((x) => ({ ...x, org: undefined })); }} /></label>{problem("org")}</div>
             <div><label>Your name<input {...field("contact")} autoComplete="name" /></label>{problem("contact")}</div>
             <div><label>Email address<input {...field("email")} type="email" autoComplete="email" inputMode="email" /></label>{problem("email")}</div>
@@ -120,18 +119,13 @@ export function Contact() {
             </label>
             <div className="wide"><label>What do you do, and what should people know about it?<textarea {...field("message")} rows={4} /></label>{problem("message")}</div>
             <div className="wide form-end">
-              <button type="submit" className="btn btn-ink" aria-disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send it to us"}</button>
+              <button type="submit" className="btn" aria-disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send it to us"}</button>
               <p className="fine">No commitment. We only use this to reply to you. <Link href="/privacy">Privacy</Link></p>
             </div>
             <p className="wide form-error" role="alert" ref={problemBox} tabIndex={-1}>{error && <>{error} <a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>Email us instead</a></>}</p>
           </form>
         )}
-        </div>
-        </div>
       </div>
-      <ul className="own-tabs" aria-hidden style={{ "--long": Math.max(9, name.trim().length || 15) } as React.CSSProperties}>
-        {Array.from({ length: 11 }, (_, i) => <li key={i}><b>{name.trim() || "Your group here"}</b><span>take one</span></li>)}
-      </ul>
     </section>
   );
 }
