@@ -27,7 +27,7 @@ function By({ people }: { people: readonly (readonly [string, ...string[]])[] })
   ));
 }
 
-const fonts = ["Londrina Solid", "Radio Canada Big", "Grenze Gotisch", "Hanken Grotesk", "Ysabeau", "Caprasimo", "Albert Sans", "Anybody", "Archivo", "Young Serif", "Figtree"];
+const fonts = ["Londrina Solid", "Radio Canada Big", "Grenze Gotisch", "Hanken Grotesk", "Ysabeau", "Caprasimo", "Albert Sans", "Anybody", "Archivo", "Young Serif", "Figtree", "Radio Canada", "Optician Sans"];
 
 const code = [
   ["Next.js", "MIT", "https://github.com/vercel/next.js"],
@@ -51,9 +51,9 @@ export default function Credits() {
         <p>All of Wild Signal’s animals were photographed by people who gave their pictures away. They were shared on <a href="https://www.inaturalist.org" rel="noopener">iNaturalist</a> under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>, which asks for no credit. They deserve it anyway. We cropped and color-corrected them, and added more sky above the cranes for phone screens.</p>
         <ul className="rows">{photos.map(([what, who, ids]) => <li key={what}><strong>{what}</strong><span>{who}</span><span>{ids.map((id, i) => <a key={id} href={`https://www.inaturalist.org/photos/${id}`} rel="noopener">{ids.length > 1 ? `Photo ${i + 1}` : "Photo"}</a>)}</span></li>)}</ul>
         <h2>Images we made</h2>
-        <p>The painted wall behind BotWeb’s pages and the leaf shadows on it, every room in Afterlight, every building in Form / Field and the bag in Elm Street Pantry were modeled and rendered for this site in Blender. They don’t show real places, events or products. The people at the pantry’s table are shadows posed from <a href="https://static.makehumancommunity.org" rel="noopener">MakeHuman</a> figures, which are in the public domain (CC0). The grains further down that site are drawn by your browser. The animal calls in Wild Signal are synthesized in your browser, not recordings.</p>
+        <p>The painted wall behind BotWeb’s pages and the leaf shadows on it, the tiled room in Samegray, every room in Afterlight, every building in Form / Field and the bag in Elm Street Pantry were modeled and rendered for this site in Blender. They don’t show real places, events or products. The people at the pantry’s table are shadows posed from <a href="https://static.makehumancommunity.org" rel="noopener">MakeHuman</a> figures, which are in the public domain (CC0). The grains further down that site are drawn by your browser. The animal calls in Wild Signal are synthesized in your browser, not recordings.</p>
         <h2>Typefaces</h2>
-        <p>{fonts.join(", ")}. All are available from Google Fonts under the <a href="https://openfontlicense.org" rel="noopener">SIL Open Font License</a>.</p>
+        <p>{fonts.join(", ")}. All are under the <a href="https://openfontlicense.org" rel="noopener">SIL Open Font License</a>. Optician Sans is by ANTI Hamar and Fábio Duarte Martins. The rest are from Google Fonts.</p>
         <h2>Code</h2>
         <ul className="rows">{code.map(([n, l, h]) => <li key={n}><strong>{n}</strong><span>{l}</span><span><a href={h} rel="noopener">Source</a></span></li>)}</ul>
         <p>The full notices for the fonts and code are in <a href="/third-party-notices.txt">one plain text file</a>.</p>

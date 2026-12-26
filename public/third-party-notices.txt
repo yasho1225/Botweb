@@ -16,6 +16,8 @@ Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/
 Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
 Copyright 2023 The Young Serif Project Authors (https://github.com/noirblancrouge/YoungSerif)
 Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+Copyright 2019 The Radio-Canada Project Authors (https://github.com/cbcrc/radiocanadafonts)
+Optician Sans by ANTI Hamar and Fábio Duarte Martins (https://optician-sans.com)
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007

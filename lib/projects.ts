@@ -1,4 +1,6 @@
-export type ProjectSlug = "afterlight" | "form-field" | "wild-signal" | "outpace";
+import { concept as samegray } from "@/components/samegray/concept";
+
+export type ProjectSlug = "small-hours" | "crossways" | "one-eye-shut" | "samegray" | "afterlight" | "form-field" | "wild-signal" | "outpace";
 
 export type Project = {
   slug: ProjectSlug;
@@ -19,6 +21,7 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  samegray,
   {
     slug: "afterlight",
     name: "Afterlight",
