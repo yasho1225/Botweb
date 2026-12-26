@@ -476,27 +476,46 @@ def lamp(x,y,id):
 hall_id=hid; ids={v['name']:k for k,v in info.items()}
 for x,y in((-2.9,-3.5),(4.1,-3.5),(-4.4,-6.6)): lamp(x,y,hall_id)
 for x,y,k in((-18.5,-.2,'school'),(-11.8,-.4,'school'),(8.6,-3.3,'foodbank'),(13.4,-1.9,'garden'),(16.6,-8.6,'shelter'),(23,-9.2,'shelter')): lamp(x,y,ids[k])
-def lathe(prof,M,m,n=9,sx=1,sy=.72):
+def lathe(prof,M,m,n=12,sx=1,sy=.72,id=0,stage='a'):
     v=[(r*sx*math.cos(a*2*math.pi/n),r*sy*math.sin(a*2*math.pi/n),z) for r,z in prof for a in range(n)]; k=len(prof)
-    mesh(v,[(i*n+a,i*n+(a+1)%n,(i+1)*n+(a+1)%n,(i+1)*n+a) for i in range(k-1) for a in range(n)]+[tuple(range((k-1)*n,k*n))],m,0,M,smooth=True)
-def person(x,y,r,h=.74,coat='coat',legs='cloth',arms=((-1,0),(1,0)),walk=0,z=None,skirt=False):
+    mesh(v,[(i*n+a,i*n+(a+1)%n,(i+1)*n+(a+1)%n,(i+1)*n+a) for i in range(k-1) for a in range(n)]+[tuple(range((k-1)*n,k*n))],m,id,M,smooth=True,stage=stage)
+def limb(a,b,r0,r1,m,M,id=0,stage='a'):
+    # a sleeve or a trouser leg: round, a little fuller in the middle, closed at both ends
+    a=Vector(a);b=Vector(b);dv=b-a;L=dv.length; lathe([(r0*.55,-r0*.5),(r0,0),(max(r0,r1)*1.04,L*.45),(r1,L*.96),(r1*.6,L+r1*.35)],M@Matrix.Translation(a)@dv.to_track_quat('Z','Y').to_matrix().to_4x4(),m,8,1,1,id,stage)
+def person(x,y,r,h=.74,coat='coat',legs='cloth',arms=((-1,0),(1,0)),walk=0,z=None,skirt=False,id=0,hair=None):
     # arms: for each side how far it is raised (0 hanging, 1 straight ahead, 2 up)
-    M=T(x,y,(ground(x,y) if z is None else z),r)@Matrix.Scale(h/1.0,4)
-    for q in(-1,1): bar((q*.05,-q*walk*.12,0),(q*.045,0,.48),.036,legs,0,M); box(q*.05-.035,q*.05+.035,-q*walk*.12-.09,-q*walk*.12+.03,0,.045,'roof',0,M,0)
-    lathe([(.135 if skirt else .1,.3 if skirt else .42),(.105,.55),(.115,.72),(.125,.79),(.05,.845)],M,coat)
-    lathe([(.035,.83),(.036,.87)],M,'skin',7,1,1); lathe([(.03,.862),(.06,.89),(.07,.94),(.05,.99),(.012,1.01)],M,'skin',9,1,1.05)
-    lathe([(.073,.93),(.066,.985),(.035,1.022),(.005,1.03)],M,legs,9,1,1.08)
+    M=T(x,y,(ground(x,y) if z is None else z),r)@Matrix.Scale(h/1.0,4); K=dict(id=id); hair=hair or legs
+    for q in(-1,1):
+        k0=Vector((q*.052,-.012-abs(walk)*.02,.25)); f=Vector((q*.05,-q*walk*.12,.05)); limb((q*.048,0,.47),k0,.055,.043,legs,M,id); limb(k0,f,.043,.034,legs,M,id)
+        lathe([(.03,0),(.042,.012),(.036,.045),(.012,.06)],M@Matrix.Translation((f.x,f.y-.03,0)),'roof',8,.85,1.6,id)
+    lathe([(.14 if skirt else .098,.27 if skirt else .43),(.128 if skirt else .108,.4 if skirt else .47),(.098,.57),(.106,.68),(.116,.755),(.1,.81),(.055,.845),(.03,.853)],M,coat,14,1.12,.74,id)
+    lathe([(.047,.835),(.055,.852),(.044,.872),(.03,.876)],M,'trim' if coat=='coat' else 'wall',9,1,1,id)   # a collar
+    lathe([(.031,.85),(.032,.885)],M,'skin',8,1,1,id); lathe([(.024,.872),(.05,.887),(.067,.925),(.068,.96),(.05,1.0),(.012,1.018)],M,'skin',12,.93,1.04,id)
+    HM=M@Matrix.Translation((0,.012,0)); lathe([(.071,.925),(.077,.955),(.068,.995),(.04,1.03),(.006,1.042)],HM,hair,12,.97,1.02,id)
     for q,(side,up) in zip((-1,1),arms):
-        a=up*math.pi/2; s0=Vector((q*.12,0,.77)); e=s0+Vector((q*.05,-math.sin(a)*.17,-math.cos(a)*.17)); w=e+Vector((q*.0,-math.sin(min(a+.35,3.1))*.17,-math.cos(min(a+.35,3.1))*.17)); bar(s0,e,.031,coat,0,M); bar(e,w,.026,coat,0,M); lathe([(.02,-.03),(.032,0),(.02,.03)],M@Matrix.Translation(w),'skin',6,1,1)
+        a=up*math.pi/2; s0=Vector((q*.118,0,.775)); e=s0+Vector((q*.04,-math.sin(a)*.165,-math.cos(a)*.165)); w=e+Vector((-q*.012,-math.sin(min(a+.4,3.1))*.16,-math.cos(min(a+.4,3.1))*.16))
+        limb(s0,e,.041,.034,coat,M,id); limb(e,w,.034,.026,coat,M,id); lathe([(.014,-.026),(.027,-.008),(.026,.012),(.01,.028)],M@Matrix.Translation(w+(w-e).normalized()*.02),'skin',7,1,1,id)
 # the volunteers at the hall: somebody on a ladder, somebody holding it, others with boards, a lantern and plans
 LX,LY=2.75,-1.72; LM=T(LX,LY,0)
 for q in(-.13,.13): bar((q,-.75,0),(q,-.02,2.0),.018,'trim',0,LM)
 for k in range(9): t0=(k+.7)/9.3; bar((-.13,-.75+.73*t0,2*t0),(.13,-.75+.73*t0,2*t0),.012,'trim',0,LM)
 person(LX,LY-.42,180,.74,'coat','cloth',((-1,1.75),(1,1.5)),0,.92); person(LX+.05,LY-1.0,180,.74,'coat','roof',((-1,1.25),(1,1.25)))
-person(1.75,-3.15,150,.72,'coat','cloth',((-1,.9),(1,.2)),0,None,True); person(1.25,-3.0,200,.76,'coat','roof',((-1,.1),(1,.8)))
+person(1.75,-3.15,150,.72,'coat','cloth',((-1,.9),(1,.2)),0,None,True,0,'roof'); person(1.25,-3.0,200,.76,'coat','roof',((-1,.1),(1,.8)))
 person(-.55,-3.6,20,.73,'coat','roof',((-1,.15),(1,.15)),1); person(-1.35,-3.75,20,.75,'coat','cloth',((-1,.15),(1,.9)),1)
 BM2=T(3.55,-3.05); box(-.55,.55,-.03,.03,.02,.4,'wall',0,BM2,0); box(-.5,.5,-.3,.3,.4,.43,'trim',0,T(1.5,-3.35),0); 
 for a,b in((-.45,-.25),(.45,-.25),(-.45,.25),(.45,.25)): box(1.5+a-.02,1.5+a+.02,-3.35+b-.02,-3.35+b+.02,0,.4,'trim',0,Matrix(),0)
+# the empty lot: a plot marked out with stakes and string, a stack of timber, and somebody telling a volunteer the story
+def lot(x,y): p=PM@Vector((x,y,0)); return p.x,p.y
+S4=[(-w/2-.55,-d/2-.5),(w/2+.55,-d/2-.5),(w/2+.55,d/2+.5),(-w/2-.55,d/2+.5)]
+for k,(x,y) in enumerate(S4):
+    mesh([(x-.035,y-.035,-.1),(x+.035,y-.035,-.1),(x+.035,y+.035,-.1),(x-.035,y+.035,-.1),(x-.035,y-.035,.42),(x+.035,y-.035,.42),(x+.035,y+.035,.42),(x-.035,y+.035,.42),(x,y,.47)],[(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,8),(5,6,8),(6,7,8),(7,4,8)],'trim',p1,PM)
+    x1,y1=S4[(k+1)%4]; bar((x,y,.36),(x1,y1,.34),.011,'coat',p1,PM)
+TP=PM@T(.9,-4.15,0,7)
+for q in(-.8,.8): box(q-.05,q+.05,-.42,.42,0,.09,'roof',p1,TP,0)
+for l in range(4):
+    for k in range(5 if l<3 else 3): o=.03*math.sin(l*5+k*3); box(-1.35+o,1.35+o,-.42+k*.17,-.42+k*.17+.15,.09+l*.095,.09+l*.095+.082,'trim',p1,TP,0,bottom=True)
+for x,y,r,hh,c,l,a,hr in((-2.05,-4.2,72,.84,'coat','cloth',((-1,.75),(1,1.0)),'roof'),(-1.05,-4.35,-78,.82,'water','roof',((-1,.35),(1,.95)),'wall')): X,Y=lot(x,y); person(X,Y,r+PR,hh,c,l,a,0,0,False,p1,hr)
+box(-.13,.13,-.015,.015,-.09,.09,'wall',p1,PM@T(-1.72,-4.27,.62,72)@Matrix.Rotation(-.7,4,'X'),0,bottom=True)   # the notes
 # everybody else on their way
 W=random.Random(8)
 for x,y,r in((-14.2,-.1,180),(-14.7,-.2,160),(-16.6,-.6,200),(-13.2,-.5,90),(-13.6,-1.2,95),(-9.9,-2.9,92),(-10.4,-3.1,92),(6.0,-1.1,180),(6.7,-1.3,175),(7.5,-1.9,140),(8.2,-3.0,260),(12.4,-3.4,85),(13.3,-7.2,265),(18.6,-7.4,0),(19.5,-7.7,20),(17.0,-3.9,100),(19.3,.1,60),(21.6,.4,300),(-6.2,-2.2,10),(-6.0,-3.0,190),(10.6,2.2,5),(-9.3,3.0,180),(3.6,8.9,90),(-3.2,9.0,270),(0.2,-3.0,170)):

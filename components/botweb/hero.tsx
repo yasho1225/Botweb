@@ -15,7 +15,7 @@ export function Hero() {
         {/* What the town is, in one line, and the way to try it. A click on any building does the same. */}
         <div className="try">
           <p aria-live="polite">{put.count ? <>{put.name ? <><b>{put.name}</b> can be found now.</> : <>Back off the map.</>} {put.count > 1 && `That’s ${put.count}.`}</> : <>Every pale building is a group nobody can find online.</>}</p>
-          <button type="button" onClick={() => townLink.put()}><i aria-hidden />{put.count ? "Put another on the map" : "Put one on the map"}</button>
+          <button type="button" onClick={() => townLink.put()}><svg viewBox="0 0 20 20" aria-hidden><path d="M3 18V8.6L10 3l7 5.6V18H12v-5.4H8V18Z" /></svg>{put.count ? "Put another one on" : "Put one on the map"}</button>
         </div>
         <span className="found" data-found aria-hidden><b /></span>
       </div>

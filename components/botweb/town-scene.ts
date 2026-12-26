@@ -48,17 +48,18 @@ vec3 veil(vec3 col, vec3 pos, vec3 V, float far) { float mist = 1.0 - exp(-pow(m
 const vertex = /* glsl */ `
 attribute vec2 luv; attribute float bid; attribute float kind;
 uniform sampler2D state; uniform sampler2D home;
-varying vec2 vUv; varying float vOn; varying float vLamp; flat varying float vId; varying vec3 vPos; flat varying int vKind; flat varying vec3 vHome;
+varying vec2 vUv; varying float vOn; varying float vLamp; flat varying float vId; varying vec3 vPos; flat varying int vKind; flat varying vec3 vHome; varying float vOver;
 void main() {
   float u = (bid + 0.5) / ${IDS}.0;
   vec4 s = texture2D(state, vec2(u, 0.5)); vec4 h = texture2D(home, vec2(u, 0.5));
-  vec3 p = position;
-  if (bid > 0.5) { p.y += s.b - (1.0 - s.g) * 5.0; /* a part rises out of the ground, whole */ if (s.g < 0.004) p = vec3(0.0, -50.0, 0.0); }
+  vec3 p = position; vOver = -1.0;
+  if (bid > 0.5) { vOver = s.g > 0.995 ? -1.0 : position.y - s.g * 5.4; /* a part is built from the ground up: nothing is drawn above this line */ p.y += s.b; if (s.g < 0.004) p = vec3(0.0, -50.0, 0.0); }
   vUv = luv; vOn = s.r; vLamp = s.a; vId = bid; vPos = p; vKind = int(kind + 0.5); vHome = h.xyz;
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
 }`;
 
 const fragment = /* glsl */ `
+varying float vOver;
 precision highp float; precision highp int;
 uniform sampler2D sunMap; uniform sampler2D skyMap; uniform sampler2D lampMap;
 uniform vec3 mat[13]; uniform vec3 found[3]; uniform vec3 walls[6]; uniform vec3 roofs[4]; uniform vec3 skyCol; uniform vec3 lampCol; uniform float night; uniform float alpha; uniform vec4 lit[8]; uniform vec2 bare;
@@ -82,6 +83,7 @@ vec3 room(vec3 V, vec3 N, float w, float rise) {
   return mix(c * (0.3 + 1.3 * lamp), vec3(2.2, 1.9, 1.4), 1.0 - smoothstep(0.13, 0.16, near));
 }
 void main() {
+  if (vOver > 0.0) discard;
   float S = texture2D(sunMap, vUv).r; S = S * S * 1.4; float A = texture2D(skyMap, vUv).r; A = A * A; float L = texture2D(lampMap, vUv).r; L = L * L * 3.0;
   vec3 V = vPos - cameraPosition; float far = length(V); V /= far;
   vec3 N = normalize(cross(dFdx(vPos), dFdy(vPos)));
@@ -98,7 +100,7 @@ void main() {
   vec4 fine = texture2D(grit, at * 0.55), wide = texture2D(grit, at * 0.07 + vId * 0.13);
   vec3 a = mat[vKind], M = N; float own = vId > 0.5 ? hash(vec3(vId * 1.7, vId * 0.3, 4.0)) : 0.5, deep = 1.0;
   float bump = 0.05;
-  if (wood) a = vec3(0.6, 0.39, 0.2) * (0.78 + 0.44 * texture2D(grit, at.yx * vec2(0.12, 1.7)).r);
+  if (wood || (abs(vId - ${(byName("stake"))}.0) < 0.5 && vKind == 3 && vPos.y < 0.98)) a = vec3(0.6, 0.39, 0.2) * (0.78 + 0.44 * texture2D(grit, at.yx * vec2(0.12, 1.7)).r);
   else if (vKind == 0 && vId > 0.5) {
     a = walls[int(own * 5.99)]; a = mix(a, found[0], vOn);
     float brick = step(0.8, fract(own * 13.0)) * (1.0 - vOn);
@@ -174,7 +176,7 @@ varying vec3 vCol; varying vec3 vPos; varying float vKind; varying float vTurn;
 ${air}
 void main() {
   vec4 s = texture2D(state, vec2((look.w + 0.5) / ${IDS}.0, 0.5)); vec3 p = position; float size = look.x;
-  if (look.w > 0.5) size *= smoothstep(0.6, 1.0, s.g);
+  if (look.w > 0.5) size *= s.g > 0.995 ? 1.0 : s.g < 0.004 ? 0.0 : step(p.y, s.g * 5.4);
   vec4 view = viewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * view;
   gl_PointSize = size * tall * projectionMatrix[1][1] / -view.z;
   if (gl_PointSize < 1.6 || size < 0.001) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); }
@@ -446,12 +448,13 @@ export class TownScene {
   /** Eases every building toward what it should be. Returns true while something is still moving. */
   step(dt: number, jump = false) {
     let busy = false; const s = this.state, k = jump ? 1 : 1 - Math.exp(-dt * 7);
-    const frame = byName("frame"), wall = s[byName("walls") * 4 + 1];
+    const frame = byName("frame"), lid = byName("lid"), wall = s[byName("walls") * 4 + 1];
     for (const [id] of town.buildings) {
       const i = (id as number) * 4, w = this.want[id as number];
       // The timber frame is taken away behind finished walls, or its edges show through them.
       if (id === frame && wall > 0.02) { s[i] = w.on; s[i + 1] = w.show && wall < 0.98 ? 1 : 0; continue; }
-      if (w.show === 0 && s[i + 1] < 0.08) s[i + 1] = 0; // the last sliver would lie on the grass like a plank
+      if (w.show === 0 && s[i + 1] < 0.03) s[i + 1] = 0;
+      if (id === lid && w.show) s[i + 1] = 1; // the roof comes down in one piece
       [w.on, w.show, w.lift, w.lamp].forEach((v, j) => { const d = v - s[i + j]; if (Math.abs(d) > 0.002) { s[i + j] += d * k; busy = true; } else s[i + j] = v; });
     }
     this.stateTex.needsUpdate = true;

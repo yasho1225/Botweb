@@ -12,7 +12,7 @@ export function Get() {
       <div className="pin">
         <div className="get-sheet" data-tone="light" data-ground>
           <h2 id="get-title" data-tone="light" data-ground>What’s yours when we’re done</h2>
-          <ul>{parts.map((s) => <li key={s.part} data-part={s.part}><h3>{s.name}</h3><p>{s.text}</p></li>)}</ul>
+          <ul data-tone="light" data-ground>{parts.map((s) => <li key={s.part} data-part={s.part}><h3>{s.name}</h3><p>{s.text}</p></li>)}</ul>
         </div>
         <svg className="lines" aria-hidden>{parts.map((s) => <g key={s.part}><polyline pathLength={1} /><circle r={4} /></g>)}</svg>
       </div>
