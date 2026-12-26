@@ -1,3 +1,4 @@
+import { concept as crossways } from "@/components/crossways/concept";
 import { concept as oneEyeShut } from "@/components/one-eye-shut/concept";
 import { concept as smallHours } from "@/components/small-hours/concept";
 import { concept as samegray } from "@/components/samegray/concept";
@@ -24,6 +25,7 @@ export type Project = {
 
 export const projects: Project[] = [
   smallHours,
+  crossways,
   oneEyeShut,
   samegray,
   {

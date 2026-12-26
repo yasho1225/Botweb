@@ -21,6 +21,7 @@ Optician Sans by ANTI Hamar and Fábio Duarte Martins (https://optician-sans.com
 Copyright (c) 2011, UGR Design (www.ugrdesign.com.ar), with Reserved Font Names "Rosarivo", "Rosarivo Pro", "Rosarivo UGR"
 Copyright 2022 The Gasoek Project Authors (https://github.com/JAMO-TYPEFACE/Gasoek)
 Copyright 2021 The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk)
+Copyright 2021 The Overpass Project Authors (https://github.com/RedHatOfficial/Overpass)
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007

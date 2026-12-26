@@ -15,7 +15,7 @@ export default function Terms() {
         <h2>Starting a project</h2>
         <p>Sending us a message commits neither of us to anything. We take on a limited number of projects, so we can’t promise to accept every one. The timelines on this site are what we aim for, not a guarantee.</p>
         <h2>The concept projects</h2>
-        <p>Small Hours, One Eye Shut, Samegray, Afterlight, Form / Field, Wild Signal, Outpace and Elm Street Pantry are fictional. Nothing in them is for sale, no tickets exist, and any prices, opening hours, people or places are made up. Wild Signal’s notes on real animals link to their sources, but they are not expert advice.</p>
+        <p>Small Hours, Crossways, One Eye Shut, Samegray, Afterlight, Form / Field, Wild Signal, Outpace and Elm Street Pantry are fictional. Nothing in them is for sale, no tickets exist, and any prices, opening hours, people or places are made up. The notes on real animals in Crossways and Wild Signal link to their sources, but they are not expert advice.</p>
         <h2>Using what you see</h2>
         <p>The design, writing and images we made belong to BotWeb. Please don’t copy them without asking. Photographs, fonts and code from other people stay under their own licenses, listed on the <Link href="/credits">credits page</Link>.</p>
         <h2>If something here is yours</h2>

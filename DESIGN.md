@@ -36,6 +36,7 @@ What you get, the team and the questions stand still on purpose.
 | | Idea | Palette | Type |
 | --- | --- | --- | --- |
 | Small Hours | A watch with no hands that strikes your real time | Oxblood, linen, moonlight | Rosarivo |
+| Crossways | A highway cuts every page in two until you build the bridge | Snow, asphalt, highway green, center line yellow | Overpass |
 | One Eye Shut | Pictures that only line up from one spot | Sign blue, stair red, ochre | Gasoek One, Familjen Grotesk |
 | Samegray | One gray that never looks the same twice | Lamp yellow, lamp blue, the gray | Optician Sans, Radio Canada |
 

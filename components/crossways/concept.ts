@@ -1,6 +1,6 @@
 import type { Project } from "@/lib/projects";
 
-export const concept = {
+export const concept: Project = {
   slug: "crossways",
   name: "Crossways",
   href: "/crossways",
@@ -27,4 +27,4 @@ export const concept = {
     { title: "Traffic as a wall", text: "Set how many cars pass in a day, and watch twelve animals cross, die or turn back." },
     { title: "Stop the traffic", text: "One button brings every car on the site to a halt, on every page." },
   ],
-} satisfies Omit<Project, "slug"> & { slug: string };
+};

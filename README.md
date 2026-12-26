@@ -9,6 +9,7 @@ The site holds BotWeb itself, its concept projects and one small example nonprof
 | `/` | BotWeb | `app/(botweb)`, `components/botweb` |
 | `/work/[slug]` | How each concept was designed | `app/(botweb)/work`, text in `lib/projects.ts` |
 | `/small-hours` | A watchmaker | `app/(small-hours)`, `components/small-hours` |
+| `/crossways` | A wildlife crossing charity | `app/(crossways)`, `components/crossways` |
 | `/one-eye-shut` | A creative studio | `app/(one-eye-shut)`, `components/one-eye-shut` |
 | `/samegray` | A vision research institute | `app/(samegray)`, `components/samegray` |
 | `/afterlight` | A night museum | `app/(afterlight)`, `components/afterlight` |
@@ -36,7 +37,7 @@ Optionally set **`NEXT_PUBLIC_SITE_URL`** to the site's public address, includin
 
 ## Images and licenses
 
-Afterlight, Form / Field and Elm Street Pantry images are original 3D renders. So are Small Hours, One Eye Shut and Samegray. BotWeb's town is modeled in Blender by the scripts in `tools/town`; the shape is `public/botweb/town.bin` and the light is the three `light-*.webp` files, which belong together. Each new concept site keeps a `cover.webp` and `phone.webp` of its first screen in its own folder in `public`, and the screens in the town use them: if a first screen changes, take them again. The photographs in Outpace are from Unsplash, under the Unsplash License. Wild Signal photographs are CC0 from iNaturalist. Every source is listed on the `/credits` page. Add new ones there.
+Afterlight, Form / Field and Elm Street Pantry images are original 3D renders. So are Small Hours, Crossways, One Eye Shut and Samegray. Two trail camera photographs in Crossways are public domain. BotWeb's town is modeled in Blender by the scripts in `tools/town`; the shape is `public/botweb/town.bin` and the light is the three `light-*.webp` files, which belong together. Each new concept site keeps a `cover.webp` and `phone.webp` of its first screen in its own folder in `public`, and the screens in the town use them: if a first screen changes, take them again. The photographs in Outpace are from Unsplash, under the Unsplash License. Wild Signal photographs are CC0 from iNaturalist. Every source is listed on the `/credits` page. Add new ones there.
 
 ## Deploy
 

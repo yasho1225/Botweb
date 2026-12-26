@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { ways } from "@/components/crossways/data";
 import { exhibitions } from "@/components/afterlight/data";
 import { works } from "@/components/one-eye-shut/work";
 import { buildings } from "@/components/form-field/data";
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projects.map((p) => page(`/work/${p.slug}`, 0.8)),
     ...projects.map((p) => page(p.href, 0.5)),
     page("/small-hours/your-minute", 0.3), page("/small-hours/workshop", 0.3), ...watches.map((w) => page(`/small-hours/watches/${w.slug}`, 0.3)),
+    page("/crossways/report", 0.3), page("/crossways/give", 0.3), page("/crossways/about", 0.3), ...ways.map((w) => page(`/crossways/crossings/${w.slug}`, 0.3)),
     page("/one-eye-shut/studio", 0.3), page("/one-eye-shut/start", 0.3), ...works.map((w) => page(`/one-eye-shut/work/${w.slug}`, 0.3)),
     page("/samegray/findings", 0.3), page("/samegray/take-part", 0.3), page("/samegray/classroom", 0.3), page("/samegray/institute", 0.3), ...findings.map((f) => page(`/samegray/findings/${f.slug}`, 0.3)),
     page("/afterlight/visit", 0.3), ...exhibitions.map((e) => page(`/afterlight/exhibitions/${e.slug}`, 0.3)),
