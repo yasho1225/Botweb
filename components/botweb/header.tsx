@@ -6,8 +6,8 @@ import { useEffect, useRef, useState } from "react";
 
 const links = [
   { label: "Work", href: "/#work", bar: true },
-  { label: "What you get", href: "/#get", bar: true },
   { label: "How it works", href: "/#process", bar: true },
+  { label: "What you get", href: "/#get", bar: true },
   { label: "About", href: "/#team", bar: true },
   { label: "Questions", href: "/#questions" },
   { label: "Get your website", href: "/#contact" },
@@ -37,27 +37,29 @@ export function Header() {
     if (!open && d.open) d.close();
   }, [open]);
 
-  // The bar has no background, so it takes light or dark letters from the section underneath it.
+  // Over the town the bar is only letters on a little haze. Over a section with a ground of its own (--nav) it takes that ground.
   useEffect(() => {
     let frame = 0;
     const look = () => {
       frame = 0;
       // Without the 3D town the evening sections have a dark ground of their own.
-      let tone = "", ground = false;
-      const flat = document.documentElement.dataset.town === "off";
+      let tone = "", ground = "";
+      const root = document.documentElement, flat = root.dataset.town === "off";
       for (const el of document.querySelectorAll<HTMLElement>("[data-tone], [data-stop]")) {
+        if (el.matches(".lit") && !flat && !root.hasAttribute("data-arrived")) continue;
         const r = el.getBoundingClientRect();
-        if (r.top <= 34 && r.bottom > 34) { tone = el.dataset.tone ?? (flat && el.matches(".late, .who, .board") ? "dark" : ""); ground = el.hasAttribute("data-ground"); }
+        if (r.top <= 34 && r.bottom > 34) { tone = el.dataset.tone ?? (flat && el.matches(".late, .who, .board, .team") ? "dark" : ""); ground = el.dataset.stop ? "" : getComputedStyle(el).getPropertyValue("--nav").trim(); }
       }
       bar.current!.dataset.on = tone;
-      bar.current!.toggleAttribute("data-solid", ground);
+      bar.current!.toggleAttribute("data-solid", !!ground);
+      if (ground) bar.current!.style.setProperty("--ground", ground); else bar.current!.style.removeProperty("--ground");
     };
     const ask = () => { if (!frame) frame = requestAnimationFrame(look); };
     look();
     window.addEventListener("scroll", ask, { passive: true });
     window.addEventListener("resize", ask);
     const town = new MutationObserver(ask);
-    town.observe(document.documentElement, { attributeFilter: ["data-town"] });
+    town.observe(document.documentElement, { attributeFilter: ["data-town", "data-arrived"] });
     return () => { town.disconnect(); cancelAnimationFrame(frame); window.removeEventListener("scroll", ask); window.removeEventListener("resize", ask); };
   }, [path]);
 

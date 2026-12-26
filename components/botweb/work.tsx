@@ -33,8 +33,13 @@ export function Work() {
         <div className="pin sheet-pin">
           <h2 id="work-title">{count} websites we made to show what yours could be</h2>
           <div className="lit" data-lamp data-tone="dark">
-            <img src="/afterlight/threads.webp" alt={byName("afterlight").alt} width={1760} height={1120} />
-            <img className="tall" src="/afterlight/threads-tall.webp" alt="" width={1240} height={2480} loading="lazy" />
+            <div className="lit-run">
+              <div className="lit-room">
+                <img src="/afterlight/threads.webp" alt={byName("afterlight").alt} width={1760} height={1120} />
+                <img className="tall" src="/afterlight/threads-tall.webp" alt="" width={1240} height={2480} loading="lazy" />
+              </div>
+              <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/afterlight/page-room-tall.webp" /><img src="/afterlight/page-room.webp" alt="Further down the Afterlight page: a list of five rooms, with the moon of the fourth one behind the names." width={1600} height={1000} loading="lazy" /></picture>
+            </div>
             <Say slug="afterlight" />
           </div>
         </div>
@@ -50,8 +55,8 @@ export function Work() {
         <article className="sheet s-watch" data-sheet aria-labelledby="site-small-hours">
           <div className="sheet-pin" data-tone="dark">
             <div className="sheet-pic">
-              <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/small-hours/dark-tall.webp" /><img src="/small-hours/dark.webp" alt={byName("small-hours").alt} width={1920} height={1080} loading="lazy" /></picture>
-              <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/small-hours/lamp-tall.webp" /><img className="on" src="/small-hours/lamp.webp" alt="" width={1920} height={1080} loading="lazy" /></picture>
+              <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/small-hours/page-dark-tall.webp" /><img src="/small-hours/page-dark.webp" alt={byName("small-hours").alt} width={1600} height={640} loading="lazy" /></picture>
+              <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/small-hours/page-lit-tall.webp" /><img className="on" src="/small-hours/page-lit.webp" alt="" width={1600} height={640} loading="lazy" /></picture>
             </div>
             <Say slug="small-hours" />
           </div>
@@ -67,8 +72,8 @@ export function Work() {
         <article className="sheet s-gray" data-sheet aria-labelledby="site-samegray">
           <div className="sheet-pin" data-tone="light">
             <div className="sheet-pic">
-              <img src="/samegray/room.webp" alt={byName("samegray").alt} width={2000} height={1250} loading="lazy" />
-              <img className="wipe" src="/samegray/room-gray.webp" alt="" width={1600} height={1000} loading="lazy" />
+              <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/samegray/page-on-tall.webp" /><img src="/samegray/page-on.webp" alt={byName("samegray").alt} width={1404} height={1066} loading="lazy" /></picture>
+              <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/samegray/page-off-tall.webp" /><img className="wipe" src="/samegray/page-off.webp" alt="" width={1404} height={1066} loading="lazy" /></picture>
             </div>
             <Say slug="samegray" />
           </div>

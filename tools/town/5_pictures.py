@@ -54,3 +54,6 @@ if __name__ == '__main__':
     save('sun', 'light-sun-s', 1.4, half=big)
     save('sky', 'light-sky', 1)
     save('spill', 'light-lamp', 3, soft=True)
+    # phones get every map at half the size
+    save('sky', 'light-sky-s', 1, half=True)
+    save('spill', 'light-lamp-s', 3, half=True, soft=True)

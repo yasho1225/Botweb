@@ -6,7 +6,7 @@ t2=D['town_t'].copy(); t2.data=t2.data.copy(); t2.name='town_t2'; bpy.context.co
 import numpy as np
 def shrink():
     for o in obs:
-        me=o.data; L=me.uv_layers[0].data; k=[{'leaf':.42,'trim':.62,'wall':.9,'land':.9}.get(m.name.split('.')[0],1) for m in me.materials]
+        me=o.data; L=me.uv_layers[0].data; k=[{'leaf':.42,'trim':.62,'wall':.9,'land':.9,'letter':.15}.get(m.name.split('.')[0],1)*{'town_b':2.1}.get(o.name,1) for m in me.materials]
         uv=np.empty(len(L)*2,'f'); L.foreach_get('uv',uv); uv=uv.reshape(-1,2)
         for p in me.polygons:
             q=k[p.material_index]

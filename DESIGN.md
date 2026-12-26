@@ -9,17 +9,19 @@
 - **Color:** stone, slate and grey-green air, with one color that has a job. Marigold `#dc9626` means "you can find this" by day, and it is the color of a lit window by night, so the idea survives when the sun goes down. Paper `#f1f2ea`, ink `#12302e`, night `#0c2221`. Marigold is for buildings, buttons and small marks, never for words on paper. The example sites bring their own colors inside their own sheets.
 - **Material:** clapboard, slate courses, slim windows, trees like sponge on wire, hills in contour sheets. A shallow depth of field makes it read as a model on a table. No thick outlines, no toy proportions, no flat bright color.
 - **Type:** Commissioner. Headings use its flare, like letters cut in stone. Reading text doesn't. Headings are moderate: the picture carries the size.
-- **Edges:** square, or 2px. No pills, cards or floating bars. The navigation is letters, and takes its tone from what is under it.
+- **Edges:** square, or 2px. No pills, cards or floating bars. The navigation is letters on a breath of haze over the town. Over a section with its own ground (`--nav`) it takes that ground.
 
 | Stop | What moves | What it tells you |
 | --- | --- | --- |
 | First screen | The camera comes in, the hall turns gold. Any building does the same under your pointer | What BotWeb does, before you read it |
 | You close at five | Scrolling lets the evening fall while the camera comes down to the door. The slider holds the clock (ElasticSlider, React Bits) | Why a website matters to a small group |
 | Who we put on the map | The town from above, like a map. Four places light up and get their label | It could be you |
-| Work | The camera drives up to a billboard until its picture fills the window and becomes Afterlight. Then four full-screen sheets. Each does what its website does: a road runs on, a lamp comes on, paint lines up, color drains out | Five sites, each unlike the last |
-| What you get | Nothing | Plain reading, on purpose |
+| Work | The camera drives up to a billboard until its picture fills the window and becomes Afterlight. Then four full-screen sheets. Each does what its website does: a road runs on, a lamp comes on, paint lines up, color drains out. What you see inside them are screens of the real sites | Five sites, each unlike the last |
 | From a story to a front door | One field, one house, four steps on one screen | What happens after you write to us |
-| Request | The house takes the name you type | It is yours |
+| What’s yours when we’re done | The finished house is labelled like a drawing: a line runs from each thing you get to the part of the house that does the same job | Four things, seen in one picture |
+| About | Night over the whole town, everyone found so far with their lights on | Who does this, and why |
+| Questions | Nothing | Plain reading, on purpose |
+| Request | Dusk. The house takes the name you type | It is yours |
 
 - **How it is made:** the town is modeled and lit in Blender (`tools/town`). Sun, sky and window light are baked once into three pictures. The browser mixes them, adds color, haze and lens blur, draws only when something changes, and stops when a solid section covers it. If a computer can't keep up it lowers the sharpness by itself (`pace` in `town-scene.ts`).
 - **Tall windows** have their own cameras and compositions (the second half of each stop in `town.tsx`): words in the sky or on a solid sheet, the town in the other half.

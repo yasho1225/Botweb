@@ -2,7 +2,8 @@ import { team } from "@/lib/team";
 
 export function Team() {
   return (
-    <section id="team" className="team" data-cover data-tone="dark" data-ground aria-labelledby="team-title">
+    <section id="team" className="stop team" data-stop="team" aria-labelledby="team-title">
+      <div className="pin">
       <h2 id="team-title">Built by students, who’d like to be useful.</h2>
       <div>
         <p>BotWeb is a team of student volunteers. We like building things, and we want that work to help our communities.</p>
@@ -10,6 +11,7 @@ export function Team() {
         <p className="team-links"><a href="https://www.instagram.com/botweb.development/" rel="noopener">Instagram</a> <a href="https://www.linkedin.com/company/botweb/" rel="noopener">LinkedIn</a></p>
       </div>
       {team.length > 0 && <ul>{team.map((p) => <li key={p.name}><b>{p.name}</b><span>{p.role}{p.school && `, ${p.school}`}</span></li>)}</ul>}
+      </div>
     </section>
   );
 }

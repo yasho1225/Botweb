@@ -17,11 +17,11 @@ const boxes = town.buildings.filter((b) => !["stake", "string", "frame", "walls"
   return { id: id as number, box: new THREE.Box3(new THREE.Vector3(-w / 2, 0, -d / 2), new THREE.Vector3(w / 2, h, d / 2)), inv: new THREE.Matrix4().makeRotationY(((r as number) * Math.PI) / 180).setPosition(x, z, -y).invert() };
 });
 
-/** Colours of the model, by material: wall, glass, roof, trim, road, water, leaf, screen, land. Then the found building. */
+/** Colours of the model, by material: wall, glass, roof, trim, road, water, leaf, screen, land, letters. Then the found building. */
 export type Palette = { mat: string[]; found: [string, string, string]; sun: string; sky: string; day: [string, string]; dusk: [string, string]; night: [string, string]; shade: string; lamp: string };
 export const PALETTE: Palette = {
-  mat: ["#efece4", "#30444a", "#66808a", "#fffdf6", "#e6e3d9", "#5f94a3", "#4f7763", "#1c2526", "#a3b490"],
-  found: ["#dc9626", "#b26a18", "#fff6e2"], sun: "#ffdfae", sky: "#a4cbdb",
+  mat: ["#efece4", "#30444a", "#66808a", "#fffdf6", "#e6e3d9", "#5f94a3", "#4f7763", "#1c2526", "#a3b490", "#fffdf6"],
+  found: ["#dc9626", "#8a5220", "#fff6e2"], sun: "#ffdfae", sky: "#a4cbdb",
   day: ["#eef1ea", "#7fa9b8"], dusk: ["#e0a273", "#3f5c68"], night: ["#17302f", "#061213"], shade: "#2d5454", lamp: "#ffb352",
 };
 
@@ -41,33 +41,52 @@ vec3 finish(vec3 c) { c *= 1.06; c = c * (1.0 + c / 5.5) / (1.0 + c * 0.42); ret
 const vertex = /* glsl */ `
 attribute vec2 luv; attribute float bid; attribute float kind;
 uniform sampler2D state; uniform sampler2D home;
-varying vec2 vUv; varying float vOn; varying float vLamp; varying float vId; varying vec3 vPos; flat varying int vKind;
+varying vec2 vUv; varying float vOn; varying float vLamp; varying float vId; varying vec3 vPos; flat varying int vKind; flat varying vec3 vHome;
 void main() {
   float u = (bid + 0.5) / ${IDS}.0;
   vec4 s = texture2D(state, vec2(u, 0.5)); vec4 h = texture2D(home, vec2(u, 0.5));
   vec3 p = position;
   if (bid > 0.5) { p.y = h.y + (p.y - h.y) * s.g + s.b; if (s.g < 0.004) p = vec3(0.0, -50.0, 0.0); }
-  vUv = luv; vOn = s.r; vLamp = s.a; vId = bid; vPos = p; vKind = int(kind + 0.5);
+  vUv = luv; vOn = s.r; vLamp = s.a; vId = bid; vPos = p; vKind = int(kind + 0.5); vHome = h.xyz;
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
 }`;
 
 const fragment = /* glsl */ `
 precision highp float; precision highp int;
 uniform sampler2D sunMap; uniform sampler2D skyMap; uniform sampler2D lampMap;
-uniform vec3 mat[9]; uniform vec3 found[3]; uniform vec3 skyCol; uniform vec3 lampCol; uniform float night; uniform float alpha; uniform vec4 lit[8];
-varying vec2 vUv; varying float vOn; varying float vLamp; varying float vId; varying vec3 vPos; flat varying int vKind;
+uniform vec3 mat[10]; uniform vec3 found[3]; uniform vec3 skyCol; uniform vec3 lampCol; uniform float night; uniform float alpha; uniform vec4 lit[8];
+varying vec2 vUv; varying float vOn; varying float vLamp; varying float vId; varying vec3 vPos; flat varying int vKind; flat varying vec3 vHome;
 ${air}${noise}
+// A room behind the glass: four walls, a floor, something on the shelves. Cheap, and it moves the way a real room would.
+vec3 room(vec3 V, vec3 N, float w, float rise) {
+  vec3 T = normalize(cross(vec3(0.0, 1.0, 0.0), N)); vec3 q = vPos - vHome;
+  vec2 size = vec2(w, rise), at = vec2(dot(q, T) + w * 0.5, q.y), cell = floor(at / size), p = at - cell * size;
+  vec3 d = vec3(dot(V, T), V.y, max(0.05, -dot(V, N))); float deep = 1.7;
+  vec3 far = vec3((step(0.0, d.xy) * size - p) / (d.xy + sign(d.xy) * 1e-4), deep / d.z);
+  float t = min(min(far.x, far.y), far.z); vec3 hit = vec3(p, 0.0) + d * t;
+  vec3 c = vec3(0.86, 0.72, 0.52);
+  if (t == far.y) c = d.y < 0.0 ? vec3(0.34, 0.22, 0.13) : vec3(0.95, 0.86, 0.7);
+  else if (t == far.z) {
+    vec2 k = vec2(floor(hit.x * 7.0), floor(hit.y * 2.2)), f = fract(vec2(hit.x * 7.0, hit.y * 2.2)); float n = hash(vec3(k, cell.x + vId));
+    if (hit.y < 1.36) { c *= 0.62; if (f.y < 0.3 + 0.5 * n && f.x > 0.08 && n > 0.2) c = mix(vec3(0.36, 0.2, 0.1), n > 0.6 ? vec3(0.62, 0.62, 0.52) : vec3(0.7, 0.34, 0.12), fract(n * 7.0)); if (f.y > 0.92) c = vec3(0.3, 0.17, 0.08); }
+  }
+  float lamp = 1.0 / (1.0 + 1.1 * dot(hit - vec3(w * 0.5, rise * 0.92, deep * 0.45), hit - vec3(w * 0.5, rise * 0.92, deep * 0.45)));
+  vec3 o = vec3(p, 0.0) - vec3(w * 0.5, rise * 0.7, deep * 0.45), dd = normalize(d); float near = length(o - dd * dot(o, dd));
+  return mix(c * (0.3 + 1.3 * lamp), vec3(2.2, 1.9, 1.4), 1.0 - smoothstep(0.13, 0.16, near));
+}
 void main() {
   float S = texture2D(sunMap, vUv).r; S = S * S * 1.4; float A = texture2D(skyMap, vUv).r; A = A * A; float L = texture2D(lampMap, vUv).r; L = L * L * 3.0;
   vec3 V = vPos - cameraPosition; float far = length(V); V /= far;
   vec3 N = normalize(cross(dFdx(vPos), dFdy(vPos)));
   // Land outside the model is too large to have been lit in Blender.
   if (max(abs(vPos.x) / 46.4, abs(vPos.z) / 42.4) > 1.0) { S = max(0.0, dot(N, normalize(vec3(-6.4, 3.7, 3.5)))) ; A = 0.75 + 0.25 * N.y; }
+  if (vKind == 9) { S = 0.42; A = 0.85; L = 1.1; }
   vec3 a = mat[vKind];
   // No two houses are painted quite alike.
   float own = vId > 0.5 ? hash(vec3(vId * 1.7, vId * 0.3, 4.0)) : 0.5;
   if (vKind == 0 || vKind == 2) a *= 0.86 + 0.26 * own;
-  if (vKind == 0) a = mix(a, found[0], vOn); else if (vKind == 2) a = mix(a, found[1], vOn); else if (vKind == 3) a = mix(a, found[2], vOn);
+  if (vKind == 0) a = mix(a, found[0], vOn); else if (vKind == 2) a = mix(a, found[1], vOn); else if (vKind == 3 || vKind == 9) a = mix(a, found[2], vOn);
+  if (vKind == 0 && vId > 0.5) a *= 0.93 + 0.14 * vnoise(vPos * vec3(1.1, 0.5, 1.1)); if (vKind == 2) a *= 0.9 + 0.2 * vnoise(vPos * vec3(2.6, 0.7, 2.6));
   // Boards on the walls and courses on the roofs, as fine as a model maker's knife. They fade before they shimmer.
   if ((vKind == 0 || vKind == 2) && vId > 0.5) {
     float n = vKind == 0 ? 9.0 : 7.0, y = vPos.y * n, w = fwidth(y);
@@ -82,7 +101,12 @@ void main() {
   float near = vLamp;
   if (vId < 0.5) for (int i = 0; i < 8; i++) near = max(near, lit[i].w * smoothstep(8.5, 2.5, distance(vPos.xz, lit[i].xz)));
   col += (a + 0.05) * lampCol * L * near * 1.5;
-  if (vKind == 1) col = mix(col, lampCol * (1.05 + 0.35 * vnoise(vPos * 3.0)), vLamp);
+  if (vKind == 1) {
+    float glow = max(vLamp, vOn * 0.3), close = 1.0 - smoothstep(35.0, 60.0, far);
+    vec3 inside = lampCol * (1.05 + 0.35 * vnoise(vPos * 3.0));
+    if (glow > 0.01 && close > 0.0) inside = mix(inside, lampCol * room(V, N, 2.7, 2.35) * 1.5, close);
+    col = mix(col, inside + col * 0.6, glow);
+  }
   float mist = 1.0 - exp(-pow(max(0.0, far - 40.0) / 100.0, 1.35)); mist = max(mist, smoothstep(120.0, 230.0, length(vPos.xz)));
   gl_FragColor = vec4(finish(mix(col, airAt(vec3(V.x, max(V.y, 0.0), V.z)), mist)), alpha);
 }`;
@@ -95,11 +119,15 @@ const screenFragment = `precision highp float; uniform sampler2D map; uniform fl
 /** A lens focused on one place, so the rest goes soft like a photograph of a small model. */
 const flat2 = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 const softFragment = /* glsl */ `precision highp float; varying vec2 vUv; uniform sampler2D map; uniform vec2 dir;
-void main(){ vec3 c = texture2D(map, vUv).rgb * 0.1964; c += (texture2D(map, vUv + dir * 1.411).rgb + texture2D(map, vUv - dir * 1.411).rgb) * 0.2969; c += (texture2D(map, vUv + dir * 3.294).rgb + texture2D(map, vUv - dir * 3.294).rgb) * 0.0945; c += (texture2D(map, vUv + dir * 5.18).rgb + texture2D(map, vUv - dir * 5.18).rgb) * 0.0104; gl_FragColor = vec4(c, 1.0); }`;
-const lensFragment = /* glsl */ `precision highp float; varying vec2 vUv; uniform sampler2D map; uniform sampler2D soft; uniform sampler2D depth; uniform vec2 clip; uniform float focus; uniform float blur;
+void main(){ vec4 c = texture2D(map, vUv) * 0.1964; c += (texture2D(map, vUv + dir * 1.411) + texture2D(map, vUv - dir * 1.411)) * 0.2969; c += (texture2D(map, vUv + dir * 3.294) + texture2D(map, vUv - dir * 3.294)) * 0.0945; c += (texture2D(map, vUv + dir * 5.18) + texture2D(map, vUv - dir * 5.18)) * 0.0104; gl_FragColor = c; }`;
+const lensHead = /* glsl */ `precision highp float; varying vec2 vUv; uniform sampler2D map; uniform sampler2D depth; uniform vec2 clip; uniform float focus; uniform float blur;
 float away(vec2 u){ float z = texture2D(depth, u).r * 2.0 - 1.0; return 2.0 * clip.x * clip.y / (clip.y + clip.x - z * (clip.y - clip.x)); }
+float loose(float d){ return smoothstep(0.16, 0.8, d < focus ? (focus - d) / focus * 2.1 : (d - focus) / d * 1.25) * blur; }`;
+/** Only what is out of focus goes into the soft copy. A sharp roof would otherwise leak a pale edge into the sky behind it. */
+const sortFragment = lensHead + `void main(){ float k = max(loose(away(vUv)), 0.004); gl_FragColor = vec4(texture2D(map, vUv).rgb * k, k); }`;
+const lensFragment = lensHead + /* glsl */ `uniform sampler2D soft;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-void main(){ float d = away(vUv); float c = d < focus ? (focus - d) / focus * 2.1 : (d - focus) / d * 1.25; c = smoothstep(0.16, 0.8, c) * blur; vec3 o = mix(texture2D(map, vUv).rgb, texture2D(soft, vUv).rgb, c); gl_FragColor = vec4(o + (hash(gl_FragCoord.xy) - 0.5) / 255.0, 1.0); }`;
+void main(){ vec4 s = texture2D(soft, vUv); vec3 o = mix(texture2D(map, vUv).rgb, s.rgb / s.a, loose(away(vUv))); gl_FragColor = vec4(o + (hash(gl_FragCoord.xy) - 0.5) / 255.0, 1.0); }`;
 
 async function inflate(url: string) {
   const r = await fetch(url);
@@ -143,7 +171,8 @@ export class TownScene {
     dome.frustumCulled = false; dome.renderOrder = 1; this.scene.add(dome);
     const plane = (fragmentShader: string, uniforms: Record<string, THREE.IUniform>) => new THREE.ShaderMaterial({ vertexShader: flat2, fragmentShader, uniforms, depthTest: false, depthWrite: false });
     this.soften = plane(softFragment, { map: { value: null }, dir: { value: new THREE.Vector2() } });
-    this.lens = plane(lensFragment, { map: { value: null }, soft: { value: null }, depth: { value: null }, clip: { value: new THREE.Vector2(2, 400) }, focus: { value: 40 }, blur: { value: 1 } });
+    const lens = { map: { value: null }, soft: { value: null }, depth: { value: null }, clip: { value: new THREE.Vector2(2, 400) }, focus: { value: 40 }, blur: { value: 1 } };
+    this.lens = plane(lensFragment, lens); this.sort = plane(sortFragment, lens);
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.lens); this.quad.frustumCulled = false; this.flat.add(this.quad);
   }
 
@@ -158,6 +187,7 @@ export class TownScene {
   private quad: THREE.Mesh;
   private soften: THREE.ShaderMaterial;
   private lens: THREE.ShaderMaterial;
+  private sort: THREE.ShaderMaterial;
   private full?: THREE.WebGLRenderTarget;
   private half: THREE.WebGLRenderTarget[] = [];
 
@@ -171,25 +201,26 @@ export class TownScene {
 
   async load(small: boolean) {
     const big = !small && this.renderer.capabilities.maxTextureSize >= 4096;
-    const [buf, sun, sky, lamp] = await Promise.all([inflate("/botweb/town.bin"), this.texture(`/botweb/light-sun${big ? "" : "-s"}.webp`, big), this.texture("/botweb/light-sky.webp", false), this.texture("/botweb/light-lamp.webp", false)]);
+    const [buf, sun, sky, lamp] = await Promise.all([inflate("/botweb/town.bin"), this.texture(`/botweb/light-sun${big ? "" : "-s"}.webp`, big), this.texture(`/botweb/light-sky${small ? "-s" : ""}.webp`, false), this.texture(`/botweb/light-lamp${small ? "-s" : ""}.webp`, false)]);
     Object.assign(this.shared.sunMap, { value: sun }); Object.assign(this.shared.skyMap, { value: sky }); Object.assign(this.shared.lampMap, { value: lamp });
+    const bytes = new Uint8Array(buf);
     let at = 0;
     town.meta.forEach(([nv, ni], k) => {
+      // Numbers are stored as steps from the one before, with their bytes sorted by weight. It zips far smaller.
       const axis = (n: number, s: number, norm: number) => {
-        const out = new Float32Array(nv * n), src = new Int16Array(buf, at, nv * n);
-        for (let a = 0; a < n; a++) for (let i = 0; i < nv; i++) out[i * n + a] = src[a * nv + i] / s + norm;
-        at += nv * n * 2;
+        const out = new Float32Array(nv * n);
+        for (let a = 0; a < n; a++) { for (let i = 0, v = 0; i < nv; i++) { v = (v + bytes[at + i] + bytes[at + nv + i] * 256) & 65535; out[i * n + a] = (v > 32767 ? v - 65536 : v) / s + norm; } at += nv * 2; }
         return new THREE.BufferAttribute(out, n);
       };
       const g = new THREE.BufferGeometry();
       g.setAttribute("position", axis(3, town.scale, 0));
-      g.setAttribute("luv", axis(2, 65535, 32768 / 65535));
+      g.setAttribute("luv", axis(2, 16383, 0));
       const lv = g.getAttribute("luv"); for (let i = 0; i < nv; i++) lv.setY(i, 1 - lv.getY(i));
       g.setAttribute("bid", new THREE.BufferAttribute(new Uint8Array(buf, at, nv), 1)); at += nv;
       g.setAttribute("kind", new THREE.BufferAttribute(new Uint8Array(buf, at, nv), 1)); at += nv;
-      at += (4 - (at % 4)) % 4;
-      const d = new Int32Array(buf, at, ni), idx = new Uint32Array(ni); at += ni * 4;
-      for (let i = 0, v = 0; i < ni; i++) idx[i] = v += d[i];
+      const idx = new Uint32Array(ni);
+      for (let i = 0, v = 0; i < ni; i++) idx[i] = v = (v + bytes[at + i] + bytes[at + ni + i] * 256 + bytes[at + 2 * ni + i] * 65536 + bytes[at + 3 * ni + i] * 16777216) >>> 0;
+      at += ni * 4;
       g.setIndex(new THREE.BufferAttribute(idx, 1));
       const m = new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: fragment, uniforms: { ...this.shared, alpha: { value: 1 } }, transparent: k === 2, polygonOffset: k === 2, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
       const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; if (k === 2) { mesh.renderOrder = 2; this.shadow = m; }
@@ -218,7 +249,7 @@ export class TownScene {
       const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 8;
       const b = town.buildings.find((x) => x[1] === "fit")!, [x, y] = b[2] as number[], d = (b[3] as number[])[1];
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 0.615), new THREE.ShaderMaterial({ vertexShader: screenVertex, fragmentShader: screenFragment, uniforms: { map: { value: tex }, on: { value: 1 }, crop: { value: new THREE.Vector4(1, 1, 0, 0) } }, transparent: true }));
-      mesh.rotation.y = ((b[4] as number) * Math.PI) / 180; mesh.position.set(x, 1.58, -y); mesh.translateZ(d / 2 + 0.23); mesh.renderOrder = 3;
+      mesh.rotation.y = ((b[4] as number) * Math.PI) / 180; mesh.position.set(x, 1.87, -y); mesh.translateZ(d / 2 + 0.185); mesh.renderOrder = 3;
       this.scene.add(mesh); this.sign = { ctx: c.getContext("2d")!, tex, mesh, text: "\0" };
     }
     if (this.sign.text === text) return;
@@ -237,7 +268,7 @@ export class TownScene {
     this.full?.dispose(); this.half.forEach((t) => t.dispose());
     this.full = new THREE.WebGLRenderTarget(d.x, d.y, { samples: this.tier ? 2 : 4, depthTexture: new THREE.DepthTexture(d.x, d.y, THREE.UnsignedIntType) });
     // The soft copy is small: it has no detail to lose, and phones have less to do.
-    const k = Math.min(1, 460 / d.y); this.half = [0, 1].map(() => new THREE.WebGLRenderTarget(Math.round(d.x * k), Math.round(d.y * k), { depthBuffer: false }));
+    const k = Math.min(1, 460 / d.y); this.half = [0, 1].map(() => new THREE.WebGLRenderTarget(Math.round(d.x * k), Math.round(d.y * k), { depthBuffer: false, type: THREE.HalfFloatType }));
   }
 
   /** Which building is under the pointer. x and y run from -1 to 1. */
@@ -281,9 +312,14 @@ export class TownScene {
   }
 
   /** Where a building's roof is in the window, in pixels. */
-  where(name: string): [number, number] {
-    const b = town.buildings.find((x) => x[1] === name)!, [x, y, z] = b[2] as number[], h = (b[3] as number[])[2];
-    const p = new THREE.Vector3(x, z + h, -y).project(this.camera);
+  where(name: string, id?: number): [number, number] {
+    const b = town.buildings.find((x) => (id ? x[0] === id : x[1] === name))!, [x, y, z] = b[2] as number[], h = (b[3] as number[])[2];
+    return this.point(x, z + h, -y);
+  }
+
+  /** Where a place in town is in the window, in pixels. */
+  point(x: number, y: number, z: number): [number, number] {
+    const p = new THREE.Vector3(x, y, z).project(this.camera);
     return [(p.x * 0.5 + 0.5) * this.size.w, (0.5 - p.y * 0.5) * this.size.h];
   }
 
@@ -294,11 +330,12 @@ export class TownScene {
     this.light(v.night);
     const r = this.renderer, full = this.full!, [p, q] = this.half, far = Math.hypot(v.at[0] - v.to[0], v.at[1] - v.to[1], v.at[2] - v.to[2]);
     r.setRenderTarget(full); r.render(this.scene, c);
+    const l = this.lens.uniforms; l.map.value = full.texture; l.soft.value = null; l.depth.value = full.depthTexture; l.focus.value = far; l.blur.value = v.blur ?? 1;
+    this.quad.material = this.sort; r.setRenderTarget(p); r.render(this.flat, c);
     this.quad.material = this.soften;
-    const s = this.soften.uniforms, pass = (from: THREE.Texture, to: THREE.WebGLRenderTarget, x: number, y: number) => { s.map.value = from; s.dir.value.set(x / to.width, y / to.height); r.setRenderTarget(to); r.render(this.flat, c); };
-    pass(full.texture, p, 1, 0); pass(p.texture, q, 0, 1); pass(q.texture, p, 1.6, 0); pass(p.texture, q, 0, 1.6);
-    const l = this.lens.uniforms; l.map.value = full.texture; l.soft.value = q.texture; l.depth.value = full.depthTexture; l.focus.value = far; l.blur.value = v.blur ?? 1;
-    this.quad.material = this.lens; r.setRenderTarget(null); r.render(this.flat, c);
+    const s = this.soften.uniforms, pass = (from: THREE.WebGLRenderTarget, to: THREE.WebGLRenderTarget, x: number, y: number) => { s.map.value = from.texture; s.dir.value.set(x / to.width, y / to.height); r.setRenderTarget(to); r.render(this.flat, c); };
+    pass(p, q, 1, 0); pass(q, p, 0, 1); pass(p, q, 1.6, 0); pass(q, p, 0, 1.6);
+    l.soft.value = p.texture; this.quad.material = this.lens; r.setRenderTarget(null); r.render(this.flat, c);
   }
 
   /** The hour. The sun goes first and turns red, then the sky follows, and lamps are left. */
@@ -311,5 +348,5 @@ export class TownScene {
     (u.skyCol.value as THREE.Vector3).lerpVectors(p.sky, p.shade, Math.min(1, n * 1.15));
   }
 
-  dispose() { this.full?.dispose(); this.half.forEach((t) => t.dispose()); this.soften.dispose(); this.lens.dispose(); this.quad.geometry.dispose(); this.bin.forEach((t) => t.dispose()); this.scene.traverse((o) => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); o.material.dispose(); } }); this.renderer.dispose(); }
+  dispose() { this.full?.dispose(); this.half.forEach((t) => t.dispose()); this.soften.dispose(); this.lens.dispose(); this.sort.dispose(); this.quad.geometry.dispose(); this.bin.forEach((t) => t.dispose()); this.scene.traverse((o) => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); o.material.dispose(); } }); this.renderer.dispose(); }
 }

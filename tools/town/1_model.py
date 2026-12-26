@@ -5,7 +5,7 @@ random.seed(11); R=random.uniform
 s=reset(960,600,24,False)
 parts=[]          # (object, id, stage) : stage 'a' = always there, 'b' = the plot's house, 't' = tile
 info={}; nid=[0]
-MATS={k:bpy.data.materials.new(k) for k in ['wall','glass','roof','trim','road','water','leaf','screen','land']}  # index = m
+MATS={k:bpy.data.materials.new(k) for k in ['wall','glass','roof','trim','road','water','leaf','screen','land','letter']}  # index = m
 KEYS=list(MATS)
 BULK={}
 def new(name): nid[0]+=1; info[nid[0]]={'name':name}; return nid[0]
@@ -62,13 +62,14 @@ def faces(w,d,M): return [(w,M@Matrix.Translation((0,-d/2,0))),(w,M@T(0,d/2,0,18
 def hip(w,d,h,rh,id,M,ov=.14):
     a,b=w/2+ov,d/2+ov; k=max(.05,w/2-d/2*.9); v=[(-a,-b,h),(a,-b,h),(a,b,h),(-a,b,h),(-k,0,h+rh),(k,0,h+rh),(-a,-b,h-.07),(a,-b,h-.07),(a,b,h-.07),(-a,b,h-.07)]
     mesh(v,[(0,1,5,4),(1,2,5),(2,3,4,5),(3,0,4),(6,7,1,0),(7,8,2,1),(8,9,3,2),(9,6,0,3)],'roof',id,M)
-def dormer(x,y0,z0,id,M):
+def dormer(x,y0,z0,id,M,k=1,stage='a',glass=None):
     # a small gabled window standing on the front slope
-    w,h=.52,.5; D=M@Matrix.Translation((x,y0,z0)); L=1.1
-    mesh([(-w/2,0,-.2),(w/2,0,-.2),(w/2,L,-.2),(-w/2,L,-.2),(-w/2,0,h),(w/2,0,h),(w/2,L,h),(-w/2,L,h),(0,0,h+.26),(0,L,h+.26)],[(0,1,5,8,4),(1,2,6,5),(3,0,4,7)],'wall',id,D)
+    w,h=.52,.5; D=M@Matrix.Translation((x,y0,z0))@Matrix.Scale(k,4); L=1.1
+    mesh([(-w/2,0,-.2),(w/2,0,-.2),(w/2,L,-.2),(-w/2,L,-.2),(-w/2,0,h),(w/2,0,h),(w/2,L,h),(-w/2,L,h),(0,0,h+.26),(0,L,h+.26)],[(0,1,5,8,4),(1,2,6,5),(3,0,4,7)],'wall',id,D,stage=stage)
     for q in(-1,1):
-        f=(0,1,2,3) if q<0 else (3,2,1,0); mesh([(q*(w/2+.07),-.07,h-.07),(0,-.07,h+.29),(0,L,h+.29),(q*(w/2+.07),L,h-.07)],[f],'roof',id,D)
-    window(0,.2,.28,.42,id,D)
+        f=(0,1,2,3) if q<0 else (3,2,1,0); mesh([(q*(w/2+.07),-.07,h-.07),(0,-.07,h+.29),(0,L,h+.29),(q*(w/2+.07),L,h-.07)],[f],'roof',id,D,stage=stage)
+        if stage!='a': bar((q*(w/2+.06),-.075,h-.09),(0,-.075,h+.27),.03,'trim',id,D,stage)
+    window(0,.2,.28,.42,glass or id,D,stage)
 def porch(w,id,M,fh):
     # posts and a thin roof along the front
     box(-w/2,w/2,-.75,0,-.2,.06,'trim',id,M,.01); z=fh*.92
@@ -107,22 +108,22 @@ FONT=bpy.data.fonts.load(os.getcwd()+'/work/sign.ttf')
 def text(t,size,M,id,m='trim',depth=.05,stage='a'):
     cu=bpy.data.curves.new('t','FONT'); cu.body=t; cu.font=FONT; cu.size=size; cu.extrude=depth; cu.align_x='CENTER'; cu.align_y='CENTER'; cu.resolution_u=3
     o=bpy.data.objects.new('t',cu); bpy.context.collection.objects.link(o); me=o.to_mesh().copy(); bpy.data.objects.remove(o)
-    me.transform(M@Matrix.Rotation(math.radians(90),4,'X')); n=bpy.data.objects.new('t',me); bpy.context.collection.objects.link(n); me.materials.clear(); me.materials.append(MATS[m]); 
+    me.transform(M@Matrix.Rotation(math.radians(90),4,'X')); n=bpy.data.objects.new('t',me); bpy.context.collection.objects.link(n); me.materials.clear(); me.materials.append(MATS['letter']); 
     for p in me.polygons: p.material_index=0
     parts.append((n,id,stage))
 def sign(t,w,h,cz,M,id,size,stage='a'):
-    box(-w/2,w/2,-.16,0,cz-h/2,cz+h/2,'roof',id,M,.03,stage,True); text(t,size,M@Matrix.Translation((0,-.19,cz-.01)),id,'trim',.04,stage)
-def crown(M,rx,rz,z,sub,amp,seed):
+    box(-w/2,w/2,-.16,0,cz-h/2,cz+h/2,'roof',id,M,.03,stage,True); text(t,size,M@Matrix.Translation((0,-.19,cz-.01)),id,'trim',.006,stage)
+def crown(M,rx,rz,z,sub,amp,seed,id=0,stage='a'):
     bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=sub,radius=1)
     for q in bm.verts:
         p=q.co.copy(); k=1+amp*noise.noise(p*1.7+Vector((seed,seed*.3,0)))*1.6+amp*.7*noise.noise(p*4.1+Vector((0,seed,0)))
         low=max(0,-p.z)*.35; q.co=Vector((p.x*rx*k*(1-low*.3),p.y*rx*k*(1-low*.3),z+p.z*rz*k*(1-low)))
     me=bpy.data.meshes.new('l'); bm.to_mesh(me); bm.free(); me.transform(M); o=bpy.data.objects.new('l',me); bpy.context.collection.objects.link(o); me.materials.append(MATS['leaf'])
     for p in me.polygons: p.use_smooth=True
-    parts.append((o,0,'a'))
+    parts.append((o,id,stage))
 def tree(x,y,z,k=1.0,kind=None):
     kind=kind or random.choice(['r','r','r','r','p','c'])
-    M=T(x,y,z,R(0,360))@Matrix.Scale(k,4); e=R(0,99); near=-32<x<46 and -14<y<13
+    M=T(x,y,z,R(0,360))@Matrix.Scale(k,4); e=R(0,99); near=-32<x<46 and -14<y<13; hero=math.hypot(x-31,y-13)<11 or math.hypot(x+4.3,y)<2.5
     mesh([(.045*math.cos(a*1.2566),.045*math.sin(a*1.2566),-.5) for a in range(5)]+[(.03*math.cos(a*1.2566),.03*math.sin(a*1.2566),1.0) for a in range(5)],[(a,(a+1)%5,5+(a+1)%5,5+a) for a in range(5)],'wall',0,M)
     if kind=='c':
         n,V,F=11,[],[]; ring=9
@@ -131,13 +132,13 @@ def tree(x,y,z,k=1.0,kind=None):
             V+=[(rad*(1+R(-.12,.12))*math.cos(a*2*math.pi/n+i),rad*(1+R(-.12,.12))*math.sin(a*2*math.pi/n+i),.35+2.35*t-(.1 if i%2 else 0)) for a in range(n)]
         for i in range(ring-1): F+=[(i*n+a,i*n+(a+1)%n,(i+1)*n+(a+1)%n,(i+1)*n+a) for a in range(n)]
         F.append(tuple(reversed(range(n)))); mesh(V,F,'leaf',0,M,smooth=True)
-    elif kind=='p': crown(M,.3,1.25,1.75,3 if near else 2,.34,e)
+    elif kind=='p': crown(M,.3,1.25,1.75,2,.34,e)
     else:
         # several small crowns on one trunk, open underneath, the way sponge is glued to wire
         q=random.choice([4,5]) if near else 4; 
         for i in range(q):
             a=i*2.4+e; t=i/(q-1); ro=.36*(1-t)**.7+.03
-            crown(M@Matrix.Translation((ro*math.cos(a),ro*math.sin(a),0)),R(.36,.46)*(1.1-.25*t),R(.34,.44),1.05+.8*t+R(-.06,.06),2 if near else 1,.34,e+i*3.1)
+            crown(M@Matrix.Translation((ro*math.cos(a),ro*math.sin(a),0)),R(.36,.46)*(1.1-.25*t),R(.34,.44),1.05+.8*t+R(-.06,.06),3 if hero else 2 if near and -30<x<24 else 1,.34,e+i*3.1)
 # ---------- land: flat town, and a hill behind it in map contours
 def blob(cx,cy,rx,ry,seed,n=96,amp=.16):
     pts=[]
@@ -209,7 +210,7 @@ def ribbon(pts,w,z,m,h=.05):
     out.append(P[-1]); L=[];Rr=[]
     for i,p in enumerate(out):
         d=(out[min(i+1,len(out)-1)]-out[max(i-1,0)]).normalized(); n=Vector((-d.y,d.x,0)); L.append(p+n*w/2); Rr.append(p-n*w/2)
-    n=len(out); v=[(q.x,q.y,z+h) for q in L]+[(q.x,q.y,z+h) for q in Rr]+[(q.x,q.y,z) for q in L]+[(q.x,q.y,z) for q in Rr]
+    n=len(out); v=[(q.x,q.y,z+h) for q in L]+[(q.x,q.y,z+h) for q in Rr]+[(q.x,q.y,-.03) for q in L]+[(q.x,q.y,-.03) for q in Rr]
     f=[]
     for i in range(n-1): f+=[(n+i,n+i+1,i+1,i),(i,i+1,2*n+i+1,2*n+i),(3*n+i,3*n+i+1,n+i+1,n+i)]
     mesh(v,f,m); ROADS.append((out,w/2)); return out
@@ -297,7 +298,7 @@ for i,(x,y,r) in enumerate(SC):
         bar((q,0,Z+H),(q,-1.0,Z+H+.35),.03,'trim',id,M); box(q-.22,q+.22,-1.1,-.95,Z+H+.3,Z+H+.38,'trim',id,M,0,bottom=True)
     info[id].update(c=[x,y,0],size=[W,H,Z],r=r)
 # ---------- the plot, one part per step
-px,py=PLOT; PR=-34; PM=T(px,py,0,PR); w,d,h,rh=5.4,4.2,2.0,1.7
+px,py=PLOT; PR=-34; PM=T(px,py,0,PR); w,d,h,rh=5.4,4.2,2.65,1.75
 p1=new('stake'); p2=new('string'); p3=new('frame'); p4=new('walls'); p5=new('lid'); p6=new('fit'); occ.append((px,py,7.5))
 for q in(p1,p2,p3,p4,p5,p6): info[q].update(c=[px,py,0],size=[w,d,h+rh],r=PR)
 # 1 a signpost, 2 a floor plan on the ground, 3 timber frame, 4 walls, 5 roof, 6 windows, door, sign
@@ -307,11 +308,49 @@ for a in[(-w/2,w/2,-d/2-.1,-d/2+.1),(-w/2,w/2,d/2-.1,d/2+.1),(-w/2-.1,-w/2+.1,-d
 for x in[-w/2+.12+i*(w-.24)/5 for i in range(6)]:
     for sg in(-1,1): bar((x,sg*(d/2-.12),.1),(x,sg*(d/2-.12),h),.07,'trim',p3,PM,'b'); bar((x,sg*(d/2-.12),h),(x,0,h+rh-.12),.07,'trim',p3,PM,'b')
 for y,z in((-d/2+.12,h),(d/2-.12,h),(0,h+rh-.12)): bar((-w/2+.1,y,z),(w/2-.1,y,z),.08,'trim',p3,PM,'b')
-walls(w,d,h,rh,p4,PM,.2,'b'); gable(w,d,h,rh,'roof',p5,PM,.22,.16,'b')
-F=PM@Matrix.Translation((0,-d/2,0)); door(1.3,.8,1.35,p6,F,'b'); window(-1.1,.92,2.0,.95,p6,F,'b')
-for L,G in faces(w,d,PM)[1:]: 
-    for q in(-1,1): window(q*L*.24,1.05,.7,.8,p6,G,'b')
-box(-w/2+.35,w/2-.35,-.2,0,h-.62,h-.1,'roof',p6,F,.02,'b',True)   # its sign, left empty for a name
+walls(w,d,h,rh,p4,PM,.2,'b')
+for a in(-1,1):
+    for b in(-1,1): box(a*w/2-.07,a*w/2+.07,b*d/2-.07,b*d/2+.07,0,h,'trim',p4,PM,.012,'b')
+box(-w/2-.09,w/2+.09,-d/2-.09,d/2+.09,-.1,.2,'road',p4,PM,.02,'b')   # stone footing
+# the roof: a deep overhang, white boards along its edges, gutters, two dormers and a chimney
+OV=.34; gable(w,d,h,rh,'roof',p5,PM,OV,.13,'b'); k=rh/(d/2)
+for a in(-1,1):
+    x=a*(w/2+OV)
+    for b in(-1,1):
+        bar((x,b*(d/2+OV),h-OV*k+.03),(x,0,h+rh+.03),.055,'trim',p5,PM,'b'); 
+    y=a*(d/2+OV); box(-w/2-OV,w/2+OV,min(y,y+a*.1),max(y,y+a*.1),h-OV*k-.03,h-OV*k+.09,'trim',p5,PM,.012,'b',True)
+    mesh([(-w/2-OV,y,h-OV*k-.01),(w/2+OV,y,h-OV*k-.01),(w/2+OV,a*d/2,h-OV*k-.01),(-w/2-OV,a*d/2,h-OV*k-.01)],[(3,2,1,0) if a<0 else (0,1,2,3)],'trim',p5,PM,stage='b')
+bar((-w/2-OV,0,h+rh+.13),(w/2+OV,0,h+rh+.13),.05,'roof',p5,PM,'b')
+for q in(-1.3,1.3): dormer(q,-d*.36,h+rh*.24,p5,PM,1.35,'b',p5)
+box(1.7,2.15,.3,.72,h+.2,h+rh+.55,'wall',p5,PM,.015,'b'); box(1.64,2.21,.24,.78,h+rh+.55,h+rh+.66,'trim',p5,PM,.01,'b',True)
+for q in(1.82,2.03): box(q-.07,q+.07,.44,.58,h+rh+.66,h+rh+.86,'roof',p5,PM,.01,'b')
+# the last day of building: windows, a door, a board for the name, lamps, a path and something planted
+F=PM@Matrix.Translation((0,-d/2,0))
+def pane(cx,cz,a,b,G,nx,nz):
+    mesh([(cx-a/2,-.015,cz-b/2),(cx+a/2,-.015,cz-b/2),(cx+a/2,-.015,cz+b/2),(cx-a/2,-.015,cz+b/2)],[(0,1,2,3)],'glass',p6,G,stage='b')
+    t=.085
+    for q in((cx-a/2-t,cx+a/2+t,.1,cz+b/2,cz+b/2+t),(cx-a/2-t,cx-a/2,.1,cz-b/2,cz+b/2),(cx+a/2,cx+a/2+t,.1,cz-b/2,cz+b/2),(cx-a/2-t*1.7,cx+a/2+t*1.7,.17,cz-b/2-t,cz-b/2)): slab(q[0],q[1],q[2],q[3],q[4],'trim',p6,G,'b')
+    for i in range(1,nx): x=cx-a/2+a*i/nx; slab(x-.018,x+.018,.055,cz-b/2,cz+b/2,'trim',p6,G,'b')
+    for i in range(1,nz): z=cz-b/2+b*i/nz; slab(cx-a/2,cx+a/2,.05,z-.018,z+.018,'trim',p6,G,'b')
+pane(-1.2,.98,2.0,.92,F,4,2); pane(2.15,.98,.5,.92,F,1,2)
+for L,G in faces(w,d,PM)[1:]:
+    for q in(-1,1): pane(q*L*.24,1.12,.74,.95,G,2,2)
+for G in(faces(w,d,PM)[2][1],faces(w,d,PM)[3][1]): pane(0,h+.62,.5,.62,G,2,2)
+D0=1.12; slab(D0-.55,D0+.55,.1,.1,1.5,'trim',p6,F,'b'); slab(D0-.43,D0+.43,.12,.12,1.4,'roof',p6,F,'b')
+for q in(-.2,.2): slab(D0+q-.14,D0+q+.14,.13,.62,1.28,'glass',p6,F,'b'); slab(D0+q-.13,D0+q+.13,.135,.24,.52,'wall',p6,F,'b')
+box(D0+.33,D0+.37,-.2,-.12,.6,.8,'trim',p6,F,.01,'b',True)
+box(D0-.75,D0+.75,-.55,0,-.1,.14,'road',p6,F,.02,'b'); box(D0-.95,D0+.95,-.9,0,-.1,.07,'road',p6,F,.02,'b')
+box(-w/2+.3,w/2-.3,-.17,0,h-1.01,h-.47,'roof',p6,F,.02,'b',True)
+for q in((-w/2+.24,w/2-.24,h-.48,h-.42),(-w/2+.24,w/2-.24,h-1.07,h-1.0)): box(q[0],q[1],-.2,0,q[2],q[3],'trim',p6,F,.01,'b',True)
+for i in range(5): y0=-1.05-i*.82; box(D0-.5+.05*math.sin(i*2),D0+.5+.05*math.sin(i*2),y0-.68,y0,-.05,.035,'road',p6,F,.015,'b')
+rnd=random.Random(5)
+def shrub(x,y,r): crown(PM@Matrix.Translation((x,y,0)),r,r*rnd.uniform(.8,1.0),r*.62,3,.36,rnd.uniform(0,90),p6,'b')
+for x in(-2.45,-2.0,-1.6,-1.1,-.72,-.3): shrub(x,-d/2-.34,rnd.uniform(.2,.3))
+for x,y,r in((2.35,-2.5,.3),(2.75,-2.55,.22),(-3.05,-1.5,.32),(-3.05,-.9,.24),(-3.1,.1,.36),(-3.05,.8,.25),(-3.05,1.5,.33),(3.05,-1.6,.34),(3.1,.4,.3),(3.05,1.3,.36),(.2,-3.25,.2),(2.05,-3.3,.24),(.15,-4.3,.24),(2.1,-4.5,.2)): shrub(x,y,r)
+box(-1.8,-.6,-1.12,-.82,.3,.36,'roof',p6,F,.01,'b',True)   # a bench under the window
+for x in(-1.65,-.65): box(x-.03,x+.03,-1.08,-.86,0,.3,'roof',p6,F,0,'b')
+TM=PM@Matrix.Translation((-3.9,2.3,0)); box(-.06,.06,-.06,.06,-.2,1.5,'roof',p6,TM,0,'b')
+for i in range(6): a=i*2.4; t=i/5; ro=.62*(1-t)**.7+.04; crown(TM@Matrix.Translation((ro*math.cos(a),ro*math.sin(a),0)),.72*(1.1-.25*t),.66,1.75+1.35*t,3,.3,i*3.1+2,p6,'b')
 # ---------- everybody else: rows along the streets, then houses along the contours of the hill
 occ+=[(-5.0,-1.6,2.2),(-4.6,1.6,1.6),(3,-3.2,1.5)]   # the hall keeps its square
 def clear(x,y,m=0): return not(px0-m<x<px1+m and py0-m<y<py1+m)

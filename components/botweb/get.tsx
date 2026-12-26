@@ -1,15 +1,19 @@
-const services = [
-  { name: "A website", text: "Designed for your group alone, and simple to read and use on a phone or a laptop." },
-  { name: "Hosting and a domain", text: "We cover the costs to get you launched. Before we start, we tell you how long that lasts and what running it could cost afterward." },
-  { name: "The keys", text: "It’s yours. We hand over the files, accounts and documents, and show your team how to update it." },
-  { name: "Help afterward", text: "We stay on after launch, for as long as we agreed at the start." },
+const parts = [
+  { part: "window", name: "A website", text: "Designed for your group alone, and simple to read and use on a phone or a laptop." },
+  { part: "sign", name: "Hosting and a domain", text: "We pay to get you launched. Before we start, we tell you how long that lasts and what it could cost afterward." },
+  { part: "light", name: "Help afterward", text: "We stay on after launch, for as long as we agreed at the start." },
+  { part: "door", name: "The keys", text: "It’s yours. We hand over the files, accounts and documents, and show your team how to update it." },
 ];
 
+/** The finished house, labelled like a drawing. Each thing a group receives points at the part of the house that does the same job. */
 export function Get() {
   return (
-    <section id="get" className="get paper" data-cover data-tone="light" data-ground aria-labelledby="get-title">
-      <h2 id="get-title">What you get, for nothing</h2>
-      <dl>{services.map((s) => <div key={s.name}><dt>{s.name}</dt><dd>{s.text}</dd></div>)}</dl>
+    <section id="get" className="stop get" data-stop="get" aria-labelledby="get-title">
+      <div className="pin">
+        <h2 id="get-title">What’s yours when we’re done</h2>
+        <ul>{parts.map((s) => <li key={s.part} data-part={s.part}><h3>{s.name}</h3><p>{s.text}</p></li>)}</ul>
+        <svg className="lines" aria-hidden>{parts.map((s) => <g key={s.part}><polyline pathLength={1} /><circle r={4} /></g>)}</svg>
+      </div>
     </section>
   );
 }

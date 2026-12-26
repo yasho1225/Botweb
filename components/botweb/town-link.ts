@@ -4,6 +4,8 @@ export const townLink = {
   hour: null as number | null,
   name: "",
   wake: () => {},
+  /** Puts one more building on the map, for people who can't click one. */
+  put: () => {},
   /** The town reports the hour it is showing, and which step of the build it has reached. */
   onHour: (() => {}) as (hour: number) => void,
   onStep: (() => {}) as (step: number) => void,

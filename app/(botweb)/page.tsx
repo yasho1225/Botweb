@@ -18,8 +18,8 @@ export default function Home() {
       <OpenLate />
       <Who />
       <Work />
-      <Get />
       <Process />
+      <Get />
       <Team />
       <Questions />
       <Contact />
