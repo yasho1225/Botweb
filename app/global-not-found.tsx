@@ -8,10 +8,10 @@ export const metadata: Metadata = { title: "Page not found | BotWeb" };
 export default function NotFound() {
   return (
     <Shell>
-      <section className="sheet-pad paper-blue lost">
-        <h1 className="big">This page isn’t here.</h1>
-        <p className="lede">It may have moved, or the link may have a typo.</p>
-        <Link className="btn" href="/">Back to BotWeb</Link>
+      <section className="lost">
+        <h1>This one isn’t on the map.</h1>
+        <p className="lede">The page isn’t here. It may have moved, or the link may have a typo.</p>
+        <Link className="btn" href="/">Back to town</Link>
       </section>
     </Shell>
   );

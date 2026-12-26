@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
-import { projects } from "@/lib/projects";
+import { demos, earlier } from "@/lib/demos";
 
 export function Footer() {
   return (
-    <footer className="foot">
+    <footer className="foot" data-tone="dark" data-ground>
       <div className="foot-cols">
         <p>Student volunteers building websites for nonprofits, school clubs and community groups. Know a group with a story worth telling? Send them our way.</p>
         <nav aria-label="Concept projects">
           <h2>Concept projects</h2>
-          <ul>{projects.map((p) => <li key={p.slug}><Link href={`/work/${p.slug}`}>{p.name}</Link></li>)}<li><a href="/examples/elm-street-pantry">Elm Street Pantry</a></li></ul>
+          <ul>{demos.map((p) => <li key={p.slug}><Link href={`/work/${p.slug}`}>{p.name}</Link></li>)}</ul>
+          <ul>{earlier.map((p) => <li key={p.name}><a href={p.href}>{p.name}</a></li>)}</ul>
         </nav>
         <nav aria-label="BotWeb">
           <h2>BotWeb</h2>
@@ -23,7 +24,6 @@ export function Footer() {
           </ul>
         </nav>
       </div>
-      <p className="foot-mark" aria-hidden>botweb</p>
     </footer>
   );
 }

@@ -2,12 +2,16 @@
 
 Student-run initiative: websites for nonprofits and school clubs.
 
-The site holds six websites in one Next.js app: BotWeb itself, four concept projects and one small example nonprofit, each with its own look, fonts and code.
+The site holds BotWeb itself, its concept projects and one small example nonprofit in one Next.js app, each with its own look, fonts and code.
 
 | Address | What it is | Code |
 | --- | --- | --- |
 | `/` | BotWeb | `app/(botweb)`, `components/botweb` |
 | `/work/[slug]` | How each concept was designed | `app/(botweb)/work`, text in `lib/projects.ts` |
+| `/small-hours` | A watchmaker | `app/(small-hours)`, `components/small-hours` |
+| `/crossways` | A wildlife crossing charity | `app/(crossways)`, `components/crossways` |
+| `/one-eye-shut` | A creative studio | `app/(one-eye-shut)`, `components/one-eye-shut` |
+| `/samegray` | A vision research institute | `app/(samegray)`, `components/samegray` |
 | `/afterlight` | A night museum | `app/(afterlight)`, `components/afterlight` |
 | `/form-field` | An architecture studio | `app/(form-field)`, `components/form-field` |
 | `/wild-signal` | A wildlife group | `app/(wild-signal)`, `components/wild-signal` |
@@ -33,7 +37,7 @@ Optionally set **`NEXT_PUBLIC_SITE_URL`** to the site's public address, includin
 
 ## Images and licenses
 
-The home page opening, Afterlight, Form / Field and Elm Street Pantry images are original 3D renders. The photographs in Outpace are from Unsplash, under the Unsplash License. Wild Signal photographs are CC0 from iNaturalist. Every source is listed on the `/credits` page. Add new ones there.
+Afterlight, Form / Field and Elm Street Pantry images are original 3D renders. So are Small Hours, Crossways, One Eye Shut and Samegray. Two trail camera photographs in Crossways are public domain. BotWeb's town is modeled in Blender by the scripts in `tools/town`; the shape is `public/botweb/town.bin` and the light is the three `light-*.webp` files, which belong together. The project sheets on the home page use pictures from each concept site's own folder in `public`. `public/one-eye-shut/step` holds eleven frames of its yard, from off the spot to on it. The photographs in Outpace are from Unsplash, under the Unsplash License. Wild Signal photographs are CC0 from iNaturalist. Every source is listed on the `/credits` page. Add new ones there.
 
 ## Deploy
 
