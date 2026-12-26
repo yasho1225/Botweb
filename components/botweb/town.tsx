@@ -27,9 +27,9 @@ const places: Record<string, [Stop, Stop]> = {
   far: [[v([-34, 20, 62], [0, 3, -6], 24, [0.1, 0.2])], [v([-26, 26, 74], [0, 3, -6], 30, [0, 0.2])]],
   hero: [[v([-15, 8.7, 49], [1.5, 3.4, -3], 22, [0.15, 0.27])], [v([-13, 10, 47], [0.4, 3, -3], 26, [0, 0.24])]],
   open: [[v([-27, 5.4, 27], [2, 3, -5], 25, [0.13, 0.3], 0), v([-10.5, 2.8, 17], [0.3, 2.4, -1], 31, [0.17, 0.1], 1)], [v([-24, 5, 26], [0.5, 3, -4], 30, [0, 0.2], 0), v([-9, 3.4, 24], [0.5, 2.4, -1], 32, [0, 0.24], 1)]],
-  who: [[v([-4, 74, 26], [2, 0, -1], 30, [0.14, 0.02], 1, 0.4), v([1, 69, 24], [2.5, 0, -1.5], 30, [0.14, 0.02], 1, 0.4)], [v([-62, 86, 2], [5, 0, -1], 34, [0, -0.09], 1, 0.4), v([-61, 85, 2], [5, 0, -1], 34, [0, -0.09], 1, 0.4)]],
+  who: [[v([-4, 74, 26], [2, 0, -1], 30, [0.14, 0.02], 1, 0.4), v([1, 69, 24], [2.5, 0, -1.5], 30, [0.14, 0.02], 1, 0.4)], [v([-62, 86, 2], [5, 0, -1], 34, [0, -0.05], 1, 0.4), v([-61, 85, 2], [5, 0, -1], 34, [0, -0.07], 1, 0.4)]],
   board: [[v([15, 3.2, 60], [22, 6.5, 26], 32, [0.1, -0.02], 1, 0.8)], [v([18, 3.2, 74], [23, 6.5, 26], 32, [0, 0.02], 1, 0.8)]],
-  build: [[v([25.6, 4.6, 2], [36, 1.8, -8.5], 30, [0.2, 0.04]), v([27, 2.8, 1], [36, 2, -8.5], 30, [0.2, 0.05])], [v([24.6, 4.4, 10], [31.8, 1.7, -6.2], 34, [0, -0.13]), v([25, 4.2, 12], [36, 2, -8.5], 36, [0, -0.17])]],
+  build: [[v([25.4, 4.2, 2.6], [32.4, 1.7, -6.6], 30, [0.2, 0.04]), v([27, 2.8, 1], [36, 2, -8.5], 30, [0.2, 0.05])], [v([24.6, 4.4, 10], [31.8, 1.7, -6.2], 34, [0, -0.13]), v([25, 4.2, 12], [36, 2, -8.5], 36, [0, -0.17])]],
   yours: [[v([26.4, 2.6, 4.4], [36, 2.2, -8.5], 30, [-0.2, 0.08])], [v([23.4, 4.4, 14.4], [36, 2, -8.5], 36, [0, -0.27])]],
 };
 const helped = ["school", "foodbank", "shelter", "garden"];
@@ -60,6 +60,7 @@ export function Town() {
 
       const plot = ["stake", "string", "frame", "walls", "lid", "fit"].map(byName), hall = byName("hall"), four = helped.map(byName);
       const labels = [...document.querySelectorAll<HTMLElement>("[data-label]")];
+      const words = ["hero", "open", "who", "board", "build"].map((n) => { const pin = document.querySelector<HTMLElement>(`[data-stop=${n}] .pin`)!; return [pin, [...pin.querySelectorAll<HTMLElement>(n === "board" ? "h2" : n === "build" ? "h2, li" : ":scope > *:not(.labels)")]] as const; });
       const mine = new Set<number>(); // the buildings this visitor put on the map
       let stops: { name: string; a: number; b: number }[] = [], covers: [number, number][] = [];
       const measure = () => {
@@ -86,6 +87,14 @@ export function Town() {
         // The screen is reached after one window of scrolling, and stays.
         const reach = at === "board" ? (reduced ? 1 : ease((y - here.a) / h)) : 0;
         const view = f ? between(stand(at, 1), stand(next.name, 0), f) : { ...stand(at, at === "board" ? reach : at === "open" || at === "build" ? ease(inside) : inside) };
+        // The building plot travels with its section, like a picture on the page, instead of sliding out from under it.
+        const ride = next && (next.name === "build" || next.name === "yours") && next.a - y < h ? { ...stand(next.name, 0), by: (next.a - y) / h } : at === "build" && y > here.b ? { ...stand("build", 1), by: (here.b - y) / h } : at === "yours" ? { ...stand("yours", 0), by: (here.a - y) / h } : null;
+        if (ride) Object.assign(view, { ...ride, shift: [ride.shift[0], ride.shift[1] + ride.by] });
+        // Words leave before they reach the navigation, and arrive once the picture behind them has settled.
+        words.forEach(([pin, list]) => {
+          const top = pin.getBoundingClientRect().top / h;
+          if (Math.abs(top) < 1) { const o = String(Math.min(1, Math.max(0, top < 0 ? 1 + top / 0.14 : 1 - (top - 0.12) / 0.4))); pin.style.setProperty("--words", o); list.forEach((el) => { el.style.opacity = o; }); }
+        });
         // The hour: scrolling lets the evening fall, and the slider can take over.
         let hour = 17 + read * 6;
         if (at === "open" && f < 0.02) { if (townLink.hour !== null) hour = townLink.hour; view.night = darkness(hour); townLink.onHour(hour); }
@@ -122,7 +131,7 @@ export function Town() {
         const drift = Math.abs(px - qx) + Math.abs(py - qy) > 0.004;
         if (before) s.pace(now - before); before = now;
         s.draw(view);
-        if (at === "who") labels.forEach((el, k) => { const [x, yy] = s.where(helped[k]); el.style.transform = `translate(${x}px, ${yy}px)`; el.toggleAttribute("data-left", x > innerWidth - 150); el.toggleAttribute("data-on", k < lights && f < 0.3); });
+        if (at === "who") labels.forEach((el, k) => { const [x, yy] = s.where(helped[k]); el.style.transform = `translate(${x}px, ${yy}px)`; el.toggleAttribute("data-left", x > innerWidth - 150); el.toggleAttribute("data-on", k < lights && f < 0.02); });
         else labels.forEach((el) => el.removeAttribute("data-on"));
         if (root.dataset.town !== "on") root.dataset.town = "on";
         root.toggleAttribute("data-night", dark > 0.42);
@@ -156,7 +165,7 @@ export function Town() {
       clean = () => { ro.disconnect(); window.removeEventListener("resize", measure); window.removeEventListener("scroll", onScroll); window.removeEventListener("pointermove", point); window.removeEventListener("click", press); document.body.style.cursor = ""; townLink.wake = () => {}; };
     };
     start().catch((e) => { if (process.env.NODE_ENV !== "production") console.warn(e); if (!dead) root.dataset.town = "off"; });
-    return () => { dead = true; cancelAnimationFrame(frame); clean(); scene?.dispose(); delete root.dataset.town; ["data-night", "data-near", "data-arrived"].forEach((a) => root.removeAttribute(a)); };
+    return () => { dead = true; cancelAnimationFrame(frame); clean(); scene?.dispose(); delete root.dataset.town; document.querySelectorAll<HTMLElement>(".pin [style*=opacity]").forEach((el) => { el.style.opacity = ""; }); ["data-night", "data-near", "data-arrived"].forEach((a) => root.removeAttribute(a)); };
   }, [reduced]);
 
   return <canvas ref={canvas} className="town" aria-hidden key={String(reduced)} />;

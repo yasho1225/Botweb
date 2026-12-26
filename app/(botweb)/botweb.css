@@ -55,9 +55,9 @@
 @media (prefers-reduced-motion: no-preference) { .menu[open] { animation: menu 320ms var(--out); } @keyframes menu { from { opacity: 0; } } }
 
 /* The town sits behind the page. Its stops are ordinary sections, with words that hold still for a while. */
-.town { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: -1; opacity: 0; transition: opacity 900ms; }
+.town { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: 0; opacity: 0; transform: rotate(0.0001deg); /* without a turn, Chromium's software renderer cuts the wrong half away when a solid section covers part of it */ transition: opacity 900ms; }
 [data-town="on"] .town { opacity: 1; }
-.stop { position: relative; }
+.stop, #main > :not(.town), .foot { position: relative; } #main > :not(.town), .foot { z-index: 1; }
 .pin { position: sticky; top: 0; height: 100svh; min-height: 32rem; padding: calc(var(--bar) + 1svh) var(--gutter) clamp(1.6rem, 5vh, 3.4rem); display: flex; flex-direction: column; }
 .hero { height: 125svh; } .late { height: 190svh; } .who { height: 185svh; } .board { height: 360svh; } .build { height: 270svh; }
 /* Pale words at night, dark by day: the slider and the scroll can both change the light under them. */
@@ -69,7 +69,7 @@
 
 .late .pin { gap: clamp(0.8rem, 2svh, 1.3rem); padding-top: clamp(6.2rem, 15svh, 10rem); } .late h2 { max-width: 9.5em; font-size: clamp(2.3rem, 4.4vw, 5rem); } .late p { max-width: 25em; } .late .time { width: min(23rem, 100%); margin-top: 1rem; }
 /* Haze behind the words, so they hold at every hour the slider can reach. */
-.late .pin::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(100deg, rgb(13 34 33 / 0.8) 12%, transparent 52%); transition: opacity 300ms; } [data-town="on"]:not([data-night]) .late .pin::before { background: linear-gradient(100deg, rgb(219 226 221 / 0.92) 14%, transparent 52%); }
+.late .pin::before { content: ""; position: absolute; z-index: -1; inset: 0; opacity: var(--words, 1); background: linear-gradient(100deg, rgb(13 34 33 / 0.8) 12%, transparent 52%); transition: opacity 300ms; } [data-town="on"]:not([data-night]) .late .pin::before { background: linear-gradient(100deg, rgb(219 226 221 / 0.92) 14%, transparent 52%); }
 .time .elastic-slider { width: 100%; align-items: flex-start; gap: 0.3rem; } .time .elastic-slider__value { font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 1; } .time .elastic-slider__hit { height: 44px; }
 
 .who .pin { justify-content: center; gap: clamp(1.4rem, 4svh, 2.6rem); } .who h2 { max-width: 7em; } .who ul { display: grid; gap: clamp(0.8rem, 2.2svh, 1.4rem); max-width: 22rem; } .who li p { color: #c3cfc8; font-size: 0.97em; line-height: 1.45; }
@@ -78,7 +78,7 @@
 .labels b { position: absolute; left: 0; bottom: 3.2rem; font-weight: 600; padding: 0.12rem 0.55rem 0.18rem; background: var(--night); } .labels [data-left] b { left: auto; right: -1px; }
 
 /* Work. The billboard becomes the page, then each project gets the whole window. */
-.board .pin { padding-top: clamp(7rem, 20svh, 12rem); } .board h2 { max-width: 9.5em; transition: opacity 350ms; } [data-near] .board h2 { opacity: 0; }
+.board .pin { padding-top: clamp(7rem, 20svh, 12rem); } .board h2 { max-width: 9.5em; transition: opacity 350ms; } [data-near] .board h2 { opacity: 0 !important; }
 .lit { position: absolute; inset: 0; background: #000; color: #f1f1ef; overflow: hidden; visibility: hidden; } [data-arrived] .lit { visibility: visible; }
 .lit > img { position: absolute; left: 50%; top: 50%; width: max(100vw, 160svh); max-width: none; aspect-ratio: 1.6; object-fit: cover; translate: -50% -50%; }
 .lit::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle 42vmax at var(--x, 28%) var(--y, 46%), transparent 0, rgb(0 0 0 / 0.35) 45%, rgb(0 0 0 / 0.86) 100%); opacity: 0; } [data-arrived] .lit::before { opacity: 1; transition: opacity 900ms 100ms; }
