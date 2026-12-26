@@ -41,15 +41,16 @@ export function Header() {
     };
     const look = () => {
       frame = 0;
-      const tall = bar.current!.offsetHeight, town = root.dataset.town === "on", night = town && root.hasAttribute("data-night");
+      const tall = bar.current!.offsetHeight, town = root.dataset.town === "on";
       let now: readonly [string, string] = ["", ""], next = now, edge = Infinity;
       for (const el of document.querySelectorAll<HTMLElement>("[data-tone], [data-stop]")) {
         if (el.matches(".lit") && town && !root.hasAttribute("data-arrived")) continue;
         if (el.hasAttribute("data-tall") && innerWidth / innerHeight >= 0.95) continue;
         const r = el.getBoundingClientRect();
         if (r.top >= tall || r.bottom <= 0) continue;
-        const style = getComputedStyle(el), ground = (el.dataset.stop && town) ? "" : style.getPropertyValue("--nav").trim();
-        const is = [el.dataset.tone || (el.dataset.stop === "team" ? "dark" : town ? (night ? "dark" : "light") : style.getPropertyValue("--tone").trim() || "light"), ground] as const;
+        const style = getComputedStyle(el), own = style.getPropertyValue("--bar-ground").trim(), ground = own || (el.dataset.stop && town ? "" : style.getPropertyValue("--nav").trim());
+        // Over the town it is evening everywhere but at the building site and the finished house.
+        const is = [own ? "dark" : el.dataset.tone || (el.dataset.stop && town ? (/build|get/.test(el.dataset.stop) ? "light" : "dark") : style.getPropertyValue("--tone").trim() || "light"), ground] as const;
         if (r.top <= 1) { now = is; edge = Infinity; } else if (is[0] !== now[0] || is[1] !== now[1]) { next = is; edge = r.top; }
       }
       dress(first, now);

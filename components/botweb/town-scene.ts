@@ -22,13 +22,13 @@ const boxes = town.buildings.filter((b) => !["stake", "string", "frame", "walls"
  * Colours of the model, by material: wall, glass, roof, trim, road, water, leaf, screen, land, letters, then the people:
  * volunteers' jackets, everybody else's clothes, and the pale wood of their faces. Then the found building.
  */
-export type Palette = { mat: string[]; found: [string, string, string]; walls: string[]; roofs: string[]; sun: string; sky: string; day: [string, string]; dusk: [string, string]; night: [string, string]; shade: string; lamp: string };
+export type Palette = { mat: string[]; found: [string, string, string]; walls: string[]; roofs: string[]; sun: string; sky: string; day: [string, string]; dusk: [string, string, string]; night: [string, string]; shade: string; lamp: string; after: string };
 export const PALETTE: Palette = {
-  mat: ["#e9e2d3", "#24363a", "#5b6f76", "#faf5e9", "#cfc6b4", "#4d7f8c", "#4a6f4a", "#1c2526", "#8fa268", "#fff8e8", "#dc8a1e", "#33485c", "#d9b48c"],
-  found: ["#cf892c", "#6a4430", "#fff4dc"],
+  mat: ["#e9e2d3", "#24363a", "#5b6f76", "#faf5e9", "#cfc6b4", "#4d7f8c", "#4a6f4a", "#1c2526", "#8b9b70", "#fff8e8", "#c98a35", "#3a5058", "#d9b48c"],
+  found: ["#cb8a35", "#5d4234", "#fff4dc"],
   walls: ["#efe8d9", "#dfd5c1", "#c6cdbd", "#b9c4c6", "#cdb39d", "#e6e2d6"], roofs: ["#566a72", "#47575c", "#6d6259", "#5a6970"],
-  sun: "#ffdcae", sky: "#93bfe2",
-  day: ["#fbf0d8", "#5c9ab8"], dusk: ["#e59a62", "#35526a"], night: ["#1f4650", "#07151d"], shade: "#417c90", lamp: "#ffa845",
+  sun: "#ffd6a2", sky: "#93bfe2",
+  day: ["#fcebd0", "#5f9ab0"], dusk: ["#ffc58c", "#0b4a5e", "#5f9cae"], night: ["#1f4650", "#07151d"], shade: "#6aa6c4", lamp: "#ffa845", after: "#ff9d55",
 };
 
 const lin = (h: string, k = 1) => { const c = new THREE.Color(h); return new THREE.Vector3(c.r * k, c.g * k, c.b * k); };
@@ -40,9 +40,9 @@ float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x
 
 /** The air: one gradient for the sky, and the same gradient swallows whatever is far away. */
 const air = /* glsl */ `
-uniform vec3 horizon; uniform vec3 zenith; uniform vec3 sunCol; uniform float sunK;
+uniform vec3 horizon; uniform vec3 middle; uniform vec3 zenith; uniform vec3 sunCol; uniform float sunK; uniform vec3 after; uniform float steep;
 const vec3 SUN = vec3(-0.7826, 0.4524, 0.4280);
-vec3 airAt(vec3 d) { float h = clamp(d.y, 0.0, 1.0); vec3 c = mix(horizon, zenith, 1.0 - pow(1.0 - h, 4.2)); float g = max(0.0, dot(normalize(vec3(d.x, d.y * 1.6, d.z)), normalize(vec3(-0.86, 0.12, 0.47)))); return c + sunCol * sunK * 0.2 * pow(g, 4.0); }
+vec3 airAt(vec3 d) { float h = clamp(d.y, 0.0, 1.0), t = 1.0 - pow(1.0 - h, steep); vec3 c = t < 0.5 ? mix(horizon, middle, t * 2.0) : mix(middle, zenith, t * 2.0 - 1.0); float g = max(0.0, dot(normalize(vec3(d.x, d.y * 1.6, d.z)), normalize(vec3(-0.86, 0.12, 0.47)))); float e = max(0.0, dot(normalize(vec3(d.x, d.y * 1.9, d.z)), normalize(vec3(0.34, 0.02, -0.94)))); return c + sunCol * sunK * 0.2 * pow(g, 4.0) + after * pow(e, 16.0); }
 vec3 finish(vec3 c) { c *= 1.1; c = c * (1.0 + c / 9.0) / (1.0 + c * 0.5); c = pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2)); c = mix(c, c * c * (3.0 - 2.0 * c), 0.4); float l = dot(c, vec3(0.3, 0.59, 0.11)); return clamp(mix(vec3(l), c, 1.02), 0.0, 1.0); }
 vec3 veil(vec3 col, vec3 pos, vec3 V, float far) { float mist = 1.0 - exp(-pow(max(0.0, far - 52.0) / 125.0, 1.25)); mist = max(mist, smoothstep(130.0, 235.0, length(pos.xz))); return mix(col, airAt(vec3(V.x, max(V.y, 0.0), V.z)), mist); }`;
 
@@ -101,7 +101,7 @@ void main() {
   vec4 fine = texture2D(grit, at * 0.55), wide = texture2D(grit, at * 0.07 + vId * 0.13);
   vec3 a = mat[vKind], M = N; float own = vId > 0.5 ? hash(vec3(vId * 1.7, vId * 0.3, 4.0)) : 0.5, deep = 1.0;
   float bump = 0.05;
-  if (wood || (abs(vId - ${(byName("stake"))}.0) < 0.5 && vKind == 3 && vPos.y < 0.98)) a = vec3(0.6, 0.39, 0.2) * (0.78 + 0.44 * texture2D(grit, at.yx * vec2(0.12, 1.7)).r);
+  if (wood || (abs(vId - ${(byName("stake"))}.0) < 0.5 && vKind == 3 && vPos.y < 0.98)) a = vec3(0.56, 0.42, 0.27) * (0.78 + 0.44 * texture2D(grit, at.yx * vec2(0.12, 1.7)).r);
   else if (vKind == 0 && vId > 0.5) {
     a = walls[int(own * 5.99)]; a = mix(a, found[0], vOn);
     float brick = step(0.8, fract(own * 13.0)) * (1.0 - vOn);
@@ -116,7 +116,7 @@ void main() {
     // Weather: a little darker by the ground and in streaks below the eaves.
     a *= 0.9 + 0.2 * wide.r; a *= 1.0 - 0.13 * smoothstep(0.55, 0.0, q.y) * step(0.0, q.y); a *= 1.0 - 0.1 * texture2D(grit, vec2(at.x * 0.9, at.y * 0.05)).g;
   } else if (vKind == 2 && vId > 0.5) {
-    a = roofs[int(fract(own * 7.3) * 3.99)]; a = mix(a, found[1], vOn);
+    a = roofs[int(fract(own * 7.3) * 3.99)]; a = mix(a, found[1], vOn); if (abs(vId - ${byName("stake")}.0) < 0.5) a = vec3(0.035, 0.12, 0.1);
     if (abs(N.y) > 0.2 && abs(N.y) < 0.97) {
       // Slates: no two the same color, and each casts a thin shadow on the row below.
       float n = 7.5, y = at.y * n, row = floor(y), f = fract(y), x = at.x * 5.6 + hash(vec3(row, 3.0, vId)) * 3.0, e = fract(x), sharp = 1.0 - smoothstep(0.2, 0.7, px * n);
@@ -131,7 +131,7 @@ void main() {
   else if (vKind == 8) {
     // Grass: worn and pale in some places, deep in others, and mown along the houses.
     vec4 g = texture2D(grit, vPos.xz * 0.021), k = texture2D(grit, vPos.xz * 0.16), t = texture2D(grit, vPos.xz * 1.3);
-    a = mix(a, vec3(0.13, 0.23, 0.07), smoothstep(0.38, 0.68, g.r) * 0.6); a = mix(a, vec3(0.5, 0.45, 0.2), smoothstep(0.5, 0.75, k.g) * 0.36);
+    a = mix(a, vec3(0.11, 0.19, 0.085), smoothstep(0.38, 0.68, g.r) * 0.62); a = mix(a, vec3(0.42, 0.39, 0.22), smoothstep(0.5, 0.75, k.g) * 0.32);
     a *= 0.72 + 0.56 * mix(0.5, t.r, 1.0 - smoothstep(0.2, 0.9, px)); bump = 0.35;
     if (abs(N.y) < 0.5) a *= vec3(0.86, 0.76, 0.6);
   } else if (vKind == 4) {
@@ -184,8 +184,8 @@ void main() {
   float S = texture2D(sunMap, luv).r; S = S * S * 1.4; float A = texture2D(skyMap, luv).r; A = A * A; float L = texture2D(lampMap, luv).r; L = L * L * 3.0;
   vec3 a;
   if (look.z < 0.5) a = mix(mix(vec3(0.045, 0.1, 0.05), vec3(0.17, 0.25, 0.08), look.y), vec3(0.09, 0.17, 0.12), fract(look.y * 7.0) * 0.5);
-  else if (look.z < 1.5) a = mix(vec3(0.12, 0.2, 0.07), vec3(0.36, 0.38, 0.15), look.y);
-  else if (look.z < 2.5) { a = mix(vec3(0.05, 0.1, 0.06), vec3(0.12, 0.17, 0.08), look.y); S = 0.4 + 0.5 * look.y; A = 0.8; L = 0.0; }
+  else if (look.z < 1.5) a = mix(vec3(0.11, 0.17, 0.08), vec3(0.32, 0.34, 0.18), look.y);
+  else if (look.z < 2.5) { a = mix(vec3(0.17, 0.22, 0.13), vec3(0.25, 0.29, 0.17), look.y); S = 0.6 + 0.3 * look.y; A = 0.9; L = 0.0; }
   else a = look.y > 0.5 ? vec3(0.85, 0.82, 0.7) : vec3(0.62, 0.5, 0.75);
   float near = s.a * step(0.5, look.w); for (int i = 0; i < 8; i++) near = max(near, lit[i].w * smoothstep(8.5, 2.5, distance(p.xz, lit[i].xz)));
   vCol = a * (sunCol * S * sunK * 1.15 + skyCol * A) + (a + 0.03) * lampCol * L * near * 1.6;
@@ -252,6 +252,8 @@ async function inflate(url: string) {
   return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
 }
 
+type Plate = { full: THREE.WebGLRenderTarget; half: THREE.WebGLRenderTarget[] };
+
 export class TownScene {
   readonly renderer: THREE.WebGLRenderer;
   readonly camera = new THREE.PerspectiveCamera(30, 1, 2, 400);
@@ -279,7 +281,7 @@ export class TownScene {
     this.homeTex.needsUpdate = true;
     for (let i = 0; i < IDS; i++) this.state[i * 4 + 1] = 1;
     this.shared = {
-      state: { value: this.stateTex }, home: { value: this.homeTex }, night: { value: 0 }, sunK: { value: 1 },
+      state: { value: this.stateTex }, home: { value: this.homeTex }, night: { value: 0 }, steep: { value: 4.2 }, middle: { value: new THREE.Vector3() }, after: { value: new THREE.Vector3() }, sunK: { value: 1 },
       mat: { value: [] }, found: { value: [] }, sunCol: { value: new THREE.Vector3() }, skyCol: { value: new THREE.Vector3() }, lampCol: { value: new THREE.Vector3() }, horizon: { value: new THREE.Vector3() }, zenith: { value: new THREE.Vector3() },
       sunMap: { value: null }, skyMap: { value: null }, lampMap: { value: null }, walls: { value: [] }, roofs: { value: [] }, grit: { value: gritTile() }, tall: { value: 900 }, bare: { value: new THREE.Vector2(byName("string"), byName("frame")) }, lit: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) },
     };
@@ -296,7 +298,7 @@ export class TownScene {
   private pal: Record<string, THREE.Vector3> = {};
   paint(p: Palette) {
     this.shared.mat.value = p.mat.map((h) => lin(h)); this.shared.found.value = p.found.map((h) => lin(h)); this.shared.walls.value = p.walls.map((h) => lin(h)); this.shared.roofs.value = p.roofs.map((h) => lin(h));
-    this.pal = { sun: lin(p.sun, 2.35), sky: lin(p.sky, 0.66), shade: lin(p.shade, 0.85), lamp: lin(p.lamp, 1.25), d0: lin(p.day[0]), d1: lin(p.day[1]), k0: lin(p.dusk[0]), k1: lin(p.dusk[1]), n0: lin(p.night[0]), n1: lin(p.night[1]) };
+    this.pal = { sun: lin(p.sun, 2.35), sky: lin(p.sky, 0.66), shade: lin(p.shade, 0.85), lamp: lin(p.lamp, 1.25), after: lin(p.after, 1.15), d0: lin(p.day[0]), d1: lin(p.day[1]), k0: lin(p.dusk[0]), k1: lin(p.dusk[1]), km: lin(p.dusk[2]), n0: lin(p.night[0]), n1: lin(p.night[1]) };
     (this.shared.lampCol.value as THREE.Vector3).copy(this.pal.lamp);
   }
 
@@ -305,8 +307,8 @@ export class TownScene {
   private soften: THREE.ShaderMaterial;
   private lens: THREE.ShaderMaterial;
   private sort: THREE.ShaderMaterial;
-  private full?: THREE.WebGLRenderTarget;
-  private half: THREE.WebGLRenderTarget[] = [];
+  /** What the town is drawn into before it reaches the window: at full sharpness, and on slow computers also a smaller one for while things move. */
+  private sharp?: Plate; private quickly?: Plate;
 
   private texture(url: string, mips = true) {
     return new THREE.TextureLoader().loadAsync(url).then((t) => {
@@ -412,10 +414,10 @@ export class TownScene {
     this.hands.forEach((m, i) => { m.rotation.z = -2 * Math.PI * (i % 2 ? hour % 1 : (hour % 12) / 12); });
   }
 
-  /** A painted sign: gold lettering inside a fine rule, the way a sign writer sets it out. Signs read from across the town are cut bolder, on a dark ground and without the rule. */
+  /** A painted sign: cream lettering inside a fine rule on deep green, the way a sign writer sets it out. Signs read from across the town are cut bolder, on a dark ground and without the rule. */
   private write(ctx: CanvasRenderingContext2D, text: string, font: string, far = false) {
     const { width: W, height: H } = ctx.canvas, caps = text === text.toUpperCase();
-    ctx.clearRect(0, 0, W, H); if (far) { ctx.fillStyle = "rgba(34, 17, 10, 0.8)"; ctx.fillRect(0, 0, W, H); } ctx.fillStyle = ctx.strokeStyle = far ? "#fff3da" : "#ffeccb"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.clearRect(0, 0, W, H); const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#1c463e"); g.addColorStop(1, "#143630"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.fillStyle = ctx.strokeStyle = far ? "#fff3da" : "#ffeccb"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     if (!far) { ctx.globalAlpha = 0.62; ctx.lineWidth = H * 0.018; ctx.strokeRect(H * 0.09, H * 0.09, W - H * 0.18, H - H * 0.18); ctx.globalAlpha = 1; }
     const edge = H * (far ? 0.4 : 0.62); let s = H * (far ? 0.92 : caps ? 0.62 : 0.66); do { ctx.font = `${far ? 700 : 560} ${s}px ${font}`; ctx.letterSpacing = `${s * (caps ? 0.075 : -0.01)}px`; s -= 3; } while (s > 20 && ctx.measureText(text).width > W - edge);
     if (far) { ctx.lineWidth = s * 0.028; ctx.lineJoin = "round"; }
@@ -451,15 +453,23 @@ export class TownScene {
 
   resize(w: number, h: number) {
     this.size = { w, h };
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, (w < 800 ? 1.75 : 1.5) * [1, 0.75, 0.55][this.tier]));
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, w < 800 ? 2 : 1.5));
     this.renderer.setSize(w, h, false);
     const d = this.renderer.getDrawingBufferSize(new THREE.Vector2());
-    this.full?.dispose(); this.half.forEach((t) => t.dispose());
-    this.shared.tall.value = d.y / 2 * 1;
-    this.full = new THREE.WebGLRenderTarget(d.x, d.y, { samples: this.tier ? 2 : 4, depthTexture: new THREE.DepthTexture(d.x, d.y, THREE.UnsignedIntType) });
-    // The soft copy is small: it has no detail to lose, and phones have less to do.
-    const k = Math.min(1, 460 / d.y); this.half = [0, 1].map(() => new THREE.WebGLRenderTarget(Math.round(d.x * k), Math.round(d.y * k), { depthBuffer: false, type: THREE.HalfFloatType }));
+    this.drop(); this.sharp = this.plate(d.x, d.y, 4); const k = [1, 0.75, 0.6][this.tier];
+    if (this.tier) this.quickly = this.plate(Math.round(d.x * k), Math.round(d.y * k), 4);
   }
+
+  private plate(x: number, y: number, samples: number): Plate {
+    // The soft copy is small: it has no detail to lose, and phones have less to do.
+    const k = Math.min(1, 460 / y);
+    return { full: new THREE.WebGLRenderTarget(x, y, { samples, depthTexture: new THREE.DepthTexture(x, y, THREE.UnsignedIntType) }), half: [0, 1].map(() => new THREE.WebGLRenderTarget(Math.round(x * k), Math.round(y * k), { depthBuffer: false, type: THREE.HalfFloatType })) };
+  }
+
+  private drop() { for (const p of [this.sharp, this.quickly]) if (p) { p.full.depthTexture?.dispose(); p.full.dispose(); p.half.forEach((t) => t.dispose()); } this.sharp = this.quickly = undefined; }
+
+  /** True on a computer that needs a smaller picture while things move. Once they stop, it gets a sharp one. */
+  get hurried() { return this.tier > 0; }
 
   /** Which building is under the pointer. x and y run from -1 to 1. */
   pick(x: number, y: number) {
@@ -493,7 +503,7 @@ export class TownScene {
     return busy;
   }
 
-  /** Steps the sharpness down when a computer can't keep up, so scrolling stays smooth. */
+  /** Steps the sharpness of moving pictures down when a computer can't keep up, so scrolling stays smooth. */
   pace(ms: number) {
     if (ms > 200 || this.tier > 1) return;
     this.seen++; if (ms > 26) this.slow++;
@@ -518,20 +528,21 @@ export class TownScene {
    * Draws the town. Where two sections meet that show two different places, the lower part of the window can show the
    * second one: `from` says how far down it starts, so each picture stays on its own piece of the page.
    */
-  draw(v: View, second?: { view: View; from: number }) {
-    this.shot(v);
+  draw(v: View, second?: { view: View; from: number }, still = false) {
+    const plate = (still ? this.sharp : this.quickly ?? this.sharp)!; this.shared.tall.value = plate.full.height / 2;
+    this.shot(v, plate);
     if (!second || second.from >= 1) return;
-    const { w, h } = this.size, r = this.renderer; r.setScissor(0, 0, w, Math.round(h * (1 - Math.max(0, second.from)))); r.setScissorTest(true); this.shot(second.view); r.setScissorTest(false);
+    const { w, h } = this.size, r = this.renderer; r.setScissor(0, 0, w, Math.round(h * (1 - Math.max(0, second.from)))); r.setScissorTest(true); this.shot(second.view, plate); r.setScissorTest(false);
   }
 
-  private shot(v: View) {
+  private shot(v: View, { full, half: [p, q] }: Plate) {
     const c = this.camera, { w, h } = this.size;
     c.position.set(...v.at); c.up.set(0, 1, 0); c.fov = v.fov; c.aspect = w / h; c.lookAt(...v.to);
     c.setViewOffset(w, h, -v.shift[0] * w, -v.shift[1] * h, w, h); c.updateProjectionMatrix(); c.updateMatrixWorld();
     this.light(v.night);
     // Signs come and go with their building, rise with it, and only shine at night when somebody is in.
     const st = this.state; for (const q of this.signs) { q.mesh.visible = st[q.id * 4 + 1] * 5.4 > q.y + 0.5; q.mesh.position.y = q.y + st[q.id * 4 + 2]; ((q.mesh.material as THREE.ShaderMaterial).uniforms.on as { value: number }).value = 1 - v.night * (1 - Math.max(0.3, st[q.id * 4 + 3])); }
-    const r = this.renderer, full = this.full!, [p, q] = this.half, far = Math.hypot(v.at[0] - v.to[0], v.at[1] - v.to[1], v.at[2] - v.to[2]);
+    const r = this.renderer, far = Math.hypot(v.at[0] - v.to[0], v.at[1] - v.to[1], v.at[2] - v.to[2]);
     r.setRenderTarget(full); r.render(this.scene, c);
     const l = this.lens.uniforms; l.map.value = full.texture; l.soft.value = null; l.depth.value = full.depthTexture; l.focus.value = far; l.blur.value = v.blur ?? 1;
     this.quad.material = this.sort; r.setRenderTarget(p); r.render(this.flat, c);
@@ -546,10 +557,12 @@ export class TownScene {
     const u = this.shared, p = this.pal, dusk = Math.min(1, n * 2), dark = Math.max(0, n * 2 - 1);
     const three = (to: THREE.Vector3, a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3) => { if (n < 0.5) to.lerpVectors(a, b, dusk); else to.lerpVectors(b, c, dark); };
     u.night.value = n; u.sunK.value = Math.pow(1 - Math.min(1, n * 1.7), 1.4);
-    three(u.horizon.value, p.d0, p.k0, p.n0); three(u.zenith.value, p.d1, p.k1, p.n1);
+    three(u.horizon.value, p.d0, p.k0, p.n0); three(u.zenith.value, p.d1, p.k1, p.n1); three(u.middle.value, p.d0.clone().lerp(p.d1, 0.5), p.km, p.n0.clone().lerp(p.n1, 0.5));
+    u.steep.value = 4.2 + 9 * Math.min(1, n * 3) * (1 - n); // at dusk the color stays low, just over the hills
+    (u.after.value as THREE.Vector3).copy(p.after).multiplyScalar(Math.min(1, n * 3) * Math.pow(Math.max(0, 1 - n * 1.05), 1.3));
     (u.sunCol.value as THREE.Vector3).copy(p.sun).lerp(new THREE.Vector3(1.5, 0.42, 0.16), Math.min(1, n * 1.6));
     (u.skyCol.value as THREE.Vector3).lerpVectors(p.sky, p.shade, Math.min(1, n * 1.15));
   }
 
-  dispose() { this.full?.dispose(); this.half.forEach((t) => t.dispose()); this.soften.dispose(); this.lens.dispose(); this.sort.dispose(); this.quad.geometry.dispose(); this.bin.forEach((t) => t.dispose()); this.scene.traverse((o) => { if (o instanceof THREE.Mesh || o instanceof THREE.Points) { o.geometry.dispose(); o.material.dispose(); } }); this.renderer.dispose(); }
+  dispose() { this.drop(); this.soften.dispose(); this.lens.dispose(); this.sort.dispose(); this.quad.geometry.dispose(); this.bin.forEach((t) => t.dispose()); this.scene.traverse((o) => { if (o instanceof THREE.Mesh || o instanceof THREE.Points) { o.geometry.dispose(); o.material.dispose(); } }); this.renderer.dispose(); }
 }

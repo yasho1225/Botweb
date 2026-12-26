@@ -24,12 +24,12 @@ const facing = (aspect: number): View => {
  */
 type Stop = [View, View?];
 const places: Record<string, [Stop, Stop]> = {
-  hero: [[v([-12.4, 6, 42], [1.9, 4.5, -2.4], 23, [0.165, 0.2], 0, 0.8)], [v([-11, 8, 48], [0.9, 4.2, -3], 28, [0.075, 0.155], 0, 0.8)]],
+  hero: [[v([-13, 5, 42], [2, 5.7, -2], 20.8, [0.2, 0.17], 0, 0.7)], [v([-11, 8, 48], [0.9, 4.2, -3], 28, [0.075, 0.155], 0, 0.8)]],
   open: [[v([-19, 3.8, 32], [1.4, 4.4, -1], 25, [0.17, 0.15], 0), v([-11.5, 2.6, 19.5], [0.5, 3.9, 0], 34, [0.19, 0.1], 1)], [v([-17, 4.4, 34], [0.6, 4.2, -2], 30, [0, 0.18], 0), v([-9.5, 3, 25], [0.6, 3.9, 0], 35, [0, 0.21], 1)]],
   who: [[v([-4, 76, 26], [2, 0, -1], 31.5, [0.155, 0.02], 1, 0.4), v([1, 72, 24], [2, 0, -1.5], 31.5, [0.155, 0.02], 1, 0.4)], [v([-62, 86, 2], [5, 0, -1], 34, [0, -0.05], 1, 0.4), v([-61, 85, 2], [5, 0, -1], 34, [0, -0.07], 1, 0.4)]],
   board: [[v([15, 3.2, 60], [22, 6.5, 26], 32, [0.1, -0.02], 1, 0.8)], [v([18, 3.2, 74], [23, 6.5, 26], 32, [0, 0.02], 1, 0.8)]],
-  build: [[v([25.4, 4.2, 2.6], [32.7, 1.9, -6.6], 35.5, [0.185, 0.06]), v([25.6, 2.8, 2.4], [36, 2.2, -8.5], 31, [0.19, 0.03])], [v([24.6, 4.4, 10], [32.6, 1.9, -6.2], 41, [0, -0.13]), v([25, 4.2, 12], [36, 2, -8.5], 43, [0, -0.1])]],
-  get: [[v([26, 2.2, 6], [36, 2.3, -8.5], 37.5, [-0.155, 0.2]), v([26.8, 2.1, 5.2], [36, 2.3, -8.5], 37.5, [-0.155, 0.2], 0.08)], [v([24, 3.4, 15], [36, 2.2, -8.5], 41, [0, -0.09]), v([24.6, 3.2, 14], [36, 2.2, -8.5], 41, [0, -0.09], 0.08)]],
+  build: [[v([25.4, 4.2, 2.6], [32.7, 1.9, -6.6], 35.5, [0.185, 0.06], 0.16), v([25.6, 2.8, 2.4], [36, 2.2, -8.5], 31, [0.19, 0.03], 0.14)], [v([24.6, 4.4, 10], [32.6, 1.9, -6.2], 41, [0, -0.13], 0.16), v([25, 4.2, 12], [36, 2, -8.5], 43, [0, -0.1], 0.14)]],
+  get: [[v([26, 2.2, 6], [36, 2.3, -8.5], 37.5, [-0.155, 0.2], 0.14, 0.4), v([26.8, 2.1, 5.2], [36, 2.3, -8.5], 37.5, [-0.155, 0.2], 0.14, 0.08)], [v([24, 3.4, 15], [36, 2.2, -8.5], 41, [0, -0.09], 0.14), v([24.6, 3.2, 14], [36, 2.2, -8.5], 41, [0, -0.09], 0.14, 0.08)]],
   team: [[v([44, 13, 32], [3, 3, -1], 25, [0.16, 0.16], 1, 0.6), v([7, 1.9, 11.7], [1.5, 2.1, 2.4], 37, [0.2, 0.08], 1, 0.7)], [v([48, 17, 38], [4, 2.6, -2], 30, [0, 0.2], 1, 0.6), v([7, 1.8, 11.8], [1.7, 1.75, 2.4], 47, [0, 0.24], 1, 0.7)]],
   yours: [[v([25.4, 2.2, 3.4], [36, 2.2, -8.5], 30, [-0.225, 0.06], 0.6)], [v([23.4, 4.4, 14.4], [36, 2.2, -8.5], 41, [0, -0.26], 0.6)]],
 };
@@ -43,7 +43,9 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const mix3 = (a: V3, b: V3, t: number) => a.map((x, i) => mix(x, b[i], t)) as V3;
 const between = (A: View, B: View, f: number): View => ({ at: mix3(A.at, B.at, f), to: mix3(A.to, B.to, f), fov: mix(A.fov, B.fov, f), shift: [mix(A.shift[0], B.shift[0], f), mix(A.shift[1], B.shift[1], f)], night: mix(A.night, B.night, f), blur: mix(A.blur ?? 1, B.blur ?? 1, f) });
 /** Daylight until about half past four, dark by nine. */
-const darkness = (hour: number) => ease((hour - 16.2) / 5);
+/** Five in the evening, late in the year: the sun is down, the sky still has its color, and a lit window can be seen from far away. */
+const five = 0.46;
+const darkness = (hour: number) => five + (1 - five) * ease((hour - 16.6) / 4.6);
 
 export function Town() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -103,9 +105,9 @@ export function Town() {
         covers = [...document.querySelectorAll<HTMLElement>("[data-cover]")].map((el) => { const r = el.getBoundingClientRect(); return [r.top + y, r.bottom + y]; });
         moved = true; wake();
       };
-      let moved = true, last = 0, before = 0, born = 0, hover = 0, px = 0, py = 0, qx = 0, qy = 0;
+      let moved = true, rest = 0, last = 0, before = 0, born = 0, hover = 0, px = 0, py = 0, qx = 0, qy = 0;
       const tick = (now: number) => {
-        frame = 0;
+        frame = 0; clearTimeout(rest);
         const dt = Math.min(0.05, Math.max(0, (now - last) / 1000 || 0.016)); last = now;
         const y = scrollY, h = innerHeight, t = tall() ? 1 : 0;
         if (covers.some(([a, b]) => a <= y && b >= y + h)) { if (townLink.step === null && stops.length) townLink.onStep(y > stops[stops.findIndex((q) => q.name === "build")].a ? 3 : 0); return; }
@@ -153,7 +155,7 @@ export function Town() {
         let hour = 17 + read * 6;
         if (at === "open" && f < 0.02) { if (townLink.hour !== null) hour = townLink.hour; view.night = darkness(hour); townLink.onHour(hour); }
         else { townLink.hour = null; if (at === "open") townLink.onHour(23); }
-        if (next?.name === "open") view.night = darkness(17) * f;
+        if (at === "hero") view.night = darkness(17);
         s.clock(at === "open" ? hour : at === "hero" ? 17 : 23);
         root.toggleAttribute("data-near", reach > 0.3);
         root.toggleAttribute("data-arrived", reach > 0.985 || i > stops.findIndex((q) => q.name === "board"));
@@ -161,20 +163,19 @@ export function Town() {
         const back = t || at === "board" ? 1 : Math.min(1.4, Math.max(1, 1.55 / (innerWidth / h)));
         if (i >= stops.findIndex((q) => q.name === "build") || (ride && next?.name === "build")) view.fov *= back; else view.at = mix3(view.to, view.at, back);
         const near = (n: string) => at === n || (next?.name === n && f > 0.5);
-        // The opening, once: the picture that was already there comes a little closer, and the hall lights up.
+        // The opening, once: the picture that was already there comes a little closer.
         if (!born) born = now;
         const intro = reduced ? 1 : 1 - Math.pow(1 - Math.min(1, (now - born) / 2400), 3);
         if (intro < 1 && i === 0) view.fov *= 1 + 0.05 * (1 - intro);
         qx += (px - qx) * (1 - Math.exp(-dt * 4)); qy += (py - qy) * (1 - Math.exp(-dt * 4));
-        const sway = at === "hero" || at === "open" ? 1 : 0; view.at[0] += qx * 0.9 * sway; view.at[1] -= qy * 0.5 * sway;
+        const sway = !s.hurried && (at === "hero" || at === "open") ? 1 : 0; view.at[0] += qx * 0.9 * sway; view.at[1] -= qy * 0.5 * sway;
 
         // Who can be found right now.
         const dark = Math.max(view.night, second?.view.night ?? 0);
         const order = stops.findIndex((x) => x.name === "who");
         const lights = i > order ? 4 : at === "who" ? Math.min(4, Math.floor(read * 5.4)) : 0;
-        s.want.forEach((w, id) => { w.on = id === hall || mine.has(id) || id === hover ? 1 : 0; w.lift = id === hover && id !== hall && !mine.has(id) ? 0.35 : 0; w.lamp = w.on * dark; });
-        if (reduced || now - born < 700) { if (!reduced) s.want[hall].on = 0; }
-        four.forEach((id, k) => { if (k < lights) { s.want[id].on = 1; s.want[id].lamp = dark; } });
+        s.want.forEach((w, id) => { w.on = id === hall || mine.has(id) || id === hover ? 1 : 0; w.lift = id === hover && id !== hall && !mine.has(id) ? 0.35 : 0; w.lamp = w.on * Math.min(1, dark * 1.7); });
+        four.forEach((id, k) => { if (k < lights) { s.want[id].on = 1; s.want[id].lamp = Math.min(1, dark * 1.7); } });
         const order2 = stops.findIndex((x) => x.name === "build");
         const step = townLink.step ?? (i > order2 || (f > 0.6 && next?.name === "yours") ? 3 : at === "build" ? Math.min(3, Math.floor(read * 4.2)) : 0);
         townLink.onStep(step);
@@ -184,7 +185,7 @@ export function Town() {
         let busy = s.step(dt, reduced || snap);
         busy = s.screen(0, near("board") ? 1 : 0.42) || busy;
         snap = false;
-        const drift = Math.abs(px - qx) + Math.abs(py - qy) > 0.004;
+        const drift = !s.hurried && Math.abs(px - qx) + Math.abs(py - qy) > 0.004;
         if (before) s.pace(now - before); before = now;
         eye = view.at;
         s.draw(view, second);
@@ -205,7 +206,8 @@ export function Town() {
         if (root.dataset.town !== "on") root.dataset.town = "on";
         root.toggleAttribute("data-night", view.night > 0.42);
         list.forEach((el, k) => el.toggleAttribute("data-on", k < lights));
-        if (busy || drift || intro < 1 || moved || now - born < 1200) { moved = false; wake(); } else before = 0;
+        if (busy || drift || intro < 1 || moved || now - born < 1200) { moved = false; wake(); }
+        else { before = 0; if (s.hurried) rest = window.setTimeout(() => { if (!frame && !dead) s.draw(view, second, true); }, 120); }
       };
       const list = [...document.querySelectorAll("[data-helped]")];
       const wake = () => { if (!frame && !dead) frame = requestAnimationFrame(tick); };
@@ -218,9 +220,9 @@ export function Town() {
       const point = (e: PointerEvent) => {
         if (e.pointerType !== "mouse") return;
         px = (e.clientX / innerWidth) * 2 - 1; py = (e.clientY / innerHeight) * 2 - 1;
-        hover = free(e) ? s.pick(px, -py) : 0;
+        const was = hover; hover = free(e) ? s.pick(px, -py) : 0;
         document.body.style.cursor = hover ? "pointer" : "";
-        if (!reduced || hover) wake();
+        if (!(reduced || s.hurried) || hover !== was) wake();
         if (reduced) px = py = 0;
       };
       const press = (e: MouseEvent) => {
@@ -230,7 +232,7 @@ export function Town() {
         place(id);
       };
       townLink.put = () => {
-        // The nearest building that stands clear in the window, with room for its name beside the clock tower.
+        // The nearest building that stands clear in the window, with room for its name beside the clock tower, and out of the shade behind the words.
         const [tx, ty] = s.where("hall"), top = tall() ? heroEnd.getBoundingClientRect().bottom : innerHeight * 0.3, low = tryIt.getBoundingClientRect();
         const seen = (x: number, yy: number, id: number) => s.pick((x / innerWidth) * 2 - 1, 1 - (yy / innerHeight) * 2) === id;
         const free = town.buildings.flatMap(([n, name, c, size]) => {
@@ -239,7 +241,7 @@ export function Town() {
           const [x, yy] = s.where(name as string, id), [mx, my] = s.point(bx, z + tallness * 0.45, -by), left = Math.min(innerWidth - 172, Math.max(12, x));
           const clear = yy - 72 > top && x > 20 && x < innerWidth - 30 && seen(x, yy + 12, id) && seen(mx, my, id) && !(my > low.top - 8 && mx < low.right + 8);
           const tower = left < tx + 44 && left + 160 > tx - 44 && yy - 72 < ty + 150;
-          return clear ? [{ id, far: Math.hypot(bx - eye[0], z - eye[1], -by - eye[2]) + (tower ? 60 : 0) }] : [];
+          return clear ? [{ id, far: Math.hypot(bx - eye[0], z - eye[1], -by - eye[2]) + (tower ? 60 : 0) + (!tall() && x < innerWidth * 0.4 ? 40 : 0) }] : [];
         }).sort((a, b) => a.far - b.far);
         if (free.length) place(free[0].id);
       };

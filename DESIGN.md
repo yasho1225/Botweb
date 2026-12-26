@@ -6,16 +6,16 @@
 
 **The fact it stands on:** the groups BotWeb works for already do the work. What they lack is being found. So the town is there from the start, and what BotWeb changes is the light.
 
-- **Color:** sage air, deep green, cream and marigold. Marigold `#e0982d` has a job: it means "you can find this", on the walls by day and in the windows by night. It is also the button, because a button is a lit window. Paper `#f4f1e6`, ink `#10302b`, night `#0b2326`. The town itself is painted in quiet historical colors (`walls` and `roofs` in `PALETTE`), so the found building needs no outline to stand out.
+- **Color:** a dusk sky from teal to apricot, deep green, cream and lamplight. Gold (`#dda044`, buttons `#f1b75f`) has a job: it means "you can find this", on the walls and in the windows. The first button is gold too, because a button is a lit window. On paper, buttons are ink, and on a project sheet they take the colors of that sheet. Signs are deep green with cream letters. Paper `#f4f1e6`, ink `#10302b`, night `#0b2326`. The town itself is painted in quiet historical colors (`walls` and `roofs` in `PALETTE`), so the found building needs no outline to stand out.
 - **Material:** a model somebody spent a winter on. Painted boards that lie on each other, brick, slates that are never two the same color, moss on the shaded side, leaves and grass in loose tufts, a street with lamps, fences and small people. Volunteers wear marigold jackets. A shallow depth of field keeps it a miniature. Not photorealism, and not a game: no outlines, no flat bright color, no toy proportions.
 - **Type:** headings in Newsreader at its display cut, light (420) and large, tight. Reading text and controls in Hanken Grotesk, 500 at most. The signs in town are painted in the same Newsreader, in pale gold inside a fine rule (`write` in `town-scene.ts`), and the wordmark is cut from it with the light on in its first window, the counter of the "o". Nothing is heavy: size and space do the work, not weight. (An earlier heavy sans looked cheap to the client.)
-- **Controls:** hairlines, 2 px corners at most, one marigold button in view. The button in the bar is ink, so it never competes with the one on the page.
+- **Controls:** hairlines, 2 px corners at most, one gold button in view. The button in the bar is an outline at night and ink by day, so it never competes with the one on the page. The form is written on lines, not into boxes.
 - **Edges:** crisp everywhere. No pills, cards or floating bars.
 - **The bar** is drawn twice. Where two sections meet, each copy keeps the colors of its own section and is cut at the edge between them (`header.tsx`), so its letters can't stand on the wrong ground.
 
 | Stop | What moves | What it tells you |
 | --- | --- | --- |
-| First screen | The hall turns marigold. Any building does the same when you click it, and says what kind of group it is | What BotWeb does, before you read it |
+| First screen | It is five on an autumn evening and only the hall has its lights on. Any building does the same when you click it, and says what kind of group it is | What BotWeb does, before you read it |
 | You close at five | Scrolling lets the evening fall, and the clock on the tower tells the hour. The slider holds the clock (ElasticSlider, React Bits) | Why a website matters to a small group |
 | Who we put on the map | The town from above, like a map. Four places light up and get their label | It could be you |
 | Work | The camera drives up to a billboard until its picture fills the window and becomes Afterlight. Then four sites, each whole in a BotWeb frame on its own color. Each does what its website does: a road runs on, a lamp comes on, paint lines up, color drains out | Five sites, each unlike the last |
