@@ -2,14 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReduced } from "@/components/shared/use-media";
-import { demos } from "@/lib/demos";
 import type { TabsScene } from "./tabs-scene";
 
 const PAPER = "#ff9cc2", INK = "#0b2a1f";
-type Tab = { title: string; note: string; href: string; wide?: boolean; color?: string };
+type Tab = { title: string; note: string; href: string };
 
 const tabs: Tab[] = [
-  ...demos.map((d) => ({ title: d.name, note: d.tab, href: d.href, wide: true, color: d.color })),
   { title: "Our work", note: "four sites to walk around in", href: "#work" },
   { title: "What you get", note: "and what it costs", href: "#get" },
   { title: "How it works", note: "four steps, no application", href: "#process" },
@@ -59,7 +57,6 @@ export function Hero() {
     return () => { dead = true; stop(); setLive(false); };
   }, [reduced]);
 
-  // The strips are counted in the order they are shown, which on a phone leaves the demonstration sites out.
   const place = (a: HTMLElement) => [...list.current!.querySelectorAll<HTMLElement>("a")].filter((x) => x.offsetParent).indexOf(a);
   const passing = useRef(false);
   const drag = useRef<{ y: number; moved: boolean } | null>(null);
@@ -68,7 +65,7 @@ export function Hero() {
     scene.current!.tear(place(a));
     gone.current.add(t.href);
     setTorn([...gone.current]);
-    window.setTimeout(() => { passing.current = true; a.click(); passing.current = false; }, t.href.startsWith("#") ? 380 : 520);
+    window.setTimeout(() => { passing.current = true; a.click(); passing.current = false; }, 380);
   };
 
   return (
@@ -76,13 +73,13 @@ export function Hero() {
       <div className="flyer">
         <h1 id="hero-title">Free websites for people doing good.</h1>
         <div className="flyer-foot">
-          <p>We’re student volunteers. We design and build websites for nonprofits, school clubs and community groups, and we don’t charge for it.</p>
+          <p>Student volunteers design and build them for nonprofits, school clubs and community groups.</p>
           <a className="btn btn-ink" href="#contact">Get your website</a>
         </div>
         <nav className="fringe" aria-label="Take one">
           <ul ref={list}>
             {tabs.map((t, i) => (
-              <li key={t.href} data-demo={t.wide || undefined} data-torn={torn.includes(t.href) || undefined}>
+              <li key={t.href} data-torn={torn.includes(t.href) || undefined}>
                 <a
                   href={t.href}
                   data-i={i}

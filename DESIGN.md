@@ -9,7 +9,8 @@
 **Weighed and set aside:** a page that starts as raw, unstyled HTML and is designed as you scroll (true, but the first five seconds look broken), and a street of shopfronts with one empty for the visitor (warm, but a prop you have to explain).
 
 - **Ground:** a wall of painted plywood, rendered in Blender, with real staples in it. Everything else is paper on that wall.
-- **Color:** copy-shop paper. Pink `#ff9cc2` is BotWeb speaking, gold `#ffc533` is a group's own flyer and the plan, blue `#9fd0f5` is questions, white `#f7f5ee` is information. Wall green `#0b3a2b`, ink `#0b2a1f`. No gradients, glow or rounded cards.
+- **Color:** four, and no others on BotWeb's own pages. The green wall `#0b3a2b`, green ink `#0b2a1f`, copy-paper pink `#ff9cc2` when BotWeb speaks or asks, white `#f7f5ee` for information. Only the demonstration sites bring other colors, on their posters and case studies. No gradients, glow or rounded cards.
+- **Simple:** one idea per screen. Five strips, five notices, three links and a button in the bar. Cut a sentence before adding one.
 - **Type:** Londrina Solid Black, drawn from hand-cut street posters, very large. Radio Canada Big for reading.
 - **Depth:** one sun from the upper left. Leaf shadows are a separate render multiplied over the page, so paper, wall and letters share the same light.
 - **Edges:** a sheet that has been read is torn along the bottom, with the white core showing.

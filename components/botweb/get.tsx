@@ -6,11 +6,9 @@ import { useEffect, useRef, useState } from "react";
 const StickerPeel = dynamic(() => import("@/components/react-bits/sticker-peel"), { ssr: false });
 
 const services = [
-  { name: "Design", text: "A look that could only belong to your group." },
-  { name: "Building", text: "Pages that are simple to read and use, on a phone or a laptop, for every kind of reader." },
-  { name: "Hosting and a domain", text: "We cover the costs to get your site launched. Before we start, we tell you how long that lasts and what running it could cost afterward." },
-  { name: "Lessons", text: "We show your team how to make routine updates." },
-  { name: "The keys", text: "The site is yours. At launch we hand over the files, accounts and documents." },
+  { name: "A website", text: "Designed for your group alone, and simple to read and use on a phone or a laptop." },
+  { name: "Hosting and a domain", text: "We cover the costs to get you launched. Before we start, we tell you how long that lasts and what running it could cost afterward." },
+  { name: "The keys", text: "It’s yours. We hand over the files, accounts and documents, and show your team how to update it." },
   { name: "Help afterward", text: "We stay on after launch, for as long as we agreed at the start." },
 ];
 

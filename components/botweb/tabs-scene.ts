@@ -43,7 +43,7 @@ function print(text: TabText, w: number, len: number, ink: string, title: string
   // Turned a quarter, reading down the strip, the way take-one flyers are cut.
   x.translate(0, 0); x.rotate(Math.PI / 2);
   const room = len - 30;
-  let size = Math.min(w * 0.5, 54);
+  let size = Math.min(w * 0.5, 62);
   x.font = `900 ${size}px ${title}`;
   size = Math.min(size, (size * room) / x.measureText(text.title).width);
   x.font = `900 ${size}px ${title}`;

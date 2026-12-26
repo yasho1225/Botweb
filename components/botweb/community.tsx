@@ -9,14 +9,10 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /** Notices made up for this wall, one for each kind of group BotWeb builds for. Positions are the middle of each sheet, in % of the wall. */
 const notices = [
-  { id: "robot", for: "School clubs", big: "Robots!", small: "Room 204, Tuesdays after the last bell. No experience, no soldering iron needed.", x: 13, y: 30, r: -5, c: "blue" },
-  { id: "soup", for: "Food banks", big: "Soup is on", small: "Every Sunday from 5. Bring a bowl or borrow one of ours.", x: 31, y: 66, r: 3, c: "white" },
-  { id: "beds", for: "Shelters", big: "A warm bed tonight", small: "Doors open at 7. Dogs are welcome too.", x: 72, y: 27, r: 4, c: "orange" },
-  { id: "dig", for: "Community groups", big: "Dig with us", small: "The lot on 9th is a garden now. Saturday mornings. We have spare gloves.", x: 89, y: 61, r: -4, c: "white" },
-  { id: "read", for: "Nonprofits", big: "Read to a kid for 20 minutes", small: "Thursdays at the library. They pick the book.", x: 71.5, y: 72, r: -2, c: "gold" },
-  { id: "choir", for: "School clubs", big: "Altos wanted", small: "Also tenors. Honestly, anyone.", x: 32, y: 21, r: 6, c: "gold" },
-  { id: "bike", for: "Community groups", big: "Fix your bike, free", small: "First Saturday, behind the firehouse.", x: 10, y: 76, r: 5, c: "pink" },
-  { id: "cat", for: "Shelters", big: "Meet Gerald", small: "Eleven pounds of opinions. Looking for a sofa.", x: 90, y: 22, r: -6, c: "white" },
+  { id: "robot", for: "School clubs", big: "Robots!", small: "Room 204, Tuesdays after the last bell.", x: 15, y: 36, r: -4 },
+  { id: "beds", for: "Shelters", big: "A warm bed tonight", small: "Doors open at 7. Dogs are welcome too.", x: 74, y: 31, r: 3 },
+  { id: "soup", for: "Food banks", big: "Soup is on", small: "Every Sunday from 5. Bring a bowl.", x: 31, y: 58, r: 3 },
+  { id: "dig", for: "Community groups", big: "Dig with us", small: "The garden on 9th. We have spare gloves.", x: 89, y: 57, r: -3 },
 ];
 
 function Coat() {
@@ -38,14 +34,14 @@ export function Community() {
       const el = root.current!, stay = el.querySelector<HTMLElement>(".stay")!;
       const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.6 } });
       gsap.utils.toArray<HTMLElement>(".notice", el).forEach((n, i) => {
-        const at = 0.6 + i * 0.32, way = i % 2 ? 1 : -1;
+        const at = 0.6 + i * 0.55, way = i % 2 ? 1 : -1;
         // One staple gives first, the sheet hangs from the other, and then it goes.
         tl.to(n, { rotation: `+=${way * 21}`, transformOrigin: way > 0 ? "6% 4%" : "94% 4%", duration: 0.28, ease: "back.out(2.4)" }, at)
           .to(n, { y: () => innerHeight * 1.25, rotation: `+=${way * 34}`, rotationX: 50, duration: 0.7, ease: "power2.in" }, at + 0.34);
       });
-      tl.to(".say-down", { yPercent: 40, autoAlpha: 0, duration: 0.25 }, 3.35)
-        .fromTo(stay, { "--m": 0 }, { "--m": 1, duration: 1.1, ease: "power2.inOut" }, 3.3)
-        .fromTo(".say-up", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 4.1)
+      tl.to(".say-down", { yPercent: 40, autoAlpha: 0, duration: 0.25 }, 2.85)
+        .fromTo(stay, { "--m": 0 }, { "--m": 1, duration: 1.1, ease: "power2.inOut" }, 2.8)
+        .fromTo(".say-up", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 3.6)
         .to({}, { duration: 0.9 });
     });
     return () => mm.revert();
@@ -56,7 +52,7 @@ export function Community() {
       <div className="wall-pin">
         <ul className="notices" aria-label="The kinds of groups we build for, as notices we made up">
           {notices.map((n) => (
-            <li key={n.id} className={`notice n-${n.id}`} data-c={n.c} style={{ "--x": n.x, "--y": n.y, "--r": `${n.r}deg` } as React.CSSProperties}>
+            <li key={n.id} className={`notice n-${n.id}`} data-c="white" style={{ "--x": n.x, "--y": n.y, "--r": `${n.r}deg` } as React.CSSProperties}>
               <b>{n.big}</b><span>{n.small}</span><i>{n.for}</i>
             </li>
           ))}

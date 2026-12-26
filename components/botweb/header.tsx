@@ -5,11 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const links = [
-  { label: "Our work", href: "/#work" },
+  { label: "Our work", href: "/#work", bar: true },
   { label: "What you get", href: "/#get" },
-  { label: "How it works", href: "/#process" },
+  { label: "How it works", href: "/#process", bar: true },
   { label: "Who we are", href: "/#team" },
-  { label: "Questions", href: "/#questions" },
+  { label: "Questions", href: "/#questions", bar: true },
   { label: "Get a website", href: "/#contact" },
 ];
 
@@ -41,7 +41,7 @@ export function Header() {
       <header className="top">
         <Link href="/" className="wordmark" aria-label="BotWeb home">BotWeb</Link>
         <nav className="top-links" aria-label="Sections">
-          {links.slice(0, 5).map((l) => <Link key={l.href} href={l.href} onClick={() => { pick(l.href); land(); }}>{l.label}</Link>)}
+          {links.filter((l) => l.bar).map((l) => <Link key={l.href} href={l.href} onClick={() => { pick(l.href); land(); }}>{l.label}</Link>)}
         </nav>
         <div className="top-actions">
           <Link href="/#contact" className="top-cta" onClick={() => { pick("/#contact"); land(); }}>Get a website</Link>
