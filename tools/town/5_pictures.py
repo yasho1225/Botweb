@@ -50,9 +50,9 @@ def save(source, name, top, half=False, quality=84, soft=False):
 
 if __name__ == '__main__':
     big = np.load('work/sun.npy', mmap_mode='r').shape[0] > 2048
-    save('sun', 'light-sun', 1.4)
-    save('sun', 'light-sun-s', 1.4, half=big)
-    save('sky', 'light-sky', 1)
+    save('sun', 'light-sun', 1.4, quality=70)
+    save('sun', 'light-sun-s', 1.4, half=big, quality=76)
+    save('sky', 'light-sky', 1, quality=78)
     save('spill', 'light-lamp', 3, soft=True)
     # phones get every map at half the size
     save('sky', 'light-sky-s', 1, half=True)

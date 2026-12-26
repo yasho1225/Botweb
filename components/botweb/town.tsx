@@ -37,7 +37,8 @@ const places: Record<string, [Stop, Stop]> = {
 /** Places on the front of the new house, measured from its middle: across, out and up. */
 const newHouse = town.buildings.find((q) => q[1] === "fit")!;
 const onHouse = (across: number, out: number, up: number): V3 => { const [x, y] = newHouse[2] as number[], a = ((newHouse[4] as number) * Math.PI) / 180; return [x + across * Math.cos(a) + out * Math.sin(a), up, -(y + across * Math.sin(a) - out * Math.cos(a))]; };
-const spots: V3[] = [onHouse(-2.15, 2.15, 0.95), onHouse(-2.35, 2.3, 1.9), onHouse(2.35, 2.2, 1.0), onHouse(2.0, 2.9, 0.08)];
+const doorstep = onHouse(1.47, 2.3, 0.22);
+const spots: V3[] = [onHouse(-2.15, 2.15, 0.95), onHouse(-2.35, 2.3, 1.9), onHouse(2.35, 2.2, 1.0), onHouse(1.47, 2.3, 0.7)];
 const helped = ["school", "foodbank", "shelter", "garden"];
 const ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * t * (t * (6 * t - 15) + 10); };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -62,7 +63,7 @@ export function Town() {
       if (dead) return;
       const font = getComputedStyle(root).getPropertyValue("--font-commissioner").split(",")[0] || "sans-serif";
       await document.fonts.load(`600 80px ${font}`).catch(() => {});
-      s.hang([demos[0].cover]).then(() => { moved = true; wake(); }).catch(() => {});
+      s.hang([innerWidth < 800 ? "/botweb/screen-s.webp" : demos[0].cover]).then(() => { moved = true; wake(); }).catch(() => {});
 
       const plot = ["stake", "string", "frame", "walls", "lid", "fit"].map(byName), hall = byName("hall"), four = helped.map(byName);
       const labels = [...document.querySelectorAll<HTMLElement>("[data-label]")];
@@ -70,10 +71,16 @@ export function Town() {
       const notes = [...document.querySelectorAll<HTMLElement>("[data-part]")], lines = [...document.querySelectorAll<SVGGElement>(".lines g")];
       const title = document.getElementById("who-title")!, sheet = title.parentElement!.querySelector("ul")!;
       const mine = new Set<number>(); // the buildings this visitor put on the map
+      // The map from above, on tall windows: far enough away for all four places to fit between the heading and the list.
+      let map: View = places.who[1][0];
       let stops: { name: string; a: number; b: number }[] = [], covers: [number, number][] = [];
       const measure = () => {
         s.resize(innerWidth, innerHeight);
         const y = scrollY, h = innerHeight;
+        if (tall()) {
+          const top = title.getBoundingClientRect().bottom + 60, room = Math.max(0.3, (sheet.getBoundingClientRect().top - top) / h), from = title.closest(".pin")!.getBoundingClientRect().top;
+          map = v([-62, 86, 1], [2.5, 0, -1], (Math.atan(24 / room / 106) * 360) / Math.PI, [0, (top - from) / h + room / 2 - 0.5], 1, 0.4);
+        }
         stops = [...document.querySelectorAll<HTMLElement>("[data-stop]")].map((el) => { const r = el.getBoundingClientRect(); return { name: el.dataset.stop!, a: r.top + y, b: Math.max(r.top + y, r.bottom + y - h) }; });
         covers = [...document.querySelectorAll<HTMLElement>("[data-cover]")].map((el) => { const r = el.getBoundingClientRect(); return [r.top + y, r.bottom + y]; });
         moved = true; wake();
@@ -91,7 +98,11 @@ export function Town() {
         const read = inside; // how far someone has read, also when the camera holds still
         let f = next && y > here.b ? ease((y - here.b) / Math.max(1, next.a - here.b)) : 0;
         if (reduced) { f = Math.round(f); inside = at === "build" && read < 0.24 ? 0 : 1; }
-        const stand = (name: string, k: number) => { const [A, B] = name === "board" ? ([places.board[t][0], facing(innerWidth / h)] as const) : places[name][t]; return B ? between(A, B, k) : A; };
+        const stand = (name: string, k: number) => {
+          if (name === "who" && t) return between(map, { ...map, at: mix3(map.at, map.to, 0.02) }, k);
+          // On a phone held sideways the list needs a panel, so the house keeps its place beside it.
+          if (name === "get" && h < 561 && !t) return places.build[0][1]!;
+          const [A, B] = name === "board" ? ([places.board[t][0], facing(innerWidth / h)] as const) : places[name][t]; return B ? between(A, B, k) : A; };
         // The screen is reached after one window of scrolling, and stays.
         const reach = at === "board" ? (reduced ? 1 : ease((y - here.a) / h)) : 0;
         const view = f ? between(stand(at, 1), stand(next.name, 0), f) : { ...stand(at, at === "board" ? reach : at === "open" || at === "build" ? ease(inside) : inside) };
@@ -102,7 +113,7 @@ export function Town() {
         words.forEach(([pin, list, name]) => {
           const top = pin.getBoundingClientRect().top / h;
           if (Math.abs(top) >= 1) return;
-          const come = Math.min(1, Math.max(0, name === "get" || name === "team" ? 1 - (top - 0.05) / 0.17 : 1 - (top - 0.12) / 0.4));
+          const come = Math.min(1, Math.max(0, t && name === "team" ? 1 - (top - 0.35) / 0.3 : name === "get" || name === "team" ? 1 - (top - 0.05) / 0.17 : 1 - (top - 0.12) / 0.4));
           pin.style.setProperty("--words", String(top < 0 ? Math.max(0, 1 + top / 0.14) : come));
           // Words on a solid sheet arrive with it. Everything else waits for the picture, and each line goes as it reaches the bar.
           list.forEach((el) => { const solid = name === "build" ? !t || el.tagName === "LI" : t && name === "get" && el.tagName === "LI"; el.style.opacity = String(top < 0 ? Math.min(1, Math.max(0, (el.getBoundingClientRect().top - 40) / 50)) : solid ? 1 : come); });
@@ -149,12 +160,22 @@ export function Town() {
           notes.forEach((el, k) => {
             const r = el.getBoundingClientRect(), [x, yy] = s.point(...spots[k]), from = [r.left - box.left + 1, r.bottom - box.top + 8], to = [x - box.left, yy - box.top], drawn = reduced ? 1 : at === "get" ? ease((read - 0.04 - k * 0.13) / 0.16) : 0;
             const [line, dot] = lines[k].children as unknown as [SVGPolylineElement, SVGCircleElement];
-            line.setAttribute("points", `${from} ${from[0]},${to[1]} ${to}`); line.style.strokeDashoffset = String(1 - drawn);
+            // The key goes round the window and up to the handle.
+            const low = k === 3 ? s.point(...doorstep)[1] - box.top : to[1];
+            line.setAttribute("points", `${from} ${from[0]},${low} ${to[0]},${low} ${to}`); line.style.strokeDashoffset = String(1 - drawn);
             dot.setAttribute("cx", `${to[0]}`); dot.setAttribute("cy", `${to[1]}`); dot.style.opacity = drawn > 0.97 ? "1" : "0";
           });
         }
         const under = at === "who" ? [title.getBoundingClientRect(), sheet.getBoundingClientRect()] : [];
-        if (at === "who") labels.forEach((el, k) => { const [x, yy] = s.where(helped[k]), hidden = t ? yy - 80 < under[0].bottom || yy > under[1].top : x < under[1].right + 16; el.style.transform = `translate(${x}px, ${yy}px)`; el.toggleAttribute("data-left", x > innerWidth - 150); el.toggleAttribute("data-on", !hidden && k < lights && f < 0.02); });
+        const taken: number[][] = [], rem = innerWidth < 1100 ? 17 : 18;
+        if (at === "who") labels.forEach((el, k) => {
+          const [x, yy] = s.where(helped[k]), hidden = t ? yy - 60 < under[0].bottom || yy > under[1].top : x < under[1].right + 16;
+          // Four ways to hang a label: to the right or the left of its line, low or high. The first one that is free is taken.
+          const w = (el.firstElementChild as HTMLElement).offsetWidth;
+          const spot = [[0, 3.2], [1, 3.2], [0, 5.2], [1, 5.2]].map(([left, up]) => [left, up, left ? x - w : x, yy - (up + 2) * rem]).find(([, , a, b]) => a > 4 && a + w < innerWidth - 4 && !taken.some(([c, d, e]) => a < c + e && a + w > c && Math.abs(b - d) < 34)) ?? [0, 3.2, x, yy];
+          if (!hidden) taken.push([spot[2], spot[3], w]);
+          el.style.transform = `translate(${x}px, ${yy}px)`; el.style.setProperty("--up", `${spot[1]}rem`); el.toggleAttribute("data-left", !!spot[0]); el.toggleAttribute("data-on", !hidden && k < lights && f < 0.02);
+        });
         else labels.forEach((el) => el.removeAttribute("data-on"));
         if (root.dataset.town !== "on") root.dataset.town = "on";
         root.toggleAttribute("data-night", dark > 0.42);

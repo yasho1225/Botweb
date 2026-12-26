@@ -73,7 +73,7 @@ export default async function CaseStudy({ params }: Props) {
         <Link href="/#contact" className="btn">Start a project</Link>
       </section>
 
-      <Link href={`/work/${next.slug}`} className="case-next" data-tone={on(next.color) === "#fff" ? "dark" : "light"} style={{ color: next.ink }}>
+      <Link href={`/work/${next.slug}`} className="case-next" data-tone={on(next.color) === "#fff" ? "dark" : "light"} style={{ color: next.ink, "--nav": next.color } as React.CSSProperties}>
         <ViewTransition name={`case-${next.slug}`} share="unfold" default="none"><div className="case-sheet" style={{ background: next.color }} /></ViewTransition>
         <span>Next</span>
         <strong style={{ fontFamily: `var(${next.type[0].cssVar})`, fontWeight: next.type[0].weight }}>{next.name}</strong>

@@ -54,7 +54,7 @@ void main() {
 const fragment = /* glsl */ `
 precision highp float; precision highp int;
 uniform sampler2D sunMap; uniform sampler2D skyMap; uniform sampler2D lampMap;
-uniform vec3 mat[10]; uniform vec3 found[3]; uniform vec3 skyCol; uniform vec3 lampCol; uniform float night; uniform float alpha; uniform vec4 lit[8];
+uniform vec3 mat[10]; uniform vec3 found[3]; uniform vec3 skyCol; uniform vec3 lampCol; uniform float night; uniform float alpha; uniform vec4 lit[8]; uniform vec2 bare;
 varying vec2 vUv; varying float vOn; varying float vLamp; varying float vId; varying vec3 vPos; flat varying int vKind; flat varying vec3 vHome;
 ${air}${noise}
 // A room behind the glass: four walls, a floor, something on the shelves. Cheap, and it moves the way a real room would.
@@ -81,7 +81,11 @@ void main() {
   // Land outside the model is too large to have been lit in Blender.
   if (max(abs(vPos.x) / 46.4, abs(vPos.z) / 42.4) > 1.0) { S = max(0.0, dot(N, normalize(vec3(-6.4, 3.7, 3.5)))) ; A = 0.75 + 0.25 * N.y; }
   if (vKind == 9) { S = 0.42; A = 0.85; L = 1.1; }
+  // The timber stands inside the finished walls, where the stored light is dark. It gets plain daylight instead, and the color of wood.
+  bool wood = abs(vId - bare.x) < 0.5 || abs(vId - bare.y) < 0.5;
+  if (wood) { vec3 F = dot(N, V) > 0.0 ? -N : N; S = 0.95 * max(0.0, dot(F, normalize(vec3(-6.4, 3.7, 3.5)))); A = 0.62 + 0.3 * F.y; L = 0.0; }
   vec3 a = mat[vKind];
+  if (wood) a = vec3(0.62, 0.42, 0.22) * (0.9 + 0.2 * vnoise(vPos * vec3(5.0, 1.2, 5.0)));
   // No two houses are painted quite alike.
   float own = vId > 0.5 ? hash(vec3(vId * 1.7, vId * 0.3, 4.0)) : 0.5;
   if (vKind == 0 || vKind == 2) a *= 0.86 + 0.26 * own;
@@ -164,7 +168,7 @@ export class TownScene {
     this.shared = {
       state: { value: this.stateTex }, home: { value: this.homeTex }, night: { value: 0 }, sunK: { value: 1 },
       mat: { value: [] }, found: { value: [] }, sunCol: { value: new THREE.Vector3() }, skyCol: { value: new THREE.Vector3() }, lampCol: { value: new THREE.Vector3() }, horizon: { value: new THREE.Vector3() }, zenith: { value: new THREE.Vector3() },
-      sunMap: { value: null }, skyMap: { value: null }, lampMap: { value: null }, lit: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) },
+      sunMap: { value: null }, skyMap: { value: null }, lampMap: { value: null }, bare: { value: new THREE.Vector2(byName("string"), byName("frame")) }, lit: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) },
     };
     this.paint(PALETTE);
     const dome = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 4), new THREE.ShaderMaterial({ vertexShader: airVertex, fragmentShader: airFragment, uniforms: this.shared, side: THREE.BackSide, depthWrite: false, depthFunc: THREE.LessEqualDepth }));

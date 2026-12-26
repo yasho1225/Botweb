@@ -11,7 +11,7 @@ export function Get() {
     <section id="get" className="stop get" data-stop="get" aria-labelledby="get-title">
       <div className="pin">
         <h2 id="get-title">What’s yours when we’re done</h2>
-        <ul>{parts.map((s) => <li key={s.part} data-part={s.part}><h3>{s.name}</h3><p>{s.text}</p></li>)}</ul>
+        <ul data-tone="light" data-tall>{parts.map((s) => <li key={s.part} data-part={s.part}><h3>{s.name}</h3><p>{s.text}</p></li>)}</ul>
         <svg className="lines" aria-hidden>{parts.map((s) => <g key={s.part}><polyline pathLength={1} /><circle r={4} /></g>)}</svg>
       </div>
     </section>

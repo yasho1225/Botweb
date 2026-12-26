@@ -35,10 +35,9 @@ export function Work() {
           <div className="lit" data-lamp data-tone="dark">
             <div className="lit-run">
               <div className="lit-room">
-                <img src="/afterlight/threads.webp" alt={byName("afterlight").alt} width={1760} height={1120} />
-                <img className="tall" src="/afterlight/threads-tall.webp" alt="" width={1240} height={2480} loading="lazy" />
+                <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/afterlight/threads-tall.webp" /><img src="/afterlight/threads.webp" alt={byName("afterlight").alt} width={1760} height={1120} loading="lazy" /></picture>
               </div>
-              <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/afterlight/page-room-tall.webp" /><img src="/afterlight/page-room.webp" alt="Further down the Afterlight page: a list of five rooms, with the moon of the fourth one behind the names." width={1600} height={1000} loading="lazy" /></picture>
+              <picture className="lit-next"><source media="(max-aspect-ratio: 95/100)" srcSet="/afterlight/page-room-tall.webp" /><img src="/afterlight/page-room.webp" alt="Further down the Afterlight page: the fifth room, a spiral stair seen from above, with its name across it." width={1600} height={1000} loading="lazy" /></picture>
             </div>
             <Say slug="afterlight" />
           </div>
@@ -55,8 +54,8 @@ export function Work() {
         <article className="sheet s-watch" data-sheet aria-labelledby="site-small-hours">
           <div className="sheet-pin" data-tone="dark">
             <div className="sheet-pic">
-              <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/small-hours/page-dark-tall.webp" /><img src="/small-hours/page-dark.webp" alt={byName("small-hours").alt} width={1600} height={640} loading="lazy" /></picture>
-              <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/small-hours/page-lit-tall.webp" /><img className="on" src="/small-hours/page-lit.webp" alt="" width={1600} height={640} loading="lazy" /></picture>
+              <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/small-hours/page-dark-tall.webp" /><img src="/small-hours/page-dark.webp" alt={byName("small-hours").alt} width={1600} height={780} loading="lazy" /></picture>
+              <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/small-hours/page-lit-tall.webp" /><img className="on" src="/small-hours/page-lit.webp" alt="" width={1600} height={780} loading="lazy" /></picture>
             </div>
             <Say slug="small-hours" />
           </div>

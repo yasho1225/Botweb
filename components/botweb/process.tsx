@@ -26,7 +26,7 @@ export function Process() {
     <section id="process" className="stop build" data-stop="build" aria-labelledby="process-title">
       <div className="pin">
         <h2 id="process-title">From a story to a front door</h2>
-        <ol>
+        <ol data-tone="light" data-tall>
           {steps.map((s, i) => (
             <li key={s.name} data-on={i === step || undefined} data-done={i < step || undefined}>
               <button type="button" onClick={() => go(i)} aria-current={i === step ? "step" : undefined}><span>{i + 1}</span> {s.name}</button>

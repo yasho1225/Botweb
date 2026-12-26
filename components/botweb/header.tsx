@@ -47,6 +47,7 @@ export function Header() {
       const root = document.documentElement, flat = root.dataset.town === "off";
       for (const el of document.querySelectorAll<HTMLElement>("[data-tone], [data-stop]")) {
         if (el.matches(".lit") && !flat && !root.hasAttribute("data-arrived")) continue;
+        if (el.hasAttribute("data-tall") && innerWidth / innerHeight >= 0.95) continue;
         const r = el.getBoundingClientRect();
         if (r.top <= 34 && r.bottom > 34) { tone = el.dataset.tone ?? (flat && el.matches(".late, .who, .board, .team") ? "dark" : ""); ground = el.dataset.stop ? "" : getComputedStyle(el).getPropertyValue("--nav").trim(); }
       }
