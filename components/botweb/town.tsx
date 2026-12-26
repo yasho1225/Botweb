@@ -46,7 +46,8 @@ const five = 0.46;
 /** The hero's picture fills the window from the bottom up, like `background-size: cover`. This is the camera that sees the same thing. */
 const across = (t: 0 | 1): View => {
   const V = places.hero[t][0], shot = film[t ? "tall" : "wide"], h = Math.max(innerHeight, innerWidth / shot.aspect), part = innerHeight / h;
-  return { ...V, fov: (Math.atan(Math.tan((V.fov * Math.PI) / 360) * part) * 360) / Math.PI, shift: [0, 0.5 - ((1 - shot.horizon) * h) / innerHeight] };
+  const low = innerWidth / innerHeight >= 1.9 ? 0.05 * h : 0; // very wide windows sink the picture a little, as the style sheet does, to keep the sky
+  return { ...V, fov: (Math.atan(Math.tan((V.fov * Math.PI) / 360) * part) * 360) / Math.PI, shift: [0, 0.5 - ((1 - shot.horizon) * h - low) / innerHeight] };
 };
 const darkness = (hour: number) => five + (1 - five) * ease((hour - 16.6) / 4.6);
 
@@ -149,7 +150,7 @@ export function Town() {
           const come = Math.min(1, Math.max(0, t && name === "team" ? 1 : name === "team" ? 1 - (top - 0.05) / 0.17 : name === "build" ? 1 - (top - 0.12) / 0.4 : name === "board" ? 1 - (top - 0.01) / 0.09 : 1 - (top - 0.03) / 0.2));
           pin.style.setProperty("--words", String(top < 0 ? Math.max(0, 1 + top / (name === "who" ? 0.34 : 0.14)) : come));
           // Words on a solid sheet arrive with it. Everything else waits for the picture, and each line goes as it reaches the bar.
-          list.forEach((el) => { const solid = name === "build" && (!t || el.tagName === "LI"); el.style.opacity = String(top < 0 ? Math.min(1, Math.max(0, name === "who" || name === "open" ? 1 + top / 0.3 : 1), Math.max(0, (el.getBoundingClientRect().top - 38) / 34)) : solid ? 1 : come); });
+          list.forEach((el) => { if (name === "hero") { el.style.opacity = String(Math.min(1, Math.max(0, 1 - (y / h - 0.03) / 0.11))); return; } const solid = name === "build" && (!t || el.tagName === "LI"); el.style.opacity = String(top < 0 ? Math.min(1, Math.max(0, name === "who" || name === "open" ? 1 + top / 0.3 : 1), Math.max(0, (el.getBoundingClientRect().top - 38) / 34)) : solid ? 1 : come); });
         });
         if (at === "hero") deck.style.opacity = String(f ? Math.max(0, 1 + (deck.closest(".pin")!.getBoundingClientRect().top / h) / 0.12) : 1);
         // The hour: scrolling lets the evening fall, and the slider can take over.
@@ -184,13 +185,13 @@ export function Town() {
         snap = false;
         const drift = !s.hurried && Math.abs(px - qx) + Math.abs(py - qy) > 0.004;
         if (before) s.pace(now - before); before = now;
-        // The picture gives way to the town: it grows with the town's own hall, so the two never slide apart.
-        const gone = at === "hero" ? ease(f / 0.55) : 1, held = at === "hero" && f === 0;
+        // First the picture itself comes closer, held to the town's own hall, until its water has left the window. Then it gives way to the town.
+        const gone = at === "hero" ? ease((f - 0.4) / 0.26) : 1, held = at === "hero" && f === 0;
         if (!held || !drawn || root.dataset.town !== "on") { s.draw(view, second); drawn = true; }
         picture.style.opacity = String(1 - gone); picture.style.visibility = gone === 1 ? "hidden" : "";
         if (held) inner.style.transform = "";
         else if (gone < 1) {
-          const [base, top, x] = film[t ? "tall" : "wide"].hall, W = inner.offsetWidth, H = inner.offsetHeight, left = inner.offsetLeft - W / 2, down = innerHeight - H;
+          const [base, top, x] = film[t ? "tall" : "wide"].hall, W = inner.offsetWidth, H = inner.offsetHeight, left = inner.offsetLeft - W / 2, down = inner.offsetTop;
           const [px0, py0] = s.point(0.6, 0, 0.25), [, py1] = s.point(0.6, 9.7, 0.25), k = (py0 - py1) / ((base - top) * H);
           inner.style.transform = `translate(${px0 - left - x * W}px, ${py0 - down - base * H}px) scale(${k})`; inner.style.transformOrigin = `${x * 100}% ${base * 100}%`;
         }

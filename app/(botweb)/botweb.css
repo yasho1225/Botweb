@@ -45,7 +45,7 @@
 .top { position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--bar); pointer-events: none; }
 .bar { position: absolute; inset: 0; padding: max(0rem, env(safe-area-inset-top)) var(--gutter) 0; display: flex; align-items: center; gap: clamp(1.3rem, 2.3vw, 2.5rem); color: var(--ink); } .bar > * { pointer-events: auto; }
 /* Over the town, a breath of haze. Over anything else, the solid ground of that section. */
-.bar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(rgb(244 241 230 / 0.85), rgb(244 241 230 / 0.55) 55%, transparent); } .bar[data-on="dark"]::before { background: linear-gradient(rgb(17 26 58 / 0.75), rgb(17 26 58 / 0.5) 60%, transparent); }
+.bar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(rgb(244 241 230 / 0.85), rgb(244 241 230 / 0.55) 55%, transparent); } .bar[data-on="dark"]::before { bottom: -2.8rem; background: linear-gradient(rgb(17 26 58 / 0.66), rgb(17 26 58 / 0.54) 34%, rgb(17 26 58 / 0.2) 68%, transparent); }
 .bar[data-solid]::before { inset: 0; background: var(--ground); }
 .bar[data-on="dark"] { color: var(--paper); }
 .wordmark { margin-right: auto; padding: 0.6rem 0; } .mark { display: block; height: 1.62rem; width: auto; overflow: visible; } .mark-light { fill: var(--found); }
@@ -72,6 +72,8 @@
 .film-water { left: 0; width: 100%; bottom: 0; opacity: 0; animation: water 9s ease-in-out infinite alternate; } .film-water + .film-water { animation-duration: 13s; animation-delay: -5s; } @keyframes water { from { opacity: 0; } to { opacity: 0.85; } }
 .film::after { content: ""; position: absolute; inset: 72% 0 0; pointer-events: none; background: radial-gradient(48% 82% at 88% 74%, rgb(12 14 34 / 0.62) 40%, transparent), linear-gradient(transparent, rgb(12 14 34 / 0.45) 80%); }
 .film-spot { position: absolute; cursor: pointer; }
+@media (min-aspect-ratio: 95/100) and (max-width: 1100px) { .hero .pin::before { background: radial-gradient(72% 58% at 20% 28%, rgb(18 28 72 / 0.66), rgb(20 30 74 / 0.64) 58%, transparent) !important; } }
+@media (min-aspect-ratio: 19/10) { .film-in { bottom: -2.8125vw; } .hero h1 { font-size: min(5vw, 9.2svh, 7rem) !important; } }
 @media (max-aspect-ratio: 95/100) { .film-in { width: max(100%, 66lvh); aspect-ratio: 33 / 50; } .film::after { inset: 72% 0 0; background: linear-gradient(transparent, rgb(12 14 34 / 0.76) 34%, rgb(12 14 34 / 0.78)); } }
 [data-town="on"] .town { opacity: 1; }
 .stop, #main > :not(.town, .film), .foot { position: relative; } #main > :not(.town, .film), .foot { z-index: 1; }
@@ -86,7 +88,7 @@ html:not([data-town="on"]) :is(.late, .who, .board, .team) { background: var(--n
 .hero .pin { gap: clamp(0.8rem, 2.2svh, 1.5rem); align-items: flex-start; padding-top: clamp(5.4rem, 13svh, 9.5rem); } .hero h1 { font-size: min(5.3vw, 10svh, 7rem); max-width: 9.6em; line-height: 0.98; letter-spacing: -0.038em; } .hero .pin > p { max-width: 29em; font-size: 1.06em; }
 /* The evening sky is a little deeper behind the words. */
 .hero, .hero .pin { pointer-events: none; } .hero :is(a, button, h1, .pin > p) { pointer-events: auto; }
-.hero .pin::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(58% 58% at 16% 30%, rgb(18 28 72 / 0.66), rgb(20 30 74 / 0.62) 58%, transparent); }
+.hero .pin::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(58% 50% at 16% 28%, rgb(18 28 72 / 0.62), rgb(20 30 74 / 0.58) 56%, transparent); }
 @media (min-aspect-ratio: 95/100) and (min-height: 800px) { .hero .pin::before { background: radial-gradient(52% 50% at 16% 26%, rgb(18 28 72 / 0.54), rgb(20 30 74 / 0.46) 52%, transparent); } }
 .deck { position: absolute; inset: auto var(--gutter) clamp(1.4rem, 5svh, 3.2rem); display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; }
 .try { display: grid; justify-items: end; text-align: right; font-size: 0.98rem; line-height: 1.35; } .try b { font-weight: 600; } .try button { display: flex; align-items: center; gap: 0.65rem; min-height: 2.75rem; font-weight: 560; text-align: left; } .try button span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
