@@ -23,7 +23,7 @@
   h1, h2, h3, dt, .statement { font-weight: 700; font-variation-settings: var(--sign); line-height: 1; letter-spacing: -0.034em; text-wrap: balance; }
   h2 { font-size: clamp(2.2rem, 3.9vw, 4.4rem); }
   h3 { font-size: clamp(1.25rem, 1.5vw, 1.6rem); letter-spacing: -0.02em; line-height: 1.15; }
-  p { text-wrap: pretty; }
+  p { text-wrap: balance; }
   a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.26em; }
   button, a, summary { touch-action: manipulation; }
   button { cursor: pointer; }
@@ -129,7 +129,7 @@ html:not([data-town="on"]) :is(.late, .who, .board, .team) { background: var(--n
 .lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .lines polyline { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-dasharray: 1; stroke-dashoffset: 1; } .lines circle { fill: var(--paper); stroke: currentColor; stroke-width: 1.75; opacity: 0; transition: opacity 200ms; }
 
 /* About: night over the whole town, then down to the people at work in front of the hall. */
-.team .pin { justify-content: center; } .team-words { display: grid; gap: 1.1rem; max-width: min(29rem, 36vw); } .team h2 { margin-bottom: 0.4rem; text-wrap: pretty; } .team-links { display: flex; flex-wrap: wrap; gap: 0 1.6rem; font-weight: 600; } .team-links a { padding: 0.5rem 0; } .team .pin::before { background: linear-gradient(90deg, rgb(9 28 32 / 0.95) 28%, transparent 60%); mask-image: none; }
+.team .pin { justify-content: center; } .team-words { display: grid; gap: 1.1rem; max-width: min(36rem, 37vw); } .team-words p { max-width: 29rem; } .team h2 { margin-bottom: 0.4rem; text-wrap: pretty; } .team-links { display: flex; flex-wrap: wrap; gap: 0 1.6rem; font-weight: 600; } .team-links a { padding: 0.5rem 0; } .team .pin::before { background: linear-gradient(90deg, rgb(9 28 32 / 0.95) 28%, transparent 60%); mask-image: none; }
 .team ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem 1.6rem; } .team li b { display: block; font-weight: 700; }
 .questions { padding: clamp(4.5rem, 13vh, 8rem) var(--gutter); display: grid; grid-template-columns: 1fr 1.7fr; gap: 2rem clamp(2rem, 6vw, 7rem); align-items: start; } .questions h2 { position: sticky; top: 7rem; max-width: 6em; }
 .faq details { border-top: 1px solid var(--line); } .faq summary { list-style: none; cursor: pointer; padding: 1.05rem 0; font-weight: 700; letter-spacing: -0.012em; font-size: 1.1em; line-height: 1.3; display: flex; justify-content: space-between; gap: 1.4rem; } .faq summary::-webkit-details-marker { display: none; }
@@ -155,7 +155,7 @@ html:not([data-town="on"]) :is(.late, .who, .board, .team) { background: var(--n
 @media (max-aspect-ratio: 95/100) {
   .hero .pin { padding-top: calc(var(--bar) + 2.2svh); } .hero h1 { font-size: min(11.6vw, 6.8svh, 6.4rem); } .late .pin { justify-content: flex-start; padding-top: calc(var(--bar) + 3svh); } .late { height: 145svh; } .late .time { margin-top: 0; } .late h2, .board h2 { font-size: min(10vw, 4.6rem); }
   .late .pin::before, .late .pin::before { background: linear-gradient(rgb(9 28 32 / 0.82) 40%, transparent 66%) !important; mask-image: none; } [data-town="on"]:not([data-night]) .late .pin::before { background: linear-gradient(rgb(226 233 230 / 0.85) 40%, transparent 66%) !important; }
-  .try { right: var(--gutter); justify-content: space-between; font-size: 0.95rem; } .try p { max-width: none; flex: 1; padding: 0.6rem 0.9rem; } .try button { flex: none; width: 9.6rem; padding: 0.6rem 0.8rem; }
+  .try { right: var(--gutter); justify-content: space-between; font-size: 0.95rem; } .try p { max-width: none; flex: 1; padding: 0.6rem 0.9rem; } .try button { flex: none; width: 9.6rem; padding: 0.6rem 0.8rem; } @media (min-width: 600px) { .try button { width: auto; padding-inline: 1.2rem; } }
   .who .pin::before { content: none; } .who { height: 140svh; } .who .pin { justify-content: flex-end; padding-bottom: 0; } .who h2 { max-width: none; order: -1; margin-bottom: auto; } .who .pin > ul { max-width: none; margin: 0 calc(var(--gutter) * -1); padding: 1.3rem var(--gutter) 1.6rem; background: var(--night); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.2rem; } .who li p { font-size: 0.92rem; }
   /* The billboard is wide, a phone is tall: once inside, the room opens up. */
   .lit-room img { left: 0; top: 0; width: 100%; height: 100%; translate: none; aspect-ratio: auto; object-position: 50% 100%; } [data-arrived] .lit { transition: opacity 600ms; }
@@ -163,9 +163,9 @@ html:not([data-town="on"]) :is(.late, .who, .board, .team) { background: var(--n
   .lit .say { flex-direction: column; align-items: flex-start; gap: 0.9rem; } .lit .say h3 { font-size: min(17vw, 7rem); }
   /* The frame holds a whole phone screen, as tall as the words leave room for. */
   .sheet { height: 212svh; } .sheet:last-child { height: 108svh; } .sheet > .sheet-pin { --high: calc(100svh - var(--bar) - 19rem); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 1.1rem; padding: calc(var(--bar) + 0.3rem) var(--gutter) 1.3rem; justify-items: center; } .sheet .frame { order: -1; width: calc(var(--high) * 0.5132); } .sheet .frame-pic { height: var(--high); aspect-ratio: auto; } .frame-bar { flex: none; height: 2.3rem; padding: 0 0.7rem; font-size: 0.84rem; } .frame-bar span { display: none; }
-  .sheet .say { width: 100%; gap: 0.55rem; } .sheet .say h3, .s-gray .say h3, .s-eye .say h3 { font-size: min(11vw, 5rem); white-space: nowrap; } .s-gray .say h3 { font-size: min(9.4vw, 4rem); } .sheet .say-more { gap: 0.5rem; line-height: 1.38; } .sheet .btn { min-height: 2.9rem; padding-inline: 1.2rem; }
+  .sheet .say { width: 100%; gap: 0.55rem; } .sheet .say h3, .s-gray .say h3, .s-eye .say h3 { font-size: min(11vw, 5rem); white-space: nowrap; line-height: 1; } .s-gray .say h3 { font-size: min(9.4vw, 4rem); } .sheet .say-more { gap: 0.5rem; line-height: 1.38; } .sheet .btn { min-height: 2.9rem; padding-inline: 1.2rem; }
   .build { height: 190svh; } .build .pin { justify-content: flex-end; padding-bottom: 0; } .build ol { width: auto; margin: 0 calc(var(--gutter) * -1); padding: 0.4rem var(--gutter) 1rem; background: var(--paper); min-height: 23.4rem; } .build li:first-child { border-top: 0; } .build h2 { position: absolute; top: calc(var(--bar) + 1.5svh); }
-  .get { height: 112svh; } .get .pin { justify-content: flex-end; } .get-sheet { padding: 1.5rem var(--gutter) 1.7rem; gap: 1.1rem; } .get ul { grid-template-columns: 1fr 1fr; gap: 1.1rem 1.3rem; } .get li p { font-size: 0.9rem; line-height: 1.42; margin-top: 0.25rem; } .lines { display: none; }
+  .get { height: 112svh; } .get-sheet { display: contents; } .get h2 { padding: calc(var(--bar) + 0.9rem) var(--gutter) 1.1rem; background: var(--paper); } .get .pin::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--paper); opacity: var(--wait, 0); } .get ul { margin-top: auto; padding: 1.4rem var(--gutter) 1.7rem; background: var(--paper); grid-template-columns: 1fr 1fr; gap: 1.1rem 1.3rem; } .get li p { font-size: 0.9rem; line-height: 1.42; margin-top: 0.25rem; } .lines { display: none; }
   .team { height: 150svh; } .team .pin { justify-content: flex-start; padding-top: calc(var(--bar) + 2.5svh); } .team-words { max-width: 34rem; gap: 0.8rem; } .team .pin::before { background: linear-gradient(rgb(9 28 32 / 0.95) 46%, transparent 68%); }
   .contact { grid-template-columns: minmax(0, 1fr); padding: 30svh 0 0; } .contact-sheet { grid-column: 1; padding: 1.6rem var(--gutter) 2.2rem; }
 }

@@ -29,14 +29,14 @@ const places: Record<string, [Stop, Stop]> = {
   who: [[v([-4, 76, 26], [2, 0, -1], 30, [0.17, 0.02], 1, 0.4), v([1, 72, 24], [2, 0, -1.5], 30, [0.17, 0.02], 1, 0.4)], [v([-62, 86, 2], [5, 0, -1], 34, [0, -0.05], 1, 0.4), v([-61, 85, 2], [5, 0, -1], 34, [0, -0.07], 1, 0.4)]],
   board: [[v([15, 3.2, 60], [22, 6.5, 26], 32, [0.1, -0.02], 1, 0.8)], [v([18, 3.2, 74], [23, 6.5, 26], 32, [0, 0.02], 1, 0.8)]],
   build: [[v([25.4, 4.2, 2.6], [32.4, 1.7, -6.6], 30, [0.2, 0.04]), v([25.6, 2.8, 2.4], [36, 2.2, -8.5], 31, [0.19, 0.03])], [v([24.6, 4.4, 10], [31.8, 1.7, -6.2], 34, [0, -0.13]), v([25, 4.2, 12], [36, 2, -8.5], 43, [0, -0.1])]],
-  get: [[v([26, 2.2, 6], [36, 2.3, -8.5], 37.5, [-0.05, 0.2]), v([26.8, 2.1, 5.2], [36, 2.3, -8.5], 37.5, [-0.05, 0.2], 0.08)], [v([24, 3.4, 15], [36, 2.2, -8.5], 41, [0, -0.09]), v([24.6, 3.2, 14], [36, 2.2, -8.5], 41, [0, -0.09], 0.08)]],
+  get: [[v([26, 2.2, 6], [36, 2.3, -8.5], 37.5, [-0.155, 0.2]), v([26.8, 2.1, 5.2], [36, 2.3, -8.5], 37.5, [-0.155, 0.2], 0.08)], [v([24, 3.4, 15], [36, 2.2, -8.5], 41, [0, -0.09]), v([24.6, 3.2, 14], [36, 2.2, -8.5], 41, [0, -0.09], 0.08)]],
   team: [[v([44, 13, 32], [3, 3, -1], 25, [0.16, 0.16], 1, 0.6), v([6.6, 1.25, 11.2], [1.75, 0.95, 2.9], 25, [0.2, 0.17], 1, 0.7)], [v([48, 17, 38], [4, 2.6, -2], 30, [0, 0.2], 1, 0.6), v([7, 1.6, 14], [1.8, 1.3, 2.6], 33, [0, 0.265], 1, 0.7)]],
   yours: [[v([25.4, 2.2, 3.4], [36, 2.2, -8.5], 30, [-0.225, 0.06], 0.6)], [v([23.4, 4.4, 14.4], [36, 2.2, -8.5], 41, [0, -0.26], 0.6)]],
 };
 /** Places on the front of the new house, measured from its middle: across, out and up. */
 const newHouse = town.buildings.find((q) => q[1] === "fit")!;
 const onHouse = (across: number, out: number, up: number): V3 => { const [x, y] = newHouse[2] as number[], a = ((newHouse[4] as number) * Math.PI) / 180; return [x + across * Math.cos(a) + out * Math.sin(a), up, -(y + across * Math.sin(a) - out * Math.cos(a))]; };
-const spots: V3[] = [onHouse(-2.0, 2.15, 1.25), onHouse(-2.2, 2.3, 1.9), onHouse(0.77, 2.25, 1.0), onHouse(2.15, 2.2, 1.25)];
+const spots: V3[] = [onHouse(-2.0, 2.15, 1.25), onHouse(-1.9, 2.3, 2.17), onHouse(2.15, 2.2, 1.25), onHouse(1.05, 2.25, 0.62)];
 /** What a building turns out to be, once somebody puts it on the map. Kinds of groups, not clients. */
 const kinds = ["Chess club", "Animal rescue", "Youth choir", "Tool library", "Reading program", "Community kitchen", "Debate team", "Bike repair club", "Senior center", "Robotics club", "Little league", "Clothing closet"];
 const helped = ["school", "foodbank", "shelter", "garden"];
@@ -71,6 +71,7 @@ export function Town() {
       const notes = [...document.querySelectorAll<HTMLElement>("[data-part]")], lines = [...document.querySelectorAll<SVGGElement>(".lines g")];
       const tag = document.querySelector<HTMLElement>("[data-found]")!, tagName = tag.querySelector("b")!;
       const title = document.getElementById("who-title")!, sheet = title.parentElement!.querySelector("ul")!;
+      const getPin = document.querySelector<HTMLElement>("[data-stop=get] .pin")!;
       const mine = new Set<number>(); // the buildings this visitor put on the map
       let latest = 0, snap = true;
       const place = (id: number) => { if (mine.delete(id)) { if (latest === id) latest = 0; } else { mine.add(id); latest = id; } townLink.onPut(latest ? kinds[latest % kinds.length] : "", mine.size); wake(); };
@@ -79,6 +80,8 @@ export function Town() {
       const keep = () => { const b = blocks.findLast((q) => q.top <= scrollY + 1); spot = b ? { el: b.el, part: (scrollY - b.top) / Math.max(1, b.tall) } : null; };
       // The map from above, on tall windows: far enough away for all four places to fit between the heading and the list.
       let map: View = places.who[1][0];
+      // What the words leave free for the finished house: the middle of that band and its height, in windows.
+      let room = [0.7, 0.6];
       let stops: { name: string; a: number; b: number }[] = [], covers: [number, number][] = [];
       const measure = () => {
         s.resize(innerWidth, innerHeight);
@@ -87,6 +90,9 @@ export function Town() {
           const top = title.getBoundingClientRect().bottom + 60, room = Math.max(0.3, (sheet.getBoundingClientRect().top - top) / h), from = title.closest(".pin")!.getBoundingClientRect().top;
           map = v([-62, 86, 1], [2.5, 0, -1], (Math.atan(24 / room / 106) * 360) / Math.PI, [0, (top - from) / h + room / 2 - 0.5], 1, 0.4);
         }
+        const [head, list, whole] = ["h2", "ul", ".pin"].map((q) => document.querySelector(`[data-stop=get] ${q}`)!.getBoundingClientRect());
+        const from = ((tall() ? head.bottom : list.bottom + 20) - whole.top) / h, to = tall() ? (list.top - whole.top) / h : 1;
+        room = [(from + to) / 2, Math.max(0.2, to - from)];
         stops = [...document.querySelectorAll<HTMLElement>("[data-stop]")].map((el) => { const r = el.getBoundingClientRect(); return { name: el.dataset.stop!, a: r.top + y, b: Math.max(r.top + y, r.bottom + y - h) }; });
         blocks = [...document.querySelectorAll<HTMLElement>("#main > section, #work > article, .sheet, .earlier")].filter((el) => el.id !== "work").map((el) => { const r = el.getBoundingClientRect(); return { el, top: r.top + y, tall: r.height }; }).sort((a, b) => a.top - b.top);
         keep();
@@ -111,13 +117,16 @@ export function Town() {
           if (name === "who" && t) return between(map, { ...map, at: mix3(map.at, map.to, 0.02) }, k);
           // On a phone held sideways the list needs a panel, so the house keeps its place beside it.
           if (name === "get" && h < 561 && !t) return places.build[0][1]!;
+          if (name === "get") { const [A, B] = places.get[t], V = between(A, B!, k); return { ...V, fov: V.fov * Math.max(0.92, (t ? 0.36 : 0.6) / room[1]), shift: [V.shift[0], room[0] - 0.5] } as View; }
           const [A, B] = name === "board" ? ([places.board[t][0], facing(innerWidth / h)] as const) : places[name][t]; return B ? between(A, B, k) : A; };
         // The screen is reached after one window of scrolling, and stays.
         const reach = at === "board" ? (reduced ? 1 : ease((y - here.a) / (h * 0.85))) : 0;
         const view = f ? between(stand(at, 1), stand(next.name, 0), f) : { ...stand(at, at === "board" ? reach : at === "open" || at === "build" || at === "team" ? ease(inside) : inside) };
         // The building plot travels with its section, like a picture on the page, instead of sliding out from under it.
-        const ride = next && (next.name === "build" || next.name === "yours") && next.a - y < h ? { ...stand(next.name, 0), by: (next.a - y) / h } : at === "team" && y > here.b ? { ...stand("team", 1), by: (here.b - y) / h } : at === "yours" ? { ...stand("yours", 0), by: (here.a - y) / h } : null;
+        const ride = next && (next.name === "build" || next.name === "yours") && next.a - y < h ? { ...stand(next.name, 0), by: (next.a - y) / h } : next?.name === "get" && t && y > here.b ? (next.a - y > h * 0.42 ? { ...stand("build", 1), by: (here.b - y) / h } : { ...stand("get", 0), by: (next.a - y) / h }) : at === "team" && y > here.b ? { ...stand("team", 1), by: (here.b - y) / h } : at === "yours" ? { ...stand("yours", 0), by: (here.a - y) / h } : null;
         if (ride) Object.assign(view, { ...ride, shift: [ride.shift[0], ride.shift[1] + ride.by] });
+        // On a tall window one house can't be in two pictures at once: the second stays paper until the first has gone by.
+        if (t && next?.name === "get") getPin.style.setProperty("--wait", String(Math.min(1, Math.max(0, ((next.a - y) / h - 0.26) / 0.14)))); else getPin.style.removeProperty("--wait");
         // Words leave before they reach the navigation, and arrive once the picture behind them has settled.
         words.forEach(([pin, list, name]) => {
           const top = pin.getBoundingClientRect().top / h;
@@ -156,7 +165,7 @@ export function Town() {
         const order2 = stops.findIndex((x) => x.name === "build");
         const step = townLink.step ?? (i > order2 || (f > 0.6 && next?.name === "yours") ? 3 : at === "build" ? Math.min(3, Math.floor(read * 4.2)) : 0);
         townLink.onStep(step);
-        const built = [step === 0, step >= 1, step >= 2, step >= 3, step >= 3, step >= 3];
+        const built = [step <= 1, step >= 1, step >= 2, step >= 3, step >= 3, step >= 3];
         plot.forEach((id, k) => { const w = s.want[id]; w.show = built[k] ? 1 : 0; w.on = k === 0 || k === 3 || k === 5 ? 1 : 0; w.lift = k === 4 && !built[4] ? 5 : 0; w.lamp = k > 2 && built[3] ? Math.max(0, (dark - 0.1) / 0.9) ** 0.5 : 0; });
         s.name(townLink.name || "Your group", font);
         let busy = s.step(dt, reduced || snap);
@@ -169,9 +178,9 @@ export function Town() {
         if (at === "get" || next?.name === "get") {
           const box = lines[0].ownerSVGElement!.getBoundingClientRect(), sheetEnd = notes[0].closest(".get-sheet")!.getBoundingClientRect().bottom;
           notes.forEach((el, k) => {
-            const r = el.getBoundingClientRect(), [x, yy] = s.point(...spots[k]), from = [r.left - box.left + 1, sheetEnd - box.top], turn = sheetEnd - box.top + 26, to = [x - box.left, yy - box.top], drawn = reduced ? 1 : Math.min(1, Math.max(0, 1 - (notes[0].closest(".pin")!.getBoundingClientRect().top / h - 0.02) / 0.4));
+            const r = el.getBoundingClientRect(), [x, yy] = s.point(...spots[k]), from = [r.left - box.left + 1, sheetEnd - box.top], to = [x - box.left, yy - box.top], drawn = reduced ? 1 : Math.min(1, Math.max(0, 1 - (notes[0].closest(".pin")!.getBoundingClientRect().top / h - 0.02) / 0.4));
             const [line, dot] = lines[k].children as unknown as [SVGPolylineElement, SVGCircleElement];
-            line.setAttribute("points", k === 2 ? `${from} ${from[0]},${turn} ${to[0]},${turn} ${to}` : `${from} ${from[0]},${to[1]} ${to}`); line.style.strokeDashoffset = String(1 - drawn);
+            line.setAttribute("points", `${from} ${from[0]},${to[1]} ${to}`); line.style.strokeDashoffset = String(1 - drawn);
             dot.setAttribute("cx", `${to[0]}`); dot.setAttribute("cy", `${to[1]}`); dot.style.opacity = drawn > 0.97 ? "1" : "0";
           });
         }
