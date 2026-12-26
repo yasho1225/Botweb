@@ -45,7 +45,7 @@
 .top { position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--bar); pointer-events: none; }
 .bar { position: absolute; inset: 0; padding: max(0rem, env(safe-area-inset-top)) var(--gutter) 0; display: flex; align-items: center; gap: clamp(1.3rem, 2.3vw, 2.5rem); color: var(--ink); } .bar > * { pointer-events: auto; }
 /* Over the town, a breath of haze. Over anything else, the solid ground of that section. */
-.bar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(rgb(244 241 230 / 0.85), rgb(244 241 230 / 0.55) 55%, transparent); } .bar[data-on="dark"]::before { bottom: -2.8rem; background: linear-gradient(rgb(17 26 58 / 0.66), rgb(17 26 58 / 0.54) 34%, rgb(17 26 58 / 0.2) 68%, transparent); }
+.bar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(rgb(244 241 230 / 0.85), rgb(244 241 230 / 0.55) 55%, transparent); } .bar[data-on="dark"]::before { bottom: -1rem; background: linear-gradient(rgb(17 26 58 / 0.66), rgb(17 26 58 / 0.52) 45%, rgb(17 26 58 / 0.18) 78%, transparent); }
 .bar[data-solid]::before { inset: 0; background: var(--ground); }
 .bar[data-on="dark"] { color: var(--paper); }
 .wordmark { margin-right: auto; padding: 0.6rem 0; } .mark { display: block; height: 1.62rem; width: auto; overflow: visible; } .mark-light { fill: var(--found); }
@@ -70,9 +70,11 @@
 .film img { position: absolute; display: block; max-width: none; } .film-shot { inset: 0; width: 100%; height: 100%; }
 .film-light { mix-blend-mode: plus-lighter; opacity: 0; transition: opacity 320ms ease-in; } .film-light[data-on] { opacity: 1; transition: opacity 900ms var(--out); }
 .film-water { left: 0; width: 100%; bottom: 0; opacity: 0; animation: water 9s ease-in-out infinite alternate; } .film-water + .film-water { animation-duration: 13s; animation-delay: -5s; } @keyframes water { from { opacity: 0; } to { opacity: 0.85; } }
-.film::after { content: ""; position: absolute; inset: 72% 0 0; pointer-events: none; background: radial-gradient(48% 82% at 88% 74%, rgb(12 14 34 / 0.62) 40%, transparent), linear-gradient(transparent, rgb(12 14 34 / 0.45) 80%); }
+.film::after { content: ""; position: absolute; z-index: 1; inset: 72% 0 0; pointer-events: none; background: radial-gradient(48% 82% at 88% 74%, rgb(12 14 34 / 0.62) 40%, transparent), linear-gradient(transparent, rgb(12 14 34 / 0.45) 80%); }
 .film-spot { position: absolute; cursor: pointer; }
-@media (min-aspect-ratio: 95/100) and (max-width: 1100px) { .hero .pin::before { background: radial-gradient(72% 58% at 20% 28%, rgb(18 28 72 / 0.66), rgb(20 30 74 / 0.64) 58%, transparent) !important; } }
+/* Names stand above the shade that carries the words, on a short line so they keep clear of them. */
+.film-tags { z-index: 2; pointer-events: none; opacity: var(--words, 1); } .film .found::before { height: 0.9rem; } .film .found b { bottom: 0.9rem; }
+@media (min-aspect-ratio: 95/100) and (max-width: 1100px) { .film::before { background: radial-gradient(72% 58% at 20% 28%, rgb(18 28 72 / 0.66), rgb(20 30 74 / 0.64) 58%, transparent) !important; } }
 @media (min-aspect-ratio: 19/10) { .film-in { bottom: -2.8125vw; } .hero h1 { font-size: min(5vw, 9.2svh, 7rem) !important; } }
 @media (max-aspect-ratio: 95/100) { .film-in { width: max(100%, 66lvh); aspect-ratio: 33 / 50; } .film::after { inset: 72% 0 0; background: linear-gradient(transparent, rgb(12 14 34 / 0.76) 34%, rgb(12 14 34 / 0.78)); } }
 [data-town="on"] .town { opacity: 1; }
@@ -88,8 +90,8 @@ html:not([data-town="on"]) :is(.late, .who, .board, .team) { background: var(--n
 .hero .pin { gap: clamp(0.8rem, 2.2svh, 1.5rem); align-items: flex-start; padding-top: clamp(5.4rem, 13svh, 9.5rem); } .hero h1 { font-size: min(5.3vw, 10svh, 7rem); max-width: 9.6em; line-height: 0.98; letter-spacing: -0.038em; } .hero .pin > p { max-width: 29em; font-size: 1.06em; }
 /* The evening sky is a little deeper behind the words. */
 .hero, .hero .pin { pointer-events: none; } .hero :is(a, button, h1, .pin > p) { pointer-events: auto; }
-.hero .pin::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(58% 50% at 16% 28%, rgb(18 28 72 / 0.62), rgb(20 30 74 / 0.58) 56%, transparent); }
-@media (min-aspect-ratio: 95/100) and (min-height: 800px) { .hero .pin::before { background: radial-gradient(52% 50% at 16% 26%, rgb(18 28 72 / 0.54), rgb(20 30 74 / 0.46) 52%, transparent); } }
+.film::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: var(--words, 1); background: radial-gradient(58% 50% at 16% 28%, rgb(18 28 72 / 0.62), rgb(20 30 74 / 0.58) 56%, transparent); }
+@media (min-aspect-ratio: 95/100) and (min-height: 800px) { .film::before { background: radial-gradient(52% 50% at 16% 26%, rgb(18 28 72 / 0.54), rgb(20 30 74 / 0.46) 52%, transparent); } }
 .deck { position: absolute; inset: auto var(--gutter) clamp(1.4rem, 5svh, 3.2rem); display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; }
 .try { display: grid; justify-items: end; text-align: right; font-size: 0.98rem; line-height: 1.35; } .try b { font-weight: 600; } .try button { display: flex; align-items: center; gap: 0.65rem; min-height: 2.75rem; font-weight: 560; text-align: left; } .try button span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
 .try svg { width: 1.35rem; flex: none; fill: var(--gold); stroke: none; transition: scale 200ms var(--out); } @media (hover: hover) { .try button:hover svg { scale: 1.18; } .try button:hover span { text-decoration-thickness: 2px; } } .try button:active svg { scale: 0.9; }
@@ -169,7 +171,7 @@ html:not([data-town="on"]) :is(.late, .who, .board, .team) { background: var(--n
 @media (max-width: 1100px) and (min-aspect-ratio: 95/100) { .get ul { gap: 1.4rem; } .get li p { font-size: 0.88em; } .who .pin::before { background: linear-gradient(90deg, var(--night) 34%, transparent 46%); } .who ul { max-width: 27vw; } .sheet > .sheet-pin { --wide: 60vw; } .team-words { max-width: 40vw; } }
 /* Tall windows get their own compositions: words in the sky or on a solid sheet, the town in the other half. */
 @media (max-aspect-ratio: 95/100) {
-  .hero .pin { padding-top: calc(var(--bar) + 2.4svh); } .hero .pin::before { background: linear-gradient(rgb(18 28 72 / 0.44), rgb(18 28 72 / 0.54) 35%, transparent 47%); } .hero h1 { font-size: min(11.6vw, 6.8svh, 6.4rem); } .late .pin { justify-content: flex-start; padding-top: calc(var(--bar) + 3svh); } .late { height: 145svh; } .late .time { margin-top: 0; } .late h2, .board h2 { font-size: min(10vw, 4.6rem); }
+  .hero .pin { padding-top: calc(var(--bar) + 2.4svh); } .film::before { background: linear-gradient(rgb(18 28 72 / 0.44), rgb(18 28 72 / 0.54) 35%, transparent 47%); } .hero h1 { font-size: min(11.6vw, 6.8svh, 6.4rem); } .late .pin { justify-content: flex-start; padding-top: calc(var(--bar) + 3svh); } .late { height: 145svh; } .late .time { margin-top: 0; } .late h2, .board h2 { font-size: min(10vw, 4.6rem); }
   .late .pin::before, .late .pin::before { background: linear-gradient(rgb(11 17 36 / 0.82) 40%, transparent 66%) !important; mask-image: linear-gradient(transparent, #000 10%); }
   .deck { flex-direction: column-reverse; align-items: stretch; gap: 0.9rem; } .try { justify-items: center; text-align: center; } .deck .btn { min-height: 3.3rem; }
   .who .pin::before { content: none; } .who { height: 140svh; } .who .pin { justify-content: flex-end; padding-bottom: 0; } .who h2 { max-width: none; order: -1; margin-bottom: auto; } .who .pin > ul { max-width: none; margin: 0 calc(var(--gutter) * -1); padding: 1.3rem var(--gutter) 1.6rem; background: var(--night); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.2rem; } .who li p { font-size: 0.92rem; }

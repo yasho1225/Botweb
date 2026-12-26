@@ -189,6 +189,7 @@ export function Town() {
         const gone = at === "hero" ? ease((f - 0.4) / 0.26) : 1, held = at === "hero" && f === 0;
         if (!held || !drawn || root.dataset.town !== "on") { s.draw(view, second); drawn = true; }
         picture.style.opacity = String(1 - gone); picture.style.visibility = gone === 1 ? "hidden" : "";
+        picture.style.setProperty("--words", String(at === "hero" ? Math.min(1, Math.max(0, 1 - (y / h - 0.03) / 0.11)) : 0));
         if (held) inner.style.transform = "";
         else if (gone < 1) {
           const [base, top, x] = film[t ? "tall" : "wide"].hall, W = inner.offsetWidth, H = inner.offsetHeight, left = inner.offsetLeft - W / 2, down = inner.offsetTop;

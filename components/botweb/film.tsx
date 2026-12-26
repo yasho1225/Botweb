@@ -60,6 +60,8 @@ export function Film() {
             onPointerEnter={(e) => { if (e.pointerType === "mouse") setOver(l.id); }} onPointerLeave={() => setOver(0)}
             style={{ left: pct(l.spot[0]), top: pct(l.spot[1]), width: pct(l.spot[2]), height: pct(l.spot[3]) }} />
         ))}
+      </div>
+      <div className="film-in film-tags">
         {named && <span key={named.id} className="found" data-mine={on.includes(named.id) || undefined} data-left={named.spot[0] > (shot === "tall" ? 0.6 : 0.78) || undefined} style={shot === "wide" && named.spot[0] < 0.3 && named.spot[2] > 0.15 ? { left: pct(named.spot[0] + named.spot[2]), top: pct(named.spot[1] + 0.05) } : { left: pct(named.spot[0] + named.spot[2] / 2), top: pct(named.spot[1]) }}><b>{on.includes(named.id) ? kindOf(named.id) : "Put this one on the map"}</b></span>}
       </div>
     </div>
