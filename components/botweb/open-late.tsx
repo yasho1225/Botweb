@@ -16,7 +16,7 @@ export function OpenLate() {
   return (
     <section id="mission" className="stop late" data-stop="open" aria-labelledby="mission-title">
       <div className="pin">
-        <h2 id="mission-title">You close at five. Your website doesn’t.</h2>
+        <h2 id="mission-title"><span>You close at five.</span> <span>Your website doesn’t.</span></h2>
         <p>Somebody nearby is looking for exactly what your group does. We make sure they find you, at any hour.</p>
         <div className="time">
           <ElasticSlider value={hour} startingValue={15} maxValue={24} isStepped stepSize={0.25} onChange={(h) => { setHour(h); townLink.hour = h; townLink.wake(); }} formatValue={clock} ariaLabel="Time of day in the town" thickness={3} activeThickness={5} restOpacity={1} valuePosition="top" thumb thumbColor="#ffc35a" />

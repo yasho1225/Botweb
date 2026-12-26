@@ -24,21 +24,21 @@ const facing = (aspect: number): View => {
  */
 type Stop = [View, View?];
 const places: Record<string, [Stop, Stop]> = {
-  far: [[v([-34, 20, 62], [0, 3, -6], 24, [0.1, 0.2])], [v([-26, 26, 74], [0, 3, -6], 30, [0, 0.2])]],
-  hero: [[v([-15, 8.7, 49], [1.5, 3.4, -3], 22, [0.15, 0.27])], [v([-13, 10, 47], [0.4, 3, -3], 26, [0, 0.24])]],
-  open: [[v([-27, 5.4, 27], [2, 3, -5], 25, [0.13, 0.3], 0), v([-10.5, 2.8, 17], [0.3, 2.4, -1], 31, [0.17, 0.1], 1)], [v([-24, 5, 26], [0.5, 3, -4], 30, [0, 0.2], 0), v([-9, 3.4, 24], [0.5, 2.4, -1], 32, [0, 0.24], 1)]],
-  who: [[v([-4, 74, 26], [2, 0, -1], 30, [0.14, 0.02], 1, 0.4), v([1, 69, 24], [2.5, 0, -1.5], 30, [0.14, 0.02], 1, 0.4)], [v([-62, 86, 2], [5, 0, -1], 34, [0, -0.05], 1, 0.4), v([-61, 85, 2], [5, 0, -1], 34, [0, -0.07], 1, 0.4)]],
+  hero: [[v([-12.4, 6, 42], [1.9, 4.5, -2.4], 23, [0.165, 0.2], 0, 0.8)], [v([-11, 8, 48], [0.9, 4.2, -3], 28, [0, 0.135], 0, 0.8)]],
+  open: [[v([-19, 3.8, 32], [1.4, 4.4, -1], 25, [0.17, 0.15], 0), v([-11.5, 2.6, 19.5], [0.5, 3.9, 0], 34, [0.19, 0.1], 1)], [v([-17, 4.4, 34], [0.6, 4.2, -2], 30, [0, 0.18], 0), v([-9.5, 3, 25], [0.6, 3.9, 0], 35, [0, 0.21], 1)]],
+  who: [[v([-4, 76, 26], [2, 0, -1], 30, [0.17, 0.02], 1, 0.4), v([1, 72, 24], [2, 0, -1.5], 30, [0.17, 0.02], 1, 0.4)], [v([-62, 86, 2], [5, 0, -1], 34, [0, -0.05], 1, 0.4), v([-61, 85, 2], [5, 0, -1], 34, [0, -0.07], 1, 0.4)]],
   board: [[v([15, 3.2, 60], [22, 6.5, 26], 32, [0.1, -0.02], 1, 0.8)], [v([18, 3.2, 74], [23, 6.5, 26], 32, [0, 0.02], 1, 0.8)]],
   build: [[v([25.4, 4.2, 2.6], [32.4, 1.7, -6.6], 30, [0.2, 0.04]), v([25.6, 2.8, 2.4], [36, 2.2, -8.5], 31, [0.19, 0.03])], [v([24.6, 4.4, 10], [31.8, 1.7, -6.2], 34, [0, -0.13]), v([25, 4.2, 12], [36, 2, -8.5], 43, [0, -0.1])]],
   get: [[v([26, 2.2, 6], [36, 2.3, -8.5], 37.5, [-0.05, 0.2]), v([26.8, 2.1, 5.2], [36, 2.3, -8.5], 37.5, [-0.05, 0.2], 0.08)], [v([24, 3.4, 15], [36, 2.2, -8.5], 41, [0, -0.09]), v([24.6, 3.2, 14], [36, 2.2, -8.5], 41, [0, -0.09], 0.08)]],
-  team: [[v([50, 15, 34], [9, 2, -3], 26, [0.06, 0.25], 1, 0.6)], [v([53, 18, 38], [9, 2, -3], 30, [0, 0.24], 1, 0.6)]],
+  team: [[v([44, 13, 32], [3, 3, -1], 25, [0.16, 0.16], 1, 0.6), v([6.6, 1.25, 11.2], [1.75, 0.95, 2.9], 25, [0.2, 0.17], 1, 0.7)], [v([48, 17, 38], [4, 2.6, -2], 30, [0, 0.2], 1, 0.6), v([7, 1.6, 14], [1.8, 1.3, 2.6], 33, [0, 0.265], 1, 0.7)]],
   yours: [[v([25.4, 2.2, 3.4], [36, 2.2, -8.5], 30, [-0.225, 0.06], 0.6)], [v([23.4, 4.4, 14.4], [36, 2.2, -8.5], 41, [0, -0.26], 0.6)]],
 };
 /** Places on the front of the new house, measured from its middle: across, out and up. */
 const newHouse = town.buildings.find((q) => q[1] === "fit")!;
 const onHouse = (across: number, out: number, up: number): V3 => { const [x, y] = newHouse[2] as number[], a = ((newHouse[4] as number) * Math.PI) / 180; return [x + across * Math.cos(a) + out * Math.sin(a), up, -(y + across * Math.sin(a) - out * Math.cos(a))]; };
-const doorstep = onHouse(1.47, 2.3, 0.22);
-const spots: V3[] = [onHouse(-2.15, 2.15, 0.95), onHouse(-2.35, 2.3, 1.9), onHouse(2.35, 2.2, 1.0), onHouse(1.47, 2.3, 0.7)];
+const spots: V3[] = [onHouse(-2.0, 2.15, 1.25), onHouse(-2.2, 2.3, 1.9), onHouse(0.77, 2.25, 1.0), onHouse(2.15, 2.2, 1.25)];
+/** What a building turns out to be, once somebody puts it on the map. Kinds of groups, not clients. */
+const kinds = ["Chess club", "Animal rescue", "Youth choir", "Tool library", "Reading program", "Community kitchen", "Debate team", "Bike repair club", "Senior center", "Robotics club", "Little league", "Clothing closet"];
 const helped = ["school", "foodbank", "shelter", "garden"];
 const ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * t * (t * (6 * t - 15) + 10); };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -67,10 +67,16 @@ export function Town() {
 
       const plot = ["stake", "string", "frame", "walls", "lid", "fit"].map(byName), hall = byName("hall"), four = helped.map(byName);
       const labels = [...document.querySelectorAll<HTMLElement>("[data-label]")];
-      const words = ["hero", "open", "who", "board", "build", "get", "team"].map((n) => { const pin = document.querySelector<HTMLElement>(`[data-stop=${n}] .pin`)!; return [pin, [...pin.querySelectorAll<HTMLElement>(n === "board" ? "h2" : n === "build" ? "h2, li" : n === "get" ? "h2, li, svg" : ":scope > *:not(.labels)")], n] as const; });
+      const words = ["hero", "open", "who", "board", "build", "team"].map((n) => { const pin = document.querySelector<HTMLElement>(`[data-stop=${n}] .pin`)!; return [pin, [...pin.querySelectorAll<HTMLElement>(n === "board" ? "h2" : n === "build" ? "h2, li" : ":scope > *:not(.labels):not(.found)")], n] as const; });
       const notes = [...document.querySelectorAll<HTMLElement>("[data-part]")], lines = [...document.querySelectorAll<SVGGElement>(".lines g")];
+      const tag = document.querySelector<HTMLElement>("[data-found]")!, tagName = tag.querySelector("b")!;
       const title = document.getElementById("who-title")!, sheet = title.parentElement!.querySelector("ul")!;
       const mine = new Set<number>(); // the buildings this visitor put on the map
+      let latest = 0, snap = true;
+      const place = (id: number) => { if (mine.delete(id)) { if (latest === id) latest = 0; } else { mine.add(id); latest = id; } townLink.onPut(latest ? kinds[latest % kinds.length] : "", mine.size); wake(); };
+      // Which part of the page somebody is looking at, and how far into it, so that turning a phone or resizing a window keeps their place.
+      let blocks: { el: HTMLElement; top: number; tall: number }[] = [], spot: { el: HTMLElement; part: number } | null = null, width = innerWidth;
+      const keep = () => { const b = blocks.findLast((q) => q.top <= scrollY + 1); spot = b ? { el: b.el, part: (scrollY - b.top) / Math.max(1, b.tall) } : null; };
       // The map from above, on tall windows: far enough away for all four places to fit between the heading and the list.
       let map: View = places.who[1][0];
       let stops: { name: string; a: number; b: number }[] = [], covers: [number, number][] = [];
@@ -82,6 +88,8 @@ export function Town() {
           map = v([-62, 86, 1], [2.5, 0, -1], (Math.atan(24 / room / 106) * 360) / Math.PI, [0, (top - from) / h + room / 2 - 0.5], 1, 0.4);
         }
         stops = [...document.querySelectorAll<HTMLElement>("[data-stop]")].map((el) => { const r = el.getBoundingClientRect(); return { name: el.dataset.stop!, a: r.top + y, b: Math.max(r.top + y, r.bottom + y - h) }; });
+        blocks = [...document.querySelectorAll<HTMLElement>("#main > section, #work > article, .sheet, .earlier")].filter((el) => el.id !== "work").map((el) => { const r = el.getBoundingClientRect(); return { el, top: r.top + y, tall: r.height }; }).sort((a, b) => a.top - b.top);
+        keep();
         covers = [...document.querySelectorAll<HTMLElement>("[data-cover]")].map((el) => { const r = el.getBoundingClientRect(); return [r.top + y, r.bottom + y]; });
         moved = true; wake();
       };
@@ -90,7 +98,7 @@ export function Town() {
         frame = 0;
         const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
         const y = scrollY, h = innerHeight, t = tall() ? 1 : 0;
-        if (covers.some(([a, b]) => a <= y && b >= y + h)) return;
+        if (covers.some(([a, b]) => a <= y && b >= y + h)) { if (townLink.step === null && stops.length) townLink.onStep(y > stops[stops.findIndex((q) => q.name === "build")].a ? 3 : 0); return; }
         // Which two stops are we between, and how far.
         let i = 0; while (i < stops.length - 1 && y > stops[i + 1].a) i++;
         const here = stops[i], next = stops[i + 1], at = here.name;
@@ -105,8 +113,8 @@ export function Town() {
           if (name === "get" && h < 561 && !t) return places.build[0][1]!;
           const [A, B] = name === "board" ? ([places.board[t][0], facing(innerWidth / h)] as const) : places[name][t]; return B ? between(A, B, k) : A; };
         // The screen is reached after one window of scrolling, and stays.
-        const reach = at === "board" ? (reduced ? 1 : ease((y - here.a) / h)) : 0;
-        const view = f ? between(stand(at, 1), stand(next.name, 0), f) : { ...stand(at, at === "board" ? reach : at === "open" || at === "build" ? ease(inside) : inside) };
+        const reach = at === "board" ? (reduced ? 1 : ease((y - here.a) / (h * 0.85))) : 0;
+        const view = f ? between(stand(at, 1), stand(next.name, 0), f) : { ...stand(at, at === "board" ? reach : at === "open" || at === "build" || at === "team" ? ease(inside) : inside) };
         // The building plot travels with its section, like a picture on the page, instead of sliding out from under it.
         const ride = next && (next.name === "build" || next.name === "yours") && next.a - y < h ? { ...stand(next.name, 0), by: (next.a - y) / h } : at === "team" && y > here.b ? { ...stand("team", 1), by: (here.b - y) / h } : at === "yours" ? { ...stand("yours", 0), by: (here.a - y) / h } : null;
         if (ride) Object.assign(view, { ...ride, shift: [ride.shift[0], ride.shift[1] + ride.by] });
@@ -114,26 +122,27 @@ export function Town() {
         words.forEach(([pin, list, name]) => {
           const top = pin.getBoundingClientRect().top / h;
           if (Math.abs(top) >= 1) return;
-          const come = Math.min(1, Math.max(0, t && name === "team" ? 1 - (top - 0.35) / 0.3 : name === "get" || name === "team" ? 1 - (top - 0.05) / 0.17 : 1 - (top - 0.12) / 0.4));
+          const come = Math.min(1, Math.max(0, t && name === "team" ? 1 - (top - 0.35) / 0.3 : name === "team" ? 1 - (top - 0.05) / 0.17 : 1 - (top - 0.12) / 0.4));
           pin.style.setProperty("--words", String(top < 0 ? Math.max(0, 1 + top / 0.14) : come));
           // Words on a solid sheet arrive with it. Everything else waits for the picture, and each line goes as it reaches the bar.
-          list.forEach((el) => { const solid = name === "build" ? !t || el.tagName === "LI" : t && name === "get" && el.tagName === "LI"; el.style.opacity = String(top < 0 ? Math.min(1, Math.max(0, (el.getBoundingClientRect().top - 40) / 50)) : solid ? 1 : come); });
+          list.forEach((el) => { const solid = name === "build" && (!t || el.tagName === "LI"); el.style.opacity = String(top < 0 ? Math.min(1, Math.max(0, (el.getBoundingClientRect().top - 40) / 50)) : solid ? 1 : come); });
         });
         // The hour: scrolling lets the evening fall, and the slider can take over.
         let hour = 17 + read * 6;
         if (at === "open" && f < 0.02) { if (townLink.hour !== null) hour = townLink.hour; view.night = darkness(hour); townLink.onHour(hour); }
         else { townLink.hour = null; if (at === "open") townLink.onHour(23); }
         if (next?.name === "open") view.night = darkness(17) * f;
+        s.clock(at === "open" ? hour : at === "hero" ? 17 : 23);
         root.toggleAttribute("data-near", reach > 0.3);
         root.toggleAttribute("data-arrived", reach > 0.985 || i > stops.findIndex((q) => q.name === "board"));
         // Squarer windows have less room beside the subject, so the camera steps back. At the new house there are neighbours behind it, so it takes a wider lens instead.
         const back = t || at === "board" ? 1 : Math.min(1.4, Math.max(1, 1.55 / (innerWidth / h)));
         if (i >= stops.findIndex((q) => q.name === "build") || (ride && next?.name === "build")) view.fov *= back; else view.at = mix3(view.to, view.at, back);
         const near = (n: string) => at === n || (next?.name === n && f > 0.5);
-        // The opening: one slow approach, once.
+        // The opening, once: the picture that was already there comes a little closer, and the hall lights up.
         if (!born) born = now;
-        const intro = reduced ? 1 : 1 - Math.pow(1 - Math.min(1, (now - born) / 2600), 4);
-        if (intro < 1 && i === 0) { const F = places.far[t][0]; view.at = mix3(F.at, view.at, intro); view.to = mix3(F.to, view.to, intro); view.fov = mix(F.fov, view.fov, intro); view.shift = [mix(F.shift[0], view.shift[0], intro), mix(F.shift[1], view.shift[1], intro)]; }
+        const intro = reduced ? 1 : 1 - Math.pow(1 - Math.min(1, (now - born) / 2400), 3);
+        if (intro < 1 && i === 0) view.fov *= 1 + 0.05 * (1 - intro);
         qx += (px - qx) * (1 - Math.exp(-dt * 4)); qy += (py - qy) * (1 - Math.exp(-dt * 4));
         const sway = at === "hero" || at === "open" ? 1 : 0; view.at[0] += qx * 0.9 * sway; view.at[1] -= qy * 0.5 * sway;
 
@@ -142,31 +151,33 @@ export function Town() {
         const order = stops.findIndex((x) => x.name === "who");
         const lights = i > order ? 4 : at === "who" ? Math.min(4, Math.floor(read * 5.4)) : 0;
         s.want.forEach((w, id) => { w.on = id === hall || mine.has(id) || id === hover ? 1 : 0; w.lift = id === hover && id !== hall && !mine.has(id) ? 0.35 : 0; w.lamp = w.on * dark; });
-        if (reduced || now - born < 900) { if (!reduced) s.want[hall].on = 0; }
+        if (reduced || now - born < 700) { if (!reduced) s.want[hall].on = 0; }
         four.forEach((id, k) => { if (k < lights) { s.want[id].on = 1; s.want[id].lamp = dark; } });
         const order2 = stops.findIndex((x) => x.name === "build");
-        const step = i > order2 || (f > 0.6 && next?.name === "yours") ? 3 : at === "build" ? Math.min(3, Math.floor(read * 4.2)) : 0;
-        if (at === "build") townLink.onStep(step);
+        const step = townLink.step ?? (i > order2 || (f > 0.6 && next?.name === "yours") ? 3 : at === "build" ? Math.min(3, Math.floor(read * 4.2)) : 0);
+        townLink.onStep(step);
         const built = [step === 0, step >= 1, step >= 2, step >= 3, step >= 3, step >= 3];
         plot.forEach((id, k) => { const w = s.want[id]; w.show = built[k] ? 1 : 0; w.on = k === 0 || k === 3 || k === 5 ? 1 : 0; w.lift = k === 4 && !built[4] ? 5 : 0; w.lamp = k > 2 && built[3] ? Math.max(0, (dark - 0.1) / 0.9) ** 0.5 : 0; });
         s.name(townLink.name || "Your group", font);
-        let busy = s.step(dt, reduced);
+        let busy = s.step(dt, reduced || snap);
         busy = s.screen(0, near("board") ? 1 : 0.42) || busy;
+        snap = false;
         const drift = Math.abs(px - qx) + Math.abs(py - qy) > 0.004;
         if (before) s.pace(now - before); before = now;
         s.draw(view);
         // Notes on the finished house: each line is drawn from the words to the part they are about.
         if (at === "get" || next?.name === "get") {
-          const box = lines[0].ownerSVGElement!.getBoundingClientRect();
+          const box = lines[0].ownerSVGElement!.getBoundingClientRect(), sheetEnd = notes[0].closest(".get-sheet")!.getBoundingClientRect().bottom;
           notes.forEach((el, k) => {
-            const r = el.getBoundingClientRect(), [x, yy] = s.point(...spots[k]), from = [r.left - box.left + 1, r.bottom - box.top + 8], to = [x - box.left, yy - box.top], drawn = reduced ? 1 : at === "get" ? ease((read - 0.04 - k * 0.13) / 0.16) : 0;
+            const r = el.getBoundingClientRect(), [x, yy] = s.point(...spots[k]), from = [r.left - box.left + 1, sheetEnd - box.top], turn = sheetEnd - box.top + 26, to = [x - box.left, yy - box.top], drawn = reduced ? 1 : Math.min(1, Math.max(0, 1 - (notes[0].closest(".pin")!.getBoundingClientRect().top / h - 0.02) / 0.4));
             const [line, dot] = lines[k].children as unknown as [SVGPolylineElement, SVGCircleElement];
-            // The key goes round the window and up to the handle.
-            const low = k === 3 ? s.point(...doorstep)[1] - box.top : to[1];
-            line.setAttribute("points", `${from} ${from[0]},${low} ${to[0]},${low} ${to}`); line.style.strokeDashoffset = String(1 - drawn);
+            line.setAttribute("points", k === 2 ? `${from} ${from[0]},${turn} ${to[0]},${turn} ${to}` : `${from} ${from[0]},${to[1]} ${to}`); line.style.strokeDashoffset = String(1 - drawn);
             dot.setAttribute("cx", `${to[0]}`); dot.setAttribute("cy", `${to[1]}`); dot.style.opacity = drawn > 0.97 ? "1" : "0";
           });
         }
+        const shown = hover && hover !== hall && !mine.has(hover) ? hover : latest;
+        tag.toggleAttribute("data-on", !!shown && at === "hero" && f < 0.4);
+        if (shown && at === "hero") { const [x, yy] = s.where("", shown), words = shown === hover && !mine.has(hover) ? "Put this one on the map" : kinds[shown % kinds.length]; if (tagName.textContent !== words) tagName.textContent = words; tag.toggleAttribute("data-mine", mine.has(shown)); tag.style.transform = `translate(${Math.min(innerWidth - tagName.offsetWidth - 12, Math.max(12, x - 1))}px, ${yy}px)`; }
         const under = at === "who" ? [title.getBoundingClientRect(), sheet.getBoundingClientRect()] : [];
         const taken: number[][] = [], rem = innerWidth < 1100 ? 17 : 18;
         if (at === "who") labels.forEach((el, k) => {
@@ -186,7 +197,10 @@ export function Town() {
       const list = [...document.querySelectorAll("[data-helped]")];
       const wake = () => { if (!frame && !dead) frame = requestAnimationFrame(tick); };
       townLink.wake = wake;
-      const onScroll = () => { moved = true; wake(); };
+      const onScroll = () => { moved = true; keep(); wake(); };
+      const onResize = () => { if (innerWidth !== width && spot) { width = innerWidth; const r = spot.el.getBoundingClientRect(); window.scrollTo({ top: r.top + scrollY + spot.part * r.height, behavior: "instant" }); } measure(); };
+      const onWheel = () => { townLink.step = null; };
+      townLink.land = () => { snap = true; born = born ? Math.min(born, performance.now() - 5000) : 0; cancelAnimationFrame(frame); tick(performance.now()); moved = true; wake(); };
       const free = (e: Event) => scrollY < innerHeight * 0.9 && !(e.target as Element).closest?.("a, button, dialog, header");
       const point = (e: PointerEvent) => {
         if (e.pointerType !== "mouse") return;
@@ -200,22 +214,27 @@ export function Town() {
         if (!free(e)) return;
         const id = s.pick((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2);
         if (!id || id === hall) return;
-        if (!mine.delete(id)) mine.add(id);
-        wake();
+        place(id);
       };
       townLink.put = () => {
         const free = s.want.map((_, id) => id).filter((id) => { const b = town.buildings.find((q) => q[0] === id); if (!b || id === hall || mine.has(id) || plot.includes(id) || String(b[1]).startsWith("screen")) return false; const [x, yy] = s.where(b[1] as string, id); return x > innerWidth * 0.1 && x < innerWidth * 0.9 && yy > innerHeight * 0.45 && yy < innerHeight * 0.9 && s.pick((x / innerWidth) * 2 - 1, 1 - ((yy + 14) / innerHeight) * 2) === id; });
-        if (free.length) { mine.add(free[Math.floor(Math.random() * free.length)]); wake(); }
+        if (free.length) place(free[Math.floor(Math.random() * free.length)]);
       };
       const ro = new ResizeObserver(measure);
       ro.observe(document.body);
-      window.addEventListener("resize", measure); window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("pointermove", point, { passive: true }); window.addEventListener("click", press);
+      window.addEventListener("resize", onResize); window.addEventListener("wheel", onWheel, { passive: true }); window.addEventListener("touchmove", onWheel, { passive: true }); window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("pointermove", point, { passive: true }); window.addEventListener("click", press);
       measure();
-      clean = () => { ro.disconnect(); window.removeEventListener("resize", measure); window.removeEventListener("scroll", onScroll); window.removeEventListener("pointermove", point); window.removeEventListener("click", press); document.body.style.cursor = ""; townLink.wake = townLink.put = () => {}; };
+      clean = () => { ro.disconnect(); window.removeEventListener("resize", onResize); window.removeEventListener("wheel", onWheel); window.removeEventListener("touchmove", onWheel); window.removeEventListener("scroll", onScroll); window.removeEventListener("pointermove", point); window.removeEventListener("click", press); document.body.style.cursor = ""; townLink.wake = townLink.put = townLink.land = () => {}; townLink.step = null; };
     };
     start().catch((e) => { if (process.env.NODE_ENV !== "production") console.warn(e); if (!dead) root.dataset.town = "off"; });
     return () => { dead = true; cancelAnimationFrame(frame); clean(); scene?.dispose(); delete root.dataset.town; document.querySelectorAll<HTMLElement>(".pin [style*=opacity]").forEach((el) => { el.style.opacity = ""; }); ["data-night", "data-near", "data-arrived"].forEach((a) => root.removeAttribute(a)); };
   }, [reduced]);
 
-  return <canvas ref={canvas} className="town" aria-hidden key={String(reduced)} />;
+  return (
+    <>
+      {/* The first view as a picture, so the town is there before the 3D is. */}
+      <div className="town-still" aria-hidden />
+      <canvas ref={canvas} className="town" aria-hidden key={String(reduced)} />
+    </>
+  );
 }

@@ -75,7 +75,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="contact" data-stop="yours" aria-labelledby="contact-title">
-      <div className="contact-sheet" data-tone="light" data-ground>
+      <div className="contact-sheet" data-tone="light" data-ground data-land>
         <h2 id="contact-title">Let’s put {name.trim() ? <em>{name.trim()}</em> : "you"} on the map.</h2>
         {status === "sent" ? (
           <div className="sent">

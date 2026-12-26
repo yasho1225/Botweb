@@ -5,7 +5,7 @@ random.seed(11); R=random.uniform
 s=reset(960,600,24,False)
 parts=[]          # (object, id, stage) : stage 'a' = always there, 'b' = the plot's house, 't' = tile
 info={}; nid=[0]
-MATS={k:bpy.data.materials.new(k) for k in ['wall','glass','roof','trim','road','water','leaf','screen','land','letter']}  # index = m
+MATS={k:bpy.data.materials.new(k) for k in ['wall','glass','roof','trim','road','water','leaf','screen','land','letter','coat','cloth','skin']}  # index = m
 KEYS=list(MATS)
 BULK={}
 def new(name): nid[0]+=1; info[nid[0]]={'name':name}; return nid[0]
@@ -38,6 +38,23 @@ def gable(w,d,h,rh,m,id,M,ov=.13,t=.07,stage='a'):
         f=[(0,1,5,4),(2,6,7,3),(1,3,7,5),(0,2,3,1),(4,5,7,6)]
         if sgn<0: f=[tuple(reversed(q)) for q in f]
         mesh(v,f,m,id,M,.008,stage=stage)
+def strip(a,b,t,g,m,id,M,stage='a'):
+    # a flat board from a to b, t deep downwards, standing g proud toward its outside
+    a=Vector(a);b=Vector(b);g=Vector(g);dn=Vector((0,0,-t))
+    v=[a+g,b+g,b+g+dn,a+g+dn,a,b,b+dn,a+dn]; n=(b-a).cross(dn); f=[(0,1,2,3),(4,5,1,0),(3,2,6,7)]
+    if n.dot(g)<0: f=[tuple(reversed(q)) for q in f]
+    mesh([tuple(q) for q in v],f,m,id,M,stage=stage)
+def edges(w,d,h,rh,id,M,ov=.13):
+    k=rh/(d/2); e=h-ov*k
+    for a in(-1,1):
+        x=a*(w/2+ov)
+        for b in(-1,1): strip((x,b*(d/2+ov),e+.075),(x,0,h+rh+.075),.13,(a*.03,0,0),'trim',id,M)
+        strip((-w/2-ov,a*(d/2+ov),e+.06),(w/2+ov,a*(d/2+ov),e+.06),.1,(0,a*.035,0),'trim',id,M)
+def corners(w,d,h,id,M,t=.075):
+    for a in(-1,1):
+        for b in(-1,1): 
+            x=a*w/2;y=b*d/2
+            strip((x,y+b*.015,h-.02),(x-a*t*1.3,y+b*.015,h-.02),h+.02,(0,b*.02,0),'trim',id,M); strip((x+a*.015,y,h-.02),(x+a*.015,y-b*t*1.3,h-.02),h+.02,(a*.02,0,0),'trim',id,M)
 def walls(w,d,h,rh,id,M,base=1.6,stage='a'):
     # gable ends face left and right
     v=[(-w/2,-d/2,-base),(w/2,-d/2,-base),(w/2,d/2,-base),(-w/2,d/2,-base),(-w/2,-d/2,h),(w/2,-d/2,h),(w/2,d/2,h),(-w/2,d/2,h),(-w/2,0,h+rh),(w/2,0,h+rh)]
@@ -62,6 +79,7 @@ def faces(w,d,M): return [(w,M@Matrix.Translation((0,-d/2,0))),(w,M@T(0,d/2,0,18
 def hip(w,d,h,rh,id,M,ov=.14):
     a,b=w/2+ov,d/2+ov; k=max(.05,w/2-d/2*.9); v=[(-a,-b,h),(a,-b,h),(a,b,h),(-a,b,h),(-k,0,h+rh),(k,0,h+rh),(-a,-b,h-.07),(a,-b,h-.07),(a,b,h-.07),(-a,b,h-.07)]
     mesh(v,[(0,1,5,4),(1,2,5),(2,3,4,5),(3,0,4),(6,7,1,0),(7,8,2,1),(8,9,3,2),(9,6,0,3)],'roof',id,M)
+    for q in(-1,1): strip((-a,q*b,h+.01),(a,q*b,h+.01),.1,(0,q*.03,0),'trim',id,M); strip((q*a,-b,h+.01),(q*a,b,h+.01),.1,(q*.03,0,0),'trim',id,M)
 def dormer(x,y0,z0,id,M,k=1,stage='a',glass=None):
     # a small gabled window standing on the front slope
     w,h=.52,.5; D=M@Matrix.Translation((x,y0,z0))@Matrix.Scale(k,4); L=1.1
@@ -84,7 +102,8 @@ def house(x,y,z,r,w,d,floors,name='house',rh=None,side=False,chim=True,hall=Fals
         for q in(-1,1): box(q*(w/2-.04)-.06,q*(w/2-.04)+.06,-d/2+.1,d/2,h-.05,h+.16,'wall',id,M,.01)
         mesh([(-w/2+.1,-d/2+.1,h+.02),(w/2-.1,-d/2+.1,h+.02),(w/2-.1,d/2,h+.02),(-w/2+.1,d/2,h+.02)],[(0,1,2,3)],'roof',id,M)
     elif kind=='hip': box(-w/2,w/2,-d/2,d/2,-base,h,'wall',id,M,.012); hip(w,d,h,rh,id,M)
-    else: walls(w,d,h,rh,id,M,base); gable(w,d,h,rh,'roof',id,M)
+    else: walls(w,d,h,rh,id,M,base); gable(w,d,h,rh,'roof',id,M); edges(w,d,h,rh,id,M)
+    if kind!='flat': corners(w,d,h,id,M)
     por=extra and kind!='flat' and floors<3 and random.random()<.34
     for k,(L,F) in enumerate(faces(w,d,M)):
         n=max(1,round(L/.92)); shop=kind=='flat' and k==0
@@ -252,12 +271,36 @@ FF=FG@Matrix.Translation((0,-.9,0))
 box(-.72,.72,-.08,0,0,1.55,'trim',hid,FF,0); 
 for q in(-.33,.33): box(q-.29,q+.29,-.12,0,0,1.45,'roof',hid,FF,.01); window(q,1.02,.3,.5,hid,FF@Matrix.Translation((0,-.12,0)),mull=False)
 box(-1.2,1.2,-.6,0,-.3,.1,'trim',hid,FF,.02); box(-1.5,1.5,-.95,0,-.3,.03,'trim',hid,FF,.02)
-sign('HALL',1.1,.36,2.05,FF,hid,.27)
-bx=HM@Matrix.Translation((0,0,hh+hr)); box(-.55,.55,-.55,.55,-.8,.5,'wall',hid,bx,.03); box(-.65,.65,-.65,.65,1.25,1.4,'trim',hid,bx,.02,bottom=True)
-for a in(-.45,.45):
-    for b in(-.45,.45): box(a-.07,a+.07,b-.07,b+.07,.5,1.25,'trim',hid,bx,0)
-mesh([(-.72,-.72,1.4),(.72,-.72,1.4),(.72,.72,1.4),(-.72,.72,1.4),(0,0,2.5)],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)],'roof',hid,bx,.02)
-bm=bmesh.new(); bmesh.ops.create_cone(bm,segments=16,radius1=.3,radius2=.13,depth=.45,cap_ends=True); me=bpy.data.meshes.new('l'); bm.to_mesh(me); bm.free(); me.transform(bx@Matrix.Translation((0,0,.92))); o=bpy.data.objects.new('l',me); bpy.context.collection.objects.link(o); me.materials.append(MATS['trim']); parts.append((o,hid,'a'))
+sign('TOWN HALL',1.75,.34,2.1,FF,hid,.24)
+edges(6.4,5,hh,hr,hid,HM); 
+for sg in(-1,1):   # white boards on the front gable
+    strip((sg*1.72,-1.1,2.42),(0,-1.1,4.02),.17,(0,-.04,0),'trim',hid,FG)
+    strip((sg*1.5,-.915,2.5),(sg*1.36,-.915,2.5),2.5,(0,-.02,0),'trim',hid,FG)
+strip((-3.2,-2.51,2.18),(-1.5,-2.51,2.18),.12,(0,-.05,0),'trim',hid,HM); strip((1.5,-2.51,2.18),(3.2,-2.51,2.18),.12,(0,-.05,0),'trim',hid,HM)
+for q in(-1.02,1.02): window(q,1.05,.34,.9,hid,FF)
+for q in(-.95,.95): box(q-.055,q+.055,-.62,-.51,.1,1.72,'trim',hid,FF,.01)   # two posts carry a small roof over the door
+mesh([(-1.2,-.72,1.72),(1.2,-.72,1.72),(1.2,0,1.86),(-1.2,0,1.86),(-1.2,-.72,1.64),(1.2,-.72,1.64),(1.2,0,1.72),(-1.2,0,1.72)],[(0,1,2,3),(4,5,1,0),(5,6,2,1),(7,4,0,3),(7,6,5,4)],'roof',hid,FF)
+strip((-1.22,-.74,1.75),(1.22,-.74,1.75),.13,(0,-.03,0),'trim',hid,FF)
+def disc(cx,cz,rad,y,m,G,n=40): mesh([(cx+rad*math.cos(a*2*math.pi/n),y,cz+rad*math.sin(a*2*math.pi/n)) for a in range(n)],[tuple(range(n))],m,hid,G)
+def ring(cx,cz,r0,r1,o,m,G,n=40):
+    v=[(cx+q*math.cos(a*2*math.pi/n),-o,cz+q*math.sin(a*2*math.pi/n)) for q in(r0,r1) for a in range(n)]+[(cx+r1*math.cos(a*2*math.pi/n),0,cz+r1*math.sin(a*2*math.pi/n)) for a in range(n)]
+    mesh(v,[(a,(a+1)%n,n+(a+1)%n,n+a) for a in range(n)]+[(n+a,n+(a+1)%n,2*n+(a+1)%n,2*n+a) for a in range(n)],m,hid,G)
+TY=-1.45; TW=HM@Matrix.Translation((0,TY,0)); t=.72; z0,z1=3.1,6.05     # the tower stands on the front gable, so the clock looks down the street
+box(-t,t,-t,t,z0,z1,'wall',hid,TW,.012); corners(2*t,2*t,z1,hid,TW,.07)
+for z,g,e in((z1-.02,.09,.12),(z1+.1,.16,.07)): box(-t-g,t+g,-t-g,t+g,z,z+e,'trim',hid,TW,.008,bottom=True)
+for a in(0,90,180,270):
+    G=TW@Matrix.Rotation(math.radians(a),4,'Z')@Matrix.Translation((0,-t,0)); disc(0,5.32,.47,-.02,'letter',G); ring(0,5.32,.46,.56,.06,'trim',G)
+    for k in range(12): q=k*math.pi/6; c0=(.39*math.sin(q),5.32+.39*math.cos(q)); l=.035 if k%3 else .06; mesh([(c0[0]-.012*math.cos(q)-l*math.sin(q),-.03,c0[1]+.012*math.sin(q)-l*math.cos(q)),(c0[0]+.012*math.cos(q)-l*math.sin(q),-.03,c0[1]-.012*math.sin(q)-l*math.cos(q)),(c0[0]+.012*math.cos(q)+.03*math.sin(q),-.03,c0[1]-.012*math.sin(q)+.03*math.cos(q)),(c0[0]-.012*math.cos(q)+.03*math.sin(q),-.03,c0[1]+.012*math.sin(q)+.03*math.cos(q))],[(0,1,2,3)],'roof',hid,G)
+bx=TW@Matrix.Translation((0,0,z1+.17)); 
+for a in(-.52,.52):
+    for b in(-.52,.52): box(a-.075,a+.075,b-.075,b+.075,0,.95,'trim',hid,bx,0)
+for a in(0,90,180,270):   # a low rail between the posts
+    G=bx@Matrix.Rotation(math.radians(a),4,'Z'); box(-.45,.45,-.545,-.505,.2,.25,'trim',hid,G,0,bottom=True)
+    for k in range(5): box(-.36+k*.18-.012,-.36+k*.18+.012,-.537,-.513,0,.2,'trim',hid,G,0)
+box(-.74,.74,-.74,.74,.95,1.09,'trim',hid,bx,.012,bottom=True)
+for (r0,a),(r1,b) in zip([(.8,1.09),(.52,1.5),(.3,2.2),(.1,3.1)],[(.52,1.5),(.3,2.2),(.1,3.1),(.02,3.45)]): mesh([(q*r0,p*r0,a) for q,p in((-1,-1),(1,-1),(1,1),(-1,1))]+[(q*r1,p*r1,b) for q,p in((-1,-1),(1,-1),(1,1),(-1,1))],[(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],'roof',hid,bx)
+bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=2,radius=.07); me=bpy.data.meshes.new('l'); bm.to_mesh(me); bm.free(); me.transform(bx@Matrix.Translation((0,0,3.5))); o=bpy.data.objects.new('l',me); bpy.context.collection.objects.link(o); me.materials.append(MATS['trim']); parts.append((o,hid,'a'))
+bm=bmesh.new(); bmesh.ops.create_cone(bm,segments=16,radius1=.27,radius2=.12,depth=.4,cap_ends=True); me=bpy.data.meshes.new('l'); bm.to_mesh(me); bm.free(); me.transform(bx@Matrix.Translation((0,0,.66))); o=bpy.data.objects.new('l',me); bpy.context.collection.objects.link(o); me.materials.append(MATS['trim']); parts.append((o,hid,'a'))
 box(-3.2,4.4,-4.4,-2.2,0,.09,'road'); 
 # ---------- the four it could be
 def named(t,name,x,y,r,w,d,fl,**k):
@@ -425,6 +468,48 @@ for tries in range(3000):
     if 23<x<37 and y<py1: continue
     plant(x,y,.52,R(.75,1.2))
 print('trees',n)
+# ---------- lamps, fences, benches and people, all to the same scale as the doors
+def lamp(x,y,id):
+    M=T(x,y,ground(x,y)); 
+    for r0,a,b in((.05,-.1,.12),(.022,.1,1.42)): box(-r0,r0,-r0,r0,a,b,'roof',0,M,0)
+    box(-.075,.075,-.075,.075,1.42,1.62,'glass',id,M,0,bottom=True); mesh([(-.11,-.11,1.62),(.11,-.11,1.62),(.11,.11,1.62),(-.11,.11,1.62),(0,0,1.76)],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)],'roof',0,M)
+hall_id=hid; ids={v['name']:k for k,v in info.items()}
+for x,y in((-2.9,-3.5),(4.1,-3.5),(-4.4,-6.6)): lamp(x,y,hall_id)
+for x,y,k in((-18.5,-.2,'school'),(-11.8,-.4,'school'),(8.6,-3.3,'foodbank'),(13.4,-1.9,'garden'),(16.6,-8.6,'shelter'),(23,-9.2,'shelter')): lamp(x,y,ids[k])
+def lathe(prof,M,m,n=9,sx=1,sy=.72):
+    v=[(r*sx*math.cos(a*2*math.pi/n),r*sy*math.sin(a*2*math.pi/n),z) for r,z in prof for a in range(n)]; k=len(prof)
+    mesh(v,[(i*n+a,i*n+(a+1)%n,(i+1)*n+(a+1)%n,(i+1)*n+a) for i in range(k-1) for a in range(n)]+[tuple(range((k-1)*n,k*n))],m,0,M,smooth=True)
+def person(x,y,r,h=.74,coat='coat',legs='cloth',arms=((-1,0),(1,0)),walk=0,z=None,skirt=False):
+    # arms: for each side how far it is raised (0 hanging, 1 straight ahead, 2 up)
+    M=T(x,y,(ground(x,y) if z is None else z),r)@Matrix.Scale(h/1.0,4)
+    for q in(-1,1): bar((q*.05,-q*walk*.12,0),(q*.045,0,.48),.036,legs,0,M); box(q*.05-.035,q*.05+.035,-q*walk*.12-.09,-q*walk*.12+.03,0,.045,'roof',0,M,0)
+    lathe([(.135 if skirt else .1,.3 if skirt else .42),(.105,.55),(.115,.72),(.125,.79),(.05,.845)],M,coat)
+    lathe([(.035,.83),(.036,.87)],M,'skin',7,1,1); lathe([(.03,.862),(.06,.89),(.07,.94),(.05,.99),(.012,1.01)],M,'skin',9,1,1.05)
+    lathe([(.073,.93),(.066,.985),(.035,1.022),(.005,1.03)],M,legs,9,1,1.08)
+    for q,(side,up) in zip((-1,1),arms):
+        a=up*math.pi/2; s0=Vector((q*.12,0,.77)); e=s0+Vector((q*.05,-math.sin(a)*.17,-math.cos(a)*.17)); w=e+Vector((q*.0,-math.sin(min(a+.35,3.1))*.17,-math.cos(min(a+.35,3.1))*.17)); bar(s0,e,.031,coat,0,M); bar(e,w,.026,coat,0,M); lathe([(.02,-.03),(.032,0),(.02,.03)],M@Matrix.Translation(w),'skin',6,1,1)
+# the volunteers at the hall: somebody on a ladder, somebody holding it, others with boards, a lantern and plans
+LX,LY=2.75,-1.72; LM=T(LX,LY,0)
+for q in(-.13,.13): bar((q,-.75,0),(q,-.02,2.0),.018,'trim',0,LM)
+for k in range(9): t0=(k+.7)/9.3; bar((-.13,-.75+.73*t0,2*t0),(.13,-.75+.73*t0,2*t0),.012,'trim',0,LM)
+person(LX,LY-.42,180,.74,'coat','cloth',((-1,1.75),(1,1.5)),0,.92); person(LX+.05,LY-1.0,180,.74,'coat','roof',((-1,1.25),(1,1.25)))
+person(1.75,-3.15,150,.72,'coat','cloth',((-1,.9),(1,.2)),0,None,True); person(1.25,-3.0,200,.76,'coat','roof',((-1,.1),(1,.8)))
+person(-.55,-3.6,20,.73,'coat','roof',((-1,.15),(1,.15)),1); person(-1.35,-3.75,20,.75,'coat','cloth',((-1,.15),(1,.9)),1)
+BM2=T(3.55,-3.05); box(-.55,.55,-.03,.03,.02,.4,'wall',0,BM2,0); box(-.5,.5,-.3,.3,.4,.43,'trim',0,T(1.5,-3.35),0); 
+for a,b in((-.45,-.25),(.45,-.25),(-.45,.25),(.45,.25)): box(1.5+a-.02,1.5+a+.02,-3.35+b-.02,-3.35+b+.02,0,.4,'trim',0,Matrix(),0)
+# everybody else on their way
+W=random.Random(8)
+for x,y,r in((-14.2,-.1,180),(-14.7,-.2,160),(-16.6,-.6,200),(-13.2,-.5,90),(-13.6,-1.2,95),(-9.9,-2.9,92),(-10.4,-3.1,92),(6.0,-1.1,180),(6.7,-1.3,175),(7.5,-1.9,140),(8.2,-3.0,260),(12.4,-3.4,85),(13.3,-7.2,265),(18.6,-7.4,0),(19.5,-7.7,20),(17.0,-3.9,100),(19.3,.1,60),(21.6,.4,300),(-6.2,-2.2,10),(-6.0,-3.0,190),(10.6,2.2,5),(-9.3,3.0,180),(3.6,8.9,90),(-3.2,9.0,270),(0.2,-3.0,170)):
+    person(x,y,r+W.uniform(-20,20),W.choice([.72,.75,.7,.5 if x<-12 else .73]),W.choice(['cloth','water','roof','trim','wall']),W.choice(['cloth','roof','roof']),((-1,W.uniform(0,.5)),(1,W.uniform(0,.5))),W.choice([0,1,1,-1]),None,W.random()<.35)
+def fence(x0,y0,x1,y1,gate=None):
+    a=Vector((x0,y0,0));b=Vector((x1,y1,0));L=(b-a).length;u=(b-a)/L; n=int(L/.16)
+    for i in range(n+1):
+        p=a+u*(i*L/n)
+        if gate is not None and abs(i*L/n-gate)<.45: continue
+        z=ground(p.x,p.y); G=T(p.x,p.y,z,math.degrees(math.atan2(u.y,u.x))); mesh([(-.03,-.01,.05),(.03,-.01,.05),(.03,-.01,.4),(0,-.01,.45),(-.03,-.01,.4),(.03,.01,.05),(-.03,.01,.05),(-.03,.01,.4),(0,.01,.45),(.03,.01,.4)],[(0,1,2,3,4),(5,6,7,8,9),(1,5,9,2),(6,0,4,7)],'trim',0,G)
+    for z in(.14,.31):
+        for s0,s1 in([(0,L)] if gate is None else [(0,gate-.42),(gate+.42,L)]): bar(a+u*s0+Vector((0,0,z)),a+u*s1+Vector((0,0,z)),.012,'trim',0,Matrix())
+fence(-20.2,-1.5,-9.95,-1.5,6.1); fence(13.35,-1.75,24.3,-1.75,4.1)
 # ---------- join, with id and material kept on the points
 json.dump({str(k):v for k,v in info.items()},open('work/info.json','w'))
 dg=bpy.context.evaluated_depsgraph_get(); done=[bpy.data.meshes.new_from_object(o.evaluated_get(dg)) if o.modifiers else None for o,_,_ in parts]; print('beveled',flush=True)

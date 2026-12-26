@@ -7,7 +7,7 @@ import { Sheets } from "./sheets";
 
 const byName = (slug: string) => demos.find((d) => d.slug === slug)!;
 
-/** What a project is, and the way in. The name is set in the site's own typeface. */
+/** What a project is, and the way in. The name is set in the site's own typeface; everything else speaks as BotWeb. */
 function Say({ slug }: { slug: string }) {
   const d = byName(slug);
   return (
@@ -15,16 +15,32 @@ function Say({ slug }: { slug: string }) {
       <h3 id={`site-${slug}`} style={{ fontFamily: `var(${d.type[0].cssVar})`, fontWeight: d.type[0].weight }}>{d.name}</h3>
       <div className="say-more">
         <p>{d.line}</p>
-        <p className="say-go"><EnterLink href={d.href} color={d.color} from=".sheet-pin">Open the website</EnterLink><Link href={`/work/${slug}`}>How we made it</Link></p>
+        <p className="say-go"><EnterLink href={d.href} color={d.color} from=".sheet-pin" className="btn">Open the website</EnterLink><Link href={`/work/${slug}`}>How we made it</Link></p>
         <p className="fine">Concept project. This {d.kind.toLowerCase()} doesn’t exist.</p>
       </div>
     </div>
   );
 }
 
+/** The site itself, whole, in a plain frame that belongs to BotWeb. The frame is one big link, so nothing inside it pretends to be a button. */
+function Frame({ slug, children }: { slug: string; children: React.ReactNode }) {
+  const d = byName(slug);
+  return (
+    <EnterLink href={d.href} color={d.color} from=".frame" className="frame" quiet>
+      <span className="frame-bar"><span>Concept website</span><b>Open {d.name}</b></span>
+      <span className="frame-pic">{children}</span>
+    </EnterLink>
+  );
+}
+
+/** One screen of a site: how it looks on a laptop, and how it looks on a phone. */
+const Shot = ({ src, tall, alt = "", className, now }: { src: string; tall: string; alt?: string; className?: string; now?: boolean }) => (
+  <picture><source media="(max-aspect-ratio: 95/100)" srcSet={tall} /><img src={src} alt={alt} className={className} width={1440} height={900} loading="lazy" data-now={now || undefined} /></picture>
+);
+
 const count = ["", "One", "Two", "Three", "Four", "Five", "Six"][demos.length];
 
-/* eslint-disable @next/next/no-img-element -- these pictures are layers that scrolling moves, at sizes chosen by hand */
+ 
 export function Work() {
   return (
     <section id="work" className={`work ${specimenFonts}`} aria-labelledby="work-title">
@@ -37,8 +53,8 @@ export function Work() {
               <div className="lit-room">
                 <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/afterlight/threads-tall.webp" /><img src="/afterlight/threads.webp" alt={byName("afterlight").alt} width={1760} height={1120} loading="lazy" /></picture>
               </div>
-              <picture className="lit-next"><source media="(max-aspect-ratio: 95/100)" srcSet="/afterlight/page-room-tall.webp" /><img src="/afterlight/page-room.webp" alt="Further down the Afterlight page: the fifth room, a spiral stair seen from above, with its name across it." width={1600} height={1000} loading="lazy" /></picture>
             </div>
+            <EnterLink href={byName("afterlight").href} color="#000" from=".lit" className="lit-link" quiet><span className="sr-only">Open Afterlight</span></EnterLink>
             <Say slug="afterlight" />
           </div>
         </div>
@@ -48,33 +64,35 @@ export function Work() {
         <article className="sheet s-road" data-sheet aria-labelledby="site-crossways">
           <div className="sheet-pin" data-tone="light">
             <Say slug="crossways" />
-            <div className="sheet-pic"><picture><source media="(max-aspect-ratio: 95/100)" srcSet="/crossways/page-tall.webp" /><img className="run" src="/crossways/tall.webp" alt="The Crossways page: a road seen from above runs the whole way down it, past the crossings that take animals over and under." width={1280} height={5000} loading="lazy" /></picture></div>
+            <Frame slug="crossways">
+              <Shot className="run" src="/crossways/tall.webp" tall="/crossways/page-tall.webp" alt="The Crossways page: a road seen from above runs the whole way down it, past the crossings that take animals over and under." />
+            </Frame>
           </div>
         </article>
         <article className="sheet s-watch" data-sheet aria-labelledby="site-small-hours">
           <div className="sheet-pin" data-tone="dark">
-            <div className="sheet-pic">
-              <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/small-hours/page-dark-tall.webp" /><img src="/small-hours/page-dark.webp" alt={byName("small-hours").alt} width={1600} height={780} loading="lazy" /></picture>
-              <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/small-hours/page-lit-tall.webp" /><img className="on" src="/small-hours/page-lit.webp" alt="" width={1600} height={780} loading="lazy" /></picture>
-            </div>
             <Say slug="small-hours" />
+            <Frame slug="small-hours">
+              <Shot src="/small-hours/shot-dark.webp" tall="/small-hours/shot-dark-tall.webp" alt={byName("small-hours").alt} />
+              <Shot className="on" src="/small-hours/shot-lit.webp" tall="/small-hours/shot-lit-tall.webp" />
+            </Frame>
           </div>
         </article>
         <article className="sheet s-eye" data-sheet data-frames="11" aria-labelledby="site-one-eye-shut">
           <div className="sheet-pin" data-tone="dark">
-            <div className="sheet-pic" role="img" aria-label="Scraps of white paint on blue columns, stairs and a ladder. From one spot they line up and read One Eye Shut.">
-              {Array.from({ length: 11 }, (_, i) => <img key={i} src={`/one-eye-shut/step/${10 - i}.webp`} alt="" width={1440} height={900} loading="lazy" data-now={i === 0 || undefined} />)}
-            </div>
             <Say slug="one-eye-shut" />
+            <Frame slug="one-eye-shut">
+              {Array.from({ length: 11 }, (_, i) => <Shot key={i} src={`/one-eye-shut/step/${10 - i}.webp`} tall={`/one-eye-shut/step/tall-${Math.floor(i / 2)}.webp`} now={i === 0} alt={i === 10 ? "Scraps of white paint on blue columns, stairs and a ladder. From one spot they line up and read One Eye Shut." : ""} />)}
+            </Frame>
           </div>
         </article>
         <article className="sheet s-gray" data-sheet aria-labelledby="site-samegray">
           <div className="sheet-pin" data-tone="light">
-            <div className="sheet-pic">
-              <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/samegray/page-on-tall.webp" /><img src="/samegray/page-on.webp" alt={byName("samegray").alt} width={1404} height={1066} loading="lazy" /></picture>
-              <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/samegray/page-off-tall.webp" /><img className="wipe" src="/samegray/page-off.webp" alt="" width={1404} height={1066} loading="lazy" /></picture>
-            </div>
             <Say slug="samegray" />
+            <Frame slug="samegray">
+              <Shot src="/samegray/shot-on.webp" tall="/samegray/shot-on-tall.webp" alt={byName("samegray").alt} />
+              <Shot className="wipe" src="/samegray/shot-off.webp" tall="/samegray/shot-off-tall.webp" />
+            </Frame>
           </div>
         </article>
       </Sheets>

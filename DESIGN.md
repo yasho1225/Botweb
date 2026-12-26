@@ -2,28 +2,32 @@
 
 ## BotWeb: on the map
 
-**In one sentence:** an architect's model of a town in low evening light, where a building turns gold once people can find it.
+**In one sentence:** a handmade model of a town in low evening light, where a building turns gold once people can find it.
 
 **The fact it stands on:** the groups BotWeb works for already do the work. What they lack is being found. So the town is there from the start, and what BotWeb changes is the light.
 
-- **Color:** stone, slate and grey-green air, with one color that has a job. Marigold `#dc9626` means "you can find this" by day, and it is the color of a lit window by night, so the idea survives when the sun goes down. Paper `#f1f2ea`, ink `#12302e`, night `#0c2221`. Marigold is for buildings, buttons and small marks, never for words on paper. The example sites bring their own colors inside their own sheets.
-- **Material:** clapboard, slate courses, slim windows, trees like sponge on wire, hills in contour sheets. A shallow depth of field makes it read as a model on a table. No thick outlines, no toy proportions, no flat bright color.
-- **Type:** Commissioner. Headings use its flare, like letters cut in stone. Reading text doesn't. Headings are moderate: the picture carries the size.
-- **Edges:** square, or 2px. No pills, cards or floating bars. The navigation is letters on a breath of haze over the town. Over a section with its own ground (`--nav`) it takes that ground.
+- **Color:** sage air, deep green, cream and marigold. Marigold `#e0982d` has a job: it means "you can find this", on the walls by day and in the windows by night. It is also the button, because a button is a lit window. Paper `#f4f1e6`, ink `#10302b`, night `#0b2326`. The town itself is painted in quiet historical colors (`walls` and `roofs` in `PALETTE`), so the found building needs no outline to stand out.
+- **Material:** a model somebody spent a winter on. Painted boards that lie on each other, brick, slates that are never two the same color, moss on the shaded side, leaves and grass in loose tufts, a street with lamps, fences and small people. Volunteers wear marigold jackets. A shallow depth of field keeps it a miniature. Not photorealism, and not a game: no outlines, no flat bright color, no toy proportions.
+- **Type:** Commissioner, one family. Headings are painted signs: weight 700, full flare and swell (`--sign`), tight, the same cut as the lettering on the buildings. Reading text is plain. The wordmark is the same cut with the light on in its first window, the counter of the "o".
+- **Edges:** square everywhere. No pills, cards or floating bars.
+- **The bar** is drawn twice. Where two sections meet, each copy keeps the colors of its own section and is cut at the edge between them (`header.tsx`), so its letters can't stand on the wrong ground.
 
 | Stop | What moves | What it tells you |
 | --- | --- | --- |
-| First screen | The camera comes in, the hall turns gold. Any building does the same under your pointer | What BotWeb does, before you read it |
-| You close at five | Scrolling lets the evening fall while the camera comes down to the door. The slider holds the clock (ElasticSlider, React Bits) | Why a website matters to a small group |
+| First screen | The hall turns marigold. Any building does the same when you click it, and says what kind of group it is | What BotWeb does, before you read it |
+| You close at five | Scrolling lets the evening fall, and the clock on the tower tells the hour. The slider holds the clock (ElasticSlider, React Bits) | Why a website matters to a small group |
 | Who we put on the map | The town from above, like a map. Four places light up and get their label | It could be you |
-| Work | The camera drives up to a billboard until its picture fills the window and becomes Afterlight. Then four full-screen sheets. Each does what its website does: a road runs on, a lamp comes on, paint lines up, color drains out. What you see inside them are screens of the real sites | Five sites, each unlike the last |
-| From a story to a front door | One field, one house, four steps on one screen | What happens after you write to us |
+| Work | The camera drives up to a billboard until its picture fills the window and becomes Afterlight. Then four sites, each whole in a BotWeb frame on its own color. Each does what its website does: a road runs on, a lamp comes on, paint lines up, color drains out | Five sites, each unlike the last |
+| From a story to a front door | One field, one house, four steps on one screen. The parts rise out of the ground | What happens after you write to us |
 | What’s yours when we’re done | The finished house is labelled like a drawing: a line runs from each thing you get to the part of the house that does the same job | Four things, seen in one picture |
-| About | Night over the whole town, everyone found so far with their lights on | Who does this, and why |
+| About | Night over the whole town, then down to the volunteers at work in front of the hall | Who does this |
 | Questions | Nothing | Plain reading, on purpose |
 | Request | Dusk. The house takes the name you type | It is yours |
 
-- **How it is made:** the town is modeled and lit in Blender (`tools/town`). Sun, sky and window light are baked once into three pictures. The browser mixes them, adds color, haze and lens blur, draws only when something changes, and stops when a solid section covers it. If a computer can't keep up it lowers the sharpness by itself (`pace` in `town-scene.ts`).
+- **How it is made:** the town is modeled and lit in Blender (`tools/town`). Sun, sky and window light are baked once into three pictures. The browser mixes them and adds everything finer than a hand's width: boards, slates, bricks, moss, leaves, grass, haze and lens blur (`town-scene.ts`). It draws only when something changes, and stops when a solid section covers it. If a computer can't keep up it lowers the sharpness by itself (`pace`).
+- **Links go straight there** (`arrive.tsx`). Nearby sections glide, anything further dissolves once. No scene is played on the way, and the town is shown as it is at that place.
+- **A step has one source.** The house, the words and the number all follow `townLink.onStep`; a click holds the step until the page has caught up.
+- **Frames never crop.** A project screenshot is one link to the site, with a bar on top that belongs to BotWeb, so nothing inside it pretends to be a button.
 - **Tall windows** have their own cameras and compositions (the second half of each stop in `town.tsx`): words in the sky or on a solid sheet, the town in the other half.
 - **Nothing tears.** Deva asked for that. No ripped edges, peeling or paper.
 - **Still version:** with reduced motion the camera cuts between stops instead of moving. Without WebGL the same sections stand on flat color and the projects stay pictures.

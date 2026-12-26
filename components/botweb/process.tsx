@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { glide } from "@/components/shared/smooth-scroll";
 import { townLink } from "./town-link";
 
 const steps = [
@@ -17,10 +18,13 @@ export function Process() {
     townLink.onStep = setStep;
     return () => { townLink.onStep = () => {}; };
   }, []);
-  // A step can be picked too: it scrolls to the moment the house reaches it.
+  // A step can be picked too. The words and the house answer at once, and the page follows to the moment that belongs to it.
   const go = (i: number) => {
     const el = document.getElementById("process")!, room = el.offsetHeight - innerHeight;
-    window.scrollTo({ top: el.offsetTop + room * ((i + 0.45) / 4.2) });
+    const top = el.getBoundingClientRect().top + scrollY + room * ((i + 0.45) / 4.2), done = () => townLink.hold(null);
+    townLink.hold(i); setStep(i);
+    if (glide.current) glide.current.scrollTo(top, { duration: 0.55, easing: (t) => 1 - (1 - t) ** 4, force: true, onComplete: done });
+    else { window.scrollTo({ top, behavior: "instant" }); requestAnimationFrame(done); }
   };
   return (
     <section id="process" className="stop build" data-stop="build" aria-labelledby="process-title">
