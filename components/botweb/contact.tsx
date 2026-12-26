@@ -62,7 +62,7 @@ export function Contact() {
     if (status === "sent") { document.getElementById("contact")?.scrollIntoView(); done.current?.focus({ preventScroll: true }); }
     if (status === "idle" && again.current) { again.current = false; (form.current?.elements.namedItem("org") as HTMLElement)?.focus(); }
   }, [status]);
-  // The sheet carries the group's own name as they write it, because by the end it is their flyer.
+  // The sign carries the group's own name as they write it, because by the end it is their building.
   const [name, setName] = useState("");
   // The new building in the town carries the group's own name as they write it.
   useEffect(() => { townLink.name = name.trim(); townLink.wake(); }, [name]);
