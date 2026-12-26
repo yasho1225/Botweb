@@ -1,41 +1,43 @@
 # Design direction
 
-## BotWeb: a flyer you can pull apart
+## BotWeb: on the map
 
-**In one sentence:** it's a flyer with tear-off strips, and whatever you tear off or rip open shows you the next thing.
+**In one sentence:** a small town in one color, where a building turns red once people can find it.
 
-**The fact it stands on:** the groups BotWeb works for live on paper flyers, and a free student service would put one up too, with strips to take home. The site is that flyer. It isn't a picture of one.
+**The fact it stands on:** the groups BotWeb works for already do the work. What they lack is being found. So the town is there from the start, and what BotWeb changes is the color.
 
-**Weighed and set aside:** a page that starts as raw, unstyled HTML and is designed as you scroll (true, but the first five seconds look broken), and a street of shopfronts with one empty for the visitor (warm, but a prop you have to explain).
+**Starting point:** the MotionSites skill, reference "Alpine Tower Ride": one continuous camera move through a real place, with one value driving everything, flat where people read. **Weighed and set aside:** one long pull back from a lit window to the whole town (beautiful once, nothing to hold), and a shelf of small models you take down (a prop, not a place).
 
-- **Ground:** a wall of painted plywood, rendered in Blender, with real staples in it. Everything else is paper on that wall.
-- **Color:** four, and no others on BotWeb's own pages. The green wall `#0b3a2b`, green ink `#0b2a1f`, copy-paper pink `#ff9cc2` when BotWeb speaks or asks, white `#f7f5ee` for information. Only the demonstration sites bring other colors, on their posters and case studies. No gradients, glow or rounded cards.
-- **Simple:** one idea per screen. Five strips, five notices, three links and a button in the bar. Cut a sentence before adding one.
-- **Type:** Londrina Solid Black, drawn from hand-cut street posters, very large. Radio Canada Big for reading.
-- **Depth:** one sun from the upper left. Leaf shadows are a separate render multiplied over the page, so paper, wall and letters share the same light.
-- **Edges:** a sheet that has been read is torn along the bottom, with the white core showing.
+- **Color:** four, and no others on BotWeb's own pages. Blue `#b9d6fb`, night blue `#1c3886` with ink `#0b1c4d`, red `#e8352c`, white. Red means "you can find this" or "press this". Lit windows are the only yellow, and only at night. The example sites bring their own colors, on their boards and case studies.
+- **Ground:** the sunlit ground and the page background are the same blue, so the town has no edge and words can stand on open land. Keep that true if either color changes (`DAY` in `town-scene.ts`, `--blue` in the CSS).
+- **Type:** Tilt Warp, drawn from shop-sign lettering, very large. It is also the lettering on the buildings. Wix Madefor Text for reading.
+- **Simple:** one idea per screen, one big line and one short one. Three links and a button in the bar.
 
-| Scene | What moves | What it tells you |
+| Stop | What moves | What it tells you |
 | --- | --- | --- |
-| Flyer | Strips lift in the wind, bend to the pointer, tear off when pulled. The gap stays | These are yours to take: each strip is a way in |
-| Flyers come down | Notices lose a staple and fall. The last one becomes a website | Why a group needs more than a flyer |
-| Four posters deep | Scroll or pull rips each poster off the next, leaving scraps | Four complete sites, each unlike the last |
-| What you get | A price sticker that peels off (StickerPeel, React Bits) | The price is real: free |
-| Four steps | One sheet unfolds, panel by panel | The plan grows with each agreement |
-| Your flyer | The heading and strips take the group's name as it is typed | You leave with something that is yours |
+| Opening | The camera comes in, the hall turns red. Any building does the same under your pointer | What BotWeb does, before you read it |
+| You close at five | Day turns to night. One building stays lit. A slider holds the clock (ElasticSlider, React Bits) | Why a website matters to a small group |
+| Who we help | School, food bank, shelter and garden light up as they are named | It could be you |
+| Four sites | The camera flies round the edge of town, past four outdoor screens | Four complete sites, each unlike the last |
+| How it works | A house goes up on an empty plot, one stage per step | What happens after you write to us |
+| Request | The house takes the name you type | It is yours |
 
-Who we are and the questions stand still on purpose. The leaf shadows sway slowly, as the wind that moves the strips would make them.
+What you get, the team and the questions stand still on purpose.
 
-- **Still version:** with reduced motion the flyer is plain HTML, the notices and posters are lists, the sheet is already open. Without WebGL the strips and posters fall back to HTML and pictures.
-- **Voice:** plain, warm and a little funny. Groups are partners with a story, never charity cases. The opening says that the websites are free; after that, cost is mentioned as a fact. Never invent clients, results, numbers or team members. Do not advertise AI chatbots.
+- **How it is made:** the town is modeled and lit in Blender (`tools/town`). Light for day, night and lamps is baked once into three pictures. The browser only adds the color, so it stays cheap to draw. It draws only when something changes, and stops when a solid section covers it.
+- **Nothing tears.** Deva asked for that. No ripped edges, peeling or paper.
+- **Still version:** with reduced motion the camera cuts between stops instead of flying. Without WebGL the same sections stand on flat color and the four sites are pictures.
+- **Voice:** plain, warm and a little funny. Groups are partners with a story, never charity cases. Never invent clients, results, numbers or team members. Do not advertise AI chatbots.
 - **Team:** `lib/team.ts` is empty until people agree to be named. The section shows them once they are added.
 - **Refuses:** three-card rows, badges, fade-ups on every block, a picture that isn't the subject.
 
-The "Back to BotWeb" tab on the concept sites is a strip from the same flyer.
-
 ## The new four
 
-TODO-NEW
+| | Idea | Palette | Type |
+| --- | --- | --- | --- |
+| Small Hours | A watch with no hands that strikes your real time | Oxblood, linen, moonlight | Rosarivo |
+| One Eye Shut | Pictures that only line up from one spot | Sign blue, stair red, ochre | Gasoek One, Familjen Grotesk |
+| Samegray | One gray that never looks the same twice | Lamp yellow, lamp blue, the gray | Optician Sans, Radio Canada |
 
 ## The earlier concepts
 

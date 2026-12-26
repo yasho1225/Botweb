@@ -5,8 +5,8 @@ This site serves the fonts and code below. Photographs are credited at /credits.
 FONTS
 Each font is licensed under the SIL Open Font License, Version 1.1, printed in full after this list.
 
-Copyright 2011 The Londrina Solid Authors (https://github.com/marcelommp/Londrina-Typeface), with Reserved Font Name "Londrina Solid"
-Copyright 2022 The Radio Canada Big Project Authors (https://github.com/googlefonts/radiocanadadisplay)
+Copyright 2019 The Tilt Project Authors (https://github.com/googlefonts/Tilt-Fonts)
+Copyright 2023 The Wix Madefor Project Authors (https://github.com/wix/wixmadefor)
 Copyright 2020 The Grenze Gotisch Project Authors (https://github.com/Omnibus-Type/Grenze-Gotisch)
 Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
 Copyright 2023 The Ysabeau Project Authors (https://github.com/CatharsisFonts/Ysabeau)
@@ -18,6 +18,9 @@ Copyright 2023 The Young Serif Project Authors (https://github.com/noirblancroug
 Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 Copyright 2019 The Radio-Canada Project Authors (https://github.com/cbcrc/radiocanadafonts)
 Optician Sans by ANTI Hamar and Fábio Duarte Martins (https://optician-sans.com)
+Copyright (c) 2011, UGR Design (www.ugrdesign.com.ar), with Reserved Font Names "Rosarivo", "Rosarivo Pro", "Rosarivo UGR"
+Copyright 2022 The Gasoek Project Authors (https://github.com/JAMO-TYPEFACE/Gasoek)
+Copyright 2021 The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk)
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007

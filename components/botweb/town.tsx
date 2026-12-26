@@ -20,18 +20,18 @@ const board = (i: number, off: number, side: number, shift: [number, number]): V
 /** Every place the page stops on its way through town: once for wide windows, once for tall ones. */
 const places: Record<string, [View, View]> = {
   far: [v([-20, 22, 62], [1, 3, -4], 30, [0.12, 0.2]), v([-14, 26, 70], [0, 3, -6], 34, [0, 0.17])],
-  hero: [v([-10, 10, 34], [0.6, 3, -2], 32, [0.13, 0.17]), v([-8, 13, 40], [0.6, 3, -3], 32, [0, 0.2])],
-  open: [v([-7, 3.2, 17], [0.4, 3, -1.2], 34, [0.2, 0.1], 1), v([-6, 3.6, 21], [0.6, 2.6, -1.2], 34, [0, 0.16], 1)],
-  who: [v([-6, 30, 46], [1.5, 0, 0], 32, [0.2, 0.02], 1), v([0, 42, 48], [2, 0, 3], 38, [0, 0.17], 1)],
-  site0: [board(0, 17, -3, [0.17, 0]), board(0, 27, -3, [0, -0.14])],
-  site1: [board(1, 17, 3, [0.17, 0]), board(1, 27, 3, [0, -0.14])],
-  site2: [board(2, 17, -3, [0.17, 0]), board(2, 27, -3, [0, -0.14])],
-  site3: [board(3, 17, 3, [0.17, 0]), board(3, 27, 3, [0, -0.14])],
-  step0: [v([26, 4, 7], [36, 1.6, -8.5], 32, [0.2, 0.06]), v([27, 6, 13], [36, 1.6, -8.5], 32, [0, -0.12])],
-  step1: [v([28, 10, 8], [36, 1, -8.5], 32, [0.2, 0.04]), v([29, 13, 14], [36, 1, -8.5], 32, [0, -0.12])],
-  step2: [v([22, 5, 1], [36, 2, -8.5], 32, [0.2, 0.06]), v([21, 7, 6], [36, 2, -8.5], 32, [0, -0.12])],
-  step3: [v([25, 3.2, 6], [36, 2.2, -8.5], 32, [0.2, 0.06]), v([25, 5, 12], [36, 2.2, -8.5], 32, [0, -0.12])],
-  yours: [v([26.6, 2.8, 4.6], [36, 2.2, -8.5], 32, [-0.22, 0.06]), v([27, 3.6, 7.6], [36, 1.8, -8.5], 32, [0, 0.27])],
+  hero: [v([-8, 12, 43], [0.6, 3, -2], 31, [0.14, 0.12]), v([-8, 13, 40], [0.6, 3, -3], 32, [0, 0.2])],
+  open: [v([-7, 3.2, 17], [0.4, 3, -1.2], 34, [0.2, 0.1], 1), v([-9, 4, 31], [0.6, 2.6, -1.2], 34, [0, 0.21], 1)],
+  who: [v([-4, 32, 52], [2, 0, 0], 32, [0.24, 0.02], 1), v([0, 50, 62], [0, 0, 3], 55, [0, 0.19], 1)],
+  site0: [board(0, 17, -3, [0.17, 0]), board(0, 32, -3, [0, -0.14])],
+  site1: [board(1, 17, -4, [0.17, 0]), board(1, 32, 3, [0, -0.14])],
+  site2: [board(2, 17, -3, [0.17, 0]), board(2, 32, -3, [0, -0.14])],
+  site3: [board(3, 17, 3, [0.17, 0]), board(3, 32, 3, [0, -0.14])],
+  step0: [v([26, 4, 7], [36, 1.6, -8.5], 32, [0.2, 0.06]), v([24.5, 4, 5], [31.2, 1, -7.6], 32, [0, -0.1])],
+  step1: [v([28, 10, 8], [36, 1, -8.5], 32, [0.2, 0.04]), v([28.5, 15, 17], [36, 1, -8.5], 32, [0, -0.12])],
+  step2: [v([22, 5, 1], [36, 2, -8.5], 32, [0.2, 0.06]), v([18, 8, 9], [36, 2, -8.5], 32, [0, -0.12])],
+  step3: [v([25, 3.2, 6], [36, 2.2, -8.5], 32, [0.2, 0.06]), v([23, 5, 15], [36, 2.2, -8.5], 32, [0, -0.12])],
+  yours: [v([26.6, 2.8, 4.6], [36, 2.2, -8.5], 32, [-0.22, 0.06]), v([23, 4.4, 13], [36, 1.8, -8.5], 32, [0, 0.1])],
 };
 const helped = ["school", "foodbank", "shelter", "garden"];
 const ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * t * (t * (6 * t - 15) + 10); };
@@ -79,6 +79,9 @@ export function Town() {
         if (reduced) f = Math.round(f);
         const A = places[here.name][t], B = next ? places[next.name][t] : A;
         const view: View = { at: mix3(A.at, B.at, f), to: mix3(A.to, B.to, f), fov: mix(A.fov, B.fov, f), shift: [mix(A.shift[0], B.shift[0], f), mix(A.shift[1], B.shift[1], f)], night: mix(A.night, B.night, f) };
+        // Squarer windows have less room beside the subject, so the camera steps back.
+        const back = t ? 1 : Math.min(1.4, Math.max(1, 1.58 / (innerWidth / h)));
+        view.at = mix3(view.to, view.at, back);
         const inside = here.b > here.a ? Math.min(1, Math.max(0, (y - here.a) / (here.b - here.a))) : 1;
         // The flight between two boards swings out, so it never cuts through one.
         if (next && here.name.startsWith("site") && next.name.startsWith("site")) { const out = Math.sin(f * Math.PI); view.at[1] += out * 5; view.at[2] += out * 6; }
@@ -98,10 +101,9 @@ export function Town() {
         s.want.forEach((w, id) => { w.on = id === hall || mine.has(id) || id === hover ? 1 : 0; w.lift = id === hover ? 0.35 : 0; w.lamp = w.on * dark; });
         if (reduced || now - born < 900) { if (!reduced) s.want[hall].on = 0; }
         four.forEach((id, k) => { if (k < lights) { s.want[id].on = 1; s.want[id].lamp = dark; } });
-        const step = Number(/^step(\d)/.exec(f > 0.55 ? next.name : at)?.[1] ?? (stops.findIndex((x) => x.name === "step3") < i ? 3 : -1));
-        const built = [step >= 0, step >= 1, step >= 2 && step < 9, step >= 3, step >= 3, step >= 3];
+        const place = f > 0.55 ? next.name : at, step = place === "yours" ? 3 : Number(/^step(\d)/.exec(place)?.[1] ?? -1);
+        const built = [step === 0, step >= 1, step >= 2, step >= 3, step >= 3, step >= 3];
         plot.forEach((id, k) => { const w = s.want[id]; w.show = built[k] ? 1 : 0; w.on = k === 0 || k === 3 || k === 4 || k === 5 ? 1 : 0; w.lift = k === 4 && !built[4] ? 5 : 0; w.lamp = 0; });
-        if (step >= 3) s.want[plot[0]].show = 0;
         s.name(townLink.name || (near("yours") ? "Your group" : ""), font);
         let busy = s.step(dt, reduced);
         for (let k = 0; k < demos.length; k++) busy = s.screen(k, near(`site${k}`) ? 1 : 0.42) || busy;

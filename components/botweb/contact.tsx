@@ -59,7 +59,7 @@ export function Contact() {
   // Runs after the confirmation, or the fresh form, is on the page, however slow the device is.
   const again = useRef(false);
   useEffect(() => {
-    if (status === "sent") done.current?.focus();
+    if (status === "sent") { document.getElementById("contact")?.scrollIntoView(); done.current?.focus({ preventScroll: true }); }
     if (status === "idle" && again.current) { again.current = false; (form.current?.elements.namedItem("org") as HTMLElement)?.focus(); }
   }, [status]);
   // The sheet carries the group's own name as they write it, because by the end it is their flyer.
@@ -77,7 +77,6 @@ export function Contact() {
     <section id="contact" className="contact" data-stop="yours" aria-labelledby="contact-title">
       <div className="contact-say">
         <h2 id="contact-title">Let’s put {name.trim() ? <em>{name.trim()}</em> : "you"} on the map.</h2>
-        <Address />
       </div>
       <div className="contact-sheet">
         {status === "sent" ? (
@@ -125,6 +124,7 @@ export function Contact() {
             <p className="wide form-error" role="alert" ref={problemBox} tabIndex={-1}>{error && <>{error} <a href={`mailto:${PRIMARY_CONTACT_EMAIL}`}>Email us instead</a></>}</p>
           </form>
         )}
+        <Address />
       </div>
     </section>
   );

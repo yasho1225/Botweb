@@ -16,7 +16,7 @@ export function Work() {
               <p className="fine">Concept project. This {d.kind.toLowerCase()} doesn’t exist.</p>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element -- only shown where the town can't be drawn */}
-            <img src={d.cover} alt={`The first screen of ${d.name}.`} loading="lazy" width={1600} height={1000} />
+            <img src={d.cover} alt={d.alt} loading="lazy" width={1600} height={1000} />
           </div>
         </article>
       ))}

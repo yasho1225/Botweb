@@ -40,7 +40,7 @@ void main() {
   float d = texture2D(dayMap, vUv).r; d = d * d; float n = texture2D(nightMap, vUv).r; n = n * n; float l = texture2D(lampMap, vUv).r; l = l * l;
   // Shade and sunlit side of each material: wall and land, glass, roof, white trim, road, water, leaf, screen.
   vec3 lo = c(0x6f9ce2), hi = c(0xb9d6fb), nl = c(0x0a1846), nh = c(0x1c3886);
-  vec3 rlo = c(0xb3222b), rhi = c(0xff5546), rnl = c(0x4a0e33), rnh = c(0xb52a45);
+  vec3 rlo = c(0xb3222b), rhi = c(0xff5546), rnl = c(0x4a0e33), rnh = c(0xc93247);
   if (vKind == 1) { lo = c(0x2c55aa); hi = c(0x5c8ae0); nl = c(0x060f30); nh = c(0x14296b); rlo = c(0x701222); rhi = c(0xa31d2c); rnl = nl; rnh = nh; }
   else if (vKind == 2) { lo = c(0x5c8bd8); hi = c(0xa3c6f7); nl = c(0x081440); nh = c(0x1e3a88); rlo = c(0x951824); rhi = c(0xec3a33); rnl = c(0x3d0a2c); rnh = c(0x97203c); }
   else if (vKind == 3) { lo = c(0xa4c4f3); hi = c(0xffffff); nl = c(0x1c3277); nh = c(0x5f80cf); rlo = c(0xf3b4b0); rhi = c(0xffffff); rnl = c(0x6d2a4c); rnh = c(0xe58f97); }
@@ -102,9 +102,9 @@ export class TownScene {
     };
   }
 
-  private texture(url: string) {
+  private texture(url: string, mips = true) {
     return new THREE.TextureLoader().loadAsync(url).then((t) => {
-      t.colorSpace = THREE.NoColorSpace; t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
+      t.colorSpace = THREE.NoColorSpace; t.flipY = false; t.generateMipmaps = mips; t.minFilter = mips ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter; t.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
       this.bin.push(t);
       return t;
     });
@@ -112,7 +112,7 @@ export class TownScene {
 
   async load(small: boolean) {
     const big = !small && this.renderer.capabilities.maxTextureSize >= 4096;
-    const [buf, day, night, lamp] = await Promise.all([inflate("/botweb/town.bin"), this.texture(`/botweb/light-day${big ? "" : "-s"}.webp`), this.texture("/botweb/light-night.webp"), this.texture("/botweb/light-lamp.webp")]);
+    const [buf, day, night, lamp] = await Promise.all([inflate("/botweb/town.bin"), this.texture(`/botweb/light-day${big ? "" : "-s"}.webp`, big), this.texture("/botweb/light-night.webp", false), this.texture("/botweb/light-lamp.webp", false)]);
     Object.assign(this.shared.dayMap, { value: day }); Object.assign(this.shared.nightMap, { value: night }); Object.assign(this.shared.lampMap, { value: lamp });
     let at = 0;
     town.meta.forEach(([nv, ni], k) => {
@@ -158,15 +158,15 @@ export class TownScene {
       const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 8;
       const b = town.buildings.find((x) => x[1] === "fit")!, [x, y] = b[2] as number[], d = (b[3] as number[])[1];
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 0.615), new THREE.ShaderMaterial({ vertexShader: screenVertex, fragmentShader: screenFragment, uniforms: { map: { value: tex }, on: { value: 1 }, grow: { value: new THREE.Vector2(1, 1) } }, transparent: true }));
-      mesh.rotation.y = ((b[4] as number) * Math.PI) / 180; mesh.position.set(x, 1.63, -y); mesh.translateZ(d / 2 + 0.23); mesh.renderOrder = 3;
+      mesh.rotation.y = ((b[4] as number) * Math.PI) / 180; mesh.position.set(x, 1.58, -y); mesh.translateZ(d / 2 + 0.23); mesh.renderOrder = 3;
       this.scene.add(mesh); this.sign = { ctx: c.getContext("2d")!, tex, mesh, text: "\0" };
     }
     if (this.sign.text === text) return;
     this.sign.text = text;
     const { ctx, tex } = this.sign, W = 1024;
     ctx.clearRect(0, 0, W, 140); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    let s = 104; do { ctx.font = `${s}px ${font}`; s -= 4; } while (s > 24 && ctx.measureText(text).width > W - 70);
-    ctx.fillText(text, W / 2, 76); tex.needsUpdate = true;
+    let s = 96; do { ctx.font = `${s}px ${font}`; s -= 4; } while (s > 24 && ctx.measureText(text).width > W - 70);
+    ctx.fillText(text, W / 2, 64); tex.needsUpdate = true;
   }
 
   resize(w: number, h: number) {
@@ -189,8 +189,11 @@ export class TownScene {
   /** Eases every building toward what it should be. Returns true while something is still moving. */
   step(dt: number, jump = false) {
     let busy = false; const s = this.state, k = jump ? 1 : 1 - Math.exp(-dt * 7);
+    const frame = byName("frame"), wall = s[byName("walls") * 4 + 1];
     for (const [id] of town.buildings) {
       const i = (id as number) * 4, w = this.want[id as number];
+      // The timber frame is taken away behind finished walls, or its edges show through them.
+      if (id === frame && wall > 0.02) { s[i] = w.on; s[i + 1] = w.show && wall < 0.98 ? 1 : 0; continue; }
       [w.on, w.show, w.lift, w.lamp].forEach((v, j) => { const d = v - s[i + j]; if (Math.abs(d) > 0.002) { s[i + j] += d * k; busy = true; } else s[i + j] = v; });
     }
     this.stateTex.needsUpdate = true;

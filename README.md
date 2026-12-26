@@ -2,12 +2,15 @@
 
 Student-run initiative: websites for nonprofits and school clubs.
 
-The site holds six websites in one Next.js app: BotWeb itself, four concept projects and one small example nonprofit, each with its own look, fonts and code.
+The site holds BotWeb itself, its concept projects and one small example nonprofit in one Next.js app, each with its own look, fonts and code.
 
 | Address | What it is | Code |
 | --- | --- | --- |
 | `/` | BotWeb | `app/(botweb)`, `components/botweb` |
 | `/work/[slug]` | How each concept was designed | `app/(botweb)/work`, text in `lib/projects.ts` |
+| `/small-hours` | A watchmaker | `app/(small-hours)`, `components/small-hours` |
+| `/one-eye-shut` | A creative studio | `app/(one-eye-shut)`, `components/one-eye-shut` |
+| `/samegray` | A vision research institute | `app/(samegray)`, `components/samegray` |
 | `/afterlight` | A night museum | `app/(afterlight)`, `components/afterlight` |
 | `/form-field` | An architecture studio | `app/(form-field)`, `components/form-field` |
 | `/wild-signal` | A wildlife group | `app/(wild-signal)`, `components/wild-signal` |
@@ -33,7 +36,7 @@ Optionally set **`NEXT_PUBLIC_SITE_URL`** to the site's public address, includin
 
 ## Images and licenses
 
-Afterlight, Form / Field and Elm Street Pantry images are original 3D renders. BotWeb's wall and its leaf shadows are original renders too (`public/botweb`). Each new concept site keeps a `cover.webp` and `phone.webp` of its first screen in its own folder in `public`, and the posters on the home page use them: if a first screen changes, take them again. The photographs in Outpace are from Unsplash, under the Unsplash License. Wild Signal photographs are CC0 from iNaturalist. Every source is listed on the `/credits` page. Add new ones there.
+Afterlight, Form / Field and Elm Street Pantry images are original 3D renders. So are Small Hours, One Eye Shut and Samegray. BotWeb's town is modeled in Blender by the scripts in `tools/town`; the shape is `public/botweb/town.bin` and the light is the three `light-*.webp` files, which belong together. Each new concept site keeps a `cover.webp` and `phone.webp` of its first screen in its own folder in `public`, and the screens in the town use them: if a first screen changes, take them again. The photographs in Outpace are from Unsplash, under the Unsplash License. Wild Signal photographs are CC0 from iNaturalist. Every source is listed on the `/credits` page. Add new ones there.
 
 ## Deploy
 
