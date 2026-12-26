@@ -24,11 +24,11 @@ const boxes = town.buildings.filter((b) => !["stake", "string", "frame", "walls"
  */
 export type Palette = { mat: string[]; found: [string, string, string]; walls: string[]; roofs: string[]; sun: string; sky: string; day: [string, string]; dusk: [string, string, string]; night: [string, string]; shade: string; lamp: string; after: string };
 export const PALETTE: Palette = {
-  mat: ["#e9e2d3", "#24363a", "#5b6f76", "#faf5e9", "#cfc6b4", "#4d7f8c", "#4a6f4a", "#1c2526", "#8b9b70", "#fff8e8", "#c98a35", "#3a5058", "#d9b48c"],
-  found: ["#cb8a35", "#5d4234", "#fff4dc"],
+  mat: ["#e9e2d3", "#232c3f", "#5b6f76", "#faf5e9", "#cfc6b4", "#4d7f8c", "#4a6f4a", "#1c2526", "#8b9b70", "#fff8e8", "#c98a35", "#3a5058", "#d9b48c"],
+  found: ["#f0d6a6", "#3b4152", "#fff4dc"],
   walls: ["#efe8d9", "#dfd5c1", "#c6cdbd", "#b9c4c6", "#cdb39d", "#e6e2d6"], roofs: ["#566a72", "#47575c", "#6d6259", "#5a6970"],
   sun: "#ffd6a2", sky: "#93bfe2",
-  day: ["#fcebd0", "#5f9ab0"], dusk: ["#ffc58c", "#0b4a5e", "#5f9cae"], night: ["#1f4650", "#07151d"], shade: "#6aa6c4", lamp: "#ffa845", after: "#ff9d55",
+  day: ["#fcebd0", "#5f9ab0"], dusk: ["#ffb592", "#2a4a88", "#8f86b6"], night: ["#3a3f66", "#0a1026"], shade: "#8397cf", lamp: "#ffa845", after: "#ff9d55",
 };
 
 const lin = (h: string, k = 1) => { const c = new THREE.Color(h); return new THREE.Vector3(c.r * k, c.g * k, c.b * k); };
@@ -414,10 +414,10 @@ export class TownScene {
     this.hands.forEach((m, i) => { m.rotation.z = -2 * Math.PI * (i % 2 ? hour % 1 : (hour % 12) / 12); });
   }
 
-  /** A painted sign: cream lettering inside a fine rule on deep green, the way a sign writer sets it out. Signs read from across the town are cut bolder, on a dark ground and without the rule. */
+  /** A painted sign: cream lettering inside a fine rule on deep blue, the way a sign writer sets it out. Signs read from across the town are cut bolder, on a dark ground and without the rule. */
   private write(ctx: CanvasRenderingContext2D, text: string, font: string, far = false) {
     const { width: W, height: H } = ctx.canvas, caps = text === text.toUpperCase();
-    ctx.clearRect(0, 0, W, H); const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#1c463e"); g.addColorStop(1, "#143630"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.fillStyle = ctx.strokeStyle = far ? "#fff3da" : "#ffeccb"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.clearRect(0, 0, W, H); const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#263150"); g.addColorStop(1, "#1a2238"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.fillStyle = ctx.strokeStyle = far ? "#fff3da" : "#ffeccb"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     if (!far) { ctx.globalAlpha = 0.62; ctx.lineWidth = H * 0.018; ctx.strokeRect(H * 0.09, H * 0.09, W - H * 0.18, H - H * 0.18); ctx.globalAlpha = 1; }
     const edge = H * (far ? 0.4 : 0.62); let s = H * (far ? 0.92 : caps ? 0.62 : 0.66); do { ctx.font = `${far ? 700 : 560} ${s}px ${font}`; ctx.letterSpacing = `${s * (caps ? 0.075 : -0.01)}px`; s -= 3; } while (s > 20 && ctx.measureText(text).width > W - edge);
     if (far) { ctx.lineWidth = s * 0.028; ctx.lineJoin = "round"; }

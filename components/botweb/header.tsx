@@ -89,7 +89,7 @@ export function Header() {
   return (
     <>
       <header className="top" ref={bar}>
-        <div className="bar">{inside()}</div>
+        <div className="bar" data-on={path === "/" ? "dark" : undefined}>{inside()}</div>
         <div className="bar" aria-hidden style={{ visibility: "hidden" }}>{inside(true)}</div>
       </header>
       <dialog ref={dialog} className="menu" aria-label="Menu" onClose={() => setOpen(false)} data-lenis-prevent>
