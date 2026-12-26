@@ -1,6 +1,6 @@
 # The town behind BotWeb
 
-Run these in this folder with Blender's Python module (`pip install bpy==5.2.6 numpy pillow`, Python 3.13). The lettering needs one static cut of Commissioner from Google Fonts in `work/` as `sign.ttf` (`fonttools varLib.instancer Commissioner.ttf wght=600 FLAR=60 VOLM=60 slnt=0`).
+Run these in this folder with Blender's Python module (`pip install bpy==5.2.6 numpy pillow`, Python 3.13). The lettering on the signs is not modeled: the scripts store where each sign hangs, and `town-scene.ts` paints it.
 
 ```bash
 mkdir -p work

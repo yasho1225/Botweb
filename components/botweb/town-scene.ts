@@ -10,6 +10,7 @@ import town from "@/lib/town.json";
 /** Where the camera stands. `shift` slides the picture across the window so words have room beside it. */
 export type View = { at: [number, number, number]; to: [number, number, number]; fov: number; shift: [number, number]; night: number; blur?: number };
 
+type Sign = { ctx: CanvasRenderingContext2D; tex: THREE.CanvasTexture; mesh: THREE.Mesh; text: string; id: number; y: number };
 const IDS = 128;
 export const byName = (n: string) => town.buildings.find((b) => b[1] === n)![0] as number;
 const boxes = town.buildings.filter((b) => !["stake", "string", "frame", "walls", "lid", "fit"].includes(b[1] as string) && !(b[1] as string).startsWith("screen")).map(([id, , c, s, r]) => {
@@ -260,7 +261,7 @@ export class TownScene {
   private homeTex: THREE.DataTexture;
   private shared: Record<string, THREE.IUniform>;
   private screens: THREE.ShaderMaterial[] = [];
-  private sign?: { ctx: CanvasRenderingContext2D; tex: THREE.CanvasTexture; mesh: THREE.Mesh; text: string };
+  private sign?: Sign; private signs: Sign[] = [];
   private ray = new THREE.Raycaster();
   /** What each building should look like. The scene eases toward it. */
   readonly want = Array.from({ length: IDS }, () => ({ on: 0, show: 1, lift: 0, lamp: 0 }));
@@ -404,22 +405,38 @@ export class TownScene {
     this.hands.forEach((m, i) => { m.rotation.z = -2 * Math.PI * (i % 2 ? hour % 1 : (hour % 12) / 12); });
   }
 
+  /** A painted sign: gold lettering inside a fine rule, the way a sign writer sets it out. Drawn here so it stays sharp. */
+  private write(ctx: CanvasRenderingContext2D, text: string, font: string) {
+    const { width: W, height: H } = ctx.canvas, caps = text === text.toUpperCase();
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = ctx.strokeStyle = "#ffeccb"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.globalAlpha = 0.62; ctx.lineWidth = H * 0.018; ctx.strokeRect(H * 0.09, H * 0.09, W - H * 0.18, H - H * 0.18); ctx.globalAlpha = 1;
+    let s = H * (caps ? 0.62 : 0.66); do { ctx.font = `560 ${s}px ${font}`; ctx.letterSpacing = `${s * (caps ? 0.075 : -0.01)}px`; s -= 3; } while (s > 20 && ctx.measureText(text).width > W - H * 0.62);
+    const m = ctx.measureText(caps ? text : "Hx"); ctx.fillText(text, W / 2 + (caps ? s * 0.037 : 0), H / 2 + m.actualBoundingBoxAscent / 2);
+  }
+
+  private hangSign(text: string, w: number, h: number, id: number, font: string) {
+    const c = document.createElement("canvas"); c.width = 1024; c.height = Math.round((1024 * h) / w);
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 8;
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.ShaderMaterial({ vertexShader: screenVertex, fragmentShader: screenFragment, uniforms: { map: { value: tex }, on: { value: 1 }, crop: { value: new THREE.Vector4(1, 1, 0, 0) } }, transparent: true, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -60 }));
+    mesh.renderOrder = 3; this.scene.add(mesh);
+    const sign = { ctx: c.getContext("2d")!, tex, mesh, text, id, y: 0 }; this.signs.push(sign); this.write(sign.ctx, text, font); return sign;
+  }
+
+  /** The names on the buildings in town. */
+  letter(font: string) {
+    for (const [text, x, y, z, r, w, h, id] of town.signs as [string, number, number, number, number, number, number, number][]) {
+      const s = this.hangSign(text, w, h, id, font); s.mesh.rotation.y = (r * Math.PI) / 180; s.mesh.position.set(x, z, -y); s.y = z;
+    }
+  }
+
   /** The board over the new building's door. It takes whatever name is typed into the form. */
   name(text: string, font: string) {
     if (!this.sign) {
-      const c = document.createElement("canvas"); c.width = 1024; c.height = 140;
-      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 8;
-      const b = town.buildings.find((x) => x[1] === "fit")!, [x, y] = b[2] as number[], d = (b[3] as number[])[1];
-      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 0.615), new THREE.ShaderMaterial({ vertexShader: screenVertex, fragmentShader: screenFragment, uniforms: { map: { value: tex }, on: { value: 1 }, crop: { value: new THREE.Vector4(1, 1, 0, 0) } }, transparent: true }));
-      mesh.rotation.y = ((b[4] as number) * Math.PI) / 180; mesh.position.set(x, 1.87, -y); mesh.translateZ(d / 2 + 0.185); mesh.renderOrder = 3;
-      this.scene.add(mesh); this.sign = { ctx: c.getContext("2d")!, tex, mesh, text: "\0" };
+      const b = town.buildings.find((x) => x[1] === "fit")!, [x, y] = b[2] as number[], s = this.hangSign(text, 4.62, 0.52, b[0] as number, font);
+      s.mesh.rotation.y = ((b[4] as number) * Math.PI) / 180; s.mesh.position.set(x, 1.905, -y); s.mesh.translateZ((b[3] as number[])[1] / 2 + 0.185); s.y = 1.905; this.sign = s;
     }
     if (this.sign.text === text) return;
-    this.sign.text = text;
-    const { ctx, tex } = this.sign, W = 1024;
-    ctx.clearRect(0, 0, W, 140); ctx.fillStyle = "#fff6e2"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    let s = 96; do { ctx.font = `600 ${s}px ${font}`; s -= 4; } while (s > 24 && ctx.measureText(text).width > W - 70);
-    ctx.fillText(text, W / 2, 64); tex.needsUpdate = true;
+    this.sign.text = text; this.write(this.sign.ctx, text, font); this.sign.tex.needsUpdate = true;
   }
 
   resize(w: number, h: number) {
@@ -461,9 +478,8 @@ export class TownScene {
     const lit = this.shared.lit.value as THREE.Vector4[]; let n = 0;
     for (const [id, , c] of town.buildings) { const l = s[(id as number) * 4 + 3]; if (l > 0.02 && n < 8) { const p = c as number[]; lit[n++].set(p[0], 0, -p[1], l); } }
     for (; n < 8; n++) lit[n].w = 0;
-    const fit = byName("fit"), walls = byName("walls");
+    const walls = byName("walls");
     if (this.shadow) this.shadow.uniforms.alpha.value = s[walls * 4 + 1];
-    if (this.sign) { this.sign.mesh.visible = s[fit * 4 + 1] > 0.97; }
     return busy;
   }
 
@@ -488,11 +504,23 @@ export class TownScene {
     return [(p.x * 0.5 + 0.5) * this.size.w, (0.5 - p.y * 0.5) * this.size.h];
   }
 
-  draw(v: View) {
+  /**
+   * Draws the town. Where two sections meet that show two different places, the lower part of the window can show the
+   * second one: `from` says how far down it starts, so each picture stays on its own piece of the page.
+   */
+  draw(v: View, second?: { view: View; from: number }) {
+    this.shot(v);
+    if (!second || second.from >= 1) return;
+    const { w, h } = this.size, r = this.renderer; r.setScissor(0, 0, w, Math.round(h * (1 - Math.max(0, second.from)))); r.setScissorTest(true); this.shot(second.view); r.setScissorTest(false);
+  }
+
+  private shot(v: View) {
     const c = this.camera, { w, h } = this.size;
     c.position.set(...v.at); c.up.set(0, 1, 0); c.fov = v.fov; c.aspect = w / h; c.lookAt(...v.to);
     c.setViewOffset(w, h, -v.shift[0] * w, -v.shift[1] * h, w, h); c.updateProjectionMatrix(); c.updateMatrixWorld();
     this.light(v.night);
+    // Signs come and go with their building, rise with it, and only shine at night when somebody is in.
+    const st = this.state; for (const q of this.signs) { q.mesh.visible = st[q.id * 4 + 1] * 5.4 > q.y + 0.5; q.mesh.position.y = q.y + st[q.id * 4 + 2]; ((q.mesh.material as THREE.ShaderMaterial).uniforms.on as { value: number }).value = 1 - v.night * (1 - Math.max(0.3, st[q.id * 4 + 3])); }
     const r = this.renderer, full = this.full!, [p, q] = this.half, far = Math.hypot(v.at[0] - v.to[0], v.at[1] - v.to[1], v.at[2] - v.to[2]);
     r.setRenderTarget(full); r.render(this.scene, c);
     const l = this.lens.uniforms; l.map.value = full.texture; l.soft.value = null; l.depth.value = full.depthTexture; l.focus.value = far; l.blur.value = v.blur ?? 1;

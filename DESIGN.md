@@ -8,8 +8,9 @@
 
 - **Color:** sage air, deep green, cream and marigold. Marigold `#e0982d` has a job: it means "you can find this", on the walls by day and in the windows by night. It is also the button, because a button is a lit window. Paper `#f4f1e6`, ink `#10302b`, night `#0b2326`. The town itself is painted in quiet historical colors (`walls` and `roofs` in `PALETTE`), so the found building needs no outline to stand out.
 - **Material:** a model somebody spent a winter on. Painted boards that lie on each other, brick, slates that are never two the same color, moss on the shaded side, leaves and grass in loose tufts, a street with lamps, fences and small people. Volunteers wear marigold jackets. A shallow depth of field keeps it a miniature. Not photorealism, and not a game: no outlines, no flat bright color, no toy proportions.
-- **Type:** Commissioner, one family. Headings are painted signs: weight 700, full flare and swell (`--sign`), tight, the same cut as the lettering on the buildings. Reading text is plain. The wordmark is the same cut with the light on in its first window, the counter of the "o".
-- **Edges:** square everywhere. No pills, cards or floating bars.
+- **Type:** headings in Newsreader at its display cut, light (420) and large, tight. Reading text and controls in Hanken Grotesk, 500 at most. The signs in town are painted in the same Newsreader, in pale gold inside a fine rule (`write` in `town-scene.ts`), and the wordmark is cut from it with the light on in its first window, the counter of the "o". Nothing is heavy: size and space do the work, not weight. (An earlier heavy sans looked cheap to the client.)
+- **Controls:** hairlines, 2 px corners at most, one marigold button in view. The button in the bar is ink, so it never competes with the one on the page.
+- **Edges:** crisp everywhere. No pills, cards or floating bars.
 - **The bar** is drawn twice. Where two sections meet, each copy keeps the colors of its own section and is cut at the edge between them (`header.tsx`), so its letters can't stand on the wrong ground.
 
 | Stop | What moves | What it tells you |
@@ -27,6 +28,7 @@
 - **How it is made:** the town is modeled and lit in Blender (`tools/town`). Sun, sky and window light are baked once into three pictures. The browser mixes them and adds everything finer than a hand's width: boards, slates, bricks, moss, leaves, grass, haze and lens blur (`town-scene.ts`). It draws only when something changes, and stops when a solid section covers it. If a computer can't keep up it lowers the sharpness by itself (`pace`).
 - **Links go straight there** (`arrive.tsx`). Nearby sections glide, anything further dissolves once. No scene is played on the way, and the town is shown as it is at that place.
 - **A step has one source.** The house, the words and the number all follow `townLink.onStep`; a click holds the step until the page has caught up.
+- **Pictures stay on their piece of the page.** Where two sections show two places at once, the town is drawn twice, cut at the edge between them (`draw`).
 - **Frames never crop.** A project screenshot is one link to the site, with a bar on top that belongs to BotWeb, so nothing inside it pretends to be a button.
 - **Tall windows** have their own cameras and compositions (the second half of each stop in `town.tsx`): words in the sky or on a solid sheet, the town in the other half.
 - **Nothing tears.** Deva asked for that. No ripped edges, peeling or paper.

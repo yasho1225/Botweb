@@ -123,15 +123,11 @@ def house(x,y,z,r,w,d,floors,name='house',rh=None,side=False,chim=True,hall=Fals
     if chim and kind!='flat': 
         cx=random.choice([-1,1])*w*.3; box(cx-.13,cx+.13,.05,.32,h,h+rh+.32,'wall',id,M,.01); box(cx-.16,cx+.16,.02,.35,h+rh+.32,h+rh+.38,'trim',id,M,0,bottom=True)
     info[id].update(c=[x,y,z],size=[w,d,h+rh],r=r); return id,M,h,rh
-FONT=bpy.data.fonts.load(os.getcwd()+'/work/sign.ttf')
-def text(t,size,M,id,m='trim',depth=.05,stage='a'):
-    cu=bpy.data.curves.new('t','FONT'); cu.body=t; cu.font=FONT; cu.size=size; cu.extrude=depth; cu.align_x='CENTER'; cu.align_y='CENTER'; cu.resolution_u=3
-    o=bpy.data.objects.new('t',cu); bpy.context.collection.objects.link(o); me=o.to_mesh().copy(); bpy.data.objects.remove(o)
-    me.transform(M@Matrix.Rotation(math.radians(90),4,'X')); n=bpy.data.objects.new('t',me); bpy.context.collection.objects.link(n); me.materials.clear(); me.materials.append(MATS['letter']); 
-    for p in me.polygons: p.material_index=0
-    parts.append((n,id,stage))
+SIGNS=[]   # the lettering is painted in the browser, where it stays sharp at every distance
+def lettering(t,w,h,M,id):
+    p=M.translation; SIGNS.append([t,round(p.x,3),round(p.y,3),round(p.z,3),round(math.degrees(M.to_euler().z),2),w,h,id])
 def sign(t,w,h,cz,M,id,size,stage='a'):
-    box(-w/2,w/2,-.16,0,cz-h/2,cz+h/2,'roof',id,M,.03,stage,True); text(t,size,M@Matrix.Translation((0,-.19,cz-.01)),id,'trim',.006,stage)
+    box(-w/2,w/2,-.16,0,cz-h/2,cz+h/2,'roof',id,M,.03,stage,True); lettering(t,w,h,M@Matrix.Translation((0,-.175,cz)),id)
 def crown(M,rx,rz,z,sub,amp,seed,id=0,stage='a'):
     bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=sub,radius=1)
     for q in bm.verts:
@@ -307,7 +303,7 @@ def named(t,name,x,y,r,w,d,fl,**k):
     z=ground(x,y); id,M,h,rh=house(x,y,z,r,w,d,fl,name,**k); occ.append((x,y,max(w,d)*.62)); return id,M,h,rh
 id,M,h,rh=named('','school',-15,3.2,0,9.2,3.6,2,extra=False); F=M@Matrix.Translation((0,-1.8,0)); sign('SCHOOL',2.3,.46,2.78,F,id,.34)
 b=M@Matrix.Translation((0,0,h+rh)); box(-.5,.5,-.5,.5,-.7,.9,'wall',id,b,.03); mesh([(-.68,-.68,.9),(.68,-.68,.9),(.68,.68,.9),(-.68,.68,.9),(0,0,2)],[(0,1,4),(1,2,4),(2,3,4),(3,0,4)],'roof',id,b,.02)
-id,M,h,rh=named('','foodbank',6.5,1.7,0,3.5,4.2,1,fh=1.7,chim=False,extra=False); F=M@Matrix.Translation((0,-2.1,0)); sign('FOOD BANK',2.5,.46,1.62,F,id,.33); 
+id,M,h,rh=named('','foodbank',6.5,1.7,0,3.5,4.2,1,fh=1.7,chim=False,extra=False); F=M@Matrix.Translation((0,-2.1,0)); sign('FOOD BANK',2.3,.4,1.4,F,id,.33); 
 id2,M,h,rh=named('','shelter',19.5,-9.8,180,4.6,3.6,2,kind='hip',extra=False); F=M@Matrix.Translation((0,-1.8,0)); sign('SHELTER',2.0,.42,1.4,F,id2,.3)
 # garden: a greenhouse and beds
 gid=new('garden'); GM=T(17.5,1.6); w,d,h,rh=3.6,5.2,1.3,1.1; info[gid].update(c=[17.5,1.6,0],size=[8,6,2.6],r=0); occ.append((18.2,1.6,4.6))
@@ -346,7 +342,7 @@ p1=new('stake'); p2=new('string'); p3=new('frame'); p4=new('walls'); p5=new('lid
 for q in(p1,p2,p3,p4,p5,p6): info[q].update(c=[px,py,0],size=[w,d,h+rh],r=PR)
 # 1 a signpost, 2 a floor plan on the ground, 3 timber frame, 4 walls, 5 roof, 6 windows, door, sign
 box(-.08,.08,-.08,.08,-.3,1.7,'trim',p1,PM@Matrix.Translation((-3.7,-3.4,0)),0,'a'); 
-box(-.95,.95,-.14,-.04,1.0,1.9,'roof',p1,PM@Matrix.Translation((-3.7,-3.4,0)),.02,'a',True); text('YOU?',.55,PM@Matrix.Translation((-3.7,-3.58,1.45)),p1,'trim',.03,'a')
+box(-.95,.95,-.14,-.04,1.0,1.9,'roof',p1,PM@Matrix.Translation((-3.7,-3.4,0)),.02,'a',True); lettering('YOU?',1.9,.9,PM@Matrix.Translation((-3.7,-3.4-.155,1.45)),p1)
 for a in[(-w/2,w/2,-d/2-.1,-d/2+.1),(-w/2,w/2,d/2-.1,d/2+.1),(-w/2-.1,-w/2+.1,-d/2,d/2),(w/2-.1,w/2+.1,-d/2,d/2),(-.6,-.45,-d/2,d/2),(-.6,w/2,.35,.5)]: box(a[0],a[1],a[2],a[3],-.1,.16,'trim',p2,PM,0,'b')
 for x in[-w/2+.12+i*(w-.24)/5 for i in range(6)]:
     for sg in(-1,1): bar((x,sg*(d/2-.12),.1),(x,sg*(d/2-.12),h),.07,'trim',p3,PM,'b'); bar((x,sg*(d/2-.12),h),(x,0,h+rh-.12),.07,'trim',p3,PM,'b')
@@ -516,6 +512,14 @@ for l in range(4):
     for k in range(5 if l<3 else 3): o=.03*math.sin(l*5+k*3); box(-1.35+o,1.35+o,-.42+k*.17,-.42+k*.17+.15,.09+l*.095,.09+l*.095+.082,'trim',p1,TP,0,bottom=True)
 for x,y,r,hh,c,l,a,hr in((-2.05,-4.2,72,.84,'coat','cloth',((-1,.75),(1,1.0)),'roof'),(-1.05,-4.35,-78,.82,'water','roof',((-1,.35),(1,.95)),'wall')): X,Y=lot(x,y); person(X,Y,r+PR,hh,c,l,a,0,0,False,p1,hr)
 box(-.13,.13,-.015,.015,-.09,.09,'wall',p1,PM@T(-1.72,-4.27,.62,72)@Matrix.Rotation(-.7,4,'X'),0,bottom=True)   # the notes
+# a workbench on two trestles with a board half sawn, a box of tools, and a spade left standing
+WB=PM@T(-3.05,-5.15,0,14)
+for x in(-.55,.55):
+    bar((x,-.2,.46),(x,.2,.46),.035,'trim',p1,WB)
+    for q in(-1,1): bar((x-.1,q*.24,0),(x,q*.12,.45),.02,'trim',p1,WB); bar((x+.1,q*.24,0),(x,q*.12,.45),.02,'trim',p1,WB)
+box(-1.0,.95,-.12,.03,.495,.55,'trim',p1,WB,0,bottom=True); box(-.8,.8,.07,.2,.495,.55,'trim',p1,WB@T(0,0,0,-3),0,bottom=True)
+TB=PM@T(-1.9,-5.45,0,-24); box(-.24,.24,-.11,.11,0,.17,'roof',p1,TB,0); bar((-.2,0,.17),(-.2,0,.3),.012,'trim',p1,TB); bar((.2,0,.17),(.2,0,.3),.012,'trim',p1,TB); bar((-.2,0,.3),(.2,0,.3),.014,'trim',p1,TB)
+SP=PM@T(-3.0,-2.95,0,30)@Matrix.Rotation(.16,4,'X'); bar((0,0,.12),(0,0,.82),.017,'trim',p1,SP); bar((-.07,0,.82),(.07,0,.82),.018,'trim',p1,SP); box(-.075,.075,-.01,.01,-.08,.17,'cloth',p1,SP,0,bottom=True)
 # everybody else on their way
 W=random.Random(8)
 for x,y,r in((-14.2,-.1,180),(-14.7,-.2,160),(-16.6,-.6,200),(-13.2,-.5,90),(-13.6,-1.2,95),(-9.9,-2.9,92),(-10.4,-3.1,92),(6.0,-1.1,180),(6.7,-1.3,175),(7.5,-1.9,140),(8.2,-3.0,260),(12.4,-3.4,85),(13.3,-7.2,265),(18.6,-7.4,0),(19.5,-7.7,20),(17.0,-3.9,100),(19.3,.1,60),(21.6,.4,300),(-6.2,-2.2,10),(-6.0,-3.0,190),(10.6,2.2,5),(-9.3,3.0,180),(3.6,8.9,90),(-3.2,9.0,270),(0.2,-3.0,170)):
@@ -530,7 +534,7 @@ def fence(x0,y0,x1,y1,gate=None):
         for s0,s1 in([(0,L)] if gate is None else [(0,gate-.42),(gate+.42,L)]): bar(a+u*s0+Vector((0,0,z)),a+u*s1+Vector((0,0,z)),.012,'trim',0,Matrix())
 fence(-20.2,-1.5,-9.95,-1.5,6.1); fence(13.35,-1.75,24.3,-1.75,4.1)
 # ---------- join, with id and material kept on the points
-json.dump({str(k):v for k,v in info.items()},open('work/info.json','w'))
+json.dump({str(k):v for k,v in info.items()},open('work/info.json','w')); json.dump(SIGNS,open('work/signs.json','w'))
 dg=bpy.context.evaluated_depsgraph_get(); done=[bpy.data.meshes.new_from_object(o.evaluated_get(dg)) if o.modifiers else None for o,_,_ in parts]; print('beveled',flush=True)
 for (o,id,stage),nm in zip(parts,done):
     if nm: o.modifiers.clear(); o.data=nm

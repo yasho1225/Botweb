@@ -49,7 +49,7 @@ export function Header() {
         const r = el.getBoundingClientRect();
         if (r.top >= tall || r.bottom <= 0) continue;
         const style = getComputedStyle(el), ground = (el.dataset.stop && town) ? "" : style.getPropertyValue("--nav").trim();
-        const is = [el.dataset.tone || (town ? (night ? "dark" : "light") : style.getPropertyValue("--tone").trim() || "light"), ground] as const;
+        const is = [el.dataset.tone || (el.dataset.stop === "team" ? "dark" : town ? (night ? "dark" : "light") : style.getPropertyValue("--tone").trim() || "light"), ground] as const;
         if (r.top <= 1) { now = is; edge = Infinity; } else if (is[0] !== now[0] || is[1] !== now[1]) { next = is; edge = r.top; }
       }
       dress(first, now);

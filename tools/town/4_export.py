@@ -26,4 +26,4 @@ for U,I in out:
     for c in range(5): blob+=split(near(U[:,c],2),2)
     blob+=U[:,5].astype('u1').tobytes()+U[:,6].astype('u1').tobytes()+split(near(I,4),4)
 gz=gzip.compress(blob,9); open('../../public/botweb/town.bin','wb').write(gz); print(meta,len(blob),len(gz))
-info=json.load(open('work/info.json')); json.dump({'meta':meta,'scale':S,'buildings':[[int(k),v['name'],[round(q,2) for q in v['c']],[round(q,2) for q in v['size']],round(v['r'],1)] for k,v in info.items()]},open('../../lib/town.json','w'),separators=(',',':'))
+info=json.load(open('work/info.json')); json.dump({'meta':meta,'scale':S,'signs':json.load(open('work/signs.json')),'buildings':[[int(k),v['name'],[round(q,2) for q in v['c']],[round(q,2) for q in v['size']],round(v['r'],1)] for k,v in info.items()]},open('../../lib/town.json','w'),separators=(',',':'))

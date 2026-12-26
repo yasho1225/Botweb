@@ -39,6 +39,8 @@ const onHouse = (across: number, out: number, up: number): V3 => { const [x, y] 
 const spots: V3[] = [onHouse(-2.0, 2.15, 1.25), onHouse(-1.9, 2.3, 2.17), onHouse(2.15, 2.2, 1.25), onHouse(1.05, 2.25, 0.62)];
 /** What a building turns out to be, once somebody puts it on the map. Kinds of groups, not clients. */
 const kinds = ["Chess club", "Animal rescue", "Youth choir", "Tool library", "Reading program", "Community kitchen", "Debate team", "Bike repair club", "Senior center", "Robotics club", "Little league", "Clothing closet"];
+const own: Record<string, string> = { school: "School club", foodbank: "Food bank", shelter: "Shelter", garden: "Community garden" };
+const kindOf = (id: number) => own[town.buildings.find((b) => b[0] === id)![1] as string] ?? kinds[id % kinds.length];
 const helped = ["school", "foodbank", "shelter", "garden"];
 const ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * t * (t * (6 * t - 15) + 10); };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -61,10 +63,11 @@ export function Town() {
       const s = scene = new Scene(canvas.current), tall = () => innerWidth / innerHeight < 0.95;
       await s.load(innerWidth < 800);
       if (dead) return;
-      const font = getComputedStyle(root).getPropertyValue("--font-commissioner").split(",")[0] || "sans-serif";
-      await document.fonts.load(`600 80px ${font}`).catch(() => {});
+      const font = getComputedStyle(root).getPropertyValue("--font-display").split(",")[0] || "sans-serif";
+      await document.fonts.load(`560 80px ${font}`).catch(() => {});
       s.hang([innerWidth < 800 ? "/botweb/screen-s.webp" : demos[0].cover]).then(() => { moved = true; wake(); }).catch(() => {});
 
+      s.letter(font);
       const plot = ["stake", "string", "frame", "walls", "lid", "fit"].map(byName), hall = byName("hall"), four = helped.map(byName);
       const labels = [...document.querySelectorAll<HTMLElement>("[data-label]")];
       const words = ["hero", "open", "who", "board", "build", "team"].map((n) => { const pin = document.querySelector<HTMLElement>(`[data-stop=${n}] .pin`)!; return [pin, [...pin.querySelectorAll<HTMLElement>(n === "board" ? "h2" : n === "build" ? "h2, li" : ":scope > *:not(.labels):not(.found)")], n] as const; });
@@ -72,11 +75,12 @@ export function Town() {
       const tag = document.querySelector<HTMLElement>("[data-found]")!, tagName = tag.querySelector("b")!;
       const title = document.getElementById("who-title")!, sheet = title.parentElement!.querySelector("ul")!;
       const heroEnd = document.querySelector<HTMLElement>(".hero .btn")!, tryIt = document.querySelector<HTMLElement>(".try")!, teamWords = document.querySelector<HTMLElement>(".team-words")!;
+      let eye: V3 = [0, 0, 0];
       const getPin = document.querySelector<HTMLElement>("[data-stop=get] .pin")!;
       const mine = new Set<number>(); // the buildings this visitor put on the map
       let latest = 0, snap = true;
       const run = (tall: number) => (tall > innerHeight * 1.05 ? tall - innerHeight : tall); // how far a section scrolls while it holds still
-      const place = (id: number) => { if (mine.delete(id)) { if (latest === id) latest = 0; } else { mine.add(id); latest = id; } townLink.onPut(latest ? kinds[latest % kinds.length] : "", mine.size); wake(); };
+      const place = (id: number) => { if (mine.delete(id)) { if (latest === id) latest = 0; } else { mine.add(id); latest = id; } townLink.onPut(latest ? kindOf(latest) : "", mine.size); wake(); };
       // Which part of the page somebody is looking at, and how far into it, so that turning a phone or resizing a window keeps their place.
       let blocks: { el: HTMLElement; top: number; tall: number }[] = [], spot: { el: HTMLElement; part: number } | null = null, width = innerWidth;
       const keep = () => { const b = blocks.findLast((q) => q.top <= scrollY + 1); spot = b ? { el: b.el, part: (scrollY - b.top) / Math.max(1, run(b.tall)) } : null; };
@@ -133,18 +137,19 @@ export function Town() {
         const reach = at === "board" ? (reduced ? 1 : ease((y - here.a) / (h * 0.85))) : 0;
         const view = f ? between(stand(at, 1), stand(next.name, 0), f) : { ...stand(at, at === "board" ? reach : at === "build" ? ease((inside - 0.46) / 0.42) : at === "open" || at === "team" ? ease(inside) : inside) };
         // The building plot travels with its section, like a picture on the page, instead of sliding out from under it.
-        const ride = next && (next.name === "build" || next.name === "yours") && next.a - y < h ? { ...stand(next.name, 0), by: (next.a - y) / h } : next?.name === "get" && t && y > here.b ? (next.a - y > h * 0.42 ? { ...stand("build", 1), by: (here.b - y) / h } : { ...stand("get", 0), by: (next.a - y) / h }) : at === "team" && y > here.b ? { ...stand("team", 1), by: (here.b - y) / h } : at === "yours" ? { ...stand("yours", 0), by: (here.a - y) / h } : null;
+        const ride = next && (next.name === "build" || next.name === "yours") && next.a - y < h ? { ...stand(next.name, 0), by: (next.a - y) / h } : next?.name === "get" && y > here.b ? { ...stand("build", 1), by: (here.b - y) / h } : at === "get" && t ? { ...stand("get", inside), by: (here.a - y) / h } : at === "team" && y > here.b ? { ...stand("team", 1), by: (here.b - y) / h } : at === "yours" ? { ...stand("yours", 0), by: (here.a - y) / h } : null;
         if (ride) Object.assign(view, { ...ride, shift: [ride.shift[0], ride.shift[1] + ride.by] });
-        // On a tall window one house can't be in two pictures at once: the second stays paper until the first has gone by.
-        if (t && next?.name === "get") getPin.style.setProperty("--wait", String(Math.min(1, Math.max(0, ((next.a - y) / h - 0.26) / 0.14)))); else getPin.style.removeProperty("--wait");
+        // Two pictures of two places can be in the window at once. Each stays on its own piece of the page.
+        const split = next && ((next.name === "get" && y > here.b) || (t && at === "get" && next.name === "team")) && next.a - y < h ? (next.a - y) / h : 0;
+        const other = split ? stand(next.name, 0) : null, second = other ? { view: { ...other, shift: [other.shift[0], other.shift[1] + split] } as View, from: split } : undefined;
         // Words leave before they reach the navigation, and arrive once the picture behind them has settled.
         words.forEach(([pin, list, name]) => {
           const top = pin.getBoundingClientRect().top / h;
           if (Math.abs(top) >= 1) return;
-          const come = Math.min(1, Math.max(0, t && name === "team" ? 1 - (top - 0.35) / 0.3 : name === "team" ? 1 - (top - 0.05) / 0.17 : name === "open" ? 1 - (top - 0.03) / 0.2 : 1 - (top - 0.12) / 0.4));
-          pin.style.setProperty("--words", String(top < 0 ? Math.max(0, 1 + top / 0.14) : come));
+          const come = Math.min(1, Math.max(0, t && name === "team" ? 1 : name === "team" ? 1 - (top - 0.05) / 0.17 : name === "build" ? 1 - (top - 0.12) / 0.4 : name === "board" ? 1 - (top - 0.01) / 0.09 : 1 - (top - 0.03) / 0.2));
+          pin.style.setProperty("--words", String(top < 0 ? Math.max(0, 1 + top / (name === "who" ? 0.34 : 0.14)) : come));
           // Words on a solid sheet arrive with it. Everything else waits for the picture, and each line goes as it reaches the bar.
-          list.forEach((el) => { const solid = name === "build" && (!t || el.tagName === "LI"); el.style.opacity = String(top < 0 ? Math.min(1, Math.max(0, (el.getBoundingClientRect().top - 40) / 50)) : solid ? 1 : come); });
+          list.forEach((el) => { const solid = name === "build" && (!t || el.tagName === "LI"); el.style.opacity = String(top < 0 ? Math.min(1, Math.max(0, name === "who" || name === "open" ? 1 + top / 0.3 : 1), Math.max(0, (el.getBoundingClientRect().top - 40) / 50)) : solid ? 1 : come); });
         });
         if (at === "hero") tryIt.style.opacity = String(f ? Math.max(0, 1 + (tryIt.closest(".pin")!.getBoundingClientRect().top / h) / 0.12) : 1);
         // The hour: scrolling lets the evening fall, and the slider can take over.
@@ -167,7 +172,7 @@ export function Town() {
         const sway = at === "hero" || at === "open" ? 1 : 0; view.at[0] += qx * 0.9 * sway; view.at[1] -= qy * 0.5 * sway;
 
         // Who can be found right now.
-        const dark = view.night;
+        const dark = Math.max(view.night, second?.view.night ?? 0);
         const order = stops.findIndex((x) => x.name === "who");
         const lights = i > order ? 4 : at === "who" ? Math.min(4, Math.floor(read * 5.4)) : 0;
         s.want.forEach((w, id) => { w.on = id === hall || mine.has(id) || id === hover ? 1 : 0; w.lift = id === hover && id !== hall && !mine.has(id) ? 0.35 : 0; w.lamp = w.on * dark; });
@@ -177,14 +182,15 @@ export function Town() {
         const step = townLink.step ?? (i > order2 || (f > 0.6 && next?.name === "yours") ? 3 : at === "build" ? Math.min(3, Math.floor(read * 4.2)) : 0);
         townLink.onStep(step);
         const built = [step <= 2, step >= 1, step >= 2, step >= 3, step >= 3, step >= 3];
-        plot.forEach((id, k) => { const w = s.want[id]; w.show = built[k] ? 1 : 0; w.on = k === 0 || k === 3 || k === 5 ? 1 : 0; w.lift = k === 4 && !built[4] ? 5 : 0; w.lamp = k > 2 && built[3] ? Math.max(0, (dark - 0.1) / 0.9) ** 0.5 : 0; });
+        plot.forEach((id, k) => { const w = s.want[id]; w.show = built[k] ? 1 : 0; w.on = k === 0 || k === 3 || k === 5 ? 1 : 0; w.lift = k === 4 && !built[4] ? 5 : 0; w.lamp = k > 2 && built[3] ? Math.max(0, (view.night - 0.1) / 0.9) ** 0.5 : 0; });
         s.name(townLink.name || "Your group", font);
         let busy = s.step(dt, reduced || snap);
         busy = s.screen(0, near("board") ? 1 : 0.42) || busy;
         snap = false;
         const drift = Math.abs(px - qx) + Math.abs(py - qy) > 0.004;
         if (before) s.pace(now - before); before = now;
-        s.draw(view);
+        eye = view.at;
+        s.draw(view, second);
         // Notes on the finished house: each line is drawn from the words to the part they are about.
         if (at === "get" || next?.name === "get") {
           const box = lines[0].ownerSVGElement!.getBoundingClientRect(), sheetEnd = notes[0].closest(".get-sheet")!.getBoundingClientRect().bottom;
@@ -198,7 +204,7 @@ export function Town() {
         }
         const shown = hover && hover !== hall && !mine.has(hover) ? hover : latest;
         tag.toggleAttribute("data-on", !!shown && at === "hero" && f < 0.4);
-        if (shown && at === "hero") { const [x, yy] = s.where("", shown), words = shown === hover && !mine.has(hover) ? "Put this one on the map" : kinds[shown % kinds.length]; if (tagName.textContent !== words) tagName.textContent = words; tag.toggleAttribute("data-mine", mine.has(shown)); tag.style.transform = `translate(${Math.min(innerWidth - tagName.offsetWidth - 12, Math.max(12, x - 1))}px, ${yy}px)`; }
+        if (shown && at === "hero") { const [x, yy] = s.where("", shown), words = shown === hover && !mine.has(hover) ? "Put this one on the map" : kindOf(shown); if (tagName.textContent !== words) tagName.textContent = words; tag.toggleAttribute("data-mine", mine.has(shown)); tag.style.transform = `translate(${Math.min(innerWidth - tagName.offsetWidth - 12, Math.max(12, x - 1))}px, ${yy}px)`; }
         const under = at === "who" ? [title.getBoundingClientRect(), sheet.getBoundingClientRect()] : [];
         const taken: number[][] = [], rem = innerWidth < 1100 ? 17 : 18;
         if (at === "who") labels.forEach((el, k) => {
@@ -211,7 +217,7 @@ export function Town() {
         });
         else labels.forEach((el) => el.removeAttribute("data-on"));
         if (root.dataset.town !== "on") root.dataset.town = "on";
-        root.toggleAttribute("data-night", dark > 0.42);
+        root.toggleAttribute("data-night", view.night > 0.42);
         list.forEach((el, k) => el.toggleAttribute("data-on", k < lights));
         if (busy || drift || intro < 1 || moved || now - born < 1200) { moved = false; wake(); } else before = 0;
       };
@@ -238,8 +244,18 @@ export function Town() {
         place(id);
       };
       townLink.put = () => {
-        const free = s.want.map((_, id) => id).filter((id) => { const b = town.buildings.find((q) => q[0] === id); if (!b || id === hall || mine.has(id) || plot.includes(id) || String(b[1]).startsWith("screen")) return false; const [x, yy] = s.where(b[1] as string, id); return x > innerWidth * 0.1 && x < innerWidth * 0.9 && yy - 80 > (tall() ? heroEnd.getBoundingClientRect().bottom : innerHeight * 0.36) && yy < innerHeight * 0.9 && s.pick((x / innerWidth) * 2 - 1, 1 - ((yy + 14) / innerHeight) * 2) === id; });
-        if (free.length) place(free[Math.floor(Math.random() * free.length)]);
+        // The nearest building that stands clear in the window, with room for its name beside the clock tower.
+        const [tx, ty] = s.where("hall"), top = tall() ? heroEnd.getBoundingClientRect().bottom : innerHeight * 0.3, low = tryIt.getBoundingClientRect();
+        const seen = (x: number, yy: number, id: number) => s.pick((x / innerWidth) * 2 - 1, 1 - (yy / innerHeight) * 2) === id;
+        const free = town.buildings.flatMap(([n, name, c, size]) => {
+          const id = n as number, [bx, by, z] = c as number[], tallness = (size as number[])[2];
+          if (id === hall || mine.has(id) || plot.includes(id) || String(name).startsWith("screen")) return [];
+          const [x, yy] = s.where(name as string, id), [mx, my] = s.point(bx, z + tallness * 0.45, -by), left = Math.min(innerWidth - 172, Math.max(12, x));
+          const clear = yy - 72 > top && x > 20 && x < innerWidth - 30 && seen(x, yy + 12, id) && seen(mx, my, id) && !(my > low.top - 8 && mx < low.right + 8);
+          const tower = left < tx + 44 && left + 160 > tx - 44 && yy - 72 < ty + 150;
+          return clear ? [{ id, far: Math.hypot(bx - eye[0], z - eye[1], -by - eye[2]) + (tower ? 60 : 0) }] : [];
+        }).sort((a, b) => a.far - b.far);
+        if (free.length) place(free[0].id);
       };
       const ro = new ResizeObserver(measure);
       ro.observe(document.body);

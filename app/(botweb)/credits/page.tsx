@@ -27,7 +27,7 @@ function By({ people }: { people: readonly (readonly [string, ...string[]])[] })
   ));
 }
 
-const fonts = ["Commissioner", "Grenze Gotisch", "Hanken Grotesk", "Ysabeau", "Caprasimo", "Albert Sans", "Anybody", "Archivo", "Young Serif", "Figtree", "Radio Canada", "Optician Sans", "Rosarivo", "Overpass", "Gasoek One", "Familjen Grotesk"];
+const fonts = ["Newsreader", "Grenze Gotisch", "Hanken Grotesk", "Ysabeau", "Caprasimo", "Albert Sans", "Anybody", "Archivo", "Young Serif", "Figtree", "Radio Canada", "Optician Sans", "Rosarivo", "Overpass", "Gasoek One", "Familjen Grotesk"];
 
 const code = [
   ["Next.js", "MIT", "https://github.com/vercel/next.js"],
