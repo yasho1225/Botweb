@@ -1,22 +1,42 @@
 # Design direction
 
-## BotWeb: a plain page that lets the work be loud
+## BotWeb: a flyer you can pull apart
 
-BotWeb's own page is white, quiet and set in one typeface. The color, the pictures and the odd typefaces all belong to the sites it makes.
+**In one sentence:** it's a flyer with tear-off strips, and whatever you tear off or rip open shows you the next thing.
 
-- **The idea:** the opening sets the slogan, "Good causes. Loud websites.", in the voices of the five example sites. The words never move. Each site rises over the last one, so its edge passes through the same sentence in another typeface. That is the argument: every group gets a look of its own. Then the page shrinks into a browser window, and visitors put their own group's name on it. The name goes into the request form.
-- **Color:** white, near black `#0c0c0b`, and one gold `#ffc629` for the table the flyer lies on, the menu and the request form. No gradients, glow or shadow.
-- **Type:** Atkinson Hyperlegible Next for everything, medium weight at large sizes. The example sites' typefaces appear only where a site speaks or is named.
-- **Shape:** square corners. Pictures run to the edge.
-- **Pictures:** every one is a website we made, or part of one. None is there for mood. `public/work` holds captures of the example sites: if a site changes, take new ones, with "This Saturday" in place of the pantry's date. `form-field/long-sky.webp` is `long.webp` with more sky, so the words have room.
-- **Motion:** four pieces. The voices rise with the scroll, the page becomes a window, the flyer rearranges into a website, and scrolling past an example scrolls the site inside its window. The rest of the page stands still.
-- **Still version:** with reduced motion or a very short window, the names switch the voices at once, and the picture stays in view while someone types.
-- **Voice:** plain, warm and confident. Groups we work with are partners with a story, never charity cases. Say what BotWeb does first. Mention cost once, as a fact. Never lead with "free" and never plead. Never invent clients, results or numbers.
-- **Order:** the slogan, why it matters to a nonprofit, how we build a site in four steps, example websites, questions, then "Tell us your story". Do not advertise AI chatbots.
+**The fact it stands on:** the groups BotWeb works for live on paper flyers, and a free student service would put one up too, with strips to take home. The site is that flyer. It isn't a picture of one.
 
-The "Back to BotWeb" tab on the example sites is a tear-off tab from the same flyer.
+**Weighed and set aside:** a page that starts as raw, unstyled HTML and is designed as you scroll (true, but the first five seconds look broken), and a street of shopfronts with one empty for the visitor (warm, but a prop you have to explain).
 
-## The four concepts
+- **Ground:** a wall of painted plywood, rendered in Blender, with real staples in it. Everything else is paper on that wall.
+- **Color:** copy-shop paper. Pink `#ff9cc2` is BotWeb speaking, gold `#ffc533` is a group's own flyer and the plan, blue `#9fd0f5` is questions, white `#f7f5ee` is information. Wall green `#0b3a2b`, ink `#0b2a1f`. No gradients, glow or rounded cards.
+- **Type:** Londrina Solid Black, drawn from hand-cut street posters, very large. Radio Canada Big for reading.
+- **Depth:** one sun from the upper left. Leaf shadows are a separate render multiplied over the page, so paper, wall and letters share the same light.
+- **Edges:** a sheet that has been read is torn along the bottom, with the white core showing.
+
+| Scene | What moves | What it tells you |
+| --- | --- | --- |
+| Flyer | Strips lift in the wind, bend to the pointer, tear off when pulled. The gap stays | These are yours to take: each strip is a way in |
+| Flyers come down | Notices lose a staple and fall. The last one becomes a website | Why a group needs more than a flyer |
+| Four posters deep | Scroll or pull rips each poster off the next, leaving scraps | Four complete sites, each unlike the last |
+| What you get | A price sticker that peels off (StickerPeel, React Bits) | The price is real: free |
+| Four steps | One sheet unfolds, panel by panel | The plan grows with each agreement |
+| Your flyer | The heading and strips take the group's name as it is typed | You leave with something that is yours |
+
+Who we are and the questions stand still on purpose. The leaf shadows sway slowly, as the wind that moves the strips would make them.
+
+- **Still version:** with reduced motion the flyer is plain HTML, the notices and posters are lists, the sheet is already open. Without WebGL the strips and posters fall back to HTML and pictures.
+- **Voice:** plain, warm and a little funny. Groups are partners with a story, never charity cases. The opening says that the websites are free; after that, cost is mentioned as a fact. Never invent clients, results, numbers or team members. Do not advertise AI chatbots.
+- **Team:** `lib/team.ts` is empty until people agree to be named. The section shows them once they are added.
+- **Refuses:** three-card rows, badges, fade-ups on every block, a picture that isn't the subject.
+
+The "Back to BotWeb" tab on the concept sites is a strip from the same flyer.
+
+## The new four
+
+TODO-NEW
+
+## The earlier concepts
 
 Each must look like a different studio made it. They share no typeface, navigation or motion.
 

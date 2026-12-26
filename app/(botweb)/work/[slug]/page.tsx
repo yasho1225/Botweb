@@ -30,7 +30,7 @@ export default async function CaseStudy({ params }: Props) {
   const p = getProject((await params).slug);
   if (!p) notFound();
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
-  const sheet = { "--sheet": p.color, "--ink": p.ink } as React.CSSProperties;
+  const sheet = { "--sheet": p.color, "--case-ink": p.ink } as React.CSSProperties;
   return (
     <article className={`case ${specimenFonts}`} style={sheet} data-case={p.slug}>
       <header className="case-top">

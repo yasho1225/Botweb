@@ -33,7 +33,7 @@ Optionally set **`NEXT_PUBLIC_SITE_URL`** to the site's public address, includin
 
 ## Images and licenses
 
-Afterlight, Form / Field and Elm Street Pantry images are original 3D renders. `public/work` holds screenshots of the example sites, used on the home page. The photographs in Outpace are from Unsplash, under the Unsplash License. Wild Signal photographs are CC0 from iNaturalist. Every source is listed on the `/credits` page. Add new ones there.
+Afterlight, Form / Field and Elm Street Pantry images are original 3D renders. BotWeb's wall and its leaf shadows are original renders too (`public/botweb`). Each new concept site keeps a `cover.webp` and `phone.webp` of its first screen in its own folder in `public`, and the posters on the home page use them: if a first screen changes, take them again. The photographs in Outpace are from Unsplash, under the Unsplash License. Wild Signal photographs are CC0 from iNaturalist. Every source is listed on the `/credits` page. Add new ones there.
 
 ## Deploy
 

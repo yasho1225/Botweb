@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Terms", description: "The ground rul
 export default function Terms() {
   return (
     <div className="plain">
-      <h1 className="big">The ground rules.</h1>
+      <h1>The ground rules.</h1>
       <div className="prose">
         <p className="lede">These terms cover this website. If we build one for you, we will agree on the details of that project with you separately.</p>
         <h2>Who we are</h2>

@@ -5,11 +5,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const links = [
-  { label: "Why we do it", href: "/#mission" },
+  { label: "Our work", href: "/#work" },
+  { label: "What you get", href: "/#get" },
   { label: "How it works", href: "/#process" },
-  { label: "Our examples", href: "/#work" },
+  { label: "Who we are", href: "/#team" },
   { label: "Questions", href: "/#questions" },
-  { label: "Start a project", href: "/#contact" },
+  { label: "Get a website", href: "/#contact" },
 ];
 
 export function Header() {
@@ -38,12 +39,12 @@ export function Header() {
   return (
     <>
       <header className="top">
-        <Link href="/" className="wordmark" aria-label="BotWeb home">botweb</Link>
+        <Link href="/" className="wordmark" aria-label="BotWeb home">BotWeb</Link>
         <nav className="top-links" aria-label="Sections">
-          {links.slice(0, 4).map((l) => <Link key={l.href} href={l.href} onClick={() => { pick(l.href); land(); }}>{l.label}</Link>)}
+          {links.slice(0, 5).map((l) => <Link key={l.href} href={l.href} onClick={() => { pick(l.href); land(); }}>{l.label}</Link>)}
         </nav>
         <div className="top-actions">
-          <Link href="/#contact" className="btn btn-small" onClick={() => { pick("/#contact"); land(); }}>Start a project</Link>
+          <Link href="/#contact" className="top-cta" onClick={() => { pick("/#contact"); land(); }}>Get a website</Link>
           <button type="button" className="menu-btn" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>Menu</button>
         </div>
       </header>
