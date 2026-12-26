@@ -75,7 +75,7 @@ export function Work() {
           <canvas
             ref={canvas} aria-hidden data-holding={holding || undefined}
             onPointerDown={(e) => { if (e.pointerType !== "mouse" || e.button) return; e.currentTarget.setPointerCapture(e.pointerId); grab.current = { x: e.clientX, y: e.clientY, from: scrollY }; setHolding(true); }}
-            onPointerMove={(e) => { const g = grab.current; if (!g) return; const d = Math.hypot(e.clientX - g.x, e.clientY - g.y) * (e.clientY < g.y - 40 ? -1 : 1); scrollTo({ top: g.from + (d / innerWidth) * (room() / last) * 1.5, behavior: "instant" }); }}
+            onPointerMove={(e) => { const g = grab.current; if (!g) return; const d = Math.hypot(e.clientX - g.x, e.clientY - g.y) * (e.clientY < g.y - 40 ? -1 : 1); scrollTo({ top: g.from + (d / innerWidth) * (room() / last) * 2.4, behavior: "instant" }); }}
             onPointerUp={() => { if (grab.current && Math.abs(scrollY - grab.current.from) > 40) show(Math.min(last, Math.ceil(at.current - 0.2))); grab.current = null; setHolding(false); }}
           />
           <ol>
