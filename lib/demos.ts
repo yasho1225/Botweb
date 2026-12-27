@@ -1,6 +1,6 @@
 import { projects, type ProjectSlug } from "./projects";
 
-/** The demonstration sites in the work section, in order. The first one fills the whole window. */
+/** The demonstration sites in the work section, in order. The first is the one on the billboard at the edge of town. */
 const order: ProjectSlug[] = ["afterlight", "crossways", "small-hours", "one-eye-shut", "samegray"];
 export const demos = order.flatMap((slug) => projects.filter((p) => p.slug === slug)).map((p) => ({ ...p, cover: p.cover.src, alt: p.cover.alt }));
 

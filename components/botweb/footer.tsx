@@ -4,7 +4,7 @@ import { demos, earlier } from "@/lib/demos";
 
 export function Footer() {
   return (
-    <footer className="foot">
+    <footer className="foot" data-tone="dark" data-ground>
       <div className="foot-cols">
         <p>Student volunteers building websites for nonprofits, school clubs and community groups. Know a group with a story worth telling? Send them our way.</p>
         <nav aria-label="Concept projects">

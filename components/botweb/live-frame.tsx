@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useMedia } from "@/components/shared/use-media";
 import type { Project } from "@/lib/projects";
@@ -26,7 +27,7 @@ export function LiveFrame({ project }: { project: Project }) {
   const scale = room ? Math.min(room.w / w, room.h / h, 1.25) : 0;
 
   return (
-    <section className="live" aria-labelledby="live-t">
+    <section className="live" data-tone="dark" data-ground aria-labelledby="live-t">
       <div className="live-head">
         <h2 id="live-t">It’s running right here.</h2>
         <fieldset disabled={!on}>
@@ -43,7 +44,7 @@ export function LiveFrame({ project }: { project: Project }) {
           </div>
         ) : (
           <button type="button" className="live-poster" onClick={() => setOn(true)}>
-            <picture><source media="(max-width: 700px)" srcSet={`/botweb/phone/${project.slug}.webp`} /><img src={project.cover.src} alt="" loading="lazy" /></picture>
+            <Image src={project.cover.src} alt="" fill sizes="100vw" />
             <span className="btn">Start the live preview</span>
           </button>
         )}

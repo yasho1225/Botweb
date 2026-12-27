@@ -1,16 +1,42 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Scene, Shot } from "./scene";
+
 const parts = [
-  { word: "Free.", text: "Your own design, simple to read and use on a phone or a laptop. We don’t charge for our work." },
-  { word: "Online.", text: "We pay for hosting and a domain to get you launched. Before we start, we tell you how long that lasts and what it could cost afterward." },
-  { word: "Helped.", text: "We stay on to help once you’re live, for as long as we agreed at the start." },
-  { word: "Yours.", text: "At launch we hand over the files, accounts and documents, and show your team how to update the site." },
+  { name: "Free.", text: "Your own design, simple to read and use on a phone or a laptop. We don’t charge for our work." },
+  { name: "Online.", text: "We pay for hosting and a domain to get you launched. Before we start, we tell you how long that lasts and what it could cost afterward." },
+  { name: "Helped.", text: "We stay on to help once you’re live, for as long as we agreed at the start." },
+  { name: "Yours.", text: "At launch we hand over the files, accounts and documents, and show your team how to update the site." },
 ];
 
-/** What a group has at the end, in four words. */
+/** The four things that come with it. With each one the place itself gets further: a sign, a frame, a building, and at last a light in the window. */
 export function Get() {
+  const section = useRef<HTMLElement>(null);
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    let frame = 0;
+    const look = () => {
+      frame = 0;
+      const r = section.current!.getBoundingClientRect(), h = innerHeight, pictures = section.current!.querySelector(".scene")!.getBoundingClientRect();
+      // On a tall window the picture scrolls past, so it builds while it crosses the window.
+      const read = innerWidth / innerHeight <= 0.95 ? (h * 0.72 - pictures.top) / (h * 0.55) : (h * 0.12 - r.top) / Math.max(1, (r.height - h) * 0.85);
+      setStep(Math.min(3, Math.max(0, Math.floor(read * 4))));
+    };
+    const ask = () => { if (!frame) frame = requestAnimationFrame(look); };
+    look();
+    window.addEventListener("scroll", ask, { passive: true }); window.addEventListener("resize", ask);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", ask); window.removeEventListener("resize", ask); };
+  }, []);
   return (
-    <section id="get" className="get" aria-labelledby="get-title">
-      <h2 id="get-title">What’s yours when we’re done</h2>
-      <ul>{parts.map((p) => <li key={p.word}><h3>{p.word}</h3><p>{p.text}</p></li>)}</ul>
+    <section id="get" ref={section} className="get" data-tone="dark" aria-labelledby="get-title">
+      <div className="pin">
+        <Scene>{parts.map((s, i) => <Shot key={s.name} name="get" part={i} on={i <= step} tallSizes="100vw" />)}</Scene>
+        <div className="get-sheet" data-tone="dark" data-ground>
+          <h2 id="get-title" data-tone="dark" data-ground>What’s yours when we’re done</h2>
+          <ul data-tone="dark" data-ground>{parts.map((s, i) => <li key={s.name} data-on={i <= step || undefined}><h3>{s.name}</h3><p>{s.text}</p></li>)}</ul>
+        </div>
+      </div>
     </section>
   );
 }

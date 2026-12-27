@@ -30,7 +30,7 @@ export function Sheets({ children }: { children: ReactNode }) {
       }
       // Until a hand takes the lamp, scrolling carries it across the room.
       if (lamp && !held) {
-        const r = lamp.closest(".board")!.getBoundingClientRect(), p = clamp((h * 0.4 - r.top) / (h * 1.1));
+        const r = lamp.closest(".board")!.getBoundingClientRect(), p = clamp((-r.top - h * 0.85) / (h * 0.5));
         lamp.style.setProperty("--x", `${28 + p * 44}%`); lamp.style.setProperty("--y", `${46 - Math.sin(p * 3.14) * 8}%`);
       }
     };
@@ -40,12 +40,15 @@ export function Sheets({ children }: { children: ReactNode }) {
       lamp!.style.setProperty("--x", `${(e.clientX / innerWidth) * 100}%`); lamp!.style.setProperty("--y", `${(e.clientY / innerHeight) * 100}%`);
     };
     const drop = () => { held = false; };
+    // Someone who comes here with the keyboard is taken to the end of the drive, where the links can be seen.
+    const arrive = () => { const b = lamp!.closest<HTMLElement>(".board")!, r = b.getBoundingClientRect(); if (r.top > -innerHeight * 0.85 || r.bottom < innerHeight) window.scrollTo({ top: r.top + scrollY + innerHeight * 0.95, behavior: "instant" }); };
+    lamp?.addEventListener("focusin", arrive);
     draw();
     // Once the page has settled the pictures are fetched ahead, so jumping into the middle never finds an empty frame.
     const ahead = window.setTimeout(() => el.querySelectorAll("img").forEach((q) => { q.loading = "eager"; }), 3500);
     window.addEventListener("scroll", ask, { passive: true }); window.addEventListener("resize", ask);
     lamp?.addEventListener("pointermove", carry, { passive: true }); lamp?.addEventListener("pointerleave", drop);
-    return () => { clearTimeout(ahead); cancelAnimationFrame(frame); window.removeEventListener("scroll", ask); window.removeEventListener("resize", ask); lamp?.removeEventListener("pointermove", carry); lamp?.removeEventListener("pointerleave", drop); };
+    return () => { clearTimeout(ahead); lamp?.removeEventListener("focusin", arrive); cancelAnimationFrame(frame); window.removeEventListener("scroll", ask); window.removeEventListener("resize", ask); lamp?.removeEventListener("pointermove", carry); lamp?.removeEventListener("pointerleave", drop); };
   }, [reduced]);
   return <div ref={root} className="sheets">{children}</div>;
 }

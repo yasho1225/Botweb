@@ -23,7 +23,7 @@ function go(el: HTMLElement, calm: boolean) {
     el.tabIndex = -1; el.focus({ preventScroll: true }); // the next Tab carries on from here
   };
   if (near && lenis && !calm) { lenis.scrollTo(top, { duration: 0.6, easing: (t) => 1 - (1 - t) ** 4, force: true, onComplete: () => { el.tabIndex = -1; el.focus({ preventScroll: true }); } }); return; }
-  // Further away than that, nobody wants to watch the whole village go by. The two views dissolve into each other.
+  // Further away than that, nobody wants to watch the whole town go by. The two views dissolve into each other.
   if (document.startViewTransition && !reduced() && !calm) document.startViewTransition(land); else land();
 }
 
