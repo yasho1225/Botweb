@@ -76,17 +76,17 @@ export function Village() {
       names.style.setProperty("--z", String(1 / s.z));
 
       // Words are there or they are not. They change while the camera is on its way.
-      hero.toggleAttribute("data-live", y < h * 0.22);
-      late.toggleAttribute("data-live", y > l.a - h * 0.37 && y < w.a - h * 0.16);
-      who.toggleAttribute("data-live", y > w.a - h * 0.14 && y < w.b - h * 0.84);
+      hero.toggleAttribute("data-live", y < l.a - h * 0.37);
+      late.toggleAttribute("data-live", y > l.a - h * 0.37 && y <= w.a - h * 0.15);
+      who.toggleAttribute("data-live", y > w.a - h * 0.15 && y < w.b - h * 0.84);
 
       // The evening. From five on the houses go dark, and one does not.
       const t = clamp((y - l.a + h * 0.1) / Math.max(1, w.a - l.a - h * 0.62));
       clock.textContent = time(17 + t * 6);
-      second.toggleAttribute("data-on", t > 0.6 || reduced);
+      second.toggleAttribute("data-on", t > 0.5 || reduced);
       shade.style.opacity = String(0.5 * ease(t) * (1 - 0.45 * out));
       lit.style.visibility = whole && y > 4 ? "hidden" : "";
-      const count = y > w.a - h * 0.14 ? now + 1 : 0, off: House[] = ["rest", "back", "left", "mid"];
+      const count = y > w.a - h * 0.15 ? now + 1 : 0, off: House[] = ["rest", "back", "left", "mid"];
       for (const q of lamps) {
         const id = q.dataset.lampOf as House, n = off.indexOf(id), g = groups.findIndex((k) => k.house === id);
         q.toggleAttribute("data-on", id === "yours" || t < 0.16 + n * 0.14 || (g > 0 && g < count) || (id === "rest" && turn > 3.6));
