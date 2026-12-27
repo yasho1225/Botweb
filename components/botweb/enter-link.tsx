@@ -10,13 +10,14 @@ const ID = "sheet-cover";
  * the link and fills the window; the showcase opens on the same color, so the two
  * separate documents read as one movement.
  */
-export function EnterLink({ href, color, className, children, from }: { href: string; color: string; className?: string; children: ReactNode; from?: string }) {
+export function EnterLink({ href, color, className, children, from, quiet }: { href: string; color: string; className?: string; children: ReactNode; from?: string; /** Repeats a link that is already in words beside it. */ quiet?: boolean }) {
   const ref = useRef<HTMLAnchorElement>(null);
   return (
     <a
       ref={ref}
       href={href}
       className={className}
+      {...(quiet ? { tabIndex: -1, "aria-hidden": true } : {})}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

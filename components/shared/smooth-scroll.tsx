@@ -9,16 +9,19 @@ import { useReduced } from "./use-media";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** The page that is gliding, for anything that needs to move it itself. */
+export const glide: { current: Lenis | null } = { current: null };
+
 /** Lenis on GSAP's clock, so scroll-driven scenes and the page never disagree. Off for reduced motion. */
-export function SmoothScroll({ lerp = 0.11 }: { lerp?: number }) {
+export function SmoothScroll({ lerp = 0.11, anchors = true }: { lerp?: number; anchors?: boolean }) {
   const reduced = useReduced();
   const pathname = usePathname();
   const lenis = useRef<Lenis | null>(null);
 
   useEffect(() => {
     if (reduced) return;
-    const l = new Lenis({ lerp, anchors: true });
-    lenis.current = l;
+    const l = new Lenis({ lerp, anchors });
+    lenis.current = glide.current = l;
     l.on("scroll", ScrollTrigger.update);
     // The clock only runs while the page is gliding, so a page nobody touches costs nothing.
     let running = false, idle = 0;
@@ -41,9 +44,9 @@ export function SmoothScroll({ lerp = 0.11 }: { lerp?: number }) {
       window.removeEventListener("click", wake, true);
       gsap.ticker.remove(tick);
       l.destroy();
-      lenis.current = null;
+      lenis.current = glide.current = null;
     };
-  }, [lerp, reduced]);
+  }, [lerp, reduced, anchors]);
 
   // Lenis keeps its own idea of position, so tell it when a new page starts at the top.
   // The first page is left alone, so Back and reload return people to where they were.

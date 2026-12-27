@@ -1,4 +1,9 @@
-export type ProjectSlug = "afterlight" | "form-field" | "wild-signal" | "outpace";
+import { concept as crossways } from "@/components/crossways/concept";
+import { concept as oneEyeShut } from "@/components/one-eye-shut/concept";
+import { concept as smallHours } from "@/components/small-hours/concept";
+import { concept as samegray } from "@/components/samegray/concept";
+
+export type ProjectSlug = "small-hours" | "crossways" | "one-eye-shut" | "samegray" | "afterlight" | "form-field" | "wild-signal" | "outpace";
 
 export type Project = {
   slug: ProjectSlug;
@@ -19,6 +24,10 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  smallHours,
+  crossways,
+  oneEyeShut,
+  samegray,
   {
     slug: "afterlight",
     name: "Afterlight",

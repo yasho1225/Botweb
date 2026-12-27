@@ -61,7 +61,7 @@ export function Process() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="process" className="process" aria-labelledby="process-title">
+      <section id="process" className="process" data-tone="light" data-ground aria-labelledby="process-title">
         <h2 id="process-title" className="big">From a flyer to a website in four steps.</h2>
         <div className="process-body">
           <ol ref={list}>
@@ -79,7 +79,7 @@ export function Process() {
             <p className="note">We made up Elm Street Pantry. <a href="/examples/elm-street-pantry">Open its finished website</a></p>
           </div>
         </div>
-        <p className="process-end"><a href="#contact" className="btn">Start a project</a> <span>Step one is a short form. There’s no commitment.</span></p>
+        <p className="process-end"><a href="#contact" className="btn">Get your website</a> <span>Step one is a short form. There’s no commitment.</span></p>
       </section>
     </MotionConfig>
   );
