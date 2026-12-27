@@ -97,8 +97,8 @@
 .cam > :is(img, canvas), .back img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .front { position: absolute; left: -75%; width: 250%; aspect-ratio: 1500 / 560; top: -16%; will-change: transform; } .bank { position: absolute; inset: 0; background: url("/botweb/hill/front-day.webp") 0 0 / 100% 100%; } .bank[data-night] { background-image: url("/botweb/hill/front-night.webp"); } .bank::before, .bank::after { content: ""; position: absolute; inset: 34% 0 auto; height: 100%; background: inherit; transform: scaleX(-1); } .bank::after { top: 60%; transform: none; }
 .back { position: absolute; left: calc(50% - var(--hill) * 1.1); width: calc(var(--hill) * 2.2); aspect-ratio: 1500 / 420; top: calc(var(--tip) + var(--hill) * 0.06); will-change: transform; }
-/* The clouds between the hill and the ground: a bank, a second one under it, and one upside down. */
-.pass { --deep: calc(max(180vw, 350lvh) * 0.3733); position: absolute; left: 50%; top: 0; width: max(180vw, 350lvh); height: calc(var(--deep) * 2); visibility: hidden; will-change: transform; } .pass i { position: absolute; left: 0; width: 100%; height: var(--deep); background: url("/botweb/hill/front-night.webp") 0 0 / 100% 100%; } .pass i:nth-child(2) { top: calc(var(--deep) * 0.34); transform: scaleX(-1); } .pass i:nth-child(3) { top: calc(var(--deep) * 1); transform: scaleY(-1); mask-image: linear-gradient(#000 82%, transparent); }
+/* The clouds between the hill and the ground. */
+.pass { position: absolute; left: 50%; top: 0; width: max(180vw, 350lvh); aspect-ratio: 1500 / 1120; max-width: none; visibility: hidden; will-change: transform; }
 /* The two big words stand in the sky, and the hill stands in front of them. */
 .giant { position: absolute; inset: calc(var(--bar) + var(--drop, 0px) + 0.02 * var(--giant)) 0 auto; margin: 0; text-align: center; white-space: nowrap; color: #fff; font-family: var(--font-display), system-ui, sans-serif; font-weight: 760; font-stretch: 112%; font-size: var(--giant); line-height: 0.86; letter-spacing: -0.055em; will-change: transform, opacity; }
 /* The evening sky is a little deeper behind the later words. */

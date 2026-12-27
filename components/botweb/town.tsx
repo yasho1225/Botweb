@@ -47,13 +47,23 @@ export function Town() {
     const root = document.documentElement, el = stage.current!, cam = el.querySelector<HTMLElement>(".cam")!, back = el.querySelector<HTMLElement>(".back")!, giant = el.querySelector<HTMLElement>(".giant")!, veil = el.querySelector<HTMLElement>(".veil")!, near_ = el.querySelector<HTMLElement>(".front")!, nights = [...el.querySelectorAll<HTMLElement>("[data-night]")];
     const get = (q: string) => [...document.querySelectorAll<HTMLElement>(q)];
     const [hero, late, who, board] = ["hero", "late", "who", "board"].map((s) => document.querySelector<HTMLElement>(`[data-stop=${s}]`)!);
-    const lit = el.querySelector<HTMLElement>("[data-lit]")!, paper = el.querySelector("canvas")!, near = el.querySelector<HTMLElement>("[data-view=board]")!, wall = near.querySelector<HTMLElement>(".film-in")!;
-    const pins = get("[data-pin]"), words = get("[data-group]"), clock = document.querySelector<HTMLElement>("[data-clock]")!, seconds = get("[data-second]"), pass = el.querySelector<HTMLElement>(".pass")!;
-    let whole = false, gone = false, boardSeen = false, parts: ImageBitmap[] = [], painting = 0, last = 0, dusk = 0, hour = 17;
+    const lit = el.querySelector<HTMLElement>("[data-lit]")!, paper = el.querySelector<HTMLCanvasElement>(".cam canvas")!, near = el.querySelector<HTMLElement>("[data-view=board]")!, wall = near.querySelector<HTMLElement>(".film-in")!;
+    const pins = get("[data-pin]"), words = get("[data-group]"), clock = document.querySelector<HTMLElement>("[data-clock]")!, seconds = get("[data-second]"), pass = el.querySelector<HTMLCanvasElement>(".pass")!;
+    let whole = false, passing = false, gone = false, boardSeen = false, parts: ImageBitmap[] = [], painting = 0, last = 0, dusk = 0, hour = 17;
     const ids = hill.lights.map((_, i) => i), level = ids.map(() => 1), goal = ids.map(() => true);
     if (ready) {
       const small = cam.offsetWidth * Math.min(2, devicePixelRatio) * 1.7 < 1500;
       const load = async (name: string) => createImageBitmap(await (await fetch(`/botweb/hill/${name}.webp`)).blob());
+      // The clouds on the way down: a bank, a second one under it, and one upside down whose hard edge melts into them. One small picture, so any computer can move it.
+      load("front-night").then((bank) => {
+        if (gone) return bank.close();
+        const W = 1500, H = 560, c = pass.getContext("2d")!, last = new OffscreenCanvas(W, H), o = last.getContext("2d")!, soft = o.createLinearGradient(0, 0, 0, H * 0.18);
+        pass.width = W; pass.height = H * 2;
+        c.drawImage(bank, 0, 0, W, H); c.save(); c.scale(-1, 1); c.drawImage(bank, -W, H * 0.34, W, H); c.restore();
+        o.save(); o.scale(1, -1); o.drawImage(bank, 0, -H, W, H); o.restore();
+        soft.addColorStop(0, "transparent"); soft.addColorStop(1, "#000"); o.globalCompositeOperation = "destination-in"; o.fillStyle = soft; o.fillRect(0, 0, W, H);
+        c.drawImage(last, 0, H); bank.close(); passing = true; wake();
+      }).catch(() => {});
       Promise.all([load("town-day"), load("town-night"), ...ids.map((id) => load(`light-${id}`))]).then((got) => {
         if (gone) return got.forEach((b) => b.close());
         parts = got;
@@ -136,7 +146,7 @@ export function Town() {
 
       // The hill is above the clouds and the first billboard is under them, so the way there goes down through the clouds.
       const down = clamp((y - b.a + h * 1.12) / (h * 1.1)), travel = vh + pass.offsetHeight;
-      pass.style.visibility = whole && !reduced && down > 0 && down < 1 ? "visible" : "hidden";
+      pass.style.visibility = passing && !reduced && down > 0 && down < 1 ? "visible" : "hidden";
       pass.style.transform = `translate(-50%, ${(vh - down * travel).toFixed(1)}px)`;
 
       // The billboard stands still while its heading is read, then comes closer until its picture is the window.
@@ -192,7 +202,7 @@ export function Town() {
           })}
         </div>
       </div>
-      <div className="pass">{ready && <><i /><i /><i /></>}</div>
+      <canvas className="pass" />
       {/* eslint-enable @next/next/no-img-element */}
     </div>
   );
