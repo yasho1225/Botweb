@@ -1,3 +1,8 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Scene, Shot } from "./scene";
+
 const parts = [
   { name: "The work is free", text: "Your own design, simple to read and use on a phone or a laptop. We don’t charge for our work." },
   { name: "Hosting and a domain", text: "We pay to get you launched. Before we start, we tell you how long that lasts and what it could cost afterward." },
@@ -5,14 +10,31 @@ const parts = [
   { name: "You own it", text: "At launch we hand over the files, accounts and documents, and show your team how to update the site." },
 ];
 
-/** The four things that come with it, while the place itself goes up on the map and its light comes on. */
+/** The four things that come with it. With each one the place itself gets further: a sign, a frame, a building, and at last a light in the window. */
 export function Get() {
+  const section = useRef<HTMLElement>(null);
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    let frame = 0;
+    const look = () => {
+      frame = 0;
+      const r = section.current!.getBoundingClientRect(), h = innerHeight, pictures = section.current!.querySelector(".scene")!.getBoundingClientRect();
+      // On a tall window the picture scrolls past, so it builds while it crosses the window.
+      const read = innerWidth / innerHeight <= 0.95 ? (h * 0.72 - pictures.top) / (h * 0.55) : (h * 0.12 - r.top) / Math.max(1, (r.height - h) * 0.85);
+      setStep(Math.min(3, Math.max(0, Math.floor(read * 4))));
+    };
+    const ask = () => { if (!frame) frame = requestAnimationFrame(look); };
+    look();
+    window.addEventListener("scroll", ask, { passive: true }); window.addEventListener("resize", ask);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", ask); window.removeEventListener("resize", ask); };
+  }, []);
   return (
-    <section id="get" className="stop get" data-stop="get" aria-labelledby="get-title">
+    <section id="get" ref={section} className="get" data-tone="dark" aria-labelledby="get-title">
       <div className="pin">
+        <Scene>{parts.map((s, i) => <Shot key={s.name} name="get" part={i} on={i <= step} tallSizes="100vw" />)}</Scene>
         <div className="get-sheet" data-tone="dark" data-ground>
           <h2 id="get-title" data-tone="dark" data-ground>What’s yours when we’re done</h2>
-          <ul data-tone="dark" data-ground>{parts.map((s) => <li key={s.name}><h3>{s.name}</h3><p>{s.text}</p></li>)}</ul>
+          <ul data-tone="dark" data-ground>{parts.map((s, i) => <li key={s.name} data-on={i <= step || undefined}><h3>{s.name}</h3><p>{s.text}</p></li>)}</ul>
         </div>
       </div>
     </section>

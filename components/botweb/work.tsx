@@ -97,7 +97,7 @@ export function Work() {
         </article>
       </Sheets>
 
-      <div className="earlier paper" data-cover data-tone="light" data-ground>
+      <div className="earlier paper" data-tone="light" data-ground>
         <h3>Earlier concepts</h3>
         <ul>{earlier.map((p) => <li key={p.name}><a href={p.href}><Image src={p.cover} alt="" width={640} height={400} sizes="(max-width: 800px) 44vw, 22vw" /><b>{p.name}</b><span>{p.line}</span></a></li>)}</ul>
       </div>

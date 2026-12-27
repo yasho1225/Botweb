@@ -19,14 +19,11 @@ for n,c in SH.items():
     for k in {'wide':[3,2,49,23,77,112,27],'tall':[3,49,30,27,63]}[n]:
         f=f'work/{n}-{k}.exr'
         if not os.path.exists(f): continue
-        x,y,w,h=json.load(open(f.replace('.exr','.json'))); l=load(f); full=np.zeros_like(base); full[y:y+h,x:x+w]=l[:h,:w]
-        p=80; x0,y0,x1,y1=max(0,x-p),max(0,y-p),min(W,x+w+p),min(H,y+h+p); q0,r0=max(0,y0-160),max(0,x0-160); reg=(slice(q0,min(H,y1+160)),slice(r0,min(W,x1+160)))
-        d=np.clip(film(base[reg]+full[reg],EXP)-film(base[reg],EXP),0,1)[y0-q0:y1-q0,x0-r0:x1-r0]; hh,ww=d.shape[:2]
-        e=np.minimum.outer(np.minimum(np.arange(hh)+ (999 if y0==0 else 0),np.arange(hh)[::-1]+(999 if y1==H else 0)),np.full(ww,9999)); e=np.minimum(e,np.minimum(np.arange(ww)+(999 if x0==0 else 0),np.arange(ww)[::-1]+(999 if x1==W else 0))[None]); d=np.clip(d-.004,0,1)*np.clip(e/60,0,1)[...,None]
+        x,y,w,h=json.load(open(f.replace('.exr','.json'))); d,box=added(base,load(f),(x,y,w,h),EXP)
         im(d).save(OUT+f'{n}-{k}.webp',quality=80,method=6)
         i=info[str(k)]; X,Y,Z=i['c']; w_,d_,h_=i['size']; a=math.radians(i['r']); hw=(abs(w_*math.cos(a))+abs(d_*math.sin(a)))/2; hd=(abs(d_*math.cos(a))+abs(w_*math.sin(a)))/2
         l_,t_=P((X-hw,Y-hd,Z+h_)); r_,_=P((X+hw,Y-hd,Z)); bt=P((X,Y-hd,Z))[1]
-        L.append(dict(id=k,box=[round(v,4) for v in(x0/W,y0/H,ww/W,hh/H)],spot=[round(v,4) for v in(l_,t_,r_-l_,bt-t_)]))
+        L.append(dict(id=k,box=box,spot=[round(v,4) for v in(l_,t_,r_-l_,bt-t_)]))
     hx,hb=P((.6,-.25,0)); ht=P((.6,-.25,9.7))[1]
     top=1
     for j in(1,2):

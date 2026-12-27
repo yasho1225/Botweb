@@ -34,9 +34,7 @@ export function Film() {
       const r = document.querySelector(`[data-spot="${l.id}"]`)?.getBoundingClientRect();
       return r && !on.includes(l.id) && r.left + r.width / 2 > innerWidth * 0.08 && r.left + r.width / 2 < innerWidth * 0.92;
     });
-    townLink.mine = new Set(on);
     townLink.onPut(latest ? kindOf(latest) : "", on.length, !!on.length && !next());
-    townLink.wake();
     townLink.put = () => { const free = next(); if (free) toggle(free.id); else setOn([]); };
     return () => { townLink.put = () => {}; };
   }, [on, latest, shot]);
@@ -44,7 +42,7 @@ export function Film() {
   const lights = shot ? film[shot].lights : [];
   const named = lights.find((l) => l.id === (over || latest));
   return (
-    <div className="film" data-film aria-hidden>
+    <div className="film first" data-view="hero" aria-hidden>
       <div className="film-in">
         <picture>
           <source media="(max-aspect-ratio: 95/100)" srcSet="/botweb/film/tall-s.webp 860w, /botweb/film/tall.webp 1320w" sizes="max(100vw, 66vh)" />

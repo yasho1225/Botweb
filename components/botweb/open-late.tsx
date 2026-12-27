@@ -27,10 +27,10 @@ export function OpenLate() {
 }
 
 const groups = [
-  { id: "school", name: "School clubs", text: "Meetings, tryouts and trips, all in one place." },
-  { id: "foodbank", name: "Food banks", text: "What’s open today, and what you need donated." },
-  { id: "shelter", name: "Shelters", text: "How to get help, and how to give it." },
-  { id: "garden", name: "Community groups", text: "The garden, the choir, the Saturday repair table." },
+  { name: "School clubs", text: "Meetings, tryouts and trips, all in one place." },
+  { name: "Food banks", text: "What’s open today, and what you need donated." },
+  { name: "Shelters", text: "How to get help, and how to give it." },
+  { name: "Community groups", text: "The garden, the choir, the Saturday repair table." },
 ];
 export function Who() {
   return (
@@ -38,7 +38,6 @@ export function Who() {
       <div className="pin">
         <h2 id="who-title">Who we put on the map</h2>
         <ul>{groups.map((g) => <li key={g.name} data-helped><h3>{g.name}</h3><p>{g.text}</p></li>)}</ul>
-        <div className="labels" aria-hidden>{groups.map((g) => <span key={g.id} data-label={g.id}><b>{g.name}</b></span>)}</div>
       </div>
     </section>
   );

@@ -50,5 +50,5 @@ export function Sheets({ children }: { children: ReactNode }) {
     lamp?.addEventListener("pointermove", carry, { passive: true }); lamp?.addEventListener("pointerleave", drop);
     return () => { clearTimeout(ahead); lamp?.removeEventListener("focusin", arrive); cancelAnimationFrame(frame); window.removeEventListener("scroll", ask); window.removeEventListener("resize", ask); lamp?.removeEventListener("pointermove", carry); lamp?.removeEventListener("pointerleave", drop); };
   }, [reduced]);
-  return <div ref={root} className="sheets" data-cover>{children}</div>;
+  return <div ref={root} className="sheets">{children}</div>;
 }

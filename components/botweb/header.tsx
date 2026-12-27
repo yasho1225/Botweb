@@ -53,6 +53,8 @@ export function Header() {
         const is = [own ? "dark" : el.dataset.tone || (el.dataset.stop && town ? "dark" : style.getPropertyValue("--tone").trim() || "light"), ground] as const;
         if (r.top <= 1) { now = is; edge = Infinity; } else if (is[0] !== now[0] || is[1] !== now[1]) { next = is; edge = r.top; }
       }
+      // On the first screen the gold button does the asking, so the bar's own is only a word.
+      bar.current!.querySelectorAll(".bar").forEach((b) => b.toggleAttribute("data-first", path === "/" && scrollY < innerHeight * 0.3));
       dress(first, now);
       first.style.clipPath = edge < tall ? `inset(0 0 ${tall - edge}px 0)` : "";
       second.style.visibility = edge < tall ? "visible" : "hidden";
@@ -60,7 +62,7 @@ export function Header() {
       // The section in the middle of the window is the one people are reading.
       let at = "";
       for (const l of links) { const el = document.getElementById(l.href.slice(2)); if (el && el.getBoundingClientRect().top <= innerHeight * 0.45) at = l.href; }
-      if (document.getElementById("who") && (document.getElementById("work")?.getBoundingClientRect().top ?? 0) > innerHeight * 0.45) at = "";
+      if (document.querySelector("#who, #mission") && (document.getElementById("work")?.getBoundingClientRect().top ?? 0) > innerHeight * 0.1) at = "";
       setHere(at);
     };
     let frame = 0;
@@ -89,7 +91,7 @@ export function Header() {
   return (
     <>
       <header className="top" ref={bar}>
-        <div className="bar" data-on={path === "/" ? "dark" : undefined}>{inside()}</div>
+        <div className="bar" data-on={path === "/" ? "dark" : undefined} data-first={path === "/" || undefined}>{inside()}</div>
         <div className="bar" aria-hidden style={{ visibility: "hidden" }}>{inside(true)}</div>
       </header>
       <dialog ref={dialog} className="menu" aria-label="Menu" onClose={() => setOpen(false)} data-lenis-prevent>

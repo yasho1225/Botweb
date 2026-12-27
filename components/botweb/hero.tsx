@@ -7,7 +7,7 @@ export function Hero() {
   const [put, setPut] = useState({ name: "", count: 0, all: false });
   useEffect(() => { townLink.onPut = (name, count, all) => setPut({ name, count, all }); return () => { townLink.onPut = () => {}; }; }, []);
   return (
-    <section className="hero stop" data-stop="hero" aria-labelledby="hero-title">
+    <section className="hero stop" data-stop="hero" data-live aria-labelledby="hero-title">
       <div className="pin">
         <h1 id="hero-title">Free websites for people doing good.</h1>
         <p>We’re student volunteers. We put nonprofits, school clubs and community groups on the map, and we don’t charge for it.</p>

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ORG_TYPE_OPTIONS, PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
-import { townLink } from "./town-link";
+import { place, Scene, shapes, Shot } from "./scene";
 import { formspreeUrl, sendRequest } from "@/lib/contact-form";
 
 /** The address, for people who would rather write an email. */
@@ -33,6 +33,17 @@ const required = {
   message: "Tell us a little about what you do.",
 } as const;
 type Field = keyof typeof required;
+
+/** The board over the shop front, painted with whatever the visitor writes. It hangs straight, so the letters can be laid on flat. */
+function Sign({ shape, name }: { shape: (typeof shapes)[number]; name: string }) {
+  const [w, h] = shape === "wide" ? [1920, 1080] : [1080, 1080], [a, b, , d] = place("yours", shape).spots!.sign as number[][];
+  const wide = (b[0] - a[0]) * w, high = (d[1] - a[1]) * h;
+  return (
+    <svg className={`over sign ${shape}`} viewBox={`0 0 ${w} ${h}`}>
+      <text x={((a[0] + b[0]) / 2) * w} y={((a[1] + d[1]) / 2) * h} fontSize={Math.min(high * 0.66, (wide * 1.5) / name.length)} textAnchor="middle" dominantBaseline="central">{name}</text>
+    </svg>
+  );
+}
 
 const never = () => () => {};
 
@@ -64,8 +75,6 @@ export function Contact() {
   }, [status]);
   // The sign carries the group's own name as they write it, because by the end it is their building.
   const [name, setName] = useState("");
-  // The new building in the town carries the group's own name as they write it.
-  useEffect(() => { townLink.name = name.trim(); townLink.wake(); }, [name]);
   const problemBox = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     if (!error) return;
@@ -74,7 +83,8 @@ export function Contact() {
   }, [error]);
 
   return (
-    <section id="contact" className="contact" data-stop="yours" aria-labelledby="contact-title">
+    <section id="contact" className="contact" data-tone="dark" aria-labelledby="contact-title">
+      <Scene><Shot name="yours" tallSizes="120vw" />{shapes.map((s) => <Sign key={s} shape={s} name={name.trim() || "Your group"} />)}</Scene>
       <div className="contact-sheet" data-tone="light" data-ground data-land>
         <h2 id="contact-title">Let’s put {name.trim() ? <em>{name.trim()}</em> : "you"} on the map.</h2>
         {status === "sent" ? (

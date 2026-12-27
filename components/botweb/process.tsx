@@ -46,7 +46,7 @@ export function Process() {
     return () => { window.removeEventListener("wheel", free); window.removeEventListener("touchmove", free); };
   }, []);
   return (
-    <section id="process" ref={section} className="build" data-cover data-tone="light" aria-labelledby="process-title">
+    <section id="process" ref={section} className="build" data-tone="light" aria-labelledby="process-title">
       <div className="pin">
         <h2 id="process-title">From a flyer to a website in four steps</h2>
         <ol>

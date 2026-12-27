@@ -1,22 +1,17 @@
 # The town behind BotWeb
 
-Run these in this folder with Blender's Python module (`pip install bpy==5.2.6 numpy pillow`, Python 3.13). The lettering on the signs is not modeled: the scripts store where each sign hangs, and `town-scene.ts` paints it.
+Every picture of the town on the home page is path traced from one model. Run these in this folder with Blender's Python module (`pip install bpy==5.2.6 numpy pillow`, Python 3.13).
 
 ```bash
 mkdir -p work
-python 1_model.py                # builds the town
-python 2_unwrap.py               # gives every surface its place in the light pictures
-python 3_light.py sun 4096 32    # low sun and its long shadows
-python 3_light.py sky 2048 160   # soft light from the sky
-python 3_light.py spill 2048 448 # light falling out of the windows at night
-python 4_export.py               # public/botweb/town.bin and lib/town.json
-python 5_pictures.py             # public/botweb/light-*.webp
+python model.py            # builds the town
+bash first.sh              # the first view and its lights, about 25 minutes on four cores. Writes public/botweb/film/ and lib/film.json
+bash scenes.sh             # every other place, about an hour and a half
+python scene_cut.py        # grades those and writes public/botweb/town/ and lib/scenes.json
 ```
 
-The last light takes about 20 minutes on four cores. For a quick look use a quarter of the samples and 2048 for the sun. Changing the model means running all of it again: the light only fits the shape it was made for. Colors, haze and the time of day are not in the light. They live in `PALETTE` in `components/botweb/town-scene.ts` and can be changed without Blender.
+`DRAFT=1 bash scenes.sh` and `DRAFT=1 python scene_cut.py` make small rough ones in five minutes, to try the page with. Set `PYTHON` if Blender's Python is not the one called `python`.
 
-## The first view
-
-The page opens on a picture, not on the live town: `film.py` puts the same model behind still water and renders it with real light. `film.sh` renders everything (about 25 minutes on four cores, after `1_model.py`), and `film_cut.py` grades it and writes `public/botweb/film/` and `lib/film.json`.
-
-Each building that can be put on the map is rendered once more with nothing but its own light. The page adds that picture to the first one, so windows, walls and reflections come on together. The numbers in `film.sh` are the buildings. The camera of the live town (`across` in `town.tsx`) stands where this one stood. Move one and you have to move the other.
+- **`film.py`** holds the materials, the light, the weather and the cameras (`SHOT`). `--night 0` is five in the evening and `--night 1` is late.
+- **`film_near.py`** adds what only close pictures need: grass, the picture on the billboard. It also writes down where things ended up (clock faces, the billboard, the four places on the map, the shop sign), so the page can lay its own hands, labels and letters over them. Move a camera and those numbers move with it.
+- **Lights** are rendered on their own and added to the picture by the page, so windows, walls and the ground come on together. The numbers in the shell scripts are the buildings.

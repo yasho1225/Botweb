@@ -2,12 +2,9 @@
 export const townLink = {
   /** Set while somebody holds the time slider. Otherwise the scroll sets the hour. */
   hour: null as number | null,
-  name: "",
   wake: () => {},
-  /** The page has jumped: show the new place as it is, without playing the way there. */
+  /** The page has jumped: show the new place at once. */
   land: () => {},
-  /** The buildings this visitor put on the map, by number. They stay lit all the way through town. */
-  mine: new Set<number>(),
   /** Puts one more building on the map, for people who can't click one. */
   put: () => {},
   /** The town reports the hour it is showing. */
