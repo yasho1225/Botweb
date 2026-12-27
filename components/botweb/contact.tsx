@@ -91,7 +91,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
-      <House name={name.trim() || "Your group"} />
+      <House name={shown || "Your group"} />
       <div className="contact-sheet" data-land>
         <h2 id="contact-title">Let’s put {shown ? <em>{shown}</em> : "you"} on the map.</h2>
         {status === "sent" ? (

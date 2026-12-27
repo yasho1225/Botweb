@@ -49,10 +49,11 @@ export function Village() {
     let whole = false;
     if (ready) Promise.all([...cam.querySelectorAll("img")].map((q) => q.decode())).catch(() => {}).then(() => { whole = true; wake(); });
 
-    let at: { a: number; b: number }[] = [], width = innerWidth, spot = 0;
+    let end = Infinity, at: { a: number; b: number }[] = [], width = innerWidth, spot = 0;
     const read = () => { spot = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight); };
     const measure = () => {
       at = [hero, late, who].map((s) => { const r = s.getBoundingClientRect(); return { a: r.top + scrollY, b: r.bottom + scrollY - innerHeight }; });
+      end = document.querySelector(".board")!.getBoundingClientRect().top + scrollY;
       wake();
     };
 
@@ -60,7 +61,7 @@ export function Village() {
     const tick = () => {
       frame = 0;
       const y = scrollY, h = innerHeight, [, l, w] = at;
-      if (y > w.b + h) { el.style.visibility = "hidden"; hero.removeAttribute("data-live"); return; }
+      if (y > end) { el.style.visibility = "hidden"; hero.removeAttribute("data-live"); return; }
       el.style.visibility = "";
       const v = innerWidth / innerHeight <= 0.95 ? views.tall : views.wide;
 
@@ -75,8 +76,8 @@ export function Village() {
       names.style.setProperty("--z", String(1 / s.z));
 
       // Words are there or they are not. They change while the camera is on its way.
-      hero.toggleAttribute("data-live", y < h * 0.14);
-      late.toggleAttribute("data-live", y > l.a - h * 0.34 && y < w.a - h * 0.24);
+      hero.toggleAttribute("data-live", y < h * 0.22);
+      late.toggleAttribute("data-live", y > l.a - h * 0.37 && y < w.a - h * 0.16);
       who.toggleAttribute("data-live", y > w.a - h * 0.14 && y < w.b - h * 0.84);
 
       // The evening. From five on the houses go dark, and one does not.
@@ -92,8 +93,8 @@ export function Village() {
       }
       pins.forEach((q, i) => { q.toggleAttribute("data-on", i < count && y < w.b - h * 0.84); q.toggleAttribute("data-now", i === count - 1); });
       words.forEach((q) => q.toggleAttribute("data-on", +q.dataset.group! === Math.max(0, count - 1)));
-      // Then night, and the next thing that lights up is a website.
-      dark.style.opacity = String(ease((y - w.b + h * 0.84) / (h * 0.36)));
+      // Then it gets late in the whole village, and the websites are named in front of it.
+      dark.style.opacity = String(0.6 * ease((y - w.b + h * 0.84) / (h * 0.36)));
     };
     const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
     const jump = () => { cancelAnimationFrame(frame); tick(); };

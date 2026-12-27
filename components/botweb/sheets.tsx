@@ -22,7 +22,7 @@ export function Sheets({ children }: { children: ReactNode }) {
       for (const o of sheets) {
         const r = o.s.getBoundingClientRect();
         if (r.top > h || r.bottom < 0) continue;
-        const p = reduced ? 1 : clamp((h * 0.45 - r.top) / (h * 0.58));
+        const p = reduced ? 1 : clamp((h * 0.45 - r.top) / (h * 0.72));
         o.s.style.setProperty("--p", p.toFixed(4));
         if (r.top < h && !o.woken) { o.woken = true; o.s.querySelectorAll("img").forEach((q) => { q.loading = "eager"; }); }
         const n = Math.round(clamp((p - 0.05) / 0.8) * (o.frames.length - 1));
@@ -30,7 +30,7 @@ export function Sheets({ children }: { children: ReactNode }) {
       }
       // Until a hand takes the lamp, scrolling carries it across the room.
       if (lamp && !held) {
-        const r = lamp.closest(".board")!.getBoundingClientRect(), p = clamp((h * 0.2 - r.top) / (h * 1.4));
+        const r = lamp.closest(".board")!.getBoundingClientRect(), p = clamp((h * 0.4 - r.top) / (h * 1.1));
         lamp.style.setProperty("--x", `${28 + p * 44}%`); lamp.style.setProperty("--y", `${46 - Math.sin(p * 3.14) * 8}%`);
       }
     };

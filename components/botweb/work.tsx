@@ -48,7 +48,7 @@ export function Work() {
         <h2 id="work-title" className="big">{count} websites to show what yours could be.</h2>
         <p className="lede">Open any of them and look around. The groups behind them are made up, and so are their stories.</p>
       </div>
-      {/* The village has gone dark. The next light is a website for a museum that only opens at night. */}
+      {/* It is late in the village. The next light is a website for a museum that only opens at night. */}
       <article className="board" aria-labelledby="site-afterlight">
         <div className="hold sheet-pin">
           <div className="lit" data-lamp>
