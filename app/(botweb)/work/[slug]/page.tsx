@@ -70,7 +70,7 @@ export default async function CaseStudy({ params }: Props) {
       <section className="case-ask" aria-labelledby="ask">
         <h2 id="ask">Want one for your group?</h2>
         <p className="lede">{p.proves} Tell us what your group does and we’ll plan it with you.</p>
-        <Link href="/#contact" className="btn">Start a project</Link>
+        <Link href="/#contact" className="btn">Get your website</Link>
       </section>
 
       <Link href={`/work/${next.slug}`} className="case-next" style={{ color: next.ink, "--nav": next.color } as React.CSSProperties}>

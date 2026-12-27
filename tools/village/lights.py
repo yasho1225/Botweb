@@ -30,7 +30,15 @@ near=cv2.GaussianBlur(Z*w,(0,0),16)/(cv2.GaussianBlur(w[...,0],(0,0),16)[...,Non
 U=Z*w+near*(1-w)*.55
 U=lin*(1-keep[...,None])+U*keep[...,None]
 U=np.clip(np.minimum(U,np.maximum(lin,lin.max(2,keepdims=True)*glow*.5)),0,1)
-u=U**(1/2.2);D=np.clip(a-u,0,1)
+u=U**(1/2.2)
+# the street lamp blinds the camera and leaves a star; behind it goes the hedge from beside it, and a small unlit lamp
+cx,cy,r=1111,1996,118;ty,tx=np.mgrid[-r:r,-r:r].astype(np.float32);q=np.hypot(tx,ty)
+al=np.clip((r-6-q)/46,0,1)[...,None]*np.clip((52-ty)/30,0,1)[...,None];src=u[cy-r+66:cy+r+66,cx-r-128:cx+r-128].copy()
+patch=u[cy-r:cy+r,cx-r:cx+r]*(1-al)+src*.7*al
+g=np.clip(15-np.hypot(tx,ty+2),0,1)[...,None];pole=(np.clip(3.2-np.abs(tx+4),0,1)*(ty>10)*np.clip((70-ty)/20,0,1))[...,None]
+patch=patch*(1-g)+np.array([.30,.24,.21],np.float32)*g;patch=patch*(1-pole)+np.array([.27,.22,.19],np.float32)*pole
+u[cy-r:cy+r,cx-r:cx+r]=patch
+D=np.clip(a-u,0,1)
 
 
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32);X=xx/W;Y=yy/H

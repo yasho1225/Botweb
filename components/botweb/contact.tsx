@@ -81,6 +81,7 @@ export function Contact() {
   }, [status]);
   // The pin on the house carries the group's own name as they write it.
   const [name, setName] = useState("");
+  const shown = name.trim().length > 30 ? `${name.trim().slice(0, 28).replace(/\s+\S*$/, "")}…` : name.trim();
   const problemBox = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     if (!error) return;
@@ -92,7 +93,7 @@ export function Contact() {
     <section id="contact" className="contact" aria-labelledby="contact-title">
       <House name={name.trim() || "Your group"} />
       <div className="contact-sheet" data-land>
-        <h2 id="contact-title">Let’s put {name.trim() ? <em>{name.trim()}</em> : "you"} on the map.</h2>
+        <h2 id="contact-title">Let’s put {shown ? <em>{shown}</em> : "you"} on the map.</h2>
         {status === "sent" ? (
           <div className="sent">
             <h3 ref={done} tabIndex={-1}>We’ve got it. Thank you.</h3>

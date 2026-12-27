@@ -40,7 +40,7 @@ export function Village() {
   }, []);
 
   useEffect(() => {
-    const root = document.documentElement, el = stage.current!, cam = el.querySelector<HTMLElement>(".cam")!;
+    const root = document.documentElement, el = stage.current!, cam = el.querySelector<HTMLElement>(".cam")!, names = el.querySelector<HTMLElement>(".names")!;
     const get = (q: string) => [...document.querySelectorAll<HTMLElement>(q)];
     const [hero, late, who] = ["hero", "late", "who"].map((s) => document.querySelector<HTMLElement>(`[data-stop=${s}]`)!);
     const lit = el.querySelector<HTMLElement>("[data-lit]")!, shade = el.querySelector<HTMLElement>(".shade")!, dark = el.querySelector<HTMLElement>(".curtain")!;
@@ -71,13 +71,13 @@ export function Village() {
       const s = reduced ? (y > w.a - h * 0.3 ? pan : y > l.a - h * 0.3 ? v.late : v.hero) : out > 0 ? mix(v.late, pan, out) : mix(v.hero, v.late, near);
       const W = cam.offsetWidth * s.z, H = cam.offsetHeight * s.z, vw = el.offsetWidth, vh = el.offsetHeight;
       const x = Math.min(0, Math.max(vw - W, s.sx * vw - s.fx * W)), top = Math.min(0, Math.max(vh - H, s.sy * vh - s.fy * H));
-      cam.style.transform = `translate(${x.toFixed(2)}px,${top.toFixed(2)}px) scale(${s.z.toFixed(4)})`;
-      cam.style.setProperty("--z", String(1 / s.z));
+      cam.style.transform = names.style.transform = `translate(${x.toFixed(2)}px,${top.toFixed(2)}px) scale(${s.z.toFixed(4)})`;
+      names.style.setProperty("--z", String(1 / s.z));
 
       // Words are there or they are not. They change while the camera is on its way.
       hero.toggleAttribute("data-live", y < h * 0.14);
-      late.toggleAttribute("data-live", y > l.a - h * 0.22 && y < w.a - h * 0.3);
-      who.toggleAttribute("data-live", y > w.a - h * 0.08 && y < w.b - h * 0.8);
+      late.toggleAttribute("data-live", y > l.a - h * 0.34 && y < w.a - h * 0.24);
+      who.toggleAttribute("data-live", y > w.a - h * 0.14 && y < w.b - h * 0.84);
 
       // The evening. From five on the houses go dark, and one does not.
       const t = clamp((y - l.a + h * 0.1) / Math.max(1, w.a - l.a - h * 0.62));
@@ -85,15 +85,15 @@ export function Village() {
       second.toggleAttribute("data-on", t > 0.6 || reduced);
       shade.style.opacity = String(0.5 * ease(t) * (1 - 0.45 * out));
       lit.style.visibility = whole && y > 4 ? "hidden" : "";
-      const count = y > w.a - h * 0.08 ? now + 1 : 0, off: House[] = ["rest", "back", "left", "mid"];
+      const count = y > w.a - h * 0.14 ? now + 1 : 0, off: House[] = ["rest", "back", "left", "mid"];
       for (const q of lamps) {
         const id = q.dataset.lampOf as House, n = off.indexOf(id), g = groups.findIndex((k) => k.house === id);
         q.toggleAttribute("data-on", id === "yours" || t < 0.16 + n * 0.14 || (g > 0 && g < count) || (id === "rest" && turn > 3.6));
       }
-      pins.forEach((q, i) => { q.toggleAttribute("data-on", i < count && y < w.b - h * 0.8); q.toggleAttribute("data-now", i === count - 1); });
+      pins.forEach((q, i) => { q.toggleAttribute("data-on", i < count && y < w.b - h * 0.84); q.toggleAttribute("data-now", i === count - 1); });
       words.forEach((q) => q.toggleAttribute("data-on", +q.dataset.group! === Math.max(0, count - 1)));
       // Then night, and the next thing that lights up is a website.
-      dark.style.opacity = String(ease((y - w.b + h * 0.8) / (h * 0.36)));
+      dark.style.opacity = String(ease((y - w.b + h * 0.84) / (h * 0.36)));
     };
     const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
     const jump = () => { cancelAnimationFrame(frame); tick(); };
@@ -120,6 +120,9 @@ export function Village() {
           return <img key={id} className="light" data-lamp-of={id} data-on src={`/botweb/village/${id}.webp`} alt="" style={{ left: pct(x), top: pct(y), width: pct(w), height: pct(h) }} />;
         })}
         <img data-lit src="/botweb/village/lit.webp" srcSet="/botweb/village/lit-s.webp 1920w, /botweb/village/lit.webp 3200w" sizes={sizes} alt="" fetchPriority="high" />
+      </div>
+      <div className="sky" />
+      <div className="cam names">
         {groups.map((g) => <span key={g.name} className="pin-on" data-pin style={{ left: pct(g.x), top: pct(g.y) }}><b>{g.name}</b></span>)}
       </div>
       <div className="curtain" />

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useMedia } from "@/components/shared/use-media";
 import type { Project } from "@/lib/projects";
@@ -44,7 +43,7 @@ export function LiveFrame({ project }: { project: Project }) {
           </div>
         ) : (
           <button type="button" className="live-poster" onClick={() => setOn(true)}>
-            <Image src={project.cover.src} alt="" fill sizes="100vw" />
+            <picture><source media="(max-width: 700px)" srcSet={`/botweb/phone/${project.slug}.webp`} /><img src={project.cover.src} alt="" loading="lazy" /></picture>
             <span className="btn">Start the live preview</span>
           </button>
         )}
