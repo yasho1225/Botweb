@@ -55,7 +55,7 @@
 .bar nav a { background: linear-gradient(var(--found), var(--found)) 0 calc(100% - 0.4rem) / 0 3px no-repeat; transition: background-size 220ms var(--out); } .bar nav a[aria-current] { background-size: 100% 3px; }
 @media (hover: hover) { .bar nav a:hover { background-size: 100% 3px; } }
 /* The bar stays quiet: its button is ink on paper, so the marigold one on the page is the only one. */
-.bar[data-first] .top-cta { background: none !important; color: #fff !important; padding-inline: 0 !important; } .top-cta { white-space: nowrap; background: var(--ink); color: var(--paper); padding: 0.66rem 1.15rem 0.72rem !important; border-radius: 0; transition: background-color 160ms, color 160ms; } .bar[data-on="dark"] .top-cta { background: #fff; color: var(--ink); } @media (hover: hover) { .bar .top-cta:hover { background: var(--found); color: #161c2e; } }
+.bar[data-first] .top-cta { background: none !important; color: #fff !important; padding-inline: 0 !important; } .top-cta { white-space: nowrap; background: var(--ink); color: var(--paper); padding: 0.66rem 1.15rem 0.72rem !important; border-radius: 0; } .bar[data-on="dark"] .top-cta { background: #fff; color: var(--ink); } @media (hover: hover) { .bar .top-cta:hover { background: var(--found); color: #161c2e; } }
 .menu-btn { display: none; min-height: 2.75rem; font-weight: 620; font-size: 1rem; }
 @media (max-width: 900px) { .bar nav { display: none; } .menu-btn { display: inline-flex; align-items: center; } }
 @media (max-width: 420px) { .bar { gap: 0.9rem; } .mark { height: 1.62rem; } .bar .top-cta { font-size: 0.9rem; padding-inline: 0.8rem !important; } }
@@ -122,7 +122,7 @@
 .label { z-index: 1; position: absolute; width: 2px; height: 3.4rem; margin-top: -3.4rem; background: #fff; opacity: 0; transition: opacity 400ms; } .label[data-on] { opacity: 1; } .label b { position: absolute; left: 0; bottom: 100%; white-space: nowrap; font-size: 0.95rem; font-weight: 680; padding: 0.3rem 0.75rem 0.36rem; background: #fff; color: var(--ink); } .label[data-left] b { left: auto; right: 0; }
 
 /* Work. The billboard becomes the page, then each project gets a window of its own. */
-.board .pin { padding-top: clamp(6.6rem, 16svh, 11rem); } .board h2 { max-width: 7.6em; font-size: min(4.4vw, 8.4svh, 5.6rem); }
+.board .pin { padding-top: clamp(5.9rem, 14.5svh, 11rem); } .board h2 { max-width: 7.6em; font-size: min(4.4vw, 7.6svh, 5.6rem); }
 .lit { position: absolute; inset: 0; background: #000; color: #f1f1ef; overflow: hidden; opacity: 0; pointer-events: none; } [data-arrived] .lit { opacity: 1; pointer-events: auto; }
 .lit-room { position: absolute; inset: 0; overflow: hidden; } .lit-link { position: absolute; inset: 0; z-index: 1; }
 .lit-room img { position: absolute; left: 50%; top: 50%; width: max(100vw, 160svh); max-width: none; aspect-ratio: 1.6; object-fit: cover; translate: -50% -50%; }
