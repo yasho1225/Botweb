@@ -53,7 +53,9 @@ export function Town() {
     const ids = hill.lights.map((_, i) => i), level = ids.map(() => 1), goal = ids.map(() => true);
     if (ready) {
       const small = cam.offsetWidth * Math.min(2, devicePixelRatio) * 1.7 < 1500;
-      const load = async (name: string) => createImageBitmap(await (await fetch(`/botweb/hill/${name}.webp`)).blob());
+      const wide = small ? 1200 : 1800;
+      // Pictures come in at the size they are painted at, so painting is a plain copy.
+      const load = async (name: string, share?: number) => createImageBitmap(await (await fetch(`/botweb/hill/${name}.webp`)).blob(), share ? { resizeWidth: Math.round(wide * share), resizeQuality: "high" } : undefined);
       // The clouds on the way down: a bank, a second one under it, and one upside down whose hard edge melts into them. One small picture, so any computer can move it.
       load("front-night").then((bank) => {
         if (gone) return bank.close();
@@ -64,10 +66,10 @@ export function Town() {
         soft.addColorStop(0, "transparent"); soft.addColorStop(1, "#000"); o.globalCompositeOperation = "destination-in"; o.fillStyle = soft; o.fillRect(0, 0, W, H);
         c.drawImage(last, 0, H); bank.close(); passing = true; wake();
       }).catch(() => {});
-      Promise.all([load("town-day"), load("town-night"), ...ids.map((id) => load(`light-${id}`))]).then((got) => {
+      Promise.all([load("town-day", 1), load("town-night", 1), ...ids.map((id) => load(`light-${id}`, hill.lights[id][2]))]).then((got) => {
         if (gone) return got.forEach((b) => b.close());
         parts = got;
-        paper.width = small ? 1200 : 2200; paper.height = Math.round(paper.width / hill.ratio);
+        paper.width = wide; paper.height = Math.round(paper.width / hill.ratio);
         paint(); whole = true; wake();
       }).catch(() => {}); // Without them the picture stays as it is, with everybody home.
       Promise.all([...near.querySelectorAll("img")].filter((q) => q.offsetParent).map((q) => q.decode())).catch(() => {}).then(() => { boardSeen = true; if (!gone) wake(); });
