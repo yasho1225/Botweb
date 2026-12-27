@@ -61,7 +61,7 @@ export function Town() {
         if (gone) return bank.close();
         const W = 1500, H = 560, c = pass.getContext("2d")!, last = new OffscreenCanvas(W, H), o = last.getContext("2d")!, soft = o.createLinearGradient(0, 0, 0, H * 0.18);
         pass.width = W; pass.height = H * 2;
-        c.drawImage(bank, 0, 0, W, H); c.save(); c.scale(-1, 1); c.drawImage(bank, -W, H * 0.34, W, H); c.restore();
+        c.drawImage(bank, 0, 0, W, H); c.save(); c.scale(-1, 1); c.drawImage(bank, -W, H * 0.22, W, H); c.restore();
         o.save(); o.scale(1, -1); o.drawImage(bank, 0, -H, W, H); o.restore();
         soft.addColorStop(0, "transparent"); soft.addColorStop(1, "#000"); o.globalCompositeOperation = "destination-in"; o.fillStyle = soft; o.fillRect(0, 0, W, H);
         c.drawImage(last, 0, H); bank.close(); passing = true; wake();
@@ -127,9 +127,9 @@ export function Town() {
 
       // Words are there or they are not. They change while the camera is on its way.
       const leave = b.a - h * 1.08;
-      hero.toggleAttribute("data-live", y < l.a - h * 0.37);
-      late.toggleAttribute("data-live", y > l.a - h * 0.16 && y <= w.a - h * 0.3);
-      who.toggleAttribute("data-live", y > w.a - h * 0.04 && y < leave);
+      hero.toggleAttribute("data-live", y < l.a - h * 0.3);
+      late.toggleAttribute("data-live", y > l.a - h * 0.22 && y <= w.a - h * 0.2);
+      who.toggleAttribute("data-live", y > w.a - h * 0.1 && y < leave);
       board.toggleAttribute("data-live", y >= b.a - 4);
 
       // The evening. From five on the buildings go dark, and one does not.
@@ -138,7 +138,7 @@ export function Town() {
       clock.textContent = time(o);
       seconds.forEach((q) => q.toggleAttribute("data-on", t > 0.45 || reduced));
       lit.style.visibility = whole && y > 4 ? "hidden" : "";
-      const count = y > w.a - h * 0.04 ? now + 1 : 0;
+      const count = y > w.a - h * 0.1 ? now + 1 : 0;
       ids.forEach((id, i) => {
         const g = groups.findIndex((k) => k.light === id), on = t < 0.1 + homeward.indexOf(id) * 0.115 || (g >= 0 && g < count) || (g < 0 && turn > 3.5);
         if (on !== goal[i]) { goal[i] = on; repaint(); }

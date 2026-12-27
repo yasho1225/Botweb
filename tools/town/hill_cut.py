@@ -16,7 +16,11 @@ for n,w in(('front',2200),('back',1800)):
         a=np.load(f'work/{n}-{k}.npy')
         if n=='back':   # the farthest clouds lie behind these, paler
             f=np.load(f'work/far-{k}.npy'); H,W=a.shape[:2]; f=np.asarray(np.dstack([np.asarray(Image.fromarray(f[...,c]).resize((W,round(W*f.shape[0]/f.shape[1])),Image.LANCZOS)) for c in range(4)])); y=int(H*.50); f=f[:H-y]; z=np.zeros_like(a); z[y:y+f.shape[0]]=f; haze=np.array([.62,.36,.40] if k=='day' else [.045,.065,.19],'f4'); z[...,:3]=z[...,:3]*.55+haze*.45*z[...,3:]; a=a+z*(1-a[...,3:])
-        save(film(bare(a),1.),a[...,3],f'{n}-{k}',w,80)
+        else:   # nothing shines through the foot of the bank, so copies of it can stand on each other
+            H=a.shape[0]; t=np.clip((np.arange(H)/H-.6)/.16,0,1); t=(t*t*(3-2*t))[:,None]; foot=bare(a)[a[...,3]>.9].mean(0); g_=t*(1-a[...,3]); a[...,:3]+=foot*g_[...,None]*.8; a[...,3]+=g_
+        c=film(bare(a),1.)
+        if k=='night': L=c.mean(-1,keepdims=True); c=c*(.42+.66*np.clip(L/np.percentile(L[a[...,3]>.9],92),0,1.25))   # the moon leaves deep shade
+        save(c,a[...,3],f'{n}-{k}',w,80)
 def sign(a,x=0,y=0):   # the school's sign comes out on the roof. It hangs between the windows instead.
     g=W/2200; q=lambda v,o:round(v*g)-o; t=q(680,y),q(696,y); b=a[t[0]:t[1],q(474,x):q(589,x)].copy(); a[q(679,y):q(696,y),q(473,x):q(608,x)]=a[q(679,y):q(696,y),q(338,x):q(473,x)]; d=q(750,y); a[d:d+b.shape[0],q(474,x):q(474,x)+b.shape[1]]=b
 where=json.loads(subprocess.run([sys.executable,'summit.py','--where'],capture_output=True,text=True).stdout.strip().split('\n')[-1])
