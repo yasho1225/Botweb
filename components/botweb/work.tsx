@@ -35,7 +35,7 @@ function Frame({ slug, children }: { slug: string; children: React.ReactNode }) 
 
 /** One screen of a site: how it looks on a laptop, and how it looks on a phone. */
 const Shot = ({ src, tall, alt = "", className, now }: { src: string; tall: string; alt?: string; className?: string; now?: boolean }) => (
-  <picture><source media="(max-aspect-ratio: 95/100)" srcSet={tall} /><img src={src} alt={alt} className={className} width={1440} height={900} loading="lazy" data-now={now || undefined} /></picture>
+  <picture><source media="(max-aspect-ratio: 95/100)" srcSet={tall} /><img src={src} alt={alt} className={className} width={1440} height={900} loading="lazy" decoding="async" data-now={now || undefined} /></picture>
 );
 
 const count = ["", "One", "Two", "Three", "Four", "Five", "Six"][demos.length];
