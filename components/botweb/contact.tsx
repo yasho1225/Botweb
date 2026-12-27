@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ORG_TYPE_OPTIONS, PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
-import { place, Scene, shapes, Shot } from "./scene";
+import { House } from "./house";
 import { formspreeUrl, sendRequest } from "@/lib/contact-form";
 
 /** The address, for people who would rather write an email. */
@@ -34,25 +34,23 @@ const required = {
 } as const;
 type Field = keyof typeof required;
 
-/** The board over the shop front, painted with whatever the visitor writes. It hangs straight, so the letters can be laid on flat. */
-function Sign({ shape, name }: { shape: (typeof shapes)[number]; name: string }) {
-  const [w, h] = shape === "wide" ? [1920, 1080] : [1080, 1080], [a, b, , d] = place("yours", shape).spots!.sign as number[][];
-  const wide = (b[0] - a[0]) * w, high = (d[1] - a[1]) * h;
-  return (
-    <svg className={`over sign ${shape}`} viewBox={`0 0 ${w} ${h}`}>
-      <text x={((a[0] + b[0]) / 2) * w} y={((a[1] + d[1]) / 2) * h} fontSize={Math.min(high * 0.66, (wide * 1.5) / name.length)} textAnchor="middle" dominantBaseline="central">{name}</text>
-    </svg>
-  );
-}
-
 const never = () => () => {};
+
+const address = /@[^@\s]+\.[^@\s]+$/;
+/** How many of the answers we need are there. The building beside the form is that far along. */
+function answered(form: HTMLFormElement) {
+  return (Object.keys(required) as Field[]).filter((name) => {
+    const el = form.elements.namedItem(name) as HTMLInputElement;
+    return el.value.trim() && el.validity.valid && (name !== "email" || address.test(el.value.trim()));
+  }).length;
+}
 
 function check(form: HTMLFormElement) {
   const errors: Partial<Record<Field, string>> = {};
   for (const name of Object.keys(required) as Field[]) {
     const el = form.elements.namedItem(name) as HTMLInputElement;
     if (!el.value.trim()) errors[name] = required[name];
-    else if (!el.validity.valid || (name === "email" && !/@[^@\s]+\.[^@\s]+$/.test(el.value.trim()))) errors[name] = "Check this address. It should look like name@example.org.";
+    else if (!el.validity.valid || (name === "email" && !address.test(el.value.trim()))) errors[name] = "Check this address. It should look like name@example.org.";
   }
   return errors;
 }
@@ -75,6 +73,10 @@ export function Contact() {
   }, [status]);
   // The sign carries the group's own name as they write it, because by the end it is their building.
   const [name, setName] = useState("");
+  const sheet = useRef<HTMLDivElement>(null);
+  const [built, setBuilt] = useState(0);
+  // A browser that brings back what was typed before brings back the building with it.
+  useEffect(() => { if (form.current) { setBuilt(answered(form.current)); setName((form.current.elements.namedItem("org") as HTMLInputElement).value); } }, []);
   const problemBox = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     if (!error) return;
@@ -84,14 +86,14 @@ export function Contact() {
 
   return (
     <section id="contact" className="contact" data-tone="dark" aria-labelledby="contact-title">
-      <Scene><Shot name="yours" tallSizes="120vw" />{shapes.map((s) => <Sign key={s} shape={s} name={name.trim() || "Your group"} />)}</Scene>
-      <div className="contact-sheet" data-tone="light" data-ground data-land>
+      <House stage={status === "sent" ? 5 : built} name={name.trim() || "Your group"} />
+      <div className="contact-sheet" ref={sheet} data-tone="light" data-ground>
         <h2 id="contact-title">Let’s put {name.trim() ? <em>{name.trim()}</em> : "you"} on the map.</h2>
         {status === "sent" ? (
           <div className="sent">
             <h3 ref={done} tabIndex={-1}>We’ve got it. Thank you.</h3>
             <p>We aim to reply within two business days. Keep an eye on your inbox, and your spam folder just in case.</p>
-            <button type="button" className="btn" onClick={() => { again.current = true; setName(""); setStatus("idle"); }}>Send another message</button>
+            <button type="button" className="btn" onClick={() => { again.current = true; setName(""); setBuilt(0); setStatus("idle"); }}>Send another message</button>
           </div>
         ) : (
           <form
@@ -99,6 +101,13 @@ export function Contact() {
             method="post"
             action={formspreeUrl() || undefined}
             noValidate={live}
+            // On phones the picture gets lower for the keyboard (see .house in the style sheet). The form moves up by as much, so there is no gap.
+            onFocus={(e) => {
+              if (innerWidth > 520 || !e.target.matches("input, select, textarea")) return;
+              const gap = sheet.current!.getBoundingClientRect().top - document.querySelector(".top")!.getBoundingClientRect().bottom - innerWidth * 0.42;
+              if (gap > 0) scrollBy({ top: gap + 1, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+            }}
+            onInput={(e) => setBuilt(answered(e.currentTarget))}
             onSubmit={async (e) => {
               e.preventDefault();
               if (status === "sending") return;
@@ -114,8 +123,8 @@ export function Contact() {
             }}
           >
             <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="gotcha" aria-hidden />
-            <p className="wide need">A volunteer aims to reply within two business days, then we set up a short call. We need every answer except the one marked optional.</p>
-            <div className="wide"><label>Organization name<input {...field("org")} maxLength={80} autoComplete="organization" onChange={(e) => { setName(e.target.value); if (errors.org) setErrors((x) => ({ ...x, org: undefined })); }} /></label>{problem("org")}<p className="shopsign" aria-hidden><span>{name.trim() || "Your group"}</span></p></div>
+            <p className="wide need">Every answer builds more of your place. We need all but the optional one. A volunteer aims to reply within two business days.</p>
+            <div className="wide"><label>Organization name<input {...field("org")} maxLength={80} autoComplete="organization" onChange={(e) => { setName(e.target.value); if (errors.org) setErrors((x) => ({ ...x, org: undefined })); }} /></label>{problem("org")}</div>
             <div><label>Your name<input {...field("contact")} autoComplete="name" /></label>{problem("contact")}</div>
             <div><label>Email address<input {...field("email")} type="email" autoComplete="email" inputMode="email" /></label>{problem("email")}</div>
             <label className="wide"><span>Kind of group <small>(optional)</small></span>

@@ -1,0 +1,42 @@
+"""Grades the pictures from house.sh and cuts them for the page: public/botweb/house for the form, public/botweb/town/get-* for "What's yours". Writes down where the two boards hang."""
+import os, sys, json, subprocess
+from color import *
+ROOT=os.environ.get('ROOT','../../'); H_=ROOT+'public/botweb/house/'; T_=ROOT+'public/botweb/town/'; os.makedirs(H_,exist_ok=True); CUT=.56
+rng=np.random.default_rng(3)
+def grade(p,k=1.12):
+    a=load(p)[...,:3]; h,w=a.shape[:2]; return np.clip(film(a,k,h=h)+rng.normal(0,.0045,(h,w,1)),0,1)   # a little grain, as a camera has
+def save(a,p,s,q=82): i=Image.fromarray((a*255+.5).astype('u1')); i.save(p+'.webp',quality=q,method=6); i.resize((round(i.width*s),round(i.height*s)),Image.LANCZOS).save(p+'-s.webp',quality=q-2,method=6)
+def where(v): return json.loads(subprocess.run([sys.executable,'house.py','--view',v,'--where'],capture_output=True,text=True).stdout.strip().split('\n')[-1])
+if 'form' in sys.argv[1:] or not sys.argv[1:]:
+    base=grade('work/form-0.exr'); save(base,H_+'0',2/3)
+    for n in range(1,18):
+        a=grade('work/form-%s.exr'%('5' if n==17 else ('%g'%(n/4)).replace('0.','.') if n<4 else '%g'%(n/4)))
+        if n<17: w=a.shape[1]; e=np.clip((w-1-np.arange(w))/70,0,1)[None,:,None]; e=e*e*(3-2*e); a=a*e+base[:,:w]*(1-e)   # the edge is the empty plot again, so the cut cannot be seen
+        save(a,H_+str(n),2/3)
+    json.dump(dict(cut=CUT,**where('form')),open(ROOT+'lib/house.json','w'),indent=1)
+if 'get' in sys.argv[1:] or not sys.argv[1:]:
+    P=json.load(open(ROOT+'lib/scenes.json')); w_=where('get'); X0,S=.35,.40   # the square for tall windows
+    for i,t in enumerate((0,1,3,5)):
+        a=grade(f'work/get-{t}.exr'); im=Image.fromarray((a*255+.5).astype('u1')); W,H=im.size
+        for n,w in(('',1920),('-s',1280)): im.resize((w,round(w*9/16)),Image.LANCZOS).save(T_+f'get-wide-{i}{n}.webp',quality=82,method=6)
+        c=im.crop((round(X0*W),H-round(S*W),round((X0+S)*W),H))
+        for n,w in(('',1080),('-s',720)): c.resize((w,w),Image.LANCZOS).save(T_+f'get-tall-{i}{n}.webp',quality=82,method=6)
+    P['get']=dict(wide=dict(spots=w_),tall=dict(spots={k:[[round((x-X0)/S,4),round((y-(1-S*16/9))/(S*16/9),4)] for x,y in v] for k,v in w_.items()})); [P.pop(k,None) for k in('yours','who','open')]; json.dump(P,open(ROOT+'lib/scenes.json','w'),indent=1)
+def night(h,w,hor,seed=5):   # the same night as over the hill, with its stars
+    y=np.clip(np.arange(h)/h/hor,0,1); C=np.array([[11,18,54],[26,39,102],[51,66,140]])/255.; g=np.stack([np.interp(y,[0,.55,1],C[:,c]) for c in range(3)],-1)[:,None].repeat(w,1); r=np.random.default_rng(seed)
+    for _ in range(int(h*w/6500)):
+        x,v=r.integers(1,w-1),int(r.random()**1.2*hor*h*.92)+1; b=r.random()**2.4*(1-v/h/hor*.8); g[v,x]+=b*.8; b>.4 and (g.__setitem__((slice(v-1,v+2),x),g[v-1:v+2,x]+b*.22),g.__setitem__((v,slice(x-1,x+2)),g[v,x-1:x+2]+b*.22))
+    return g
+if 'team' in sys.argv[1:] or not sys.argv[1:]:
+    a=grade('work/team.exr'); im=Image.fromarray((a*255+.5).astype('u1')); W,H=im.size
+    for n,w in(('',1920),('-s',1280)): im.resize((w,round(w*9/16)),Image.LANCZOS).save(T_+f'team-wide{n}.webp',quality=82,method=6)
+    w=round(H/1.1); x=round(W*.985)-w; c=im.crop((x,0,x+w,H))
+    for n,k in(('',1080),('-s',720)): c.resize((k,round(k*1.1)),Image.LANCZOS).save(T_+f'team-tall{n}.webp',quality=82,method=6)
+if 'board' in sys.argv[1:] or not sys.argv[1:]:   # the hill we came down from stands behind the trees, with its lights on
+    P=json.load(open(ROOT+'lib/scenes.json')); town=Image.open(ROOT+'public/botweb/hill/town-night.webp').convert('RGBA'); lights=json.load(open(ROOT+'lib/hill.json'))['lights']; t=np.asarray(town).astype('f4')/255
+    for i,(x,y,w,h) in enumerate(lights): l=Image.open(ROOT+f'public/botweb/hill/light-{i}.webp').convert('RGBA'); l=np.asarray(l).astype('f4')/255; q,p=round(y*town.height),round(x*town.width); hh,ww=min(l.shape[0],town.height-q),min(l.shape[1],town.width-p); t[q:q+hh,p:p+ww,:3]+=(l[...,:3]*l[...,3:])[:hh,:ww]
+    town=Image.fromarray((t.clip(0,1)*255).astype('u1'),'RGBA')
+    for s,(cx,wide,base) in dict(wide=(.31,.34,.745),tall=(.5,.86,.70)).items():
+        b=load(f'work/board-{s}.exr'); h,w=b.shape[:2]; al=b[...,3:]; g=night(h,w,.82 if s=='wide' else .73); W=round(wide*w); T=np.asarray(town.resize((W,round(W/1.6)),Image.LANCZOS)).astype('f4')/255; Hh=T.shape[0]; fade=np.clip((.60-np.arange(Hh)/Hh)/.16,0,1)[:,None,None]; x=round(cx*w-W/2); y=round(base*h-Hh*.62); m=T[...,3:]*fade; hz=np.array([51,66,140])/255.; x0,x1=max(0,x),min(w,x+W); m=m[:,x0-x:x1-x]; C=(T[...,:3]*.86+hz*.14)[:,x0-x:x1-x]; g[y:y+Hh,x0:x1]=g[y:y+Hh,x0:x1]*(1-m)+C*m
+        c=film(b[...,:3]/np.maximum(al,.02),1.1,h=h); a=np.clip(c*al+g*(1-al)+rng.normal(0,.0045,(h,w,1)),0,1); im=Image.fromarray((a*255+.5).astype('u1')); im.save(T_+f'board-{s}.webp',quality=84,method=6); k=1280 if s=='wide' else 720; im.resize((k,round(k*h/w)),Image.LANCZOS).save(T_+f'board-{s}-s.webp',quality=82,method=6)
+    P['board']=dict(wide=dict(spots=dict(screen=[[.4643,.2732],[.9535,.2732],[.9535,.8167],[.4643,.8167]])),tall=dict(spots=dict(screen=[[.042,.3549],[.958,.3549],[.958,.7327],[.042,.7327]]))); json.dump(P,open(ROOT+'lib/scenes.json','w'),indent=1)

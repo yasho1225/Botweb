@@ -9,7 +9,7 @@ export const place = (name: string, shape: Shape) => (places as Places)[name][sh
 export const pct = (v: number) => `${+(v * 100).toFixed(2)}%`;
 
 const half: Record<Shape, [string, string]> = { wide: ["1280w", "1920w"], tall: ["720w", "1056w"] };
-/** One path traced picture of the town (tools/town/scenes.sh). `part` is the hour or the stage of building it shows. */
+/** One path traced picture (tools/town/house.sh). `part` is the hour or the stage of building it shows. */
 export function Shot({ name, part, on, sizes = "max(100vw, 178vh)", tallSizes = "max(100vw, 66vh)", lazy = true }: { name: string; part?: string | number; on?: boolean; sizes?: string; tallSizes?: string; lazy?: boolean }) {
   const set = (s: Shape) => { const file = `/botweb/town/${name}-${s}${part === undefined ? "" : `-${part}`}`; return `${file}-s.webp ${half[s][0]}, ${file}.webp ${half[s][1]}`; };
   return (

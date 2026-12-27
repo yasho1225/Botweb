@@ -14,7 +14,7 @@ def film(a,exp=1.0):
     # soft shoulder, applied to brightness so warm lights keep their color
     m=a.max(-1,keepdims=True); t=np.where(m>.55,.55+.45*(1-np.exp(-(m-.55)/.45)),m); a=a*t/np.maximum(m,1e-6); a=a+(np.clip(m-1.6,0,8)/14)*(1-a)
     l=a@np.array([.21,.72,.07],'f4'); a=np.clip(l[...,None]+(a-l[...,None])*1.12,0,1); s=np.where(a<=.0031308,a*12.92,1.055*a**(1/2.4)-.055); return s+.10*(s-.42)*s*(1-s)*4
-def added(base,l,box,exp,p=80):
+def added(base,l,box,exp,p=80,film=film):
     """The difference one light makes to the finished picture, cut to where it falls and soft at the cut: added back, it is exact."""
     H,W=base.shape[:2]; x,y,w,h=box; full=np.zeros_like(base); full[y:y+h,x:x+w]=l[:h,:w]
     x0,y0,x1,y1=max(0,x-p),max(0,y-p),min(W,x+w+p),min(H,y+h+p); q0,r0=max(0,y0-160),max(0,x0-160); reg=(slice(q0,min(H,y1+160)),slice(r0,min(W,x1+160)))
