@@ -1,7 +1,7 @@
 # The new house: 18 days of building for the form, four of them again for "What's yours", its window at night for the team, and the billboard.
 set -e
 P=${PYTHON:-python}; W=${W:-1920}; SPP=${SPP:-32}; mkdir -p work
-for t in 0 .25 .5 .75 1 1.25 1.5 1.75 2 2.25 2.5 2.75 3 3.25 3.5 3.75 4 5; do c=; case $t in 0|5) ;; *) c="--crop 0,.56,0,1";; esac; $P house.py --t $t --w $W --spp $SPP $c --out work/form-$t.exr; done
+for t in 0 .25 .5 .75 1 1.25 1.5 1.75 2 2.25 2.5 2.75 3 3.25 3.5 3.75 4 5; do c=; case $t in 0|5) ;; *) c="--crop 0,.64,0,1";; esac; $P house.py --t $t --w $W --spp $SPP $c --out work/form-$t.exr; done
 for t in 0 1 3 5; do $P house.py --view get --t $t --w $((W*4/3)) --spp $SPP --out work/get-$t.exr; done
 $P house.py --t 5 --view team --w $((W*8/7)) --spp $SPP --out work/team.exr
 $P house.py --t 5 --view board --w $W --spp $SPP --out work/board-wide.exr

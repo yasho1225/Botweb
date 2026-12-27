@@ -53,8 +53,8 @@ def haze(n,c,k=1.): dd=n('ShaderNodeCameraData').outputs[2]; return n.mix(n.mul(
 def hill(n): c=n.ramp(n.noise(.05,8),[(.35,'#46522f'),(.65,'#716c40')]); return n.pbr(haze(n,n.times(c,n.ramp(n.noise(.5,6),[(.35,.5),(.6,1.1)])),1.),1.)
 for k,f in dict(stud=wood('#c9a26c','#e0c08c',.7),deck=wood('#a88a62','#c4a67a',.7),osb=lambda n:n.pbr(n.times(n.ramp(n('ShaderNodeTexVoronoi',{'Vector':n('ShaderNodeMapping',{0:n.pos,'Scale':(14,14,26)}).outputs[0],'Scale':1.}).outputs[1],[(0,'#a98350'),(1,'#d6b27a')]),n.ramp(n.noise(3,5),[(.3,.8),(.7,1.05)])),.75),
  clap=painted('#d9d2c2'),trim=painted('#e9e4d8',.2),dark=painted('#23343d',.25,.34,'#5b5348'),door=painted('#7c2f24',.25,.32,'#5b4032'),board=painted('#1f2a36',.12,.4,'#4d463c'),shingle=shingle,brick=piece([(0,'#7a3f2e'),(.4,'#96523c'),(.75,'#a9644a'),(1,'#5f3a30')],.88),stone=piece([(0,'#77716a'),(.4,'#99907f'),(.7,'#867a6a'),(1,'#a89c8a')],.9,.012,14.),flag=piece([(0,'#7d7a74'),(.5,'#958f84'),(1,'#a49a8a')],.82,.006,12.),mortar=mortar,
- pane=pane,plaster=flat('#d9cdb4',.9),floor=wood('#7a5636','#94693f',.4),shelf=wood('#8a6440','#a87c50',.5),metal=lambda n:n.pbr('#3a3c3e',n.ramp(n.noise(12,5),[(.3,.35),(.7,.62)]),Metallic=.85),zinc=lambda n:n.pbr(n.times('#8d9294',n.ramp(n.noise(5,6),[(.3,.7),(.7,1.1)])),.48,Metallic=.8),brass=lambda n:n.pbr('#b58a43',.32,Metallic=1.),shade=lambda n:n.pbr('#2b3a35',.35),
- things=lambda n:n.pbr(n.ramp(n('ShaderNodeTexWhiteNoise',{'W':n.info[0]},noise_dimensions='1D').outputs[0],[(0,'#a5573a'),(.2,'#d9c69a'),(.4,'#4f6b5a'),(.6,'#c9963f'),(.8,'#5a6f86'),(1,'#e6ded0')],'CONSTANT'),.6),cloth=lambda n:n('ShaderNodeMixShader',{0:.45,1:n.pbr('#dfd4bd',.9),2:n('ShaderNodeBsdfTranslucent',{0:rgb('#ead9b4')}).outputs[0]}).outputs[0],
+ pane=pane,plaster=lambda n:n.pbr(n.times('#d9cdb4',n.ramp(n.noise(1.2,4),[(.3,.95),(.7,1.02)])),.9),floor=wood('#7a5636','#94693f',.4),shelf=wood('#8a6440','#a87c50',.5),metal=lambda n:n.pbr('#3a3c3e',n.ramp(n.noise(12,5),[(.3,.35),(.7,.62)]),Metallic=.85),zinc=lambda n:n.pbr(n.times('#8d9294',n.ramp(n.noise(5,6),[(.3,.7),(.7,1.1)])),.48,Metallic=.8),brass=lambda n:n.pbr('#b58a43',.32,Metallic=1.),shade=lambda n:n.pbr('#2b3a35',.35),
+ things=lambda n:n.pbr(n.ramp(n('ShaderNodeTexWhiteNoise',{'W':n.info[0]},noise_dimensions='1D').outputs[0],[(0,'#a5432a'),(.2,'#d9b870'),(.4,'#2f5b4a'),(.6,'#c98a28'),(.8,'#35557c'),(1,'#e6ded0')],'CONSTANT'),.6),cloth=lambda n:n('ShaderNodeMixShader',{0:.45,1:n.pbr('#dfd4bd',.9),2:n('ShaderNodeBsdfTranslucent',{0:rgb('#ead9b4')}).outputs[0]}).outputs[0],
  alu=lambda n:n.pbr('#a9adb0',.36,Metallic=.9),paper=flat('#e8e3d6',.85),jacket=flat('#8a6a2c',.95),screen=display,plan=plan,steel=lambda n:n.pbr(n.times('#4a5054',n.ramp(n.noise(3.,7),[(.35,.6),(.65,1.1)])),n.ramp(n.noise(9,5),[(.3,.4),(.7,.75)]),Metallic=.6),black=flat('#0b0c10',.6),
  pot=piece([(0,'#8f4f36'),(1,'#a96448')],.8),string=flat('#e4d9b8'),bark=lambda n:n.pbr(haze(n,n.times('#51443a',n.ramp(n.noise(9,5,scale=(1,1,.25)),[(.3,.5),(.7,1.2)]))),.9),hill=hill,turf=turf,
  leaf=leafy([(0,'#56733a'),(.35,'#6d8440'),(.7,'#8f9848'),(1,'#b09a48')]),needle=leafy([(0,'#26361f'),(.6,'#35482c'),(1,'#48552f')],.2),shrubleaf=leafy([(0,'#3a5226'),(.5,'#4c6630'),(1,'#667a3a')]),bloom=leafy([(0,'#dcd3e6'),(.5,'#b9a5d6'),(1,'#e9dfe0')],.4),grass=leafy([(0,'#6f8a3c'),(.5,'#8d9c48'),(.85,'#b0a354'),(1,'#c4ae6a')],.5,.55)).items(): material(k,f)
@@ -104,6 +104,7 @@ def frame(b,M,L,ops,gable=False,half=0):
     for o in ops: [plank(b,'stud',x-.045,x+.0,.01,.13,F0 if o[2]<3 else 3.4,o[3]+.16,M) for x in(o[0]-.03,o[1]+.075)]; plank(b,'stud',o[0]-.07,o[1]+.07,.008,.135,o[3]+.02,o[3]+.2,M); (o[2]>F0+.1) and plank(b,'stud',o[0]-.07,o[1]+.07,.008,.135,o[2]-.1,o[2]-.05,M)
     plank(b,'stud',-L/2,L/2,.008,.132,F0,F0+.045,M); plank(b,'stud',-L/2,L/2,.005,.135,3.3,3.36,M) if gable else plank(b,'stud',-L/2,L/2,.0,.14,PL-.1,PL,M)
 frame(at(.25),FRONT,W,[SHOP,DOOR,*UP],True); frame(at(.25),LEFT,DD,[]); frame(at(.5),RIGHT,DD,SIDE); frame(at(.5),BACK,W,[],True)
+b=at(.25); [stick(b,'stud',(q*X0,y,PL-.02),(0,y,RIDGE-.02),.05,.13) for q in(-1,1) for y in((-Y0+.07,) if T_<.5 else (-Y0+.07,Y0-.07))]
 b=at(.75,1.95); [stick(b,'stud',(q*(X0-.2),-Y0+.12,F0+.1),(q*(X0-.2),-Y0+1.9,3.2),.02,.1) for q in(-1,1)]
 b=at(.75); [plank(b,'stud',-X0+.14,X0-.14,-Y0+.3+i*.45,-Y0+.345+i*.45,3.36,3.56) for i in range(15)]; [plank(b,'deck',-X0+.15,X0-.15,-Y0+.2+i*.2,-Y0+.392+i*.2,3.56,3.59) for i in range(33)]
 OV,EV=.38,.42   # overhang in front, and at the eaves
@@ -206,7 +207,7 @@ for i in range(3 if A.view!='team' else 0):   # shelves along the back, with thi
         x=-.74
         while x<.68: w=R(.05,.15); h=R(.12,.32); (b.tube('things',[(x+w/2,0,z),(x+w/2,0,z+h*.7),(x+w/2,0,z+h*.8),(x+w/2,0,z+h)],[w*.45,w*.45,w*.25,w*.25],M,one(),12) if random.random()<.5 else b.box('things',x,x+w,-.1,.08,z,z+h,M,one())); x+=w+R(.01,.09)
 if A.view!='team': M=T(-1.2,-1.0,F0); plank(b,'shelf',-1.1,1.1,-.35,.35,.86,.9,M); [plank(b,'shelf',-1.08+k*.36,-1.08+k*.36+.35,-.32,-.29,.05,.86,M) for k in range(6)]; [b.box('things',x,x+R(.14,.3),R(-.25,-.1),R(.02,.2),.9,.9+R(.08,.3),M,one()) for x in(-.95,-.5,.1,.6)]
-for x in(-2.35,-1.75,-.6,-.05): G=T(x,-Y0+.42,1.1); r=R(.07,.1); b.tube('pot',[(0,0,0),(0,0,r*1.8)],[r*.7,r],G,one(),16)
+for x in(-2.35,-1.75,-.6,-.05) if A.view!='team' else (): G=T(x,-Y0+.42,1.1); r=R(.07,.1); b.tube('pot',[(0,0,0),(0,0,r*1.8)],[r*.7,r],G,one(),16)
 plank(b,'shelf',-2.7,.3,-Y0+.16,-Y0+.62,1.04,1.08)
 for o,k in((UP[0],.24),(UP[1],.24)):
     for q in(0,1): a=o[0]+.02 if q==0 else o[1]-.02-k; P_=[(a+k*i/12,.2+.018*math.sin(i*1.9),z) for z in(o[2],o[3]) for i in range(13)]; b.add('cloth',P_,[(i,i+1,i+14,i+13) for i in range(12)],FRONT,0,None,True)
@@ -222,10 +223,6 @@ if A.view=='team':   # who works here has just got up: laptops open, mugs, notes
     [b.tube('things',[(0,0,0),(0,.14,0)],.004,M@T(x,y,.757,a),one(),6) for x,y,a in((.38,-.33,40),(-.9,-.36,100),(.62,.1,-30))]
     for x,y,a in((-.8,-.78,-8),(.16,-.8,12),(-.35,.85,176),(.85,.85,190)):   # chairs
         G=M@T(x,y,0,a+180); plank(b,'shelf',-.2,.2,-.2,.2,.43,.455,G); [plank(b,'shelf',q*.18-.016,q*.18+.016,w-.016,w+.016,0,.43 if w<0 else .84,G) for q in(-1,1) for w in(-.18,.19)]; [plank(b,'shelf',-.17,.17,.182,.2,z,z+.06,G) for z in(.58,.7,.8)]
-    G=M@T(.16,-.8,0,192); P_=[];n_=14   # somebody's jacket over a chair
-    for i in range(n_+1):
-        for j in range(17): t=i/n_; u=j/16-.5; P_.append((u*(.46+.1*t)+.012*math.sin(j*1.9+i*.4),.215+.02*math.sin(j*1.3)*t+(.03 if i<2 else 0),.87-.52*t-.03*abs(u)*2+.012*math.sin(j*2.3)))
-    b.add('jacket',P_,[(i*17+j,i*17+j+1,i*17+j+18,i*17+j+17) for i in range(n_) for j in range(16)],G,0,None,True)
     WB=T(-1.55,.86,F0); b.box('trim',-1.0,1.0,-.03,.03,1.02,2.12,WB); b.box('alu',-1.03,1.03,-.035,.0,.99,1.02,WB); b.add('plan',[(-.97,-.032,1.05),(.97,-.032,1.05),(.97,-.032,2.09),(-.97,-.032,2.09)],[(0,1,2,3)],WB,0,[(0,0),(1,0),(1,1),(0,1)])
     b.box('plaster',-X0+.15,X0-.15,.89,.95,F0,3.3)
     for i in range(9): x,z=.0+(i%3)*.3+R(-.03,.03),1.15+(i//3)*.36+R(-.02,.02); b.box('things' if i in(2,4,7) else 'paper',-.105,.105,.0,.002,-.148,.148,T(x-.25,.885,F0+z)@Matrix.Rotation(R(-.04,.04),4,'Y'),one())
@@ -258,7 +255,7 @@ if BOARD:
     for x in np.linspace(-BW/2-.15,BW/2+.15,9): b.box('steel',x-.018,x+.018,-1.06,-1.03,Z0-.42,Z0-.02)
     for z in(.2,.4): b.bar('steel',(-BW/2-.15,-1.045,Z0-.42+z),(BW/2+.15,-1.045,Z0-.42+z),.012)
     [b.bar('steel',(BW/2+.35+q,-.6,0),(BW/2+.35+q,-.6,Z0+.6),.02) for q in(0,.38)]; [b.bar('steel',(BW/2+.35,-.6,z),(BW/2+.73,-.6,z),.012) for z in np.arange(.25,2.1,.28)]
-    for x in(-3.6,-1.2,1.2,3.6): b.tube('steel',[(x,.05,Z0+BH+.1),(x,-.4,Z0+BH+.42),(x,-1.3,Z0+BH+.5)],.028,n=10); b.box('steel',x-.28,x+.28,-1.45,-1.2,Z0+BH+.42,Z0+BH+.52); b.box('bulb',x-.24,x+.24,-1.42,-1.23,Z0+BH+.412,Z0+BH+.42)
+    for x in(-3.6,-1.2,1.2,3.6): b.tube('steel',[(x,.05,Z0+BH+.1),(x,-.4,Z0+BH+.16),(x,-1.3,Z0+BH+.2)],.028,n=10); b.box('steel',x-.28,x+.28,-1.45,-1.2,Z0+BH+.14,Z0+BH+.22); b.box('bulb',x-.24,x+.24,-1.42,-1.23,Z0+BH+.132,Z0+BH+.14)
 B.build({'stone':.018,'flag':.012,'brick':.004,'trim':.003,'dark':.003,'door':.004,'board':.003,'stud':.003,'deck':.002,'shelf':.004,'things':.004})
 # ---------- the land
 n=260; X,Y=np.meshgrid(np.r_[np.linspace(-120,-16,40)[:-1],np.linspace(-16,20,180),np.linspace(20,160,41)[1:]],np.r_[np.linspace(-26,16,200),np.linspace(16,220,60)[1:]]); ny,nx=X.shape
@@ -299,12 +296,12 @@ def lamp(loc,e,r=.05,c='#ffa24f',kind='POINT',**k):
     if kind=='SPOT': l.spot_size=k['cone']; l.spot_blend=.9
     o=link(D.objects.new('p',l)); o.location=loc; o.rotation_euler=k.get('rot',(0,0,0)); return o
 if BOARD:
-    lamp((0,-.12,Z0+BH/2),420,0,'#dfe4f4','AREA',size=(BW,BH),rot=(math.radians(-90),0,0)); [lamp((x,-1.33,Z0+BH+.40),70,.1,'#ffe0b0') for x in(-3.6,-1.2,1.2,3.6)]
+    lamp((0,-.12,Z0+BH/2),420,0,'#dfe4f4','AREA',size=(BW,BH),rot=(math.radians(-90),0,0)); [lamp((x,-1.33,Z0+BH+.11),70,.1,'#ffe0b0') for x in(-3.6,-1.2,1.2,3.6)]
 elif A.view=='team':
     [lamp((x,-1.35,2.33),105,.08,'#ffd2a0') for x in(-2.0,-.5)]; lamp((1.6,-.6,2.6),40,.1,'#ffcf9a'); lamp((0,-1.2,5.0),60,.15); [lamp((x,-Y0-.64,3.95),50,.03,'#ffb060','SPOT',cone=2.3,rot=(math.radians(22),0,0)) for x in GO]; lamp((2.52,-Y0-.1,2.33),26,.025)
 elif LIT:
     for x,y in((-1.7,-1.6),(.2,-1.6),(-1.7,.6),(1.6,.2)): lamp((x,y,2.75),210,.1)
-    lamp((0,-1.2,5.0),110,.15); lamp((0,-2.2,5.6),40,.1)
+    lamp((-1.2,-Y0-.12,2.0),130,0,'#ffa85a','AREA',size=(2.9,1.6),rot=(math.radians(-68),0,0)); lamp((1.5,-Y0-.1,2.0),22,0,'#ffa85a','AREA',size=(.6,1.1),rot=(math.radians(-60),0,0)); lamp((0,-1.2,5.0),110,.15); lamp((0,-2.2,5.6),40,.1)
     for x in GO: lamp((x,-Y0-.64,3.95),75,.03,'#ffb060','SPOT',cone=2.3,rot=(math.radians(22),0,0))
     lamp((2.52,-Y0-.1,2.33),26,.025)
 # ---------- camera: a 45 mm lens at eye height, a little to the right of the door

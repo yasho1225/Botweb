@@ -278,7 +278,7 @@ for i,x,y,h,t in PUT:
     w,d,_=info[i]['size']; M=T(x,y,h,t); a=w/2+.62; b=-(d/2)-(1.75 if i==1 else .95)
     if i==5: continue
     B.box('ret',-a,a,b,b+.26,-2.6,.2 if i!=1 else .0,M,i*3)
-    if i==1: [(B.box('ret',q0,q1,b,b+.2,-.1,.26,M,3),copings(M,q0,q1,b,b+.2,.26)) for q0,q1 in((-a,-1.15),(1.15,a))]
+    if i==1: [(B.box('ret',q0,q1,b,b+.2,.0,.26,M,3),copings(M,q0,q1,b,b+.2,.26)) for q0,q1 in((-a,-1.15),(1.15,a))]
     else: copings(M,-a,a,b,b+.22,.2)
 for y,h in TERR: x1=TX+TW-(.5 if y<-5 else .9); B.box('ret',TX-TW,x1,y-1.0,y-.7,h-1.9,h+.0,None,int(h*10)); copings(None,TX-TW,x1,y-1.0,y-.7,h); B.box('soil',TX-TW+.1,x1-.1,y-.66,y+.5,h-.3,h+.03)
 x,y0,z0,_,y1,z1=STEPS; n_=94

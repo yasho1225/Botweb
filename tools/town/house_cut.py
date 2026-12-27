@@ -1,7 +1,7 @@
 """Grades the pictures from house.sh and cuts them for the page: public/botweb/house for the form, public/botweb/town/get-* for "What's yours". Writes down where the two boards hang."""
 import os, sys, json, subprocess
 from color import *
-ROOT=os.environ.get('ROOT','../../'); H_=ROOT+'public/botweb/house/'; T_=ROOT+'public/botweb/town/'; os.makedirs(H_,exist_ok=True); CUT=.56
+ROOT=os.environ.get('ROOT','../../'); H_=ROOT+'public/botweb/house/'; T_=ROOT+'public/botweb/town/'; os.makedirs(H_,exist_ok=True); CUT=.64
 rng=np.random.default_rng(3)
 def grade(p,k=1.12):
     a=load(p)[...,:3]; h,w=a.shape[:2]; return np.clip(film(a,k,h=h)+rng.normal(0,.0045,(h,w,1)),0,1)   # a little grain, as a camera has
@@ -10,7 +10,9 @@ def where(v): return json.loads(subprocess.run([sys.executable,'house.py','--vie
 if 'form' in sys.argv[1:] or not sys.argv[1:]:
     base=grade('work/form-0.exr'); save(base,H_+'0',2/3)
     for n in range(1,18):
-        a=grade('work/form-%s.exr'%('5' if n==17 else ('%g'%(n/4)).replace('0.','.') if n<4 else '%g'%(n/4)))
+        t='5' if n==17 else ('%g'%(n/4)).replace('0.','.') if n<4 else '%g'%(n/4); a=grade(f'work/form-{t}.exr'); strip=f'work/strip-{t}.exr'
+        if os.path.exists(strip) and a.shape[1]<base.shape[1]*.6:   # the timber beside the house was rendered later than the rest
+            g=grade(strip); H,W=base.shape[:2]; w=round(CUT*W); x0=w-g.shape[1]; y0=H-g.shape[0]; f=base[:,:w].copy(); k=a.shape[1]; e=np.clip((k-1-np.arange(k))/25,0,1)[None,:,None]; f[:,:k]=a*e+f[:,:k]*(1-e); m=np.clip((np.arange(g.shape[1])-2)/22,0,1)[None,:,None]*np.clip(np.arange(g.shape[0])/60,0,1)[:,None,None]; f[y0:,x0:]=g*m+f[y0:,x0:]*(1-m); a=f
         if n<17: w=a.shape[1]; e=np.clip((w-1-np.arange(w))/70,0,1)[None,:,None]; e=e*e*(3-2*e); a=a*e+base[:,:w]*(1-e)   # the edge is the empty plot again, so the cut cannot be seen
         save(a,H_+str(n),2/3)
     json.dump(dict(cut=CUT,**where('form')),open(ROOT+'lib/house.json','w'),indent=1)
