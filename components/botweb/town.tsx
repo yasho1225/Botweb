@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useReduced } from "@/components/shared/use-media";
 import hill from "@/lib/hill.json";
+import { showcaseFonts } from "@/app/fonts";
+import { DarkHero } from "./dark-hero";
 import { groups } from "./groups";
 import { pct, place, shapes, Shot } from "./scene";
 
@@ -100,7 +102,7 @@ export function Town() {
 
     let home = { x: 0, y: 0, w: 1, h: 1 }, at: { a: number; b: number }[] = [], width = innerWidth, spot = 0;
     const read = () => { spot = scrollY / Math.max(1, root.scrollHeight - innerHeight); };
-    const measure = () => { home = { x: cam.offsetLeft, y: cam.offsetTop, w: cam.offsetWidth, h: cam.offsetHeight }; at = [hero, late, who, board].map((s) => { const r = s.getBoundingClientRect(); return { a: r.top + scrollY, b: r.bottom + scrollY - innerHeight }; }); wake(); };
+    const measure = () => { home = { x: cam.offsetLeft, y: cam.offsetTop, w: cam.offsetWidth, h: cam.offsetHeight }; at = [hero, late, who, board].map((s) => { const r = s.getBoundingClientRect(); return { a: r.top + scrollY, b: r.bottom + scrollY - innerHeight }; }); for (const q of near.querySelectorAll<HTMLElement>(".screen")) { const room = q.firstElementChild as HTMLElement; if (q.offsetWidth) room.style.transform = `scale(${q.offsetWidth / room.offsetWidth})`; } wake(); };
 
     let frame = 0;
     const tick = () => {
@@ -200,7 +202,7 @@ export function Town() {
           {ready && <Shot name="board" lazy={false} />}
           {ready && shapes.map((s) => {
             const [[x0, y0], [x1], [, y1]] = place("board", s).spots!.screen as number[][];
-            return <img key={s} className={s} src="/afterlight/threads.webp" alt="" style={{ left: pct(x0), top: pct(y0), width: pct(x1 - x0), height: pct(y1 - y0), objectFit: "cover" }} />;
+            return <div key={s} className={`screen ${s} ${showcaseFonts}`} style={{ left: pct(x0), top: pct(y0), width: pct(x1 - x0), height: pct(y1 - y0) }}><DarkHero /></div>;
           })}
         </div>
       </div>

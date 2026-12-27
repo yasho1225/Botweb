@@ -15,7 +15,7 @@ export function Sheets({ children }: { children: ReactNode }) {
   useEffect(() => {
     const el = root.current!, lamp = document.querySelector<HTMLElement>("[data-lamp]");
     const sheets = [...el.querySelectorAll<HTMLElement>("[data-sheet]")].map((s) => ({ s, frames: [...(s.dataset.frames ? s.querySelectorAll<HTMLElement>("img") : [])], shown: 0, woken: false }));
-    let frame = 0, held = false;
+    let frame = 0;
     const draw = () => {
       frame = 0;
       const h = innerHeight;
@@ -28,18 +28,8 @@ export function Sheets({ children }: { children: ReactNode }) {
         const n = Math.round(clamp((p - 0.05) / 0.8) * (o.frames.length - 1));
         if (o.frames.length && n !== o.shown) { delete o.frames[o.shown].dataset.now; o.frames[n].dataset.now = ""; o.shown = n; }
       }
-      // Until a hand takes the lamp, scrolling carries it across the room.
-      if (lamp && !held) {
-        const r = lamp.closest(".board")!.getBoundingClientRect(), p = clamp((-r.top - h * 1.35) / (h * 0.5));
-        lamp.style.setProperty("--x", `${28 + p * 44}%`); lamp.style.setProperty("--y", `${46 - Math.sin(p * 3.14) * 8}%`);
-      }
     };
     const ask = () => { if (!frame) frame = requestAnimationFrame(draw); };
-    const carry = (e: PointerEvent) => {
-      held = true;
-      lamp!.style.setProperty("--x", `${(e.clientX / innerWidth) * 100}%`); lamp!.style.setProperty("--y", `${(e.clientY / innerHeight) * 100}%`);
-    };
-    const drop = () => { held = false; };
     // Someone who comes here with the keyboard is taken to the end of the drive, where the links can be seen.
     const arrive = () => { const b = lamp!.closest<HTMLElement>(".board")!, r = b.getBoundingClientRect(); if (r.top > -innerHeight * 1.35 || r.bottom < innerHeight) window.scrollTo({ top: r.top + scrollY + innerHeight * 1.45, behavior: "instant" }); };
     lamp?.addEventListener("focusin", arrive);
@@ -47,8 +37,7 @@ export function Sheets({ children }: { children: ReactNode }) {
     // Once the page has settled the pictures are fetched ahead, so jumping into the middle never finds an empty frame.
     const ahead = window.setTimeout(() => el.querySelectorAll("img").forEach((q) => { q.loading = "eager"; }), 3500);
     window.addEventListener("scroll", ask, { passive: true }); window.addEventListener("resize", ask);
-    lamp?.addEventListener("pointermove", carry, { passive: true }); lamp?.addEventListener("pointerleave", drop);
-    return () => { clearTimeout(ahead); lamp?.removeEventListener("focusin", arrive); cancelAnimationFrame(frame); window.removeEventListener("scroll", ask); window.removeEventListener("resize", ask); lamp?.removeEventListener("pointermove", carry); lamp?.removeEventListener("pointerleave", drop); };
+    return () => { clearTimeout(ahead); lamp?.removeEventListener("focusin", arrive); cancelAnimationFrame(frame); window.removeEventListener("scroll", ask); window.removeEventListener("resize", ask); };
   }, [reduced]);
   return <div ref={root} className="sheets">{children}</div>;
 }

@@ -124,11 +124,16 @@
 /* Work. The billboard becomes the page, then each project gets a window of its own. */
 .board .pin { padding-top: clamp(5.9rem, 14.5svh, 11rem); } .board h2 { max-width: 10em; font-size: min(4.4vw, 7.6svh, 5.6rem); }
 .lit { position: absolute; inset: 0; background: #000; color: #f1f1ef; overflow: hidden; opacity: 0; pointer-events: none; } [data-arrived] .lit { opacity: 1; pointer-events: auto; }
-.lit-room { position: absolute; inset: 0; overflow: hidden; } .lit-link { position: absolute; inset: 0; z-index: 1; }
-.lit-room img { position: absolute; left: 50%; top: 50%; width: max(100vw, 160svh); max-width: none; aspect-ratio: 1.6; object-fit: cover; translate: -50% -50%; }
-.lit::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle 42vmax at var(--x, 28%) var(--y, 46%), transparent 0, rgb(0 0 0 / 0.35) 45%, rgb(0 0 0 / 0.86) 100%); opacity: 0; } [data-arrived] .lit::before { opacity: 1; }
+.lit-link { position: absolute; inset: 0; z-index: 1; }
+/* Afterlight's opening screen. Always as big as the picture that fills the window, also on the billboard, where it is scaled down as a whole. */
+.dark { --x: 50; --y: 46; --w: max(100vw, 160svh); --h: calc(var(--w) / 1.6); --r: max(10vw, 6rem); --title: min(29vw, 48svh); --foot: calc(50% - 50svh + 9.4rem); position: absolute; width: var(--w); height: var(--h); overflow: hidden; background: #000; }
+.lit .dark { left: 50%; top: 50%; translate: -50% -50%; } .screen { position: absolute; overflow: hidden; background: #000; } .screen .dark { left: 0; top: 0; transform-origin: 0 0; }
+.dark > *, .dark-lit { position: absolute; } .dark-off { inset: 0; } .dark img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; } .dark-off img { opacity: 0.09; }
+.dark span { position: absolute; left: 50%; bottom: var(--foot); translate: -50% 0; font: 500 var(--title) / 0.8 var(--font-gotisch), serif; letter-spacing: -0.05em; white-space: nowrap; } .dark-off span { color: rgb(241 241 239 / 0.1); -webkit-text-stroke: 1px rgb(241 241 239 / 0.5); } .dark-lit span { color: #f1f1ef; mix-blend-mode: difference; }
+.dark-lamp { left: 0; top: 0; width: calc(2 * var(--r)); height: calc(2 * var(--r)); overflow: hidden; will-change: transform; transform: translate(calc(var(--x) / 100 * var(--w) - var(--r)), calc(var(--y) / 100 * var(--h) - var(--r))); mask-image: radial-gradient(closest-side, #000 22%, rgb(0 0 0 / 0.6) 56%, transparent); }
+.dark-lit { left: 0; top: 0; width: var(--w); height: var(--h); will-change: transform; transform: translate(calc(var(--r) - var(--x) / 100 * var(--w)), calc(var(--r) - var(--y) / 100 * var(--h))); }
 .say { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(0.9rem, 2.4svh, 1.5rem); } .say h3 { font-size: clamp(2.8rem, 4.7vw, 5.6rem); line-height: 0.95; letter-spacing: -0.045em; font-weight: 500; font-stretch: normal; } .say-more { display: grid; gap: 0.9rem; line-height: 1.45; } .say-go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem; font-weight: 640; } .say-go a:not(.btn) { padding: 0.55rem 0; }
-.lit .say { position: absolute; inset: auto 0 0; z-index: 2; opacity: 0; flex-direction: row; align-items: end; justify-content: space-between; gap: 1rem 4rem; padding: 7rem var(--gutter) clamp(1.4rem, 4svh, 2.4rem); background: linear-gradient(transparent, rgb(0 0 0 / 0.86) 6.5rem, #000); pointer-events: none; } .lit .say a { pointer-events: auto; } .lit .say h3 { font-size: clamp(3rem, 7.4vw, 8.4rem); } .lit .say-more { width: min(27rem, 100%); flex: none; } [data-arrived] .lit .say { opacity: 1; transition: opacity 400ms 80ms; }
+.lit .say { position: absolute; inset: auto 0 0; z-index: 2; opacity: 0; padding: 0 var(--gutter) clamp(1.4rem, 4svh, 2.4rem); pointer-events: none; } .lit .say a { pointer-events: auto; } .lit .say h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .lit .say-more { width: 100%; grid-template-columns: 1fr auto; align-items: center; gap: 0.3rem 3rem; } .lit .say-go { grid-area: 1 / 2 / 3 / 3; } [data-arrived] .lit .say { opacity: 1; transition: opacity 400ms 80ms; }
 .sheets { position: relative; } .sheet { height: 132svh; position: relative; }
 /* Every project stands in the same night, so only its own picture brings color. */
 .sheet-pin { overflow: hidden; } .sheet .sheet-pin { --nav: #111b4d; color: #fff; background: var(--nav); } .sheet .btn { background: var(--on, #f6f1e6); color: var(--nav); }
@@ -240,9 +245,9 @@
   .board h2 { font-size: min(8.7vw, 4.4rem); }
   @media (min-width: 640px) { .board h2 { max-width: none; font-size: 6.2vw; } }
   /* The billboard is wide, a phone is tall: once inside, the room opens up. */
-  .lit-room img { left: 0; top: 0; width: 100%; height: 100%; translate: none; aspect-ratio: auto; object-position: 50% 100%; } [data-arrived] .lit { transition: opacity 600ms; }
+  .lit .dark { --w: 100vw; --h: 100svh; --r: 22vw; --title: 29vw; --foot: 17.4rem; } .lit .dark img { object-position: 50% 100%; } .screen .dark { --r: calc(0.12 * var(--w)); --title: calc(0.2 * var(--w)); --foot: 20%; } [data-arrived] .lit { transition: opacity 600ms; }
   .board .pin { padding-top: calc(var(--bar) + 3svh); } .board { height: 280svh; }
-  .lit .say { flex-direction: column; align-items: flex-start; gap: 0.9rem; } .lit .say h3 { font-size: min(17vw, 7rem); }
+  .lit .say-more { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; } .lit .say-go { grid-area: auto; }
   /* The frame holds a whole phone screen, as tall as the words leave room for. */
   .sheet > .sheet-pin { --high: calc(100svh - var(--bar) - 19rem); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 1.1rem; padding: calc(var(--bar) + 0.3rem) var(--gutter) 1.3rem; justify-items: center; } .sheet .frame { order: -1; width: calc(var(--high) * 0.5132); } .sheet .frame-pic { height: var(--high); aspect-ratio: auto; } .frame-bar { flex: none; height: 2.3rem; padding: 0 0.7rem; font-size: 0.84rem; } .frame-bar span { display: none; }
   .sheet .say { width: 100%; gap: 0.55rem; } .sheet .say h3, .s-gray .say h3, .s-eye .say h3 { font-size: min(11vw, 5rem); white-space: nowrap; line-height: 1; } .s-gray .say h3 { font-size: min(9.4vw, 4rem); } .sheet .say-more { gap: 0.5rem; line-height: 1.38; } .sheet .btn { min-height: 2.9rem; padding-inline: 1.2rem; }
@@ -314,3 +319,4 @@
 /* Without scripts nothing can be scrolled through, so every step is open. */
 @media (scripting: none) { .stop:not(.board) { height: 100svh; } .stop + .stop, #who + .work { margin-top: 0; } .stop { pointer-events: auto; } .clock { display: none; } .swap > * { grid-area: auto; } .who h2 > :last-child { display: none; } .who h2 > .sr-only { position: static; width: auto; height: auto; clip: auto; clip-path: none; margin: 0; white-space: normal; } .board { height: 200svh; background: var(--night); } .lit { opacity: 1; pointer-events: auto; top: 45%; } .lit .say { opacity: 1; } .get .shot { opacity: 1; } .get { height: 100svh; } }
 .lost .btn { background: var(--ink); color: #fff; }
+@media (scripting: none) { .lit .dark { --title: min(26vw, 30svh); --foot: calc(50% - 27.5svh + 8.6rem); } } @media (scripting: none) and (max-aspect-ratio: 95/100) { .lit .dark { --h: 100%; --title: 25vw; --foot: 17rem; } }

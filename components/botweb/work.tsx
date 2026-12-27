@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { specimenFonts } from "@/app/specimens";
 import { demos, earlier } from "@/lib/demos";
+import { DarkHero, Lamplight } from "./dark-hero";
 import { EnterLink } from "./enter-link";
 import { Sheets } from "./sheets";
 
@@ -49,11 +50,8 @@ export function Work() {
         <div className="pin sheet-pin">
           <h2 id="work-title">{count} websites we made to show what yours could be</h2>
           <div className="lit" data-lamp data-tone="dark">
-            <div className="lit-run">
-              <div className="lit-room">
-                <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/afterlight/threads-tall.webp" /><img src="/afterlight/threads.webp" alt={byName("afterlight").alt} width={1760} height={1120} loading="lazy" /></picture>
-              </div>
-            </div>
+            <DarkHero alt={byName("afterlight").alt} tall="/afterlight/threads-tall.webp" />
+            <Lamplight />
             <EnterLink href={byName("afterlight").href} color="#000" from=".lit" className="lit-link" quiet><span className="sr-only">Open Afterlight</span></EnterLink>
             <Say slug="afterlight" />
           </div>
