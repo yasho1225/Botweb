@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     locale: "en_US",
-    images: [{ url: "/botweb/og.jpg", width: 1200, height: 630, alt: "A small town across the water at dusk, its windows lit. It says: Free websites for people doing good." }],
+    images: [{ url: "/botweb/og.jpg", width: 1200, height: 630, alt: "A small town on a hill above the clouds, its windows lit. It says: Free websites for people doing good." }],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/botweb/og.jpg"] },
 };

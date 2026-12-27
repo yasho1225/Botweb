@@ -5,7 +5,8 @@ export function Hero() {
   return (
     <section className="stop hero" data-stop="hero" data-live aria-labelledby="hero-title">
       <div className="hold">
-        <h1 id="hero-title" className="words">Free websites for people doing good.</h1>
+        {/* The first two words stand behind the hill, so they are drawn there (town.tsx). Here they are said. */}
+        <h1 id="hero-title"><span className="sr-only">Free websites </span>for people doing good.</h1>
         <p className="lede">We’re student volunteers. We put nonprofits, school clubs and community groups on the map, and we don’t charge for it.</p>
         <a className="btn" href="#contact">Get your website</a>
       </div>
