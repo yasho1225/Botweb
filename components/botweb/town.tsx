@@ -128,10 +128,10 @@ export function Town() {
       pins.forEach((q, i) => { q.toggleAttribute("data-on", i < count && y < leave); q.toggleAttribute("data-now", i === count - 1); });
       words.forEach((q) => q.toggleAttribute("data-on", +q.dataset.group! === Math.max(0, count - 1)));
 
-      // The billboard comes closer until its picture is the window.
+      // The billboard stands still while its heading is read, then comes closer until its picture is the window.
       const shown = !boardSeen ? 0 : reduced ? +(y > b.a - h * 0.1) : ease((y - b.a + h * 0.2) / (h * 0.16));
       near.style.visibility = shown ? "visible" : "hidden"; near.style.opacity = String(shown);
-      const reach = reduced ? +(y >= b.a - 1) : ease((y - b.a) / (h * 0.85));
+      const go = y - b.a - h * 0.5, reach = reduced ? +(go >= 0) : ease(go / (h * 0.85));
       root.toggleAttribute("data-near", y >= b.a - 1 && reach > 0.12);
       root.toggleAttribute("data-arrived", y >= b.a - 1 && reach > 0.995);
       if (shown && !reduced) {

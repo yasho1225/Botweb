@@ -30,7 +30,7 @@ export function Sheets({ children }: { children: ReactNode }) {
       }
       // Until a hand takes the lamp, scrolling carries it across the room.
       if (lamp && !held) {
-        const r = lamp.closest(".board")!.getBoundingClientRect(), p = clamp((-r.top - h * 0.85) / (h * 0.5));
+        const r = lamp.closest(".board")!.getBoundingClientRect(), p = clamp((-r.top - h * 1.35) / (h * 0.5));
         lamp.style.setProperty("--x", `${28 + p * 44}%`); lamp.style.setProperty("--y", `${46 - Math.sin(p * 3.14) * 8}%`);
       }
     };
@@ -41,7 +41,7 @@ export function Sheets({ children }: { children: ReactNode }) {
     };
     const drop = () => { held = false; };
     // Someone who comes here with the keyboard is taken to the end of the drive, where the links can be seen.
-    const arrive = () => { const b = lamp!.closest<HTMLElement>(".board")!, r = b.getBoundingClientRect(); if (r.top > -innerHeight * 0.85 || r.bottom < innerHeight) window.scrollTo({ top: r.top + scrollY + innerHeight * 0.95, behavior: "instant" }); };
+    const arrive = () => { const b = lamp!.closest<HTMLElement>(".board")!, r = b.getBoundingClientRect(); if (r.top > -innerHeight * 1.35 || r.bottom < innerHeight) window.scrollTo({ top: r.top + scrollY + innerHeight * 1.45, behavior: "instant" }); };
     lamp?.addEventListener("focusin", arrive);
     draw();
     // Once the page has settled the pictures are fetched ahead, so jumping into the middle never finds an empty frame.
