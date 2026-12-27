@@ -11,7 +11,7 @@ const parts = [
   { name: "Yours.", text: "At launch we hand over the files, accounts and documents, and show your team how to update the site." },
 ];
 
-/** The four things that come with it. With each one the place itself gets further: a sign, a frame, a building, and at last a light in the window. */
+/** The four things that come with it. They stand on the left; on the right, whole, the place they make: with each one it gets further, from a sign to a frame, a building, and at last a light in the window. */
 export function Get() {
   const section = useRef<HTMLElement>(null);
   const [step, setStep] = useState(0);
@@ -32,12 +32,12 @@ export function Get() {
   return (
     <section id="get" ref={section} className="get" data-tone="dark" aria-labelledby="get-title">
       <div className="pin">
-        <Scene>{parts.map((s, i) => <Shot key={s.name} name="get" part={i} on={i <= step} tallSizes="100vw" />)}
-          {shapes.map((s) => <Lettering key={s} className={s} size={s === "wide" ? [1920, 1080] : [1080, 1080]} corners={place("get", s).spots![step < 3 ? "board" : "sign"] as number[][]} board={step < 3} name="Your group" lit={step === 3} />)}
+        <Scene>{parts.map((s, i) => <Shot key={s.name} name="get" part={i} on={i <= step} sizes="max(56vw, 125vh)" tallSizes="100vw" />)}
+          {shapes.map((s) => <Lettering key={s} className={s} size={s === "wide" ? [2000, 1600] : [1080, 1080]} corners={place("get", s).spots![step < 3 ? "board" : "sign"] as number[][]} board={step < 3} name="Your group" lit={step === 3} />)}
         </Scene>
         <div className="get-sheet" data-tone="dark" data-ground>
-          <h2 id="get-title" data-tone="dark" data-ground>What’s yours when we’re done</h2>
-          <ul data-tone="dark" data-ground>{parts.map((s, i) => <li key={s.name} data-on={i <= step || undefined}><h3>{s.name}</h3><p>{s.text}</p></li>)}</ul>
+          <h2 id="get-title">What’s yours when we’re done</h2>
+          <ul>{parts.map((s, i) => <li key={s.name} data-on={i <= step || undefined}><h3>{s.name}</h3><p>{s.text}</p></li>)}</ul>
         </div>
       </div>
     </section>

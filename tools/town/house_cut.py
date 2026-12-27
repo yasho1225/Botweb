@@ -17,13 +17,15 @@ if 'form' in sys.argv[1:] or not sys.argv[1:]:
         save(a,H_+str(n),2/3)
     json.dump(dict(cut=CUT,**where('form')),open(ROOT+'lib/house.json','w'),indent=1)
 if 'get' in sys.argv[1:] or not sys.argv[1:]:
-    P=json.load(open(ROOT+'lib/scenes.json')); w_=where('get'); X0,S=.35,.40   # the square for tall windows
+    # What house.sh rendered of the whole view (0..1, from the top left): 5:4 for wide windows. Tall ones get a square of it.
+    P=json.load(open(ROOT+'lib/scenes.json')); w_=where('get'); X0,Y0,WW,HH=.3,.2889,.5,.7111; A0,S=.1,.8
     for i,t in enumerate((0,1,3,5)):
-        a=grade(f'work/get-{t}.exr'); im=Image.fromarray((a*255+.5).astype('u1')); W,H=im.size
-        for n,w in(('',1920),('-s',1280)): im.resize((w,round(w*9/16)),Image.LANCZOS).save(T_+f'get-wide-{i}{n}.webp',quality=82,method=6)
-        c=im.crop((round(X0*W),H-round(S*W),round((X0+S)*W),H))
+        im=Image.fromarray((grade(f'work/get-{t}.exr')*255+.5).astype('u1')); W,H=im.size
+        for n,w in(('',1920),('-s',1280)): im.resize((w,round(w*.8)),Image.LANCZOS).save(T_+f'get-wide-{i}{n}.webp',quality=82,method=6)
+        c=im.crop((round(A0*W),0,round((A0+S)*W),H))
         for n,w in(('',1080),('-s',720)): c.resize((w,w),Image.LANCZOS).save(T_+f'get-tall-{i}{n}.webp',quality=82,method=6)
-    P['get']=dict(wide=dict(spots=w_),tall=dict(spots={k:[[round((x-X0)/S,4),round((y-(1-S*16/9))/(S*16/9),4)] for x,y in v] for k,v in w_.items()})); [P.pop(k,None) for k in('yours','who','open')]; json.dump(P,open(ROOT+'lib/scenes.json','w'),indent=1)
+    q=lambda f:{k:[[round(z,4) for z in f((x-X0)/WW,(y-Y0)/HH)] for x,y in v] for k,v in w_.items()}
+    P['get']=dict(wide=dict(spots=q(lambda x,y:(x,y))),tall=dict(spots=q(lambda x,y:((x-A0)/S,y)))); json.dump(P,open(ROOT+'lib/scenes.json','w'),indent=1)
 def night(h,w,hor,seed=5):   # the same night as over the hill, with its stars
     y=np.clip(np.arange(h)/h/hor,0,1); C=np.array([[11,18,54],[26,39,102],[51,66,140]])/255.; g=np.stack([np.interp(y,[0,.55,1],C[:,c]) for c in range(3)],-1)[:,None].repeat(w,1); r=np.random.default_rng(seed)
     for _ in range(int(h*w/6500)):

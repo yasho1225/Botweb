@@ -19,10 +19,10 @@
 | --- | --- | --- |
 | First screen | The town on one hill above the clouds at five in the evening, everybody home. "Free websites" stands in the sky, across the whole window, and the spire stands in front of it. Scrolling walks up to the hall | What BotWeb does, before you read it |
 | You close at five | The same picture, the same move. The clock runs from five to eleven, on the tower too, and the buildings go dark one by one. The hall does not | Why a website matters to a small group |
-| We put them on the map | The camera steps back. Four kinds of groups light up again, each with its flag | It could be you |
+| We put them on the map | The camera steps back. Four kinds of groups light up again on their own, one after the other, each with its flag. No scrolling needed for it | It could be you |
 | Work | A billboard shows Afterlight's own opening screen, live and with the lights off (`dark-hero.tsx`). The camera drives up to it until it fills the window, and there the visitor carries the lamp, about a third as wide as on the site itself. Then four sites, each whole in a BotWeb frame on its own color. Each does what its website does: a road runs on, a lamp comes on, paint lines up, color drains out | Five sites, each unlike the last |
 | From a flyer to a website | The section of the first botweb.dev, unchanged on laptops and phones (`process.tsx`) | What happens after you write to us |
-| What’s yours when we’re done | A place goes up under four words: Free. Online. Helped. Yours: a sign, a frame, walls, and at last the light | You end up on the map |
+| What’s yours when we’re done | Four words and what they mean on solid night: Free. Online. Helped. Yours. Beside them, whole and never under the words, a place goes up: a sign, a frame, walls, and at last the light | You end up on the map |
 | About | Nothing. The room we work in, through its window at night: laptops open, a page sketched on the whiteboard | Who does this |
 | Questions | Nothing | Plain reading, on purpose |
 | Request | Dusk. Every answer builds the next part of your house, and it takes the name you type | It is yours |

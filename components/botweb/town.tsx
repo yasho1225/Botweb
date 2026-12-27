@@ -19,6 +19,9 @@ const time = (h: number) => `${Math.floor(h) % 12 || 12}:${String((h % 1) * 60).
 /** The lights go out in this order, by their number in `hill.lights`. The hall's never does. */
 const homeward = [4, 5, 1, 6, 3, 2, 0];
 const tip = hill.spire[1];
+/** How long each kind of group has the hill to itself, in milliseconds. */
+const TURN = 1300;
+
 /** Where the camera looks: a point of the picture (fx, fy), where it stands in the window (sx, sy), and how close it is. The first view is where the page's own layout puts the hill. */
 const views = {
   wide: { late: { fx: 0.5, fy: tip, sx: 0.75, sy: 0.25, z: 1.85 }, who: groups.map(() => ({ fx: 0.5, fy: tip, sx: 0.62, sy: 0.38, z: 0.95 })) },
@@ -51,7 +54,7 @@ export function Town() {
     const [hero, late, who, board] = ["hero", "late", "who", "board"].map((s) => document.querySelector<HTMLElement>(`[data-stop=${s}]`)!);
     const lit = el.querySelector<HTMLElement>("[data-lit]")!, paper = el.querySelector<HTMLCanvasElement>(".cam canvas")!, near = el.querySelector<HTMLElement>("[data-view=board]")!, wall = near.querySelector<HTMLElement>(".film-in")!;
     const pins = get("[data-pin]"), words = get("[data-group]"), clock = document.querySelector<HTMLElement>("[data-clock]")!, seconds = get("[data-second]"), pass = el.querySelector<HTMLCanvasElement>(".pass")!;
-    let whole = false, passing = false, gone = false, boardSeen = false, parts: ImageBitmap[] = [], painting = 0, last = 0, dusk = 0, hour = 17;
+    let since = 0, whole = false, passing = false, gone = false, boardSeen = false, parts: ImageBitmap[] = [], painting = 0, last = 0, dusk = 0, hour = 17;
     const ids = hill.lights.map((_, i) => i), level = ids.map(() => 1), goal = ids.map(() => true);
     if (ready) {
       const small = cam.offsetWidth * Math.min(2, devicePixelRatio) * 1.7 < 1500;
@@ -114,7 +117,11 @@ export function Town() {
 
       // The camera. It never stops at the edge between two stops, so all three are one move.
       const closer = ease(y / Math.max(1, l.a + h * 0.05)), out = ease((y - w.a + h * 0.42) / (h * 0.55));
-      const turn = clamp((y - w.a) / Math.max(1, w.b - w.a - h * 1.35)) * 4, now = Math.min(3, Math.floor(turn));
+      // Here the scroll only brings people to the hill. The four groups then light up on their own, one after the other.
+      const there = y > w.a - h * 0.1, past = y >= b.a - h * 1.08;
+      if (!there) since = 0; else if (!since) since = past ? -1e9 : performance.now();
+      const turn = !there ? 0 : reduced ? 4 : Math.min(4, (performance.now() - since) / TURN), now = Math.min(3, Math.floor(turn));
+      if (there && turn < 4) wake();
       const pan = now && !reduced ? mix(v.who[now - 1], v.who[now], ease((turn - now) / 0.32)) : v.who[now];
       const vw = el.offsetWidth, vh = el.offsetHeight, first: View = { fx: 0.5, fy: tip, sx: (home.x + home.w / 2) / vw, sy: (home.y + tip * home.h) / vh, z: 1 };
       const s = reduced ? (y > w.a - h * 0.3 ? pan : y > l.a - h * 0.3 ? v.late : first) : out > 0 ? mix(v.late, pan, out) : mix(first, v.late, closer);
@@ -142,7 +149,7 @@ export function Town() {
       lit.style.visibility = whole && y > 4 ? "hidden" : "";
       const count = y > w.a - h * 0.1 ? now + 1 : 0;
       ids.forEach((id, i) => {
-        const g = groups.findIndex((k) => k.light === id), on = t < 0.1 + homeward.indexOf(id) * 0.115 || (g >= 0 && g < count) || (g < 0 && turn > 3.5);
+        const g = groups.findIndex((k) => k.light === id), on = t < 0.1 + homeward.indexOf(id) * 0.115 || (g >= 0 && g < count) || (g < 0 && turn > 3.5) || past;
         if (on !== goal[i]) { goal[i] = on; repaint(); }
       });
       pins.forEach((q, i) => { q.toggleAttribute("data-on", i < count && y < leave); q.toggleAttribute("data-now", i === count - 1); });
