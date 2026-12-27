@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
-import { Wordmark } from "./wordmark";
 import { demos, earlier } from "@/lib/demos";
 
 export function Footer() {
   return (
-    <footer className="foot" data-tone="dark" data-ground>
+    <footer className="foot">
       <div className="foot-cols">
         <p>Student volunteers building websites for nonprofits, school clubs and community groups. Know a group with a story worth telling? Send them our way.</p>
         <nav aria-label="Concept projects">
@@ -25,7 +24,7 @@ export function Footer() {
           </ul>
         </nav>
       </div>
-      <div className="foot-mark" aria-hidden><Wordmark /></div>
+      <p className="foot-mark" aria-hidden>botweb</p>
     </footer>
   );
 }

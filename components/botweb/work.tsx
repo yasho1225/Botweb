@@ -44,11 +44,14 @@ const count = ["", "One", "Two", "Three", "Four", "Five", "Six"][demos.length];
 export function Work() {
   return (
     <section id="work" className={`work ${specimenFonts}`} aria-labelledby="work-title">
-      {/* The camera drives up to the billboard until its picture fills the window. From there the picture is part of the page. */}
-      <article className="stop board" data-stop="board" aria-labelledby="site-afterlight">
-        <div className="pin sheet-pin">
-          <h2 id="work-title">{count} websites we made to show what yours could be</h2>
-          <div className="lit" data-lamp data-tone="dark">
+      <div className="work-top">
+        <h2 id="work-title" className="big">{count} websites to show what yours could be.</h2>
+        <p className="lede">Open any of them and look around. The groups behind them are made up, and so are their stories.</p>
+      </div>
+      {/* The village has gone dark. The next light is a website for a museum that only opens at night. */}
+      <article className="board" aria-labelledby="site-afterlight">
+        <div className="hold sheet-pin">
+          <div className="lit" data-lamp>
             <div className="lit-run">
               <div className="lit-room">
                 <picture><source media="(max-aspect-ratio: 95/100)" srcSet="/afterlight/threads-tall.webp" /><img src="/afterlight/threads.webp" alt={byName("afterlight").alt} width={1760} height={1120} loading="lazy" /></picture>
@@ -62,7 +65,7 @@ export function Work() {
 
       <Sheets>
         <article className="sheet s-road" data-sheet aria-labelledby="site-crossways">
-          <div className="sheet-pin" data-tone="light">
+          <div className="sheet-pin">
             <Say slug="crossways" />
             <Frame slug="crossways">
               <Shot className="run" src="/crossways/tall.webp" tall="/crossways/page-tall.webp" alt="The Crossways page: a road seen from above runs the whole way down it, past the crossings that take animals over and under." />
@@ -70,7 +73,7 @@ export function Work() {
           </div>
         </article>
         <article className="sheet s-watch" data-sheet aria-labelledby="site-small-hours">
-          <div className="sheet-pin" data-tone="dark">
+          <div className="sheet-pin">
             <Say slug="small-hours" />
             <Frame slug="small-hours">
               <Shot src="/small-hours/shot-dark.webp" tall="/small-hours/shot-dark-tall.webp" alt={byName("small-hours").alt} />
@@ -79,7 +82,7 @@ export function Work() {
           </div>
         </article>
         <article className="sheet s-eye" data-sheet data-frames="11" aria-labelledby="site-one-eye-shut">
-          <div className="sheet-pin" data-tone="dark">
+          <div className="sheet-pin">
             <Say slug="one-eye-shut" />
             <Frame slug="one-eye-shut">
               {Array.from({ length: 11 }, (_, i) => <Shot key={i} src={`/one-eye-shut/step/${10 - i}.webp`} tall={`/one-eye-shut/step/tall-${Math.floor(i / 2)}.webp`} now={i === 0} alt={i === 10 ? "Scraps of white paint on blue columns, stairs and a ladder. From one spot they line up and read One Eye Shut." : ""} />)}
@@ -87,7 +90,7 @@ export function Work() {
           </div>
         </article>
         <article className="sheet s-gray" data-sheet aria-labelledby="site-samegray">
-          <div className="sheet-pin" data-tone="light">
+          <div className="sheet-pin">
             <Say slug="samegray" />
             <Frame slug="samegray">
               <Shot src="/samegray/shot-on.webp" tall="/samegray/shot-on-tall.webp" alt={byName("samegray").alt} />
@@ -97,8 +100,8 @@ export function Work() {
         </article>
       </Sheets>
 
-      <div className="earlier paper" data-tone="light" data-ground>
-        <h3>Earlier concepts</h3>
+      <div className="earlier">
+        <h3>Earlier examples.</h3>
         <ul>{earlier.map((p) => <li key={p.name}><a href={p.href}><Image src={p.cover} alt="" width={640} height={400} sizes="(max-width: 800px) 44vw, 22vw" /><b>{p.name}</b><span>{p.line}</span></a></li>)}</ul>
       </div>
     </section>

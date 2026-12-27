@@ -35,6 +35,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# working files of the town model
-tools/town/work/
+# the photo of the village and what is cut out of it
+tools/village/work/
 __pycache__/

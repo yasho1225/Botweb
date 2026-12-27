@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { glide } from "@/components/shared/smooth-scroll";
-import { townLink } from "./town-link";
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -20,12 +19,11 @@ function go(el: HTMLElement, calm: boolean) {
     lenis?.stop(); lenis?.start(); // whatever was still gliding ends here
     window.scrollTo({ top, behavior: "instant" });
     lenis?.resize(); lenis?.scrollTo(top, { immediate: true, force: true });
-    townLink.land();
     window.dispatchEvent(new Event("botweb:landed"));
     el.tabIndex = -1; el.focus({ preventScroll: true }); // the next Tab carries on from here
   };
   if (near && lenis && !calm) { lenis.scrollTo(top, { duration: 0.6, easing: (t) => 1 - (1 - t) ** 4, force: true, onComplete: () => { el.tabIndex = -1; el.focus({ preventScroll: true }); } }); return; }
-  // Further away than that, nobody wants to watch the whole town go by. The two views dissolve into each other.
+  // Further away than that, nobody wants to watch the whole village go by. The two views dissolve into each other.
   if (document.startViewTransition && !reduced() && !calm) document.startViewTransition(land); else land();
 }
 

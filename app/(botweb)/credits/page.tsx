@@ -27,7 +27,7 @@ function By({ people }: { people: readonly (readonly [string, ...string[]])[] })
   ));
 }
 
-const fonts = ["Mona Sans", "Grenze Gotisch", "Hanken Grotesk", "Ysabeau", "Caprasimo", "Albert Sans", "Anybody", "Archivo", "Young Serif", "Figtree", "Radio Canada", "Optician Sans", "Rosarivo", "Overpass", "Gasoek One", "Familjen Grotesk"];
+const fonts = ["Dela Gothic One", "Atkinson Hyperlegible Next", "Grenze Gotisch", "Hanken Grotesk", "Ysabeau", "Caprasimo", "Albert Sans", "Anybody", "Archivo", "Young Serif", "Figtree", "Radio Canada", "Optician Sans", "Rosarivo", "Overpass", "Gasoek One", "Familjen Grotesk"];
 
 const code = [
   ["Next.js", "MIT", "https://github.com/vercel/next.js"],
@@ -36,23 +36,23 @@ const code = [
   ["Lenis", "MIT", "https://github.com/darkroomengineering/lenis"],
   ["Motion", "MIT", "https://github.com/motiondivision/motion"],
   ["three.js", "MIT", "https://github.com/mrdoob/three.js"],
-  ["React Bits: ElasticSlider, by David Haz", "MIT + Commons Clause", "https://github.com/DavidHDev/react-bits"],
   ["GSAP", "GSAP standard license", "https://gsap.com/standard-license"],
 ] as const;
 
 export default function Credits() {
   return (
-    <div className="plain" data-tone="light" data-ground>
+    <div className="plain">
       <h1>Borrowed, with thanks.</h1>
       <div className="prose">
         <p className="lede">Everything here is either made by us, in the public domain, or used under a license that allows it.</p>
         <h2>Photographs</h2>
+        <p>The village on our home page is <a href="https://unsplash.com/photos/0gCf-D3JULA" rel="noopener">a photograph by Mark (@mprage)</a> on Unsplash, free to use under the <a href="https://unsplash.com/license" rel="noopener">Unsplash License</a>. We painted out a notice board and the lettering on two walls, and separated the lamplight from each house so that it can go dark and be lit again. The names on the houses are ours. The village and the people who live there have nothing to do with BotWeb.</p>
         <p>Outpace uses photographs from Unsplash, free to use under the <a href="https://unsplash.com/license" rel="noopener">Unsplash License</a>, by <By people={outpace} />. We cropped and graded them, painted out two small marks and added soil above the muddy shoe. The people and shoes in them have nothing to do with BotWeb or the made-up brand.</p>
         <p>All of Wild Signal’s animals were photographed by people who gave their pictures away. They were shared on <a href="https://www.inaturalist.org" rel="noopener">iNaturalist</a> under <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>, which asks for no credit. They deserve it anyway. We cropped and color-corrected them, and added more sky above the cranes for phone screens.</p>
         <ul className="rows">{photos.map(([what, who, ids]) => <li key={what}><strong>{what}</strong><span>{who}</span><span>{ids.map((id, i) => <Fragment key={id}>{i > 0 && ", "}<a href={`https://www.inaturalist.org/photos/${id}`} rel="noopener">{ids.length > 1 ? `Photo ${i + 1}` : "Photo"}</a></Fragment>)}</span></li>)}</ul>
         <p>The two trail camera pictures in Crossways are in the public domain: the <a href="https://commons.wikimedia.org/wiki/File:Black-tailed_buck_by_night_(7000602924).jpg" rel="noopener">buck</a> is by the U.S. Fish and Wildlife Service, and the <a href="https://commons.wikimedia.org/wiki/File:Carnivore_camera-_Wildlife_photos_from_the_Wild_Rogue_Wilderness_(19729825291).jpg" rel="noopener">bear</a> is by the Bureau of Land Management.</p>
         <h2>Images we made</h2>
-        <p>BotWeb’s town, the watches in Small Hours, the forest and highway in Crossways, the courts of One Eye Shut, the tiled room in Samegray, every room in Afterlight, every building in Form / Field and the bag in Elm Street Pantry were modeled and rendered for this site in Blender. The gongs in Small Hours are synthesized in your browser. None of these show real places, events or products. The people at the pantry’s table are shadows posed from <a href="https://static.makehumancommunity.org" rel="noopener">MakeHuman</a> figures, which are in the public domain (CC0). The grains further down that site are drawn by your browser. The animal calls in Wild Signal are synthesized in your browser, not recordings.</p>
+        <p>The watches in Small Hours, the forest and highway in Crossways, the courts of One Eye Shut, the tiled room in Samegray, every room in Afterlight, every building in Form / Field and the bag in Elm Street Pantry were modeled and rendered for this site in Blender. The gongs in Small Hours are synthesized in your browser. None of these show real places, events or products. The people at the pantry’s table are shadows posed from <a href="https://static.makehumancommunity.org" rel="noopener">MakeHuman</a> figures, which are in the public domain (CC0). The grains further down that site are drawn by your browser. The animal calls in Wild Signal are synthesized in your browser, not recordings.</p>
         <h2>Typefaces</h2>
         <p>{fonts.join(", ")}. All are under the <a href="https://openfontlicense.org" rel="noopener">SIL Open Font License</a>. Optician Sans is by ANTI Hamar and Fábio Duarte Martins. The rest are from Google Fonts.</p>
         <h2>Code</h2>

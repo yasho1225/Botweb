@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ORG_TYPE_OPTIONS, PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
-import { place, Scene, shapes, Shot } from "./scene";
 import { formspreeUrl, sendRequest } from "@/lib/contact-form";
 
 /** The address, for people who would rather write an email. */
@@ -34,14 +33,21 @@ const required = {
 } as const;
 type Field = keyof typeof required;
 
-/** The board over the shop front, painted with whatever the visitor writes. It hangs straight, so the letters can be laid on flat. */
-function Sign({ shape, name }: { shape: (typeof shapes)[number]; name: string }) {
-  const [w, h] = shape === "wide" ? [1920, 1080] : [1080, 1080], [a, b, , d] = place("yours", shape).spots!.sign as number[][];
-  const wide = (b[0] - a[0]) * w, high = (d[1] - a[1]) * h;
+/** The one house in the village that is lit, with the visitor's own name on its pin. */
+function House({ name }: { name: string }) {
+  const el = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } }, { threshold: 0.45 });
+    io.observe(el.current!);
+    return () => io.disconnect();
+  }, []);
+  const shot = (off: string) => <picture><source media="(max-aspect-ratio: 95/100)" srcSet={`/botweb/village/house-tall${off}.webp`} /><img src={`/botweb/village/house${off}.webp`} alt="" loading="lazy" /></picture>;
   return (
-    <svg className={`over sign ${shape}`} viewBox={`0 0 ${w} ${h}`}>
-      <text x={((a[0] + b[0]) / 2) * w} y={((a[1] + d[1]) / 2) * h} fontSize={Math.min(high * 0.66, (wide * 1.5) / name.length)} textAnchor="middle" dominantBaseline="central">{name}</text>
-    </svg>
+    <div className="house" ref={el} data-on={on || undefined} aria-hidden>
+      {shot("-off")}<div className="house-lit">{shot("")}</div>
+      <span className="pin-on" data-on data-now><b>{name}</b></span>
+    </div>
   );
 }
 
@@ -73,7 +79,7 @@ export function Contact() {
     if (status === "sent") { document.getElementById("contact")?.scrollIntoView(); done.current?.focus({ preventScroll: true }); }
     if (status === "idle" && again.current) { again.current = false; (form.current?.elements.namedItem("org") as HTMLElement)?.focus(); }
   }, [status]);
-  // The sign carries the group's own name as they write it, because by the end it is their building.
+  // The pin on the house carries the group's own name as they write it.
   const [name, setName] = useState("");
   const problemBox = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
@@ -83,9 +89,9 @@ export function Contact() {
   }, [error]);
 
   return (
-    <section id="contact" className="contact" data-tone="dark" aria-labelledby="contact-title">
-      <Scene><Shot name="yours" tallSizes="120vw" />{shapes.map((s) => <Sign key={s} shape={s} name={name.trim() || "Your group"} />)}</Scene>
-      <div className="contact-sheet" data-tone="light" data-ground data-land>
+    <section id="contact" className="contact" aria-labelledby="contact-title">
+      <House name={name.trim() || "Your group"} />
+      <div className="contact-sheet" data-land>
         <h2 id="contact-title">Let’s put {name.trim() ? <em>{name.trim()}</em> : "you"} on the map.</h2>
         {status === "sent" ? (
           <div className="sent">
@@ -115,7 +121,7 @@ export function Contact() {
           >
             <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="gotcha" aria-hidden />
             <p className="wide need">A volunteer aims to reply within two business days, then we set up a short call. We need every answer except the one marked optional.</p>
-            <div className="wide"><label>Organization name<input {...field("org")} maxLength={80} autoComplete="organization" onChange={(e) => { setName(e.target.value); if (errors.org) setErrors((x) => ({ ...x, org: undefined })); }} /></label>{problem("org")}<p className="shopsign" aria-hidden><span>{name.trim() || "Your group"}</span></p></div>
+            <div className="wide"><label>Organization name<input {...field("org")} maxLength={80} autoComplete="organization" onChange={(e) => { setName(e.target.value); if (errors.org) setErrors((x) => ({ ...x, org: undefined })); }} /></label>{problem("org")}</div>
             <div><label>Your name<input {...field("contact")} autoComplete="name" /></label>{problem("contact")}</div>
             <div><label>Email address<input {...field("email")} type="email" autoComplete="email" inputMode="email" /></label>{problem("email")}</div>
             <label className="wide"><span>Kind of group <small>(optional)</small></span>
