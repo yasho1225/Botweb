@@ -5,14 +5,14 @@ const parts = [
   { name: "You own it", text: "At launch we hand over the files, accounts and documents, and show your team how to update the site." },
 ];
 
-/** The finished house, and the four things that come with it. */
+/** The four things that come with it, while the place itself goes up on the map and its light comes on. */
 export function Get() {
   return (
     <section id="get" className="stop get" data-stop="get" aria-labelledby="get-title">
       <div className="pin">
-        <div className="get-sheet" data-tone="light" data-ground>
-          <h2 id="get-title" data-tone="light" data-ground>What’s yours when we’re done</h2>
-          <ul data-tone="light" data-ground>{parts.map((s) => <li key={s.name}><h3>{s.name}</h3><p>{s.text}</p></li>)}</ul>
+        <div className="get-sheet" data-tone="dark" data-ground>
+          <h2 id="get-title" data-tone="dark" data-ground>What’s yours when we’re done</h2>
+          <ul data-tone="dark" data-ground>{parts.map((s) => <li key={s.name}><h3>{s.name}</h3><p>{s.text}</p></li>)}</ul>
         </div>
       </div>
     </section>

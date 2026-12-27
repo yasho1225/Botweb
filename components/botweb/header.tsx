@@ -41,7 +41,7 @@ export function Header() {
     };
     const look = () => {
       frame = 0;
-      const tall = bar.current!.offsetHeight, town = root.dataset.town === "on", night = root.hasAttribute("data-night");
+      const tall = bar.current!.offsetHeight, town = root.dataset.town === "on";
       let now: readonly [string, string] = ["", ""], next = now, edge = Infinity;
       for (const el of document.querySelectorAll<HTMLElement>("[data-tone], [data-stop]")) {
         if (el.matches(".lit") && town && !root.hasAttribute("data-arrived")) continue;
@@ -49,8 +49,8 @@ export function Header() {
         const r = el.getBoundingClientRect();
         if (r.top >= tall || r.bottom <= 0) continue;
         const style = getComputedStyle(el), own = style.getPropertyValue("--bar-ground").trim(), ground = own || (el.dataset.stop && town ? "" : style.getPropertyValue("--nav").trim());
-        // Over the town it is evening everywhere but at the building site and the finished house, until the light goes there too.
-        const is = [own ? "dark" : el.dataset.tone || (el.dataset.stop && town ? (/build|get/.test(el.dataset.stop) && !night ? "light" : "dark") : style.getPropertyValue("--tone").trim() || "light"), ground] as const;
+        // Over the town it is always evening.
+        const is = [own ? "dark" : el.dataset.tone || (el.dataset.stop && town ? "dark" : style.getPropertyValue("--tone").trim() || "light"), ground] as const;
         if (r.top <= 1) { now = is; edge = Infinity; } else if (is[0] !== now[0] || is[1] !== now[1]) { next = is; edge = r.top; }
       }
       dress(first, now);
@@ -70,7 +70,7 @@ export function Header() {
     window.addEventListener("resize", ask);
     window.addEventListener("botweb:landed", look);
     const town = new MutationObserver(ask);
-    town.observe(root, { attributeFilter: ["data-town", "data-arrived", "data-night"] });
+    town.observe(root, { attributeFilter: ["data-town", "data-arrived"] });
     return () => { town.disconnect(); cancelAnimationFrame(frame); window.removeEventListener("scroll", ask); window.removeEventListener("resize", ask); window.removeEventListener("botweb:landed", look); };
   }, [path]);
 

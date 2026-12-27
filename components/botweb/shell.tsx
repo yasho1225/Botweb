@@ -7,7 +7,7 @@ import { SheetArrival } from "./enter-link";
 import { Footer } from "./footer";
 import { Header } from "./header";
 
-const mona = Mona_Sans({ subsets: ["latin"], variable: "--font-mona", display: "swap" });
+const mona = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mona", display: "swap" });
 
 /** The document around every BotWeb page. The 404 page sits outside the layouts, so it uses this too. */
 export function Shell({ children }: { children: React.ReactNode }) {

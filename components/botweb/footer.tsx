@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
+import { Wordmark } from "./wordmark";
 import { demos, earlier } from "@/lib/demos";
 
 export function Footer() {
@@ -24,6 +25,7 @@ export function Footer() {
           </ul>
         </nav>
       </div>
+      <div className="foot-mark" aria-hidden><Wordmark /></div>
     </footer>
   );
 }
