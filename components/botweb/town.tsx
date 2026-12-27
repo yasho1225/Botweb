@@ -44,7 +44,7 @@ export function Town() {
   }, []);
 
   useEffect(() => {
-    const root = document.documentElement, el = stage.current!, cam = el.querySelector<HTMLElement>(".cam")!, back = el.querySelector<HTMLElement>(".back")!, giant = el.querySelector<HTMLElement>(".giant")!, veil = el.querySelector<HTMLElement>(".veil")!, near_ = el.querySelector<HTMLElement>(".front")!, nights = [...el.querySelectorAll<HTMLElement>("[data-night]")];
+    const root = document.documentElement, el = stage.current!, cam = el.querySelector<HTMLElement>(".cam")!, back = el.querySelector<HTMLElement>(".back")!, giant = el.querySelector<HTMLElement>(".giant")!, veil = el.querySelector<HTMLElement>(".veil")!, near_ = el.querySelector<HTMLElement>(".front")!, nights = [...el.querySelectorAll<HTMLElement>("[data-night]")], days = [...el.querySelectorAll<HTMLElement>("[data-day]")];
     const get = (q: string) => [...document.querySelectorAll<HTMLElement>(q)];
     const [hero, late, who, board] = ["hero", "late", "who", "board"].map((s) => document.querySelector<HTMLElement>(`[data-stop=${s}]`)!);
     const lit = el.querySelector<HTMLElement>("[data-lit]")!, paper = el.querySelector<HTMLCanvasElement>(".cam canvas")!, near = el.querySelector<HTMLElement>("[data-view=board]")!, wall = near.querySelector<HTMLElement>(".film-in")!;
@@ -82,9 +82,9 @@ export function Town() {
       last = now;
       let busy = false;
       ids.forEach((_, i) => { const to = goal[i] ? 1 : 0; if (level[i] !== to) { level[i] = reduced ? to : clamp(level[i] + (to ? step / 700 : -step / 500)); busy ||= level[i] !== to; } });
-      c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; c.clearRect(0, 0, W, H); c.drawImage(parts[0], 0, 0, W, H);
+      c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; c.clearRect(0, 0, W, H); c.drawImage(parts[dusk === 1 ? 1 : 0], 0, 0, W, H);
       c.globalCompositeOperation = "source-atop";
-      if (dusk) { c.globalAlpha = dusk; c.drawImage(parts[1], 0, 0, W, H); }
+      if (dusk && dusk < 1) { c.globalAlpha = dusk; c.drawImage(parts[1], 0, 0, W, H); }
       const [x, y, r] = hill.clock;
       c.globalAlpha = 1;
       c.save(); c.translate(x * W, y * H); c.scale(r * W, r * W); c.strokeStyle = "#3a2b12"; c.lineCap = "round";
@@ -134,7 +134,7 @@ export function Town() {
 
       // The evening. From five on the buildings go dark, and one does not.
       const t = clamp((y - l.a + h * 0.1) / Math.max(1, w.a - l.a - h * 0.62)), deep = Math.round((0.5 * ease(y / (h * 0.75)) + 0.5 * ease(t * 1.3)) * 40) / 40, o = quarter(17 + t * 6);
-      if (deep !== dusk || o !== hour) { dusk = deep; hour = o; for (const q of nights) q.style.opacity = String(deep); repaint(); }
+      if (deep !== dusk || o !== hour) { dusk = deep; hour = o; for (const q of nights) q.style.opacity = String(deep); for (const q of days) q.style.visibility = deep === 1 ? "hidden" : ""; repaint(); }
       clock.textContent = time(o);
       seconds.forEach((q) => q.toggleAttribute("data-on", t > 0.45 || reduced));
       lit.style.visibility = whole && y > 4 ? "hidden" : "";
@@ -186,13 +186,13 @@ export function Town() {
     <div className="stage" ref={stage} aria-hidden>
       {/* eslint-disable @next/next/no-img-element -- pictures laid exactly over each other */}
       <div className="heaven"><div data-night /></div>
-      <div className="back"><img src="/botweb/hill/back-day.webp" alt="" />{ready && <img data-night src="/botweb/hill/back-night.webp" alt="" />}</div>
+      <div className="back"><img data-day src="/botweb/hill/back-day.webp" alt="" />{ready && <img data-night src="/botweb/hill/back-night.webp" alt="" />}</div>
       <p className="giant"><span>Free</span> <span>websites</span></p>
       <div className="veil" />
       <div className="cam">
         <canvas />
         <img data-lit src="/botweb/hill/town-lit.webp" srcSet="/botweb/hill/town-lit-s.webp 1200w, /botweb/hill/town-lit.webp 2200w" sizes="(max-aspect-ratio: 95/100) 122vw, min(96vw, 140vh)" alt="" fetchPriority="high" />
-        <div className="front"><div className="bank" />{ready && <div className="bank" data-night />}</div>
+        <div className="front"><div className="bank" data-day />{ready && <div className="bank" data-night />}</div>
       </div>
       {groups.map((g) => <span key={g.name} className="pin-on" data-pin><b>{g.name}</b></span>)}
       <div className="film" data-view="board">
