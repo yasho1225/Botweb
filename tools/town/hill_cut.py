@@ -17,12 +17,14 @@ for n,w in(('front',2200),('back',1800)):
         if n=='back':   # the farthest clouds lie behind these, paler
             f=np.load(f'work/far-{k}.npy'); H,W=a.shape[:2]; f=np.asarray(np.dstack([np.asarray(Image.fromarray(f[...,c]).resize((W,round(W*f.shape[0]/f.shape[1])),Image.LANCZOS)) for c in range(4)])); y=int(H*.50); f=f[:H-y]; z=np.zeros_like(a); z[y:y+f.shape[0]]=f; haze=np.array([.62,.36,.40] if k=='day' else [.045,.065,.19],'f4'); z[...,:3]=z[...,:3]*.55+haze*.45*z[...,3:]; a=a+z*(1-a[...,3:])
         save(film(bare(a),1.),a[...,3],f'{n}-{k}',w,80)
+def sign(a,x=0,y=0):   # the school's sign comes out on the roof. It hangs between the windows instead.
+    g=W/2200; q=lambda v,o:round(v*g)-o; t=q(680,y),q(696,y); b=a[t[0]:t[1],q(474,x):q(589,x)].copy(); a[q(679,y):q(696,y),q(473,x):q(608,x)]=a[q(679,y):q(696,y),q(338,x):q(473,x)]; d=q(750,y); a[d:d+b.shape[0],q(474,x):q(474,x)+b.shape[1]]=b
 where=json.loads(subprocess.run([sys.executable,'summit.py','--where'],capture_output=True,text=True).stdout.strip().split('\n')[-1])
-day,night=rgba('work/town-day.exr'),rgba('work/town-night.exr'); al=day[...,3]; H,W=al.shape
+day,night=rgba('work/town-day.exr'),rgba('work/town-night.exr'); al=day[...,3]; H,W=al.shape; sign(day); sign(night)
 for k,a in(('day',day),('night',night)): save(film(bare(a),1.),al,'town-'+k)
 lit=film(bare(day),1.); L=[]
 for i in range(7):
-    x,y,w,h=json.load(open(f'work/light-{i}.json')); l=rgba(f'work/light-{i}.exr'); d,box=added(bare(night),bare(l)*l[...,3:],(x,y,w,h),1.,40); x0,y0=round(box[0]*W),round(box[1]*H); hh,ww=d.shape[:2]
+    x,y,w,h=json.load(open(f'work/light-{i}.json')); l=rgba(f'work/light-{i}.exr'); i==1 and sign(l,x,y); d,box=added(bare(night),bare(l)*l[...,3:],(x,y,w,h),1.,40); x0,y0=round(box[0]*W),round(box[1]*H); hh,ww=d.shape[:2]
     d=d*np.clip(al[y0:y0+hh,x0:x0+ww],0,1)[...,None]; lit[y0:y0+hh,x0:x0+ww]+=d*.5; m=d.max(-1); save(d/np.maximum(m,1e-3)[...,None],m,f'light-{i}',None,80); L.append(box)
 m=Image.new('L',(W*2,H*2)); pen=ImageDraw.Draw(m); cx,cy,r=where['clock'][0]*W*2,where['clock'][1]*H*2,where['clock'][2]*W*2
 for turn,long,thick in((5/12,.5,.13),(0,.8,.09)):   # the picture people see first is five o'clock. After that the page draws the hands itself.

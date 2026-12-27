@@ -29,7 +29,8 @@
 
 - **How it is made:** the town is modeled in Blender and every place in it is a path traced picture (`tools/town/scenes.sh`), one for wide windows and one for tall ones. The page only dissolves one into the next (`town.tsx`) and adds what the visitor can change: the hour, the clock hands, the lights on the map, the name on the sign. There was a live 3D town before. It ran at 15 frames a second on an ordinary laptop and looked like a game next to the first picture. Don't bring it back.
 - **Links go straight there** (`arrive.tsx`). Nearby sections glide, anything further dissolves once. No scene is played on the way, and the town is shown as it is at that place.
-- **The first three stops are one hill and one move** (`town.tsx`): sky, far clouds, the two big words, the hill and the near clouds are layers, and what is farther away moves less. Its lights are added up on a canvas, only when a light or the hour changes; the camera moves the finished picture. Never put a cut or an empty screen between them.
+- **The first three stops are one hill and one move** (`town.tsx`): sky, far clouds, the two big words, the hill and the near clouds are layers, and what is farther away moves less. Its lights are added up on a canvas, only when a light or the hour changes; the camera moves the finished picture. Never put a cut or an empty screen between them. From the hill the page goes down through the clouds to the billboard; never show two towns at once.
+- **Every project stands in the same night blue.** Only its own picture brings color.
 - **Project sheets hold still** with nothing on top of them long enough to press their buttons.
 - **Words are there or they are not.** They leave before the picture changes and come once it has (`data-live`). Never let words hang half faded over a picture.
 - **Frames never crop.** A project screenshot is one link to the site, with a bar on top that belongs to BotWeb, so nothing inside it pretends to be a button.

@@ -19,7 +19,7 @@ export function Late() {
     <section id="mission" className="stop late" data-stop="late" aria-labelledby="mission-title">
       <div className="hold">
         <h2 id="mission-title" className="words"><span>You close at five.</span> <span data-second>Your website doesn’t.</span></h2>
-        <p className="lede">Somebody nearby is looking for exactly what your group does. We make sure they find you, at any hour.</p>
+        <p className="lede" data-second>Somebody nearby is looking for exactly what your group does. We make sure they find you, at any hour.</p>
         <p className="clock" aria-hidden data-clock>5:00 pm</p>
       </div>
     </section>

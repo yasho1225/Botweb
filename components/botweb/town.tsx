@@ -48,7 +48,7 @@ export function Town() {
     const get = (q: string) => [...document.querySelectorAll<HTMLElement>(q)];
     const [hero, late, who, board] = ["hero", "late", "who", "board"].map((s) => document.querySelector<HTMLElement>(`[data-stop=${s}]`)!);
     const lit = el.querySelector<HTMLElement>("[data-lit]")!, paper = el.querySelector("canvas")!, near = el.querySelector<HTMLElement>("[data-view=board]")!, wall = near.querySelector<HTMLElement>(".film-in")!;
-    const pins = get("[data-pin]"), words = get("[data-group]"), clock = document.querySelector<HTMLElement>("[data-clock]")!, second = document.querySelector<HTMLElement>("[data-second]")!;
+    const pins = get("[data-pin]"), words = get("[data-group]"), clock = document.querySelector<HTMLElement>("[data-clock]")!, seconds = get("[data-second]"), pass = el.querySelector<HTMLElement>(".pass")!;
     let whole = false, gone = false, boardSeen = false, parts: ImageBitmap[] = [], painting = 0, last = 0, dusk = 0, hour = 17;
     const ids = hill.lights.map((_, i) => i), level = ids.map(() => 1), goal = ids.map(() => true);
     if (ready) {
@@ -99,8 +99,8 @@ export function Town() {
       const tall = innerWidth / h <= 0.95, v = tall ? views.tall : views.wide;
 
       // The camera. It never stops at the edge between two stops, so all three are one move.
-      const closer = ease(y / Math.max(1, l.a + h * 0.05)), out = ease((y - w.a + h * 0.35) / (h * 0.6));
-      const turn = clamp((y - w.a) / Math.max(1, w.b - w.a - h * 0.55)) * 4, now = Math.min(3, Math.floor(turn));
+      const closer = ease(y / Math.max(1, l.a + h * 0.05)), out = ease((y - w.a + h * 0.42) / (h * 0.55));
+      const turn = clamp((y - w.a) / Math.max(1, w.b - w.a - h * 1.35)) * 4, now = Math.min(3, Math.floor(turn));
       const pan = now && !reduced ? mix(v.who[now - 1], v.who[now], ease((turn - now) / 0.32)) : v.who[now];
       const vw = el.offsetWidth, vh = el.offsetHeight, first: View = { fx: 0.5, fy: tip, sx: (home.x + home.w / 2) / vw, sy: (home.y + tip * home.h) / vh, z: 1 };
       const s = reduced ? (y > w.a - h * 0.3 ? pan : y > l.a - h * 0.3 ? v.late : first) : out > 0 ? mix(v.late, pan, out) : mix(first, v.late, closer);
@@ -114,19 +114,19 @@ export function Town() {
       pins.forEach((q, i) => { q.style.transform = `translate(${(x + groups[i].x * W).toFixed(1)}px,${(top + groups[i].y * H).toFixed(1)}px)`; });
 
       // Words are there or they are not. They change while the camera is on its way.
-      const leave = w.b - h * 0.15;
+      const leave = b.a - h * 1.08;
       hero.toggleAttribute("data-live", y < l.a - h * 0.37);
-      late.toggleAttribute("data-live", y > l.a - h * 0.16 && y <= w.a - h * 0.15);
-      who.toggleAttribute("data-live", y > w.a - h * 0.15 && y < leave);
-      board.toggleAttribute("data-live", y >= b.a - h * 0.09);
+      late.toggleAttribute("data-live", y > l.a - h * 0.16 && y <= w.a - h * 0.3);
+      who.toggleAttribute("data-live", y > w.a - h * 0.04 && y < leave);
+      board.toggleAttribute("data-live", y >= b.a - 4);
 
       // The evening. From five on the buildings go dark, and one does not.
       const t = clamp((y - l.a + h * 0.1) / Math.max(1, w.a - l.a - h * 0.62)), deep = Math.round((0.5 * ease(y / (h * 0.75)) + 0.5 * ease(t * 1.3)) * 40) / 40, o = quarter(17 + t * 6);
       if (deep !== dusk || o !== hour) { dusk = deep; hour = o; for (const q of nights) q.style.opacity = String(deep); repaint(); }
       clock.textContent = time(o);
-      second.toggleAttribute("data-on", t > 0.5 || reduced);
+      seconds.forEach((q) => q.toggleAttribute("data-on", t > 0.45 || reduced));
       lit.style.visibility = whole && y > 4 ? "hidden" : "";
-      const count = y > w.a - h * 0.15 ? now + 1 : 0;
+      const count = y > w.a - h * 0.04 ? now + 1 : 0;
       ids.forEach((id, i) => {
         const g = groups.findIndex((k) => k.light === id), on = t < 0.1 + homeward.indexOf(id) * 0.115 || (g >= 0 && g < count) || (g < 0 && turn > 3.5);
         if (on !== goal[i]) { goal[i] = on; repaint(); }
@@ -134,8 +134,13 @@ export function Town() {
       pins.forEach((q, i) => { q.toggleAttribute("data-on", i < count && y < leave); q.toggleAttribute("data-now", i === count - 1); });
       words.forEach((q) => q.toggleAttribute("data-on", +q.dataset.group! === Math.max(0, count - 1)));
 
+      // The hill is above the clouds and the first billboard is under them, so the way there goes down through the clouds.
+      const down = clamp((y - b.a + h * 1.12) / (h * 1.1)), travel = vh + pass.offsetHeight;
+      pass.style.visibility = whole && !reduced && down > 0 && down < 1 ? "visible" : "hidden";
+      pass.style.transform = `translate(-50%, ${(vh - down * travel).toFixed(1)}px)`;
+
       // The billboard stands still while its heading is read, then comes closer until its picture is the window.
-      const shown = !boardSeen ? 0 : reduced ? +(y > b.a - h * 0.1) : ease((y - b.a + h * 0.2) / (h * 0.16));
+      const shown = !boardSeen ? 0 : reduced ? +(y > b.a - h * 0.1) : +(down > 0.5);
       near.style.visibility = shown ? "visible" : "hidden"; near.style.opacity = String(shown);
       const go = y - b.a - h * 0.5, reach = reduced ? +(go >= 0) : ease(go / (h * 0.85));
       root.toggleAttribute("data-near", y >= b.a - 1 && reach > 0.12);
@@ -187,6 +192,7 @@ export function Town() {
           })}
         </div>
       </div>
+      <div className="pass">{ready && <><i /><i /><i /></>}</div>
       {/* eslint-enable @next/next/no-img-element */}
     </div>
   );

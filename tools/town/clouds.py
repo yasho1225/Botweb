@@ -1,25 +1,49 @@
-"""Clouds, made from round puffs in a box and lit by the same low sun as the town. Each bank is one picture by day and one by night.
+"""Clouds, grown from a few large heaps in a box and lit by the same low sun as the town. Each bank is one picture by day and one by night.
 clouds.py NAME WIDTH HEIGHT DEPTH: writes work/NAME-day.npy and work/NAME-night.npy (RGBA, light, premultiplied)."""
 import numpy as np, sys, math, time
 from numba import njit, prange
-from scipy.ndimage import zoom, gaussian_filter
-def lattice(shape,cell,rng):
-    n=[max(2,int(math.ceil(s/cell))+3) for s in shape]; a=rng.random(n).astype('f4'); z=zoom(a,[s/(k-3) for s,k in zip(shape,n)],order=1)  # soft enough, puffs carry the shape
-    return z[:shape[0],:shape[1],:shape[2]]
 @njit(parallel=True,fastmath=True)
-def stamp(den,P):
-    nx,ny,nz=den.shape
+def body(shape,P,step,k):
+    # how deep a point lies in the heaps, all heaps melted into one (in voxels, below 0 is outside)
+    nx,ny,nz=shape; out=np.empty((nx,ny,nz),np.float32)
     for i in prange(nx):
-        for p in range(P.shape[0]):
-            x,y,z,r=P[p]; dx=i-x
-            if dx*dx>=r*r: continue
-            for j in range(max(0,int(y-r)),min(ny,int(y+r)+1)):
-                a=dx*dx+(j-y)**2
-                if a>=r*r: continue
-                q=math.sqrt(r*r-a)
-                for k in range(max(0,int(z-q)),min(nz,int(z+q)+1)):
-                    d=1-math.sqrt(a+(k-z)**2)/r
-                    if d>den[i,j,k]: den[i,j,k]=d
+        for j in range(ny):
+            for q in range(nz):
+                s=0.
+                for p in range(P.shape[0]):
+                    x,y,z,r=P[p]; e=(r-math.sqrt((i*step-x)**2+(j*step-y)**2+(q*step-z)**2))/k
+                    if e>-9: s+=math.exp(min(e,60.))
+                out[i,j,q]=k*math.log(s) if s>0 else -9*k
+    return out
+@njit(fastmath=True)
+def noise(x,y,z,G):
+    a=int(math.floor(x)); b=int(math.floor(y)); c=int(math.floor(z)); x-=a; y-=b; z-=c
+    u=x*x*x*(x*(x*6-15)+10); v=y*y*y*(y*(y*6-15)+10); w=z*z*z*(z*(z*6-15)+10); s=0.
+    for i in range(2):
+        for j in range(2):
+            for k in range(2):
+                g=G[(a+i)&63,(b+j)&63,(c+k)&63]
+                s+=(u if i else 1-u)*(v if j else 1-v)*(w if k else 1-w)*(g[0]*(x-i)+g[1]*(y-j)+g[2]*(z-k))
+    return s
+@njit(parallel=True,fastmath=True)
+def carve(low,step,shape,u,G,soft):
+    # every heap swells into smaller ones, and those into smaller ones again: folded noise, five sizes
+    nx,ny,nz=shape; den=np.zeros((nx,ny,nz),np.float32)
+    for i in prange(nx):
+        for j in range(ny):
+            for q in range(nz):
+                a=i/step; b=j/step; c=q/step; a0=int(a); b0=int(b); c0=int(c); a-=a0; b-=b0; c-=c0; d=0.
+                for l in range(8):
+                    m,n,o=l&1,l>>1&1,l>>2; d+=(a if m else 1-a)*(b if n else 1-b)*(c if o else 1-c)*low[a0+m,b0+n,c0+o]
+                if d<-u*.2 : continue
+                if d>u*.9: den[i,j,q]=1; continue
+                X=i/u; Y=j/u; Z=q/u; w=.22*noise(X*1.1+9,Y*1.1,Z*1.1,G); X+=w; Y+=w*.6; Z-=w
+                f=1.35; am=.46; s=0.
+                for o in range(5):
+                    s+=am*(abs(noise(X*f,Y*f,Z*f+o*7.3,G))*2.1-.40); f*=2.1; am*=.47
+                e=d+u*s; t=noise(X*2.6+31,Y*2.6,Z*2.6,G)
+                den[i,j,q]=min(1.,max(0.,e/(soft*(1.+3.*max(0.,t+.15)))))
+    return den
 @njit(parallel=True,fastmath=True)
 def sweep(den,T,sy,sz,k):
     # sunlight travelling in +x, stepping sy in y and sz in z for each voxel
@@ -55,22 +79,16 @@ def march(den,T,Am,sig,sun,sky,low,fade):
             y=nz-1-q; out[y,i,0]=r; out[y,i,1]=g; out[y,i,2]=b; out[y,i,3]=1-tr
     return out
 def bank(name,nx,nz,ny,seed,floor,peaks,size,look):
-    """floor: how full the bottom is (0 to 1 of the height). peaks: list of (x, height, spread) for the tall heaps, in shares of the width and height. size: puff radius in shares of the height."""
-    t=time.time(); g=np.random.default_rng(seed); P=[]; big=[]
-    n=int(nx/(size*nz)*9)
-    for i in range(n): r=size*nz*g.uniform(.6,1.3); q=g.random(); big.append((g.uniform(-r,nx+r),r*1.5+q*(ny-r*2.6),floor*nz*(-.12+.8*q+g.uniform(-.12,.2)),r))
+    """floor: how full the bottom is (0 to 1 of the height). peaks: list of (x, height, spread) for the tall heaps, in shares of the width and height. size: heap radius in shares of the height."""
+    t=time.time(); g=np.random.default_rng(seed); big=[]
+    n=int(nx/(size*nz)*4.5)
+    for i in range(n): r=size*nz*g.uniform(.6,1.3); q=g.random(); big.append((g.uniform(-r,nx+r),r*1.75+q*(ny-r*3.2),floor*nz*(-.2+.85*q+g.uniform(-.14,.14))-.35*r,r))
     for x,h,s in peaks:
-        for i in range(int(26*s/size*.12)+7):
-            a=g.normal(0,.5); k=i/(int(26*s/size*.12)+6); r=size*nz*g.uniform(.75,1.35)*(1.15-.45*k); big.append((x*nx+a*s*nx*(1.2-.8*k),ny*.55+g.normal(0,.12)*ny,(floor*.5+(h-floor*.5)*k)*nz-r*.8,r))
-    for x,y,z,r in big:
-        P.append((x,y,z,r))
-        for i in range(26):
-            v=g.normal(size=3); v/=np.linalg.norm(v); v[2]=abs(v[2])*.9+.05*v[2]; q=r*g.uniform(.26,.5); c=np.array((x,y,z))+v*r*g.uniform(.72,.95); P.append((*c,q))
-            for j in range(4):
-                u=g.normal(size=3); u/=np.linalg.norm(u); u[2]=abs(u[2]); P.append((*(c+u*q*g.uniform(.6,.85)),q*g.uniform(.35,.6)))
-    P=np.array(P,'f4'); den=np.zeros((nx,ny,nz),'f4'); stamp(den,P); print(name,len(P),'puffs',round(time.time()-t,1),flush=True)
-    u=size*nz; no=.55*lattice(den.shape,u*.30,g)+.30*lattice(den.shape,u*.13,g)+.15*lattice(den.shape,max(2.2,u*.06),g)
-    den=np.clip((den*1.5-np.clip(no-.2,0,1)*.95)*(den>0)*4.5,0,1).astype('f4')
+        for i in range(int(26*s/size*.16)+6):
+            a=g.normal(0,.5); k=i/(int(26*s/size*.16)+5); r=size*nz*g.uniform(.75,1.35)*(1.3-.5*k); big.append((x*nx+a*s*nx*(1.9-1.5*k),ny*.6+g.normal(0,.08)*ny,(floor*.5+(h-floor*.5)*k)*nz-r*.8,r))
+    u=size*nz; step=4; P=np.array(big,'f4'); low=body((nx//step+2,ny//step+2,nz//step+2),P,float(step),u*.10)
+    G=g.normal(size=(64,64,64,3)).astype('f4'); G/=np.linalg.norm(G,axis=3,keepdims=True)
+    den=carve(low,float(step),(nx,ny,nz),u,G,u*.075); print(name,len(P),'heaps',round(time.time()-t,1),flush=True)
     ks=7.5/u; T=np.zeros_like(den); sweep(den,T,.42/.86,-.42/.86,ks)
     Am=np.exp(-np.cumsum(den[:,:,::-1],axis=2)[:,:,::-1]*ks*.5).astype('f4'); print('lit',round(time.time()-t,1),flush=True)
     for k,(sun,sky,low) in look.items(): np.save(f'work/{name}-{k}.npy',march(den,T,Am,22./u,np.array(sun,'f4'),np.array(sky,'f4'),np.array(low,'f4'),0.))
@@ -78,6 +96,6 @@ def bank(name,nx,nz,ny,seed,floor,peaks,size,look):
 LOOK=dict(day=((.92,.52,.34),(.27,.25,.52),(.20,.13,.30)),night=((.075,.11,.30),(.018,.028,.10),(.010,.014,.05)))
 if __name__=='__main__':
     k=float(sys.argv[2]) if len(sys.argv)>2 else 1; S=lambda *a:[int(v*k) for v in a]
-    if sys.argv[1]=='front': x,z,y=S(1500,560,240); bank('front',x,z,y,5,.54,[(.05,.86,.07),(.19,.76,.07),(.3,.62,.05),(.7,.62,.05),(.82,.78,.07),(.95,.85,.08)],.12,LOOK)
-    if sys.argv[1]=='back': x,z,y=S(1500,420,200); bank('back',x,z,y,12,.4,[(.05,.6,.06),(.17,.84,.07),(.31,.6,.06),(.72,.7,.06),(.86,.84,.08),(.98,.6,.05)],.12,LOOK)
-    if sys.argv[1]=='far': x,z,y=S(1500,200,120); bank('far',x,z,y,31,.42,[(.1,.8,.05),(.3,.6,.05),(.5,.75,.06),(.63,.6,.05),(.92,.85,.05)],.13,LOOK)
+    if sys.argv[1]=='front': x,z,y=S(1500,560,340); bank('front',x,z,y,5,.54,[(.03,.84,.08),(.17,.74,.09),(.31,.58,.06),(.7,.6,.06),(.82,.74,.09),(.97,.86,.08)],.17,LOOK)
+    if sys.argv[1]=='back': x,z,y=S(1500,420,280); bank('back',x,z,y,12,.4,[(.05,.6,.06),(.17,.84,.07),(.31,.6,.06),(.72,.7,.06),(.86,.84,.08),(.98,.6,.05)],.17,LOOK)
+    if sys.argv[1]=='far': x,z,y=S(1500,200,150); bank('far',x,z,y,31,.42,[(.1,.8,.05),(.3,.6,.05),(.5,.75,.06),(.63,.6,.05),(.92,.85,.05)],.17,LOOK)

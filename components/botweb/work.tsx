@@ -62,7 +62,7 @@ export function Work() {
 
       <Sheets>
         <article className="sheet s-road" data-sheet aria-labelledby="site-crossways">
-          <div className="sheet-pin" data-tone="light">
+          <div className="sheet-pin" data-tone="dark">
             <Say slug="crossways" />
             <Frame slug="crossways">
               <Shot className="run" src="/crossways/tall.webp" tall="/crossways/page-tall.webp" alt="The Crossways page: a road seen from above runs the whole way down it, past the crossings that take animals over and under." />
@@ -87,7 +87,7 @@ export function Work() {
           </div>
         </article>
         <article className="sheet s-gray" data-sheet aria-labelledby="site-samegray">
-          <div className="sheet-pin" data-tone="light">
+          <div className="sheet-pin" data-tone="dark">
             <Say slug="samegray" />
             <Frame slug="samegray">
               <Shot src="/samegray/shot-on.webp" tall="/samegray/shot-on-tall.webp" alt={byName("samegray").alt} />
