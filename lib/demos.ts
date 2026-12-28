@@ -6,8 +6,8 @@ export const demos = order.flatMap((slug) => projects.filter((p) => p.slug === s
 
 /** Concept sites from before this set. They keep working, and stay listed at the end. */
 export const earlier = [
-  { name: "Form / Field", href: "/work/form-field", line: "an architecture studio", cover: "/form-field/marsh.webp" },
-  { name: "Wild Signal", href: "/work/wild-signal", line: "a wildlife group you listen to", cover: "/wild-signal/whale.webp" },
-  { name: "Outpace", href: "/work/outpace", line: "a running shop", cover: "/outpace/dawn-road.webp" },
-  { name: "Elm Street Pantry", href: "/examples/elm-street-pantry", line: "a food pantry", cover: "/examples/elm.webp" },
+  { name: "Form / Field", href: "/work/form-field", line: "an architecture studio", shot: "/botweb/shots/form-field" },
+  { name: "Wild Signal", href: "/work/wild-signal", line: "a wildlife group you listen to", shot: "/botweb/shots/wild-signal" },
+  { name: "Outpace", href: "/work/outpace", line: "a running shop", shot: "/botweb/shots/outpace" },
+  { name: "Elm Street Pantry", href: "/examples/elm-street-pantry", line: "a food pantry", shot: "/botweb/shots/elm" },
 ];

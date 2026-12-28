@@ -6,6 +6,8 @@ import { useMedia } from "@/components/shared/use-media";
 import type { Project } from "@/lib/projects";
 
 const sizes = { Desktop: [1280, 800], Tablet: [820, 1060], Phone: [390, 800] } as const;
+/** What a phone sees before the preview starts: the site as it looks on a phone. The photo covers of the others crop well by themselves. */
+const upright: Partial<Record<Project["slug"], string>> = { crossways: "/crossways/page-tall.webp", "small-hours": "/small-hours/shot-lit-tall.webp", "one-eye-shut": "/one-eye-shut/step/tall-5.webp", samegray: "/samegray/shot-on-tall.webp", afterlight: "/afterlight/threads-tall.webp", "wild-signal": "/wild-signal/whale-tall.webp" };
 type Size = keyof typeof sizes;
 
 /** The real site, running inside the case study at true device widths. Loads only when asked. */
@@ -44,7 +46,7 @@ export function LiveFrame({ project }: { project: Project }) {
           </div>
         ) : (
           <button type="button" className="live-poster" onClick={() => setOn(true)}>
-            <Image src={project.cover.src} alt="" fill sizes="100vw" />
+            <Image src={(small && upright[project.slug]) || project.cover.src} alt="" fill sizes="100vw" />
             <span className="btn">Start the live preview</span>
           </button>
         )}

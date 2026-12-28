@@ -5,10 +5,10 @@ import { Lettering } from "./house";
 import { place, Scene, shapes, Shot } from "./scene";
 
 const parts = [
-  { name: "Free.", text: "Your own design, simple to read and use on a phone or a laptop. We don’t charge for our work." },
-  { name: "Online.", text: "We pay for hosting and a domain to get you launched. Before we start, we tell you how long that lasts and what it could cost afterward." },
-  { name: "Helped.", text: "We stay on to help once you’re live, for as long as we agreed at the start." },
-  { name: "Yours.", text: "At launch we hand over the files, accounts and documents, and show your team how to update the site." },
+  { name: "Design", text: "Made for you, simple to read and use on a phone or a laptop. We don’t charge for our work." },
+  { name: "Hosting", text: "We pay for hosting and a domain to get you launched. Before we start, we tell you how long that lasts and what it could cost afterward." },
+  { name: "Help", text: "We stay on to help once you’re live, for as long as we agreed at the start." },
+  { name: "Files", text: "At launch we hand over the files, accounts and documents, and show your team how to update the site." },
 ];
 
 /** The four things that come with it. They stand on the left; on the right, whole, the place they make: with each one it gets further, from a sign to a frame, a building, and at last a light in the window. */
