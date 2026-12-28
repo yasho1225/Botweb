@@ -31,9 +31,10 @@ def night(h,w,hor,seed=5):   # the same night as over the hill, with its stars
     for _ in range(int(h*w/6500)):
         x,v=r.integers(1,w-1),int(r.random()**1.2*hor*h*.92)+1; b=r.random()**2.4*(1-v/h/hor*.8); g[v,x]+=b*.8; b>.4 and (g.__setitem__((slice(v-1,v+2),x),g[v-1:v+2,x]+b*.22),g.__setitem__((v,slice(x-1,x+2)),g[v,x-1:x+2]+b*.22))
     return g
-if 'team' in sys.argv[1:] or not sys.argv[1:]:   # the table, from desk.py
-    for s,r in(('wide',9/16),('tall',1.1)):
-        im=Image.fromarray((grade(f'work/desk-{s}.exr')*255+.5).astype('u1'))
+if 'team' in sys.argv[1:] or not sys.argv[1:]:   # the desk, from desk.py: daylight, so a softer curve, a little falloff to the corners and the grain of a small camera
+    for s,r in(('wide',1/1.1),('tall',1.1)):
+        a=load(f'work/desk-{s}.exr')[...,:3]; h,w=a.shape[:2]; y,x=np.mgrid[-1:1:h*1j,-1:1:w*1j].astype('f4'); a=film(a*(1-.13*(x*x+y*y))[...,None],1.7,glow=.4,h=h); g=blur(rng.normal(0,1,(h,w,1)).astype('f4'),1)*.6+rng.normal(0,.5,(h,w,3)); a=np.clip(a+g*.011,0,1)
+        im=Image.fromarray((a*255+.5).astype('u1'))
         for n,w in(('',im.width),('-s',1280 if s=='wide' else 720)): im.resize((w,round(w*r)),Image.LANCZOS).save(T_+f'team-{s}{n}.webp',quality=84,method=6)
 if 'board' in sys.argv[1:] or not sys.argv[1:]:   # the hill we came down from stands behind the trees, with its lights on
     P=json.load(open(ROOT+'lib/scenes.json')); town=Image.open(ROOT+'public/botweb/hill/town-night.webp').convert('RGBA'); lights=json.load(open(ROOT+'lib/hill.json'))['lights']; t=np.asarray(town).astype('f4')/255
