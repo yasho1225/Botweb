@@ -150,7 +150,7 @@
 /* Samegray: take the color away and the tiles on both sides turn out to be the same. */
 .s-gray .wipe { clip-path: inset(0 0 0 clamp(0%, 100% - (var(--p, 0) - 0.4) * 200%, 100%)); } .s-gray .say h3 { font-size: clamp(2.2rem, 3.5vw, 4.2rem); }
 @media (min-aspect-ratio: 95/100) { :is(.s-watch, .s-gray) .sheet-pin { grid-template-columns: var(--wide) minmax(0, 1fr); } :is(.s-watch, .s-gray) .frame { order: -1; } }
-.earlier { padding: clamp(6.6rem, 16vh, 9rem) var(--gutter) clamp(3.2rem, 9vh, 6rem); } .earlier ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem clamp(1rem, 2vw, 2rem); margin-top: 1.4rem; } .earlier a > :is(b, span) { padding-right: 0.8rem; } .earlier a { display: grid; text-decoration: none; line-height: 1.4; } .earlier img { width: 100%; aspect-ratio: 1.6; object-fit: cover; margin-bottom: 0.8rem; } .earlier h3 { font-size: clamp(2rem, 3.2vw, 3.6rem); font-weight: 720; font-stretch: 112%; letter-spacing: -0.045em; } .earlier b { font-weight: 700; font-size: 1.1em; } .earlier span { font-size: 0.95rem; } @media (hover: hover) { .earlier a:hover b { text-decoration: underline; text-decoration-color: var(--found); text-decoration-thickness: 3px; text-underline-offset: 0.26em; } }
+.earlier { padding: clamp(6.6rem, 16vh, 9rem) var(--gutter) clamp(3.2rem, 9vh, 6rem); } .earlier ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem clamp(1rem, 2vw, 2rem); margin-top: 1.4rem; } .earlier a > :is(b, span:last-child) { padding-right: 0.8rem; } .earlier a { display: grid; text-decoration: none; line-height: 1.4; } .mini { margin-bottom: 0.8rem; } .earlier img { display: block; width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; } .earlier h3 { font-size: clamp(2rem, 3.2vw, 3.6rem); font-weight: 720; font-stretch: 112%; letter-spacing: -0.045em; } .earlier b { font-weight: 700; font-size: 1.1em; } .earlier span { font-size: 0.95rem; } @media (hover: hover) { .earlier a:hover b { text-decoration: underline; text-decoration-color: var(--found); text-decoration-thickness: 3px; text-underline-offset: 0.26em; } }
 
 /* From a flyer to a website: the section of the first botweb.dev, unchanged on laptops and phones. */
 .process { --gold: #ffc629; --gutter: clamp(1.1rem, 3.2vw, 3.25rem); --nav: #ffc629; --out: cubic-bezier(0.23, 1, 0.32, 1); color: #000; font-family: var(--font-atkinson), system-ui, sans-serif; font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem); line-height: 1.5; }
@@ -341,11 +341,17 @@
 /* Phones held upright: each project is a page you scroll past, with its picture as wide as the words, instead of a small window that waits. */
 @media (max-width: 600px) and (max-aspect-ratio: 95/100) {
   .sheet { height: auto; } .sheet > .sheet-pin { position: relative; height: auto; min-height: 0; grid-template-rows: auto auto; gap: 1.3rem; padding: 2.4rem var(--gutter) 2.6rem; } .sheet:first-child > .sheet-pin { padding-top: 3.6rem; }
-  .sheet .frame { width: 100%; } .sheet .frame-pic { height: auto; aspect-ratio: 0.84; max-height: calc(100svh - var(--bar) - 5rem); } .frame-bar { height: 2.75rem; padding: 0 0.9rem; font-size: 1rem; }
-  .s-road .frame-pic .run { transform: translateY(calc(var(--p, 0) * -34%)); }
+  /* The website whole, on a phone, as it looks when somebody opens it. */
+  .sheet .frame, .mini { background: #05070f; box-shadow: 0 0 0 1px rgb(168 187 255 / 0.32), 0 1.8rem 3rem -1.2rem rgb(3 6 24 / 0.75); }
+  .sheet .frame { width: min(76vw, (100svh - var(--bar) - 2.6rem) * 0.52); padding: 0.45rem; border-radius: 2.3rem; } .sheet .frame-bar { display: none; } .sheet .frame-pic { height: auto; aspect-ratio: 390 / 760; border-radius: 1.88rem; }
+  .s-road .frame-pic .run { transform: translateY(calc(var(--q, 0) * -14%)); } .s-watch .on { opacity: clamp(0, (var(--p, 0) - 0.62) * 1000, 1); }
+  /* Samegray starts without color here and the lamps bring it back. */
+  .s-gray .wipe { clip-path: inset(0 0 0 clamp(0%, (var(--p, 0) - 0.55) * 230%, 100%)); }
+  .sheet .say { text-align: center; align-items: center; } .sheet .say-more { justify-items: center; } .sheet .say-go { justify-content: center; }
+  .earlier ul { gap: 2.2rem 1.2rem; } .mini { display: block; padding: 0.28rem; border-radius: 1.4rem; margin-bottom: 1rem; box-shadow: 0 1.2rem 2rem -1rem rgb(12 17 32 / 0.5); } .earlier .mini img { aspect-ratio: 390 / 760; border-radius: 1.14rem; } .earlier a { align-content: start; }
   .sheet .say { gap: 0.7rem; } .sheet .say-more { gap: 0.8rem; line-height: 1.5; } .sheet .btn { min-height: 3.1rem; }
   /* Reading sizes: 16 px and air between the lines. */
-  .hero .lede, .lit .say-more, .get li p, .team p, .contact .need, .address, .team-links { line-height: 1.5; } .team p, .contact .need, .contact label, .address, .field-error, .form-error { font-size: 1rem; } .say .fine, .contact .fine, .contact form small, .case-label { font-size: 0.94rem; } .earlier a > span { font-size: 1rem; }
+  .hero .lede, .lit .say-more, .get li p, .team p, .contact .need, .address, .team-links { line-height: 1.5; } .team p, .contact .need, .contact label, .address, .field-error, .form-error { font-size: 1rem; } .say .fine, .contact .fine, .contact form small, .case-label { font-size: 0.94rem; } .earlier a > span:last-child { font-size: 1rem; }
   .bar :is(.wordmark, .top-cta), .menu-btn { min-height: 2.75rem; } .menu-btn { min-width: 2.75rem; justify-content: flex-end; }
   .team .pin { padding-top: calc(var(--bar) + 0.5rem); }
 }

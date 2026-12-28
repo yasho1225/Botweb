@@ -22,7 +22,10 @@ export function Sheets({ children }: { children: ReactNode }) {
       for (const o of sheets) {
         const r = o.s.getBoundingClientRect();
         if (r.top > h || r.bottom < 0) continue;
-        const p = reduced ? 1 : clamp((h * 0.45 - r.top) / (h * 0.72));
+        // On a phone the whole screen is shown at once, so what happens in it is over by the time all of it can be seen.
+        const phone = innerWidth <= 600 && innerWidth / h <= 0.95;
+        const p = reduced ? 1 : phone ? clamp((h * 0.95 - r.top) / (h * 0.85)) : clamp((h * 0.45 - r.top) / (h * 0.72));
+        if (phone) o.s.style.setProperty("--q", reduced ? "0" : clamp((h * 0.08 - r.top) / h).toFixed(4));
         o.s.style.setProperty("--p", p.toFixed(4));
         if (r.top < h && !o.woken) { o.woken = true; o.s.querySelectorAll("img").forEach((q) => { q.loading = "eager"; }); }
         const n = Math.round(clamp((p - 0.05) / 0.8) * (o.frames.length - 1));

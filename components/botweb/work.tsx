@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { specimenFonts } from "@/app/specimens";
 import { demos, earlier } from "@/lib/demos";
@@ -97,7 +96,7 @@ export function Work() {
 
       <div className="earlier paper" data-tone="light" data-ground>
         <h3>Earlier concepts</h3>
-        <ul>{earlier.map((p) => <li key={p.name}><a href={p.href}><Image src={p.cover} alt="" width={640} height={400} sizes="(max-width: 800px) 44vw, 22vw" /><b>{p.name}</b><span>{p.line}</span></a></li>)}</ul>
+        <ul>{earlier.map((p) => <li key={p.name}><a href={p.href}><span className="mini"><picture><source media="(max-width: 600px)" srcSet={`${p.shot}-phone.webp`} /><img src={`${p.shot}-laptop.webp`} alt="" width={960} height={600} loading="lazy" decoding="async" /></picture></span><b>{p.name}</b><span>{p.line}</span></a></li>)}</ul>
       </div>
     </section>
   );
