@@ -1,5 +1,5 @@
 """The desk we work at, for "Built by students": the sketch and the website it became, in plain window light. python desk.py --view wide|tall --w 1600 --spp 160 --out work/desk.exr
-The page, the screen (our Afterlight concept) and the letters on the keys are pictures in tools/town/desk/."""
+The pages, the note, the screen (our Small Hours concept) and the letters on the keys are pictures in tools/town/desk/."""
 import argparse
 from kit import *
 A=argparse.ArgumentParser(); A.add_argument('--view',default='wide'); A.add_argument('--w',type=int,default=960); A.add_argument('--spp',type=int,default=48); A.add_argument('--out',default='work/desk.exr'); a=A.parse_args()
@@ -23,11 +23,11 @@ def paper(f=None,tint='#ffffff'):
     def g(n):
         c=n.times(tex(n,f),rgb(tint)) if f else n.mix(0.,tint,tint); b=n.pbr(c,.8,n.bump(n.add(n.mul(n.noise(16,3),14.),n.noise(700,3)),.00011,.6),**{'Specular IOR Level':.2}); return n('ShaderNodeMixShader',{0:.15,1:b,2:n('ShaderNodeBsdfTranslucent',{0:c}).outputs[0]}).outputs[0]
     return g
-material('sketch',paper('sketch.png')); material('sheet',paper(None,'#efece4')); material('edge',lambda n:n.pbr(n.mix(n.noise(1,2,n.vec(0,0,n.mul(n('ShaderNodeSeparateXYZ',{0:n.pos}).outputs[2],5200.))),'#cfc9bb','#f2eee4'),.85))
+material('sketch',paper('sketch.png')); material('old',paper('old.png')); material('note',paper('note.png')); material('sticker',lambda n:n.pbr(n.mix(n.ramp(n.noise(160,5),[(.63,0.),(.68,1.)]),tex(n,'sticker.png'),'#b4b6b9'),.42)); material('sheet',paper(None,'#efece4')); material('edge',lambda n:n.pbr(n.mix(n.noise(1,2,n.vec(0,0,n.mul(n('ShaderNodeSeparateXYZ',{0:n.pos}).outputs[2],5200.))),'#cfc9bb','#f2eee4'),.85))
 def screen(n):   # lit from behind, under glass that has been touched
     e=n('ShaderNodeEmission',{0:n.mix(.985,'#26282c',tex(n,'screen.jpg')),1:SCREEN}).outputs[0]; s=n.noise(24,5,None,.6); g=n('ShaderNodeBsdfGlossy',{'Roughness':n.fit(s,.35,.7,.03,.17)}).outputs[0]; k=n('ShaderNodeFresnel',{'IOR':1.42}).outputs[0]; q=n('ShaderNodeMixShader',{0:k,1:e,2:g}).outputs[0]
     dust=n.mul(n.ramp(n.noise(900,1),[(.70,0.),(.76,1.)]),.10); return n('ShaderNodeMixShader',{0:n.add(dust,n.mul(n.ramp(s,[(.5,0.),(.7,1.)]),.008)),1:q,2:n('ShaderNodeBsdfDiffuse',{0:rgb('#cfcfcf')}).outputs[0]}).outputs[0]
-SCREEN=1.25; material('screen',screen)
+SCREEN=.82; material('screen',screen)
 material('alu',lambda n:n.pbr('#b4b6b9',n.fit(n.noise(18,5,None,.65),.3,.7,.33,.47),n.bump(n.noise(3800,2),.000015,.6),Metallic=1.)); material('pad',lambda n:n.pbr('#aeb0b3',n.fit(n.noise(34,4),.3,.7,.29,.37),Metallic=1.))
 material('key',lambda n:n.pbr('#17181a',n.fit(n.noise(55,4),.35,.65,.34,.66),n.bump(n.noise(2600,2),.00001,.5))); material('well',lambda n:n.pbr('#0c0c0d',.6)); material('bezel',lambda n:n.pbr('#060607',n.fit(n.noise(30,4),.3,.7,.08,.2)))
 material('legend',lambda n:n('ShaderNodeMixShader',{0:n.mul(tex(n,'keys.png',False),.85),1:n('ShaderNodeBsdfTransparent').outputs[0],2:n('ShaderNodeBsdfDiffuse',{0:rgb('#d6d6d6')}).outputs[0]}).outputs[0])
@@ -86,11 +86,12 @@ slab('pad',.125,.074,.00012,.005,'pad',L@T(0,-.064,.01276),0)
 b=Bulk(); b.tube('well',[(-.125,H_/2-.006,.0125),(.125,H_/2-.006,.0125)],.0042,L,n=16); b.build()
 S=L@T(0,H_/2-.003,.0125)@RX(69); slab('lid',W,.216,.0042,.011,'alu',S@T(0,.110,-.0042),.0012); slab('glass',W-.004,.212,.0005,.0095,'bezel',S@T(0,.110,0),0); sheet('screen',.3015,.1884,'screen',S@T(0,.1125,.0007),n=1)
 b=Bulk(); b.tube('lead',[(0,.2115,.0006),(0,.2115,.0008)],.0016,S,n=16); b.build()
+sheet('sticker',.036,.0136,'sticker',L@T(-.112,-.082,.01295,4),n=1)   # our own sticker, worn at the edges
 # its cord, over the back of the desk
 b=Bulk(); P0=L@Vector((-W/2-.024,.078,.0072)); b.tube('cord',[tuple(L@Vector((-W/2-.019,.078,.0072))),tuple(L@Vector((-W/2-.002,.078,.0072)))],.0036,n=14); b.tube('wire',[tuple(L@Vector((-W/2-.002,.078,.0072))),tuple(L@Vector((-W/2+.002,.078,.0072)))],.0026,n=12)
 b.tube('cord',smooth([tuple(L@Vector((-W/2-.018,.078,.0072))),tuple(P0),(-.222,.158,.0032),(-.262,.120,.0019),(-.318,.142,.0019),(-.322,.212,.0019),(-.262,.262,.0019),(-.205,.318,.0019),(-.20,.40,.0025),(-.196,.436,-.004),(-.195,.446,-.06)]),.0017,n=10); b.build()
 # ---------- the notebook, the page we drew on, and a page torn out before it
-sheet('old',.148,.205,'sheet',T(-.128,-.118,.0004,-13),lambda u,v:.007*max(0,.45-u)**2*4+.0015*math.sin(u*5+v*3)**2)
+sheet('old',.148,.205,'old',T(-.143,-.112,.0004,-11),lambda u,v:.007*max(0,.45-u)**2*4+.0015*math.sin(u*5+v*3)**2)
 N0=T(-.022,-.150,0,7); slab('cover',.154,.211,.0016,.004,'well',N0@T(.001,.0,0),.0004); slab('block',.148,.205,.0062,.0025,'edge',N0@T(0,0,.0016),.0003)
 for i in range(4): sheet(f'under{i}',.148,.2045,'sheet',N0@T(g.uniform(-.0009,.0012),g.uniform(-.0009,.0009),.0080+i*.00025,g.uniform(-.35,.35)),lambda u,v,i=i:.0022*i*max(0,u-.55)**2*(1.2-v)*2.4)
 sheet('page',.148,.2045,'sketch',N0@T(.0006,-.0005,.0092,.4),lambda u,v:.030*max(0,u-.55)**2*max(0,1-v)**1.3*2.+.0012*max(0,u-.4)+.0006*math.sin(v*7)*u)
@@ -98,7 +99,7 @@ b=Bulk()
 for i in range(23): y=-.094+i*.00855; b.tube('wire',[(-.0715+.0058*math.cos(t),y+.0011*math.sin(t/2)+g.uniform(-.0002,.0002),.0050+.0070*math.sin(t)) for t in np.linspace(0,2*math.pi,18)],.00042,N0,n=6)
 b.build()
 # a used pencil across the page, and what the eraser left
-Q=N0@T(.018,-.040,.0142,112)@Matrix.Rotation(math.radians(.6),4,'Y'); b=Bulk(); b.tube('lacquer',[(-.040,0,0),(.040,0,0)],.0035,Q,n=6); b.tube('tin',[(-.0515,0,0),(-.050,0,0),(-.0485,0,0),(-.047,0,0),(-.040,0,0)],[.0036,.0038,.0035,.0038,.0037],Q,n=20); b.tube('rubber',[(-.0565,0,0),(-.0555,0,0),(-.0515,0,0)],[.0022,.0032,.0034],Q,n=20); b.tube('raw',[(.040,0,0),(.0535,0,0)],[.0035,.0011],Q,n=16); b.tube('lead',[(.0535,0,0),(.0572,0,0)],[.0011,.0004],Q,n=12); b.build()
+Q=N0@T(.034,-.058,.0142,121)@Matrix.Rotation(math.radians(.6),4,'Y'); b=Bulk(); b.tube('lacquer',[(-.040,0,0),(.040,0,0)],.0035,Q,n=6); b.tube('tin',[(-.0515,0,0),(-.050,0,0),(-.0485,0,0),(-.047,0,0),(-.040,0,0)],[.0036,.0038,.0035,.0038,.0037],Q,n=20); b.tube('rubber',[(-.0565,0,0),(-.0555,0,0),(-.0515,0,0)],[.0022,.0032,.0034],Q,n=20); b.tube('raw',[(.040,0,0),(.0535,0,0)],[.0035,.0011],Q,n=16); b.tube('lead',[(.0535,0,0),(.0572,0,0)],[.0011,.0004],Q,n=12); b.build()
 b=Bulk()
 for i in range(46):
     on=g.random()<.6; x,y=(g.gauss(.01,.03),g.gauss(-.03,.035)) if on else (g.gauss(.115,.02),g.gauss(-.06,.03)); 
@@ -107,6 +108,7 @@ for i in range(46):
     if .072<x<.09: continue
     w=g.uniform(0,6.3); l=g.uniform(.0006,.0021); b.tube('crumb',[(x-l*math.cos(w),y-l*math.sin(w),z),(x,y,z+.0003),(x+l*math.cos(w+.6),y+l*math.sin(w+.6),z)],[.0001,g.uniform(.00025,.00045),.0001],N0,n=6)
 b.build()
+sheet('note',.074,.074,'note',T(.158,-.118,.0004,-9),lambda u,v:.007*max(0,.4-v)**2*4+.003*max(0,u-.6)**2*4)   # what is left to do
 # ---------- the mug, half drunk
 M=T(MX,MY,0,-52); O=[(0,.002),(.026,.002),(.028,.0),(.031,.001),(.0365,.008),(.0405,.022),(.0415,.05),(.0408,.084),(.0402,.0875),(.0388,.0885),(.0374,.0872),(.0372,.082),(.0376,.05),(.0366,.024),(.031,.011),(0,.009)]; lathe('mug',O,'clay',M).modifiers.new('s','SUBSURF').render_levels=2
 LV=.050; lathe('coffee',[(0,LV),(.0374,LV),(.0378,LV+.0006)],'coffee',M); lathe('dry',[(.0374,LV),(.0372,LV+.006)],'dry',M)

@@ -94,7 +94,7 @@ export function Work() {
         </article>
       </Sheets>
 
-      <div className="earlier paper" data-tone="light" data-ground>
+      <div className="earlier" data-tone="dark" data-ground>
         <h3>Earlier concepts</h3>
         <ul>{earlier.map((p) => <li key={p.name}><a href={p.href}><span className="mini"><picture><source media="(max-width: 600px)" srcSet={`${p.shot}-phone.webp`} /><img src={`${p.shot}-laptop.webp`} alt="" width={960} height={600} loading="lazy" decoding="async" /></picture></span><b>{p.name}</b><span>{p.line}</span></a></li>)}</ul>
       </div>

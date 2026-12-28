@@ -11,6 +11,7 @@ info={i:dict(size=q) for i,q in {1:(6.4,5,4.32),2:(9.2,3.6,4.52),3:(3.5,4.2,3.92
 PUT=[(1,0,1.5,8.2,0),(2,-11.6,-5.2,2.7,5),(3,10.6,-6.0,2.5,-7),(4,8.0,.6,5.9,-6),(5,-1.6,-9.6,1.1,3),            # hall, school, food bank, shelter, the garden's glass house
  (16,-6.4,-.2,6.2,8),(29,-10.2,1.6,5.4,10),(20,-14.2,1.2,3.8,14),(18,-18.4,-3.2,1.9,16),(32,12.8,1.8,4.7,-12),(33,16.0,-2.6,2.7,-16),(34,18.9,-5.6,1.2,-20),
  (62,-4.9,6.4,8.8,6),(92,5.6,6.6,8.4,-8),(66,-9.4,6.6,7.0,10),(74,10.2,6.0,6.6,-12),(109,-13.6,6.4,4.9,14),(112,14.6,6.2,4.6,-14),(46,-17.6,2.8,2.6,16),(30,18.6,1.4,2.4,-18)]
+PUT=[(i,x,y,h,t+{16:9,29:-13,20:7,18:-9,32:12,33:-6,34:8,62:-14,92:13,66:8,74:-9,109:-12,112:10,46:-7,30:9}.get(i,0)) for i,x,y,h,t in PUT]   # nobody built these with a ruler
 # what each is made of, and its colour
 LOOK={1:('board','#e9dfc8'),2:('brick','#a0654c'),3:('board','#7f8f86'),4:('render','#d9c39c'),16:('render','#d8cfc0'),29:('stone','#b5a996'),20:('board','#c4b9a6'),18:('render','#cda98a'),32:('brick','#94604a'),33:('render','#dcd2bf'),34:('board','#8d9aa3'),62:('render','#d2b48c'),92:('stone','#aea395'),66:('render','#e0d8ca'),74:('board','#b9a184'),109:('brick','#9a6a55'),112:('render','#cfc6b8'),46:('stone','#b3a893'),30:('render','#c99f86'),5:('stone','#b1a797')}
 TERR=[(-6.6,2.75),(-5.45,4.25),(-4.3,5.8),(-3.2,7.2)]; TX,TW=-3.0,3.5; STEPS=(0,-3.4,8.1,0.9,-12.6,1.0)
@@ -81,11 +82,13 @@ def rubble(n,a,z,base,sc=1.):
     c=n.times(base,n.ramp(q[0],[(0,.62),(.5,.95),(1,1.2)])); c=n.mix(n.mul(q[1],.32),c,'#8a7358'); c=n.times(c,n.ramp(n.noise(14,5),[(.3,.72),(.7,1.12)])); j=n.ramp(e,[(.0,0.),(.075,1.)]); return n.mix(j,'#6d6355',c),n.bump(n.add(j,n.mul(n.noise(18,5),.35)),.035,.8)
 def w_stone(n): _,a,z=n.info; c,b=rubble(n,a,z,tone(n,cols('stone'))); return n.pbr(dirt(n,c,z,a,.8),.9,b)
 def ret(n):   # the retaining walls: old, damp, moss on top
-    _,a,z=n.info; c,b=rubble(n,a,z,rgb('#a09483')); moss=n.mul(n.ramp(n.noise(2.2,7),[(.46,0.),(.6,1.)]),n.fit(n.nor[2],-.2,1.,.35,1.)); c=n.mix(n.mul(moss,.75),c,'#4f5a30'); return n.pbr(dirt(n,c,n.m('ADD',z,.6),a,.9),.92,b)
+    _,a,z=n.info; c,b=rubble(n,a,z,rgb('#a09483')); moss=n.mul(n.ramp(n.noise(2.2,7),[(.46,0.),(.6,1.)]),n.fit(n.nor[2],-.2,1.,.35,1.)); c=n.mix(n.mul(moss,.75),c,'#4f5a30'); leaf=n('ShaderNodeTexVoronoi',{'Vector':n.pos,'Scale':17.}); ivy=n.ramp(n.add(n.noise(.62,7,rough=.62),n.mul(n.m('SUBTRACT',n.noise(9,3),.5),.12)),[(.50,0.),(.525,1.)]); c=n.mix(ivy,c,n.times(n.ramp(n('ShaderNodeSeparateColor',{0:leaf.outputs[1]}).outputs[0],[(0,'#2c3d1b'),(.55,'#4b5f28'),(.85,'#6d6a2c'),(1,'#8a4f2a')]),n.ramp(leaf.outputs[0],[(0,1.25),(.75,.35)]))); b=n.bump(n.mul(ivy,n.m('SUBTRACT',1,leaf.outputs[0])),.09,.9,b)   # ivy that nobody cut
+    return n.pbr(dirt(n,c,n.m('ADD',z,.6),a,.9),.92,b)
 def cop(n): c=n.times('#a79c8b',n.ramp(n.noise(5,7),[(.3,.55),(.7,1.12)])); return n.pbr(n.mix(n.mul(n.ramp(n.noise(1.9,6),[(.5,0.),(.62,1.)]),.55),c,'#5d6538'),.88,n.bump(n.noise(16,6),.02,.7))
 def step(n): _,a,z=n.info; c=n.times('#a69a88',n.ramp(n('ShaderNodeTexWhiteNoise',{'W':n.m('ROUND',n.info[0])},noise_dimensions='1D').outputs[0],[(0,.72),(1,1.12)])); wear=n.ramp(n.m('ABSOLUTE',a),[(.1,1.12),(.62,.78)]); return n.pbr(n.times(n.times(c,wear),n.ramp(n.noise(6,7),[(.3,.62),(.7,1.1)])),.8,n.bump(n.noise(14,6),.012,.6))
 def slate(n):
-    _,a,z=n.info; g=lambda v:(v,v,v,1); b=bricks(n,a,z,.115,.078,.004,g(.55),g(1.35),g(.18)); f=n.m('FRACT',n.m('DIVIDE',z,.078)); c=n.ramp(n.rnd(7),[(0,'#4a4f58'),(.3,'#5b5650'),(.55,'#474a52'),(.8,'#6a5448'),(1,'#565a60')]); c=n.times(c,b.outputs[0]); c=n.times(c,n.ramp(n.noise(1.2,6),[(.3,.66),(.68,1.2)])); st=n('ShaderNodeTexNoise',{'Vector':n.vec(n.mul(a,6),n.mul(z,.6),n.info[0]),'Scale':1,'Detail':5}).outputs[0]; c=n.times(c,n.ramp(st,[(.38,.7),(.6,1.08)]))
+    _,a,z=n.info; g=lambda v:(v,v,v,1); b=bricks(n,a,z,.115,.078,.004,g(.55),g(1.35),g(.18)); f=n.m('FRACT',n.m('DIVIDE',z,.078)); clay=n.among([16,20,33,66,112]); cedar=n.among([3,34,74,30,46]); green=n.among([4,109]); c=n.ramp(n.rnd(7),[(0,'#4a4f58'),(.5,'#565a60'),(1,'#474a52')]); c=n.mix(clay,c,'#8c5442'); c=n.mix(cedar,c,'#7d6047'); c=n.mix(green,c,'#617068')   # slate, clay tiles, cedar, old copper
+    c=n.times(c,b.outputs[0]); c=n.times(c,n.ramp(n.noise(1.2,6),[(.3,.66),(.68,1.2)])); st=n('ShaderNodeTexNoise',{'Vector':n.vec(n.mul(a,6),n.mul(z,.6),n.info[0]),'Scale':1,'Detail':5}).outputs[0]; c=n.times(c,n.ramp(st,[(.38,.7),(.6,1.08)]))
     li=n.ramp(n.noise(9,7,rough=.7),[(.58,0.),(.66,1.)]); c=n.mix(n.mul(li,.45),c,'#9a9a80'); mo=n.mul(n.ramp(n.noise(1.6,7),[(.52,0.),(.66,1.)]),n.ramp(n.noise(12,4),[(.4,.2),(.6,1.)])); c=n.mix(n.mul(mo,.6),c,'#55602f'); return n.pbr(c,n.ramp(n.noise(7,4),[(.3,.42),(.7,.75)]),n.bump(n.add(f,n.mul(b.outputs[1],-1.2),n.mul(n.noise(20,3),.3)),.016,1.))
 def glass(n):
     i,u,v=n.info; k=n.m('FLOOR',u); u=n.m('FRACT',u); r=[n('ShaderNodeTexWhiteNoise',{'Vector':n.vec(k,i,q)}).outputs[0] for q in range(5)]
@@ -154,7 +157,7 @@ def slope_(M,id,P4,seed,over=.0):
             u,v=i/nx_,j/nz; p=(A_*(1-u)+B_*u)*(1-v)+(D_*(1-u)+C_*u)*v; n_=noise.noise(Vector((u*L*.8+seed*9,v*H*.9,seed*3)))*.022-.03*math.sin(u*math.pi)*(.4+.6*v); P_.append(p+up*(n_*(1 if 0<v else .4))); q=np.dot(p-A_,(B_-A_)/L); U.append((q,v*H))
     for j in range(nz):
         for i in range(nx_): k=j*(nx_+1)+i; F_.append((k,k+1,k+nx_+2,k+nx_+1))
-    B.add('slate',P_,F_,M,id,U,True); th=np.array([0,0,-.05]); E=[A_,B_,C_,D_]
+    B.add('slate',P_,F_,M,id,U,True); th=np.array([0,0,-.05]); E=[q+[0,0,-.06] for q in(A_,B_,C_,D_)]   # the boards under the slates, below the deepest sag
     B.add('dark',[*E,*[e+th for e in E]],[(4,7,6,5),(0,4,5,1),(1,5,6,2),(3,7,4,0)],M,id)
 def ridge(M,id,a,b,r=.045):
     a=Vector(a);b=Vector(b); n=max(1,int((b-a).length/.2)); 
@@ -215,7 +218,7 @@ for i,x,y,h_,t in PUT:
     (roof_gable if kind=='gable' else roof_hip)(M,i,w,d,h,rh)
     if kind=='gable' and w>2.6 and i%3!=1:
         for q in((-.24,.24) if w>3.1 else (0,)): dormer(M,i,q*w,-d*.36,h+rh*.2)
-    chimney(M,i,random.choice([-1,1])*w*.32,.18,h+rh*.55,h+rh+R(.28,.5),random.choice([1,2,3]))
+    if i not in(20,74,112,30): chimney(M,i,random.choice([-1,1])*w*.32,.18,h+rh*.55,h+rh+R(.28,.5),random.choice([1,2,3]))
     if i in(18,20,46): # a small porch
         z=1.12; slope_(M@Matrix.Translation((0,-d/2,0)),i,[(-w*.4,-.62,z),(w*.4,-.62,z),(w*.4,0,z+.24),(-w*.4,0,z+.24)],i); [B.bar('trim',(q*w*.39,-d/2-.57,0),(q*w*.39,-d/2-.57,z-.05),.022,M,i) for q in(-1,-.33,.33,1)]; B.box('trim',-w*.4,w*.4,-d/2-.6,-d/2-.55,z-.11,z-.05,M,i)
 # the school

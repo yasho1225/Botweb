@@ -296,7 +296,7 @@ def lamp(loc,e,r=.05,c='#ffa24f',kind='POINT',**k):
     if kind=='SPOT': l.spot_size=k['cone']; l.spot_blend=.9
     o=link(D.objects.new('p',l)); o.location=loc; o.rotation_euler=k.get('rot',(0,0,0)); return o
 if BOARD:
-    lamp((0,-.12,Z0+BH/2),420,0,'#dfe4f4','AREA',size=(BW,BH),rot=(math.radians(-90),0,0)); [lamp((x,-1.33,Z0+BH+.11),70,.1,'#ffe0b0') for x in(-3.6,-1.2,1.2,3.6)]
+    lamp((0,-.12,Z0+BH/2),420,0,'#dfe4f4','AREA',size=(BW,BH),rot=(math.radians(-90),0,0)); [(lamp((x,-1.33,Z0+BH+.11),90,.1,'#ffe0b0'),lamp((x,-1.33,Z0+BH+.10),900,.1,'#ffd9a4','SPOT',cone=2.5,rot=(math.radians(16),0,0))) for x in(-3.6,-1.2,1.2,3.6)]
 elif A.view=='team':
     [lamp((x,-1.35,2.33),105,.08,'#ffd2a0') for x in(-2.0,-.5)]; lamp((1.6,-.6,2.6),40,.1,'#ffcf9a'); lamp((0,-1.2,5.0),60,.15); [lamp((x,-Y0-.64,3.95),50,.03,'#ffb060','SPOT',cone=2.3,rot=(math.radians(22),0,0)) for x in GO]; lamp((2.52,-Y0-.1,2.33),26,.025)
 elif LIT:

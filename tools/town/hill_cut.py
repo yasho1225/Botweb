@@ -20,7 +20,10 @@ for n,w in(('front',2200),('back',1800)):
         else:   # nothing shines through the foot of the bank, so copies of it can stand on each other
             H=a.shape[0]; t=np.clip((np.arange(H)/H-.6)/.16,0,1); t=(t*t*(3-2*t))[:,None]; foot=bare(a)[a[...,3]>.9].mean(0); g_=t*(1-a[...,3]); a[...,:3]+=foot*g_[...,None]*.8; a[...,3]+=g_
         c=film(bare(a),1.)
-        if k=='night': L=c.mean(-1,keepdims=True); c=c*(.42+.66*np.clip(L/np.percentile(L[a[...,3]>.9],92),0,1.25))   # the moon leaves deep shade
+        if k=='night':   # moonlight: silver along the crests, and the body of the cloud goes back into the night
+            from scipy.ndimage import gaussian_filter
+            L=c.mean(-1); L=gaussian_filter(L,.8); L=np.clip(L/np.percentile(L[a[...,3]>.9],96),0,1.15); H_,W_=L.shape; top=np.where((a[...,3]>.5).any(0),(a[...,3]>.5).argmax(0),H_).astype('f4'); top=gaussian_filter(top,W_*.008); d=np.clip((np.arange(H_)[:,None]-top)/H_,0,1)
+            m=np.clip(L**1.7*(.24+.76*np.exp(-d/.13)),0,1); c=np.stack([np.interp(m,[0,.12,.34,.7,1],q) for q in np.array([[11,17,44],[25,34,74],[54,68,122],[124,140,190],[196,206,232]]).T/255.],-1)
         save(c,a[...,3],f'{n}-{k}',w,80)
 grade=lambda a,exp=1.:color.film(a,EXP*exp,h=H)
 EXP=float(os.environ.get('EXP','1.15'))
