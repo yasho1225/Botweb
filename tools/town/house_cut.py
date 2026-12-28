@@ -31,11 +31,10 @@ def night(h,w,hor,seed=5):   # the same night as over the hill, with its stars
     for _ in range(int(h*w/6500)):
         x,v=r.integers(1,w-1),int(r.random()**1.2*hor*h*.92)+1; b=r.random()**2.4*(1-v/h/hor*.8); g[v,x]+=b*.8; b>.4 and (g.__setitem__((slice(v-1,v+2),x),g[v-1:v+2,x]+b*.22),g.__setitem__((v,slice(x-1,x+2)),g[v,x-1:x+2]+b*.22))
     return g
-if 'team' in sys.argv[1:] or not sys.argv[1:]:
-    a=grade('work/team.exr'); im=Image.fromarray((a*255+.5).astype('u1')); W,H=im.size
-    for n,w in(('',1920),('-s',1280)): im.resize((w,round(w*9/16)),Image.LANCZOS).save(T_+f'team-wide{n}.webp',quality=82,method=6)
-    w=round(H/1.1); x=round(W*.985)-w; c=im.crop((x,0,x+w,H))
-    for n,k in(('',1080),('-s',720)): c.resize((k,round(k*1.1)),Image.LANCZOS).save(T_+f'team-tall{n}.webp',quality=82,method=6)
+if 'team' in sys.argv[1:] or not sys.argv[1:]:   # the table, from desk.py
+    for s,r in(('wide',9/16),('tall',1.1)):
+        im=Image.fromarray((grade(f'work/desk-{s}.exr')*255+.5).astype('u1'))
+        for n,w in(('',im.width),('-s',1280 if s=='wide' else 720)): im.resize((w,round(w*r)),Image.LANCZOS).save(T_+f'team-{s}{n}.webp',quality=84,method=6)
 if 'board' in sys.argv[1:] or not sys.argv[1:]:   # the hill we came down from stands behind the trees, with its lights on
     P=json.load(open(ROOT+'lib/scenes.json')); town=Image.open(ROOT+'public/botweb/hill/town-night.webp').convert('RGBA'); lights=json.load(open(ROOT+'lib/hill.json'))['lights']; t=np.asarray(town).astype('f4')/255
     for i,(x,y,w,h) in enumerate(lights): l=Image.open(ROOT+f'public/botweb/hill/light-{i}.webp').convert('RGBA'); l=np.asarray(l).astype('f4')/255; q,p=round(y*town.height),round(x*town.width); hh,ww=min(l.shape[0],town.height-q),min(l.shape[1],town.width-p); t[q:q+hh,p:p+ww,:3]+=(l[...,:3]*l[...,3:])[:hh,:ww]

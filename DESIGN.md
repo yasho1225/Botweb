@@ -23,7 +23,7 @@
 | Work | A billboard shows Afterlight's own opening screen, live and with the lights off (`dark-hero.tsx`). The camera drives up to it until it fills the window, and there the visitor carries the lamp, about a third as wide as on the site itself. Then four sites, each whole in a BotWeb frame on its own color. Each does what its website does: a road runs on, a lamp comes on, paint lines up, color drains out | Five sites, each unlike the last |
 | From a flyer to a website | The section of the first botweb.dev, unchanged on laptops and phones (`process.tsx`) | What happens after you write to us |
 | What’s yours when we’re done | Four words and what they mean on solid night: Free. Online. Helped. Yours. Beside them, whole and never under the words, a place goes up: a sign, a frame, walls, and at last the light | You end up on the map |
-| About | Nothing. The room we work in, through its window at night: laptops open, a page sketched on the whiteboard | Who does this |
+| About | Nothing. The table we work at, in the evening: a flyer, the page sketched from it, and the finished website on a laptop and a phone | Who does this |
 | Questions | Nothing | Plain reading, on purpose |
 | Request | Dusk. Every answer builds the next part of your house, and it takes the name you type | It is yours |
 

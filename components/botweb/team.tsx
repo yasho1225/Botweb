@@ -2,7 +2,7 @@ import { PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
 import { team } from "@/lib/team";
 import { Scene, Shot } from "./scene";
 
-/** The room we work in, seen through its window at night. Real names appear here once people agree to be listed. */
+/** The table we work at: a flyer, the sketch it became, and the finished website. Real names appear here once people agree to be listed. */
 export function Team() {
   return (
     <section id="team" className="team" data-tone="dark" aria-labelledby="team-title">
