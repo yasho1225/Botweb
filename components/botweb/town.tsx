@@ -25,7 +25,7 @@ const TURN = 1300;
 /** Where the camera looks: a point of the picture (fx, fy), where it stands in the window (sx, sy), and how close it is. The first view is where the page's own layout puts the hill. */
 const views = {
   wide: { late: { fx: 0.5, fy: tip, sx: 0.75, sy: 0.25, z: 1.85 }, who: groups.map(() => ({ fx: 0.5, fy: tip, sx: 0.62, sy: 0.38, z: 0.95 })) },
-  tall: { late: { fx: 0.5, fy: tip, sx: 0.5, sy: 0.5, z: 1.7 }, who: groups.map((g) => ({ fx: g.x, fy: 0.4, sx: 0.5, sy: 0.62, z: 1.5 })) },
+  tall: { late: { fx: 0.5, fy: tip, sx: 0.5, sy: 0.56, z: 1.7 }, who: groups.map((g) => ({ fx: g.x, fy: 0.4, sx: 0.5, sy: 0.62, z: 1.5 })) },
 } satisfies Record<string, { late: View; who: View[] }>;
 
 /**
@@ -118,7 +118,7 @@ export function Town() {
       // The camera. It never stops at the edge between two stops, so all three are one move.
       const closer = ease(y / Math.max(1, l.a + h * 0.05)), out = ease((y - w.a + h * 0.42) / (h * 0.55));
       // Here the scroll only brings people to the hill. The four groups then light up on their own, one after the other.
-      const there = y > w.a - h * 0.1, past = y >= b.a - h * 1.08;
+      const there = y > w.a - h * 0.1, leave = b.a - h * 0.9, past = y >= leave;
       if (!there) since = 0; else if (!since) since = past ? -1e9 : performance.now();
       const turn = !there ? 0 : reduced ? 4 : Math.min(4, (performance.now() - since) / TURN), now = Math.min(3, Math.floor(turn));
       if (there && turn < 4) wake();
@@ -135,7 +135,6 @@ export function Town() {
       pins.forEach((q, i) => { q.style.transform = `translate(${(x + groups[i].x * W).toFixed(1)}px,${(top + groups[i].y * H).toFixed(1)}px)`; });
 
       // Words are there or they are not. They change while the camera is on its way.
-      const leave = b.a - h * 1.08;
       hero.toggleAttribute("data-live", y < l.a - h * 0.3);
       late.toggleAttribute("data-live", y > l.a - h * 0.22 && y <= w.a - h * 0.2);
       who.toggleAttribute("data-live", y > w.a - h * 0.1 && y < leave);
