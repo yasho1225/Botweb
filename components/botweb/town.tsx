@@ -68,6 +68,8 @@ export function Town() {
         pass.width = W; pass.height = H * 2;
         c.drawImage(bank, 0, 0, W, H); c.save(); c.scale(-1, 1); c.drawImage(bank, -W, H * 0.22, W, H); c.restore();
         o.save(); o.scale(1, -1); o.drawImage(bank, 0, -H, W, H); o.restore();
+        // Seen from below, a cloud is in its own shade: the moon only lights the tops.
+        const shade = o.createLinearGradient(0, H * 0.15, 0, H * 0.75); shade.addColorStop(0, "rgb(17 25 62 / 0.15)"); shade.addColorStop(1, "rgb(17 25 62 / 0.86)"); o.globalCompositeOperation = "source-atop"; o.fillStyle = shade; o.fillRect(0, 0, W, H);
         soft.addColorStop(0, "transparent"); soft.addColorStop(1, "#000"); o.globalCompositeOperation = "destination-in"; o.fillStyle = soft; o.fillRect(0, 0, W, H);
         c.drawImage(last, 0, H); bank.close(); passing = true; wake();
       }).catch(() => {});
