@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FocusEvent } from "react";
 import Link from "next/link";
 import { ORG_TYPE_OPTIONS, PRIMARY_CONTACT_EMAIL } from "@/lib/contact";
 import { House } from "./house";
@@ -57,7 +57,8 @@ function check(form: HTMLFormElement) {
 
 export function Contact() {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
-  const field = (name: Field) => ({ name, required: true, "aria-invalid": errors[name] ? true : undefined, "aria-describedby": errors[name] ? `${name}-error` : undefined, onChange: () => { if (errors[name]) setErrors((e) => ({ ...e, [name]: undefined })); } });
+  // An address with a slip in it is pointed out on leaving the field, not only at the end. Empty fields wait until sending.
+  const field = (name: Field) => ({ name, required: true, "aria-invalid": errors[name] ? true : undefined, "aria-describedby": errors[name] ? `${name}-error` : undefined, onBlur: (e: FocusEvent<HTMLElement>) => { const wrong = check((e.target as HTMLInputElement).form!)[name]; if (wrong && (e.target as HTMLInputElement).value.trim()) setErrors((x) => ({ ...x, [name]: wrong })); }, onChange: () => { if (errors[name]) setErrors((e) => ({ ...e, [name]: undefined })); } });
   const problem = (name: Field) => errors[name] && <span className="field-error" id={`${name}-error`}>{errors[name]}</span>;
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState<string | null>(null);
@@ -86,6 +87,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="contact" data-tone="dark" aria-labelledby="contact-title">
+      <span data-land />
       <House stage={status === "sent" ? 5 : built} name={name.trim() || "Your group"} />
       <div className="contact-sheet" ref={sheet} data-tone="light" data-ground>
         <h2 id="contact-title">Let’s put {name.trim() ? <em>{name.trim()}</em> : "you"} on the map.</h2>

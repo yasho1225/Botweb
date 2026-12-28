@@ -144,7 +144,7 @@
 /* Crossways: the road runs on while you scroll. */
 .s-road .frame-pic .run { height: auto; bottom: auto; transform: translateY(calc(var(--p, 0) * -64.7%)); } @media (max-aspect-ratio: 95/100) { .s-road .frame-pic .run { transform: translateY(calc(var(--p, 0) * -62%)); } }
 /* Small Hours: somebody turns on a lamp. */
-.s-watch .on { opacity: clamp(0, (var(--p, 0) - 0.45) * 30, 1); }
+.s-watch .on { opacity: clamp(0, (var(--p, 0) - 0.45) * 1000, 1); }
 /* One Eye Shut: walk until the paint lines up. */
 .s-eye .frame-pic img { visibility: hidden; } .s-eye .frame-pic img[data-now] { visibility: visible; } .s-eye .say h3 { font-size: clamp(2.8rem, 4.9vw, 5.8rem); line-height: 0.88; }
 /* Samegray: take the color away and the tiles on both sides turn out to be the same. */
@@ -338,3 +338,27 @@
 @media (max-height: 560px) and (min-aspect-ratio: 1/1) { .lit .say .fine { display: block; } }
 /* A little more cloud under the words of the first screen, where the rock would show through them. */
 @media (min-aspect-ratio: 95/100) { .hero .hold::before { content: ""; position: absolute; z-index: -1; left: 0; bottom: 0; width: 72%; height: 34%; background: radial-gradient(ellipse 74% 82% at 42% 78%, rgb(243 199 224 / 0.92) 30%, transparent 100%); } }
+/* Phones held upright: each project is a page you scroll past, with its picture as wide as the words, instead of a small window that waits. */
+@media (max-width: 600px) and (max-aspect-ratio: 95/100) {
+  .sheet { height: auto; } .sheet > .sheet-pin { position: relative; height: auto; min-height: 0; grid-template-rows: auto auto; gap: 1.3rem; padding: 2.4rem var(--gutter) 2.6rem; } .sheet:first-child > .sheet-pin { padding-top: 3.6rem; }
+  .sheet .frame { width: 100%; } .sheet .frame-pic { height: auto; aspect-ratio: 0.84; max-height: calc(100svh - var(--bar) - 5rem); } .frame-bar { height: 2.75rem; padding: 0 0.9rem; font-size: 1rem; }
+  .s-road .frame-pic .run { transform: translateY(calc(var(--p, 0) * -34%)); }
+  .sheet .say { gap: 0.7rem; } .sheet .say-more { gap: 0.8rem; line-height: 1.5; } .sheet .btn { min-height: 3.1rem; }
+  /* Reading sizes: 16 px and air between the lines. */
+  .hero .lede, .lit .say-more, .get li p, .team p, .contact .need, .address, .team-links { line-height: 1.5; } .team p, .contact .need, .contact label, .address, .field-error, .form-error { font-size: 1rem; } .say .fine, .contact .fine, .contact form small, .case-label { font-size: 0.94rem; } .earlier a > span { font-size: 1rem; }
+  .bar :is(.wordmark, .top-cta), .menu-btn { min-height: 2.75rem; } .menu-btn { min-width: 2.75rem; justify-content: flex-end; }
+  .team .pin { padding-top: calc(var(--bar) + 0.5rem); }
+}
+/* A finger on something gets an answer at once. */
+@media (pointer: coarse) { .frame, .lit-link, .earlier a, .faq summary, .bar :is(a, button), .foot li a, .team-links a, .say-go a, .live-poster { transition: opacity 120ms; } :is(.frame, .earlier a, .faq summary, .foot li a, .team-links a, .say-go a:not(.btn), .menu nav a, .address :is(a, button)):active { opacity: 0.6; } .bar :is(a, button):active { opacity: 0.7; } }
+/* The building starts right where the questions end, and links stop with it just under the bar. */
+.contact > [data-land] { position: absolute; top: -2px; left: 0; } @media (max-aspect-ratio: 95/100) { .contact { scroll-margin-top: calc(var(--bar) - 1px); } .contact .scene { margin-top: 0; } }
+/* The start button stands under what the picture shows, not on its headline. */
+@media (max-width: 700px) { .live-poster { align-items: end; padding-bottom: 1.6rem; } .live-poster::before { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 9rem; background: linear-gradient(transparent, rgb(12 17 32 / 0.72)); } .live-poster .btn { z-index: 2; } }
+/* The lowest phone windows, about 550 px. */
+@media (max-aspect-ratio: 95/100) and (max-height: 600px) { .board h2 { font-size: 7.6vw; } .board .pin { padding-top: calc(var(--bar) + 0.4rem); } [data-stage="0"] .fl-title { font-size: 1.12rem; padding-top: 0.6rem; } [data-stage="0"] .fl-text { font-size: 0.8rem; line-height: 1.25; padding-inline: 0.5rem; } [data-stage="0"] .fl-tabs { height: 3.1rem; } [data-stage="0"] .fl-tabs i { font-size: 0.8rem; } [data-stage="0"] .fl-btn { font-size: 0.9rem; padding: 0.1rem 0 0.3rem; } }
+/* The narrowest phones still in use, 320 px: the whole bar fits. */
+@media (max-width: 350px) { .bar { gap: 0.5rem; } .wordmark { font-size: 1.15rem; padding-inline: 0.6rem; } .bar .top-cta { font-size: 0.85rem; padding-inline: 0.6rem !important; } }
+/* A small phone on its side: the words beside a project keep to their column, and About starts below the bar. */
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) { .sheet > .sheet-pin { --wide: min(58vw, (100svh - var(--bar) - 3.6rem) * 1.6); } .sheet .say h3, .s-gray .say h3 { font-size: min(2.2rem, 4.6vw); } .sheet .btn { padding-inline: 1rem; font-size: 1rem; white-space: nowrap; } .team .pin { justify-content: flex-start; padding-top: calc(var(--bar) + 0.6rem); } }
+@media (max-aspect-ratio: 95/100) and (max-height: 600px) { .bank::after { top: 66%; } }
